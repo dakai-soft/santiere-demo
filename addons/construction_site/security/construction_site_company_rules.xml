@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Multi-company record rules: a user only sees records that belong to
+         one of the companies he is currently allowed to work in (or that are
+         global, i.e. company_id = False). -->
+
+    <record id="project_task_product_company_rule" model="ir.rule">
+        <field name="name">project.task.product: multi-company</field>
+        <field name="model_id" ref="model_project_task_product"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_site_procurement_company_rule" model="ir.rule">
+        <field name="name">project.site.procurement: multi-company</field>
+        <field name="model_id" ref="model_project_site_procurement"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_site_procurement_product_company_rule" model="ir.rule">
+        <field name="name">project.site.procurement.product: multi-company</field>
+        <field name="model_id" ref="model_project_site_procurement_product"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_task_product_purchase_company_rule" model="ir.rule">
+        <field name="name">project.task.product.purchase: multi-company</field>
+        <field name="model_id" ref="model_project_task_product_purchase"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_site_invoice_company_rule" model="ir.rule">
+        <field name="name">project.site.invoice: multi-company</field>
+        <field name="model_id" ref="model_project_site_invoice"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_task_product_report_company_rule" model="ir.rule">
+        <field name="name">project.task.product.report: multi-company</field>
+        <field name="model_id" ref="model_project_task_product_report"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_task_revenu_report_company_rule" model="ir.rule">
+        <field name="name">project.task.revenu.report: multi-company</field>
+        <field name="model_id" ref="model_project_task_revenu_report"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="project_task_move_report_company_rule" model="ir.rule">
+        <field name="name">project.task.move.report: multi-company</field>
+        <field name="model_id" ref="model_project_task_move_report"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="construction_product_norm_company_rule" model="ir.rule">
+        <field name="name">construction.product.norm: multi-company</field>
+        <field name="model_id" ref="model_construction_product_norm"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

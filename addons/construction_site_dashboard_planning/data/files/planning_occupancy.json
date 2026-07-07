@@ -1,0 +1,249 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "sh_plan",
+   "name": "Planificare Resurse",
+   "colNumber": 14,
+   "rowNumber": 44,
+   "rows": {},
+   "cols": {},
+   "merges": [],
+   "cells": {},
+   "styles": {
+    "A1": 1
+   },
+   "formats": {},
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "fP000000-0000-0000-0000-000000000001",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_pie",
+      "title": {
+       "text": "Ore planificate pe tip resursă"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "resModel": "construction.resource.planning",
+       "measure": "planned_hours",
+       "groupBy": [
+        "resource_type"
+       ],
+       "mode": "pie",
+       "order": null,
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "resource_type"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fP000000-0000-0000-0000-000000000001"
+     },
+     "offset": {
+      "x": 0,
+      "y": 10
+     },
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fP000000-0000-0000-0000-000000000002",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_line",
+      "title": {
+       "text": "Ore planificate în timp (lunar)"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "resModel": "construction.resource.planning",
+       "measure": "planned_hours",
+       "groupBy": [
+        "date_start:month"
+       ],
+       "mode": "line",
+       "order": null,
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "date_start:month"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fP000000-0000-0000-0000-000000000002"
+     },
+     "offset": {
+      "x": 490,
+      "y": 10
+     },
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fP000000-0000-0000-0000-000000000003",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Ore planificate pe șantier"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "resModel": "construction.resource.planning",
+       "measure": "planned_hours",
+       "groupBy": [
+        "project_id"
+       ],
+       "mode": "bar",
+       "order": "DESC",
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "project_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fP000000-0000-0000-0000-000000000003"
+     },
+     "offset": {
+      "x": 0,
+      "y": 300
+     },
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fP000000-0000-0000-0000-000000000004",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_line",
+      "title": {
+       "text": "Ore planificate pe săptămână"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "resModel": "construction.resource.planning",
+       "measure": "planned_hours",
+       "groupBy": [
+        "date_start:week"
+       ],
+       "mode": "line",
+       "order": null,
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "date_start:week"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fP000000-0000-0000-0000-000000000004"
+     },
+     "offset": {
+      "x": 490,
+      "y": 300
+     },
+     "col": 0,
+     "row": 0
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "bold": true,
+   "fontSize": 16,
+   "textColor": "#01666B"
+  },
+  "2": {
+   "bold": true
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0.0%"
+ },
+ "borders": {},
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": [
+  "fP000000-0000-0000-0000-000000000001",
+  "fP000000-0000-0000-0000-000000000002",
+  "fP000000-0000-0000-0000-000000000003",
+  "fP000000-0000-0000-0000-000000000004"
+ ],
+ "settings": {
+  "locale": {
+   "name": "English (US)",
+   "code": "en_US",
+   "thousandsSeparator": ",",
+   "decimalSeparator": ".",
+   "dateFormat": "mm/dd/yyyy",
+   "timeFormat": "hh:mm:ss",
+   "formulaArgSeparator": ",",
+   "weekStart": 7
+  }
+ },
+ "pivots": {},
+ "pivotNextId": 2,
+ "customTableStyles": {},
+ "globalFilters": [],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {}
+}

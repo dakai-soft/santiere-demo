@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="task_norm_labor_wizard_view_form" model="ir.ui.view">
+        <field name="name">project.task.norm.labor.wizard.form</field>
+        <field name="model">project.task.norm.labor.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Plan Labor from Norms">
+                <group>
+                    <group>
+                        <field name="task_id" readonly="1"/>
+                        <field name="normed_hours" widget="float_time"/>
+                        <field name="planned_date"/>
+                    </group>
+                    <group>
+                        <field name="worker_count"/>
+                        <field name="hr_department_id"/>
+                        <field name="employee_id" invisible="worker_count != 1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="Generate Labor Lines" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_task_norm_labor_wizard" model="ir.actions.act_window">
+        <field name="name">Plan Labor from Norms</field>
+        <field name="res_model">project.task.norm.labor.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_task_form2_norm_labor_inherited" model="ir.ui.view">
+        <field name="name">project.task.form.norm.labor.inherited</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="construction_site_employee.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='task_employee_ids']/field[@name='task_employee_ids']" position="before">
+                <div class="mb-2">
+                    <button name="%(action_task_norm_labor_wizard)d" type="action"
+                            string="Plan Labor from Norms" class="btn-secondary"
+                            invisible="material_normed_hours == 0"
+                            context="{'default_task_id': id}"/>
+                    <field name="material_normed_hours" invisible="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

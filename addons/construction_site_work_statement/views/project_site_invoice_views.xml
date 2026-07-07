@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_site_invoice_form_work_statement" model="ir.ui.view">
+        <field name="name">project.site.invoice.form.work.statement</field>
+        <field name="model">project.site.invoice</field>
+        <field name="inherit_id" ref="construction_site.project_site_invoice_form"/>
+        <field name="arch" type="xml">
+            <field name="invoicing_type" position="after">
+                <field name="settlement_type"/>
+                <field name="statement_id"
+                       readonly="1"
+                       invisible="not statement_id"/>
+                <field name="deviz_id"
+                       readonly="1"
+                       invisible="not statement_id"/>
+            </field>
+
+            <xpath expr="//header/button[@name='executeInvoicing']" position="after">
+                <button name="action_reset_decont_lines" type="object"
+                        string="Reset din Situație" class="btn-secondary"
+                        invisible="invoicing_type != 'statement' or state != 'draft'"
+                        confirm="Se pierd valorile ajustate manual și se re-preiau din situația de lucrări. Continuați?"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Decont (valori pe sarcină)" name="decont_lines"
+                      invisible="invoicing_type != 'statement'">
+                    <field name="decont_line_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="task_id"/>
+                            <field name="product_id"/>
+                            <field name="name"/>
+                            <field name="statement_amount" readonly="1"/>
+                            <field name="amount"/>
+                            <field name="diff" readonly="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="amount_statement" widget="monetary"/>
+                        <field name="amount_decont" widget="monetary"/>
+                        <field name="amount_decont_diff" widget="monetary"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

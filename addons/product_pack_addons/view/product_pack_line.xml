@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+        <record id="product_pack_line_list" model="ir.ui.view">
+            <field name="name">product.pack.line list</field>
+            <field name="model">product.pack.line</field>
+            <field name="type">list</field>
+            <field name="inherit_id" ref="product_pack.product_pack_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="product_id" position="before">
+                    <field name="sequence" widget="handle"/>
+                </field>
+                <field name="quantity" position="before">
+                    <field name="default_price"/>
+                    <field name="price_unit"/>
+                </field>
+            </field>
+        </record>
+
+</odoo>
+        

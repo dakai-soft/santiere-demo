@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dashboard_transport_occupancy" model="spreadsheet.dashboard">
+        <field name="name">Ocupare Transport</field>
+        <field name="spreadsheet_binary_data" type="base64"
+               file="construction_site_dashboard_transport/data/files/transport_occupancy.json"/>
+        <field name="main_data_model_ids" eval="[(4, ref('construction_site_transport.model_project_task_transport'))]"/>
+        <field name="dashboard_group_id"
+               ref="construction_site_dashboard.spreadsheet_dashboard_group_construction"/>
+        <field name="group_ids"
+               eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
+        <field name="sequence">60</field>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

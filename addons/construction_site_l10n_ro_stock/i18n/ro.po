@@ -1,0 +1,89 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_l10n_ro_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-28 11:32+0000\n"
+"PO-Revision-Date: 2026-05-28 11:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_category.py:0
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_category__l10n_ro_accounting_location_id
+msgid "Accounting Location"
+msgstr "Gestiune"
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_warehouse.py:0
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_project__consume_loc_id
+msgid "Consume Location"
+msgstr "Locație de consum"
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_warehouse.py:0
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_stock_warehouse__l10n_ro_wh_consume_loc_id
+msgid "Consume Location (RO)"
+msgstr ""
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_warehouse.py:0
+msgid ""
+"Consume Location (l10n_ro) not configured on warehouse '%s'.\n"
+"Please regenerate the warehouse or set it manually."
+msgstr ""
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_warehouse.py:0
+msgid ""
+"Consume Picking Type (l10n_ro) not found on warehouse '%s'.\n"
+"Ensure l10n_ro_stock is properly installed."
+msgstr ""
+
+#. module: construction_site_l10n_ro_stock
+#. odoo-python
+#: code:addons/construction_site_l10n_ro_stock/models/project_warehouse.py:0
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_project__consume_type_id
+msgid "Consume Type"
+msgstr "Tip consum"
+
+#. module: construction_site_l10n_ro_stock
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_category__display_name
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "Nume afişat"
+
+#. module: construction_site_l10n_ro_stock
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_category__id
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_l10n_ro_stock.field_stock_warehouse__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_l10n_ro_stock
+#: model:ir.model,name:construction_site_l10n_ro_stock.model_project_project
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_l10n_ro_stock
+#: model:ir.model,name:construction_site_l10n_ro_stock.model_project_category
+msgid "Project Category"
+msgstr "Categorie proiect"
+
+#. module: construction_site_l10n_ro_stock
+#: model:ir.model,name:construction_site_l10n_ro_stock.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Depozit"

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_construction_work_statement_list" model="ir.ui.view">
+        <field name="name">construction.work.statement.list</field>
+        <field name="model">construction.work.statement</field>
+        <field name="arch" type="xml">
+            <list string="Situații de Lucrări">
+                <field name="name"/>
+                <field name="sequence_no" string="No."/>
+                <field name="project_id"/>
+                <field name="deviz_id"/>
+                <field name="date_from" optional="show"/>
+                <field name="date_to"/>
+                <field name="amount_period" widget="monetary"/>
+                <field name="amount_cumulated" widget="monetary" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('constructor', 'diriginte')"
+                       decoration-success="state == 'approved'"
+                       decoration-muted="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_work_statement_form" model="ir.ui.view">
+        <field name="name">construction.work.statement.form</field>
+        <field name="model">construction.work.statement</field>
+        <field name="arch" type="xml">
+            <form string="Situație de Lucrări">
+                <header>
+                    <button name="action_confirm_constructor" type="object"
+                            string="Confirm (Contractor)" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_verify_diriginte" type="object"
+                            string="Verify (Site Supervisor)" class="oe_highlight"
+                            invisible="state != 'constructor'"/>
+                    <button name="action_approve_beneficiary" type="object"
+                            string="Approve (Beneficiary)" class="oe_highlight"
+                            invisible="state != 'diriginte'"/>
+                    <button name="action_create_decont" type="object"
+                            string="Create Decont" class="btn-primary"
+                            invisible="state not in ('diriginte', 'approved')"/>
+                    <button name="action_draft" type="object"
+                            string="Reset to Draft"
+                            invisible="state not in ('cancel',)"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="state in ('approved', 'cancel')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,constructor,diriginte,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_decont" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo"
+                                   string="Deconturi"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                            <field name="deviz_id" readonly="1"/>
+                            <field name="sequence_no"
+                                   readonly="state != 'draft'"/>
+                            <field name="previous_statement_id" readonly="1"
+                                   invisible="not previous_statement_id"/>
+                        </group>
+                        <group>
+                            <label for="date_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_from"
+                                       readonly="state != 'draft'"/>
+                                <span class="mx-2">→</span>
+                                <field name="date_to"
+                                       readonly="state != 'draft'"/>
+                            </div>
+                            <field name="partner_id"/>
+                            <field name="amount_deviz" widget="monetary"/>
+                            <field name="amount_invoiced" widget="monetary"
+                                   invisible="invoice_count == 0"/>
+                            <field name="amount_reconcile_diff" widget="monetary"
+                                   invisible="invoice_count == 0"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids"
+                                   readonly="state not in ('draft',)">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="category"/>
+                                    <field name="task_id" optional="show"/>
+                                    <field name="name"/>
+                                    <field name="uom_name" string="UoM"/>
+                                    <field name="qty_contract"/>
+                                    <field name="qty_prev" string="Before"/>
+                                    <field name="qty_period" string="This Period"/>
+                                    <field name="qty_cumulated" string="Cumulated"/>
+                                    <field name="qty_remaining" string="Remaining"/>
+                                    <field name="price_unit"/>
+                                    <field name="amount_period" sum="Period"/>
+                                    <field name="amount_cumulated" sum="Cumulated"
+                                           optional="show"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_period" widget="monetary"/>
+                                <field name="amount_cumulated" widget="monetary"/>
+                            </group>
+                        </page>
+                        <page string="Signatures" name="signatures">
+                            <group>
+                                <group string="Contractor">
+                                    <field name="constructor_user_id"/>
+                                    <field name="constructor_date"/>
+                                </group>
+                                <group string="Site Supervisor / Beneficiary">
+                                    <field name="diriginte_id"
+                                           readonly="state in ('diriginte', 'approved', 'cancel')"/>
+                                    <field name="diriginte_date"/>
+                                    <field name="beneficiary_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_work_statement_search" model="ir.ui.view">
+        <field name="name">construction.work.statement.search</field>
+        <field name="model">construction.work.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="deviz_id"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="in_approval" string="In Approval"
+                        domain="[('state', 'in', ('constructor', 'diriginte'))]"/>
+                <filter name="approved" string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="filter_date" string="Period End" date="date_to"/>
+                <group>
+                    <filter name="group_project" string="Project"
+                            context="{'group_by': 'project_id'}"/>
+                    <filter name="group_deviz" string="Deviz"
+                            context="{'group_by': 'deviz_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_work_statement" model="ir.actions.act_window">
+        <field name="name">Situații de Lucrări</field>
+        <field name="res_model">construction.work.statement</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_construction_work_statement_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nicio situație de lucrări încă.
+            </p>
+            <p>
+                Generați situații de lucrări periodice dintr-un deviz confirmat.
+            </p>
+        </field>
+    </record>
+</odoo>

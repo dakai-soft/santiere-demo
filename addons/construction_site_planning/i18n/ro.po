@@ -1,0 +1,114 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * construction_site_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: construction_site_planning
+#: model:ir.ui.menu,name:construction_site_planning.construction_site_menu_planning
+msgid "Planning"
+msgstr "Planificare"
+
+#. module: construction_site_planning
+#: model:ir.ui.menu,name:construction_site_planning.construction_site_menu_planning_overview
+msgid "Overview"
+msgstr "Vedere generală"
+
+#. module: construction_site_planning
+#: model:ir.actions.act_window,name:construction_site_planning.action_construction_resource_planning
+msgid "Resource Planning Overview"
+msgstr "Vedere generală planificare resurse"
+
+#. module: construction_site_planning
+#: model:ir.model,name:construction_site_planning.model_construction_resource_planning
+msgid "Construction Resource Planning Overview"
+msgstr "Vedere generală planificare resurse șantier"
+
+#. module: construction_site_planning
+#: model:ir.model,name:construction_site_planning.model_construction_planning_mixin
+msgid "Construction Resource Planning Mixin"
+msgstr "Mixin planificare resurse șantier"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__resource_type
+msgid "Resource Type"
+msgstr "Tip resursă"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__task_id
+msgid "Task"
+msgstr "Sarcină"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__project_id
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__date_start
+msgid "Planned Start"
+msgstr "Început planificat"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__date_stop
+msgid "Planned End"
+msgstr "Sfârșit planificat"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__planned_hours
+msgid "Planned Hours"
+msgstr "Ore planificate"
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Equipment"
+msgstr "Utilaje"
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__employee
+msgid "Employee"
+msgstr "Angajat"
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Employees"
+msgstr "Angajați"
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__transport
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Transport"
+msgstr "Transport"
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Subcontracting"
+msgstr "Subcontractare"
+
+#. module: construction_site_planning
+#. odoo-python
+#: code:addons/construction_site_planning/models/construction_resource_planning.py:0
+msgid "Resource"
+msgstr "Resursă"
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_form
+msgid "Open Resource Line"
+msgstr "Deschide linia de resursă"

@@ -1,0 +1,16 @@
+# Copyright 2026 Dakai SOFT SRL
+# License OPL-1 or later
+# (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
+{
+    "name": "Construction Site - Ocupare Utilaje Dashboard",
+    "version": "19.0.1.0.0",
+    "category": "Productivity/Dashboard",
+    "summary": "Grafice de ocupare (Ocupare Utilaje) pe șantiere: ore/km planificat vs efectiv.",
+    "author": "Dakai SOFT SRL",
+    "license": "OPL-1",
+    "depends": ["construction_site_dashboard", "construction_site_equipment"],
+    "data": ["data/dashboards.xml"],
+    "installable": True,
+    "application": False,
+    "auto_install": True,
+}

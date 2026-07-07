@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_construction_documents"
+        name="Devize"
+        parent="construction_site.construction_site_menu_root"
+        sequence="15"/>
+
+    <menuitem
+        id="menu_construction_deviz"
+        name="Devize"
+        parent="menu_construction_documents"
+        action="action_construction_deviz"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_construction_work_statement"
+        name="Situații de Lucrări"
+        parent="menu_construction_documents"
+        action="action_construction_work_statement"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_construction_deviz_generate"
+        name="Generează Deviz"
+        parent="menu_construction_documents"
+        action="action_deviz_generate_wizard"
+        sequence="30"/>
+</odoo>

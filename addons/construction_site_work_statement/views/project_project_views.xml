@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_form_work_statement" model="ir.ui.view">
+        <field name="name">project.project.form.work.statement</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_method']" position="after">
+                <field name="invoice_product_id"
+                       invisible="is_construction_site == False"
+                       groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_deviz" type="object"
+                        class="oe_stat_button" icon="fa-calculator"
+                        invisible="not is_construction_site">
+                    <field name="deviz_count" widget="statinfo" string="Devize"/>
+                </button>
+                <button name="action_open_work_statements" type="object"
+                        class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="not is_construction_site">
+                    <field name="work_statement_count" widget="statinfo"
+                           string="Situații"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

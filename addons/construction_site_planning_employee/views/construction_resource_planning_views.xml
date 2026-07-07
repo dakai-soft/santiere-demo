@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="construction_resource_planning_view_form" model="ir.ui.view">
+        <field name="name">construction.resource.planning.form.employee</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="inherit_id" ref="construction_site_planning.construction_resource_planning_view_form"/>
+        <field name="arch" type="xml">
+            <field name="date_start" position="before">
+                <field name="employee_id" invisible="resource_type != 'employee'"/>
+                <field name="hr_department_id" invisible="resource_type != 'employee'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="construction_resource_planning_view_search" model="ir.ui.view">
+        <field name="name">construction.resource.planning.search.employee</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="inherit_id" ref="construction_site_planning.construction_resource_planning_view_search"/>
+        <field name="arch" type="xml">
+            <field name="project_id" position="after">
+                <field name="employee_id"/>
+                <field name="hr_department_id"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

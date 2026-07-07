@@ -1,0 +1,38 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * construction_site_planning_equipment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: construction_site_planning_equipment
+#. odoo-python
+#: code:addons/construction_site_planning_equipment/models/project_task_equipment.py:0
+#: model:ir.ui.menu,name:construction_site_planning_equipment.construction_site_menu_planning_equipment
+#: model:ir.model.fields,field_description:construction_site_planning_equipment.field_construction_resource_planning__equipment_id
+msgid "Equipment"
+msgstr "Utilaje"
+
+#. module: construction_site_planning_equipment
+#: model:ir.actions.act_window,name:construction_site_planning_equipment.action_equipment_planning_gantt
+msgid "Equipment Planning"
+msgstr "Planificare utilaje"
+
+#. module: construction_site_planning_equipment
+#: model:ir.model.fields,field_description:construction_site_planning_equipment.field_project_task_equipment__planned_date_start
+msgid "Planned Start"
+msgstr "Început planificat"
+
+#. module: construction_site_planning_equipment
+#: model:ir.model.fields,field_description:construction_site_planning_equipment.field_project_task_equipment__planned_date_end
+msgid "Planned End"
+msgstr "Sfârșit planificat"

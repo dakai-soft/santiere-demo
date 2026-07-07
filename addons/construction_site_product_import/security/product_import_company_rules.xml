@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="construction_product_mapper_company_rule" model="ir.rule">
+        <field name="name">construction.product.mapper: multi-company</field>
+        <field name="model_id" ref="model_construction_product_mapper"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

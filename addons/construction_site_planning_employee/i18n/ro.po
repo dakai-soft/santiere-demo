@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * construction_site_planning_employee
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: construction_site_planning_employee
+#: model:ir.ui.menu,name:construction_site_planning_employee.construction_site_menu_planning_employee
+msgid "Employees"
+msgstr "Angajați"
+
+#. module: construction_site_planning_employee
+#. odoo-python
+#: code:addons/construction_site_planning_employee/models/project_task_employee.py:0
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__employee_id
+msgid "Employee"
+msgstr "Angajat"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__hr_department_id
+msgid "Department"
+msgstr "Departament"
+
+#. module: construction_site_planning_employee
+#: model:ir.actions.act_window,name:construction_site_planning_employee.action_employee_planning_gantt
+msgid "Employee Planning"
+msgstr "Planificare angajați"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__planned_date_start
+msgid "Planned Start"
+msgstr "Început planificat"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__planned_date_end
+msgid "Planned End"
+msgstr "Sfârșit planificat"

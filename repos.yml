@@ -1,0 +1,8 @@
+./construction_site:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:adrian-dks/construction_site.git
+ target: origin 19.0
+ merges:
+   - origin 19.0

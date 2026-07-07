@@ -1,0 +1,21 @@
+version: '3.2'
+services:
+  web:
+    image: odoo:19.0
+    container_name: cs
+    restart: unless-stopped
+    networks:
+      - web
+    volumes:
+        - ./config:/etc/odoo
+        - ./addons:/mnt/extra-addons
+        - /srv/odoo/enterprise/v19:/mnt/extra
+        - /srv/odoo/odoo_internal:/var/lib/odoo
+    environment:
+        - HOST=172.17.0.1
+        - USER=cs
+        - PORT=5432
+        - PASSWORD=Dakai10-
+networks:
+  web:
+    external: true

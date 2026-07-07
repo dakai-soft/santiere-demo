@@ -1,0 +1,3 @@
+# Copyright 2026 Dakai SOFT SRL
+# License OPL-1 or later
+# (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).

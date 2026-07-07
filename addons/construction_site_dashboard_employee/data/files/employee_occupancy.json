@@ -1,0 +1,204 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "sh_emp",
+   "name": "Ocupare Manoperă",
+   "colNumber": 14,
+   "rowNumber": 44,
+   "rows": {},
+   "cols": {},
+   "merges": [],
+   "cells": {},
+   "styles": {
+    "A1": 1
+   },
+   "formats": {},
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "fY000000-0000-0000-0000-000000000001",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Ore efective pe departament"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "resModel": "project.task.employee",
+       "measure": "effective_hours",
+       "groupBy": [
+        "hr_department_id"
+       ],
+       "mode": "bar",
+       "order": "DESC",
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "hr_department_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fY000000-0000-0000-0000-000000000001"
+     },
+     "offset": {
+      "x": 0,
+      "y": 10
+     },
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fY000000-0000-0000-0000-000000000002",
+     "width": 470,
+     "height": 270,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Ore efective pe angajat"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "resModel": "project.task.employee",
+       "measure": "effective_hours",
+       "groupBy": [
+        "employee_id"
+       ],
+       "mode": "bar",
+       "order": "DESC",
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "employee_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fY000000-0000-0000-0000-000000000002"
+     },
+     "offset": {
+      "x": 490,
+      "y": 10
+     },
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fY000000-0000-0000-0000-000000000003",
+     "width": 470,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_pie",
+      "title": {
+       "text": "Ore planificate pe departament"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "resModel": "project.task.employee",
+       "measure": "planned_hours",
+       "groupBy": [
+        "hr_department_id"
+       ],
+       "mode": "pie",
+       "order": "DESC",
+       "cumulatedStart": false
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {},
+       "domain": [],
+       "groupBy": [
+        "hr_department_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "fieldMatching": {},
+      "chartId": "fY000000-0000-0000-0000-000000000003"
+     },
+     "offset": {
+      "x": 0,
+      "y": 300
+     },
+     "col": 0,
+     "row": 0
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "bold": true,
+   "fontSize": 16,
+   "textColor": "#01666B"
+  },
+  "2": {
+   "bold": true
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0.0%"
+ },
+ "borders": {},
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": [
+  "fY000000-0000-0000-0000-000000000001",
+  "fY000000-0000-0000-0000-000000000002",
+  "fY000000-0000-0000-0000-000000000003"
+ ],
+ "settings": {
+  "locale": {
+   "name": "English (US)",
+   "code": "en_US",
+   "thousandsSeparator": ",",
+   "decimalSeparator": ".",
+   "dateFormat": "mm/dd/yyyy",
+   "timeFormat": "hh:mm:ss",
+   "formulaArgSeparator": ",",
+   "weekStart": 7
+  }
+ },
+ "pivots": {},
+ "pivotNextId": 2,
+ "customTableStyles": {},
+ "globalFilters": [],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {}
+}

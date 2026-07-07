@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Section shown in the Dashboards app -->
+    <record id="spreadsheet_dashboard_group_construction" model="spreadsheet.dashboard.group">
+        <field name="name">Construction Site</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- 1. Financial dashboard: planned vs actual revenue / cost / profit (RON) -->
+    <record id="dashboard_construction_financial" model="spreadsheet.dashboard">
+        <field name="name">Financiar — Planificat vs Realizat</field>
+        <field name="spreadsheet_binary_data" type="base64"
+               file="construction_site_dashboard/data/files/financial_dashboard.json"/>
+        <field name="main_data_model_ids"
+               eval="[(4, ref('construction_site.model_project_task_revenu_report'))]"/>
+        <field name="dashboard_group_id" ref="spreadsheet_dashboard_group_construction"/>
+        <field name="group_ids" eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
+        <field name="sequence">10</field>
+        <field name="is_published">True</field>
+    </record>
+
+    <!-- 2. Operational dashboard: cost breakdown by category (RON), unified + split -->
+    <record id="dashboard_construction_operational" model="spreadsheet.dashboard">
+        <field name="name">Operațional — Costuri (unificat &amp; defalcat)</field>
+        <field name="spreadsheet_binary_data" type="base64"
+               file="construction_site_dashboard/data/files/operational_dashboard.json"/>
+        <field name="main_data_model_ids"
+               eval="[(4, ref('construction_site.model_project_task_revenu_report'))]"/>
+        <field name="dashboard_group_id" ref="spreadsheet_dashboard_group_construction"/>
+        <field name="group_ids" eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
+        <field name="sequence">20</field>
+        <field name="is_published">True</field>
+    </record>
+
+</odoo>

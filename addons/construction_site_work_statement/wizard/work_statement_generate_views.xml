@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_work_statement_generate_wizard_form" model="ir.ui.view">
+        <field name="name">construction.work.statement.generate.wizard.form</field>
+        <field name="model">construction.work.statement.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Work Statement">
+                <group>
+                    <field name="project_id"/>
+                    <field name="deviz_id"/>
+                    <label for="date_from" string="Period"/>
+                    <div class="o_row">
+                        <field name="date_from"/>
+                        <span class="mx-2">→</span>
+                        <field name="date_to"/>
+                    </div>
+                    <field name="diriginte_id"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="Generate" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_work_statement_generate_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Work Statement</field>
+        <field name="res_model">construction.work.statement.generate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

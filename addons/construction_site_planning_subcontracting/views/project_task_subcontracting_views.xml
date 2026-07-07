@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_task_subcontracting_view_form_planning" model="ir.ui.view">
+        <field name="name">project.task.subcontracting.form.planning</field>
+        <field name="model">project.task.subcontracting</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Subcontracting Planning">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="task_id"/>
+                            <field name="project_id"/>
+                            <field name="product_id"/>
+                            <field name="planned_qty"/>
+                        </group>
+                        <group>
+                            <field name="planned_date_start" string="Task Planned Start"/>
+                            <field name="planned_date_end" string="Task Deadline"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Subcontracting lines are planned on the task horizon:
+                        moving them in the Gantt reschedules the task planned
+                        start date and deadline.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="project_task_subcontracting_view_gantt" model="ir.ui.view">
+        <field name="name">project.task.subcontracting.gantt</field>
+        <field name="model">project.task.subcontracting</field>
+        <field name="arch" type="xml">
+            <gantt string="Subcontracting Planning"
+                   date_start="planned_date_start"
+                   date_stop="planned_date_end"
+                   default_scale="week"
+                   scales="day,week,month,year"
+                   precision="{'day': 'hour:full', 'week': 'day:half', 'month': 'day:half'}"
+                   color="project_id"
+                   default_group_by="product_id"
+                   pill_label="True"
+                   create="0"
+                   delete="0"
+                   form_view_id="%(project_task_subcontracting_view_form_planning)d">
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="planned_qty"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="project_task_subcontracting_view_list_planning" model="ir.ui.view">
+        <field name="name">project.task.subcontracting.list.planning</field>
+        <field name="model">project.task.subcontracting</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Subcontracting Planning" create="0" delete="0">
+                <field name="product_id"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="planned_qty"/>
+                <field name="planned_date_start"/>
+                <field name="planned_date_end"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_task_subcontracting_view_search_planning" model="ir.ui.view">
+        <field name="name">project.task.subcontracting.search.planning</field>
+        <field name="model">project.task.subcontracting</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Subcontracting Planning">
+                <field name="product_id"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <filter string="Planned" name="planned" domain="[('planned_date_start', '!=', False)]"/>
+                <filter string="Not Planned" name="not_planned" domain="[('planned_date_start', '=', False)]"/>
+                <group>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Task" name="group_task" context="{'group_by': 'task_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_subcontracting_planning_gantt" model="ir.actions.act_window">
+        <field name="name">Subcontracting Planning</field>
+        <field name="res_model">project.task.subcontracting</field>
+        <field name="view_mode">gantt,list,form</field>
+        <field name="search_view_id" ref="project_task_subcontracting_view_search_planning"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No planned subcontracting yet
+            </p>
+            <p>
+                Subcontracting lines use the planned start date and the
+                deadline of their task. Schedule the tasks to see the
+                subcontracted works here.
+            </p>
+        </field>
+    </record>
+    <record id="action_subcontracting_planning_gantt_view_gantt" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">gantt</field>
+        <field name="view_id" ref="project_task_subcontracting_view_gantt"/>
+        <field name="act_window_id" ref="action_subcontracting_planning_gantt"/>
+    </record>
+    <record id="action_subcontracting_planning_gantt_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="project_task_subcontracting_view_list_planning"/>
+        <field name="act_window_id" ref="action_subcontracting_planning_gantt"/>
+    </record>
+    <record id="action_subcontracting_planning_gantt_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="project_task_subcontracting_view_form_planning"/>
+        <field name="act_window_id" ref="action_subcontracting_planning_gantt"/>
+    </record>
+
+    <menuitem
+        id="construction_site_menu_planning_subcontracting"
+        name="Subcontracting"
+        action="action_subcontracting_planning_gantt"
+        parent="construction_site_planning.construction_site_menu_planning"
+        sequence="5"/>
+
+</odoo>

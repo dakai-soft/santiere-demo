@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_deviz">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-3">
+                            <h2 class="mb-0">Deviz de Lucrări</h2>
+                            <h4 class="text-muted mt-0"><span t-field="doc.name"/></h4>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Executant:</strong>
+                                <div t-field="doc.company_id.partner_id"
+                                     t-options='{"widget": "contact", "fields": ["name", "vat", "address"], "no_marker": true}'/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Beneficiar:</strong>
+                                <div t-if="doc.partner_id" t-field="doc.partner_id"
+                                     t-options='{"widget": "contact", "fields": ["name", "vat", "address"], "no_marker": true}'/>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Proiect:</strong>
+                                <span t-field="doc.project_id.name"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Data:</strong>
+                                <span t-field="doc.date"/>
+                            </div>
+                        </div>
+
+                        <t t-set="categories" t-value="doc.lines_by_category()"/>
+                        <t t-foreach="categories" t-as="cat">
+                            <h5 class="mt-3 mb-1"><span t-esc="cat[0]"/></h5>
+                            <table class="table table-sm table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center" style="width:5%;">Nr.</th>
+                                        <th>Denumire articol / resursă</th>
+                                        <th t-if="cat[1] and cat[1][0].task_id" style="width:18%;">Task</th>
+                                        <th class="text-center" style="width:8%;">U.M.</th>
+                                        <th class="text-end" style="width:11%;">Cantitate</th>
+                                        <th class="text-end" style="width:13%;">Preț unitar</th>
+                                        <th class="text-end" style="width:14%;">Valoare</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="cat[1]" t-as="line">
+                                        <td class="text-center"><span t-esc="line_index + 1"/></td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td t-if="cat[1] and cat[1][0].task_id">
+                                            <span t-field="line.task_id.name"/>
+                                        </td>
+                                        <td class="text-center"><span t-field="line.uom_name"/></td>
+                                        <td class="text-end">
+                                            <span t-esc="'%.3f' % line.qty"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.amount"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="fw-bold table-light">
+                                        <td t-att-colspan="cat[1] and cat[1][0].task_id and 6 or 5"
+                                            class="text-end">Subtotal <span t-esc="cat[0]"/></td>
+                                        <td class="text-end">
+                                            <span t-esc="cat[2]"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="not categories">
+                            <p class="text-muted fst-italic">Devizul nu conține linii.</p>
+                        </t>
+
+                        <table class="table table-sm mt-3">
+                            <tr class="border-top">
+                                <td class="text-end fw-bold" style="font-size:1.1rem;">
+                                    TOTAL GENERAL DEVIZ:
+                                </td>
+                                <td class="text-end fw-bold" style="width:20%; font-size:1.1rem;">
+                                    <span t-field="doc.amount_total"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p class="mb-5"><strong>Întocmit (Executant)</strong></p>
+                                <p>_______________________</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p class="mb-5"><strong>Beneficiar</strong></p>
+                                <p>_______________________</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

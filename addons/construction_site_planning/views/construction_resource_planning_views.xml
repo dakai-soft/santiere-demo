@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="construction_resource_planning_view_form" model="ir.ui.view">
+        <field name="name">construction.resource.planning.form</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="arch" type="xml">
+            <form string="Resource Planning" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group name="planning_reference">
+                            <field name="resource_type"/>
+                            <field name="task_id"/>
+                            <field name="project_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group name="planning_schedule">
+                            <field name="date_start"/>
+                            <field name="date_stop"/>
+                            <field name="planned_hours" widget="float_time"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_open_source" type="object"
+                                string="Open Resource Line" class="btn-primary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_resource_planning_view_gantt" model="ir.ui.view">
+        <field name="name">construction.resource.planning.gantt</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="arch" type="xml">
+            <gantt string="Resource Planning"
+                   date_start="date_start"
+                   date_stop="date_stop"
+                   default_scale="week"
+                   scales="day,week,month,year"
+                   precision="{'day': 'hour:full', 'week': 'day:half', 'month': 'day:half'}"
+                   color="project_id"
+                   default_group_by="resource_type"
+                   pill_label="True"
+                   create="0"
+                   edit="0"
+                   delete="0"
+                   form_view_id="%(construction_resource_planning_view_form)d">
+                <field name="resource_type"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="planned_hours"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="construction_resource_planning_view_list" model="ir.ui.view">
+        <field name="name">construction.resource.planning.list</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="arch" type="xml">
+            <list string="Resource Planning" create="0" delete="0">
+                <field name="resource_type"/>
+                <field name="display_name"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="date_start"/>
+                <field name="date_stop"/>
+                <field name="planned_hours" widget="float_time" sum="Total Hours"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_resource_planning_view_search" model="ir.ui.view">
+        <field name="name">construction.resource.planning.search</field>
+        <field name="model">construction.resource.planning</field>
+        <field name="arch" type="xml">
+            <search string="Resource Planning">
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <filter string="Equipment" name="type_equipment" domain="[('resource_type', '=', 'equipment')]"/>
+                <filter string="Employees" name="type_employee" domain="[('resource_type', '=', 'employee')]"/>
+                <filter string="Transport" name="type_transport" domain="[('resource_type', '=', 'transport')]"/>
+                <filter string="Subcontracting" name="type_subcontracting" domain="[('resource_type', '=', 'subcontracting')]"/>
+                <separator/>
+                <filter string="Planned" name="planned" domain="[('date_start', '!=', False)]"/>
+                <group>
+                    <filter string="Resource Type" name="group_resource_type" context="{'group_by': 'resource_type'}"/>
+                    <filter string="Task" name="group_task" context="{'group_by': 'task_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_resource_planning" model="ir.actions.act_window">
+        <field name="name">Resource Planning Overview</field>
+        <field name="res_model">construction.resource.planning</field>
+        <field name="view_mode">gantt,list,form</field>
+        <field name="search_view_id" ref="construction_resource_planning_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nothing planned yet
+            </p>
+            <p>
+                This overview gathers the planned resources of all
+                construction tasks in a single Gantt. Plan the resources on
+                the task tabs or in the dedicated planning Gantt views.
+            </p>
+        </field>
+    </record>
+    <record id="action_construction_resource_planning_view_gantt" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">gantt</field>
+        <field name="view_id" ref="construction_resource_planning_view_gantt"/>
+        <field name="act_window_id" ref="action_construction_resource_planning"/>
+    </record>
+    <record id="action_construction_resource_planning_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="construction_resource_planning_view_list"/>
+        <field name="act_window_id" ref="action_construction_resource_planning"/>
+    </record>
+    <record id="action_construction_resource_planning_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="construction_resource_planning_view_form"/>
+        <field name="act_window_id" ref="action_construction_resource_planning"/>
+    </record>
+
+</odoo>

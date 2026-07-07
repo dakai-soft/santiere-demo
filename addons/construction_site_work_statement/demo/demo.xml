@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo data: two construction sites with a confirmed deviz and a
+         verified work statement each, so the deviz / work-statement / billing
+         documents and dashboards have data to render out of the box. -->
+
+    <record id="demo_partner_alfa" model="res.partner">
+        <field name="name">Alfa Dev SRL (demo)</field>
+        <field name="company_type">company</field>
+    </record>
+    <record id="demo_partner_beta" model="res.partner">
+        <field name="name">Beta Logistic SA (demo)</field>
+        <field name="company_type">company</field>
+    </record>
+
+    <record id="demo_product_beton" model="product.product">
+        <field name="name">Beton C25/30 (demo)</field>
+        <field name="standard_price">320</field>
+        <field name="list_price">430</field>
+    </record>
+    <record id="demo_product_otel" model="product.product">
+        <field name="name">Oțel beton (demo)</field>
+        <field name="standard_price">4200</field>
+        <field name="list_price">5200</field>
+    </record>
+
+    <!-- ================= Site A ================= -->
+    <record id="demo_project_a" model="project.project">
+        <field name="name">Bloc rezidențial A (demo)</field>
+        <field name="is_construction_site" eval="True"/>
+        <field name="partner_id" ref="demo_partner_alfa"/>
+    </record>
+    <record id="demo_task_a1" model="project.task">
+        <field name="name">Fundație (demo)</field>
+        <field name="project_id" ref="demo_project_a"/>
+    </record>
+    <record id="demo_task_a2" model="project.task">
+        <field name="name">Structură (demo)</field>
+        <field name="project_id" ref="demo_project_a"/>
+    </record>
+    <record id="demo_mat_a1" model="project.task.product">
+        <field name="task_id" ref="demo_task_a1"/>
+        <field name="product_id" ref="demo_product_beton"/>
+        <field name="planned_qty">40</field>
+    </record>
+    <record id="demo_mat_a2" model="project.task.product">
+        <field name="task_id" ref="demo_task_a2"/>
+        <field name="product_id" ref="demo_product_otel"/>
+        <field name="planned_qty">12</field>
+    </record>
+
+    <record id="demo_deviz_a" model="construction.deviz">
+        <field name="project_id" ref="demo_project_a"/>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="demo_deviz_a_l1" model="construction.deviz.line">
+        <field name="deviz_id" ref="demo_deviz_a"/>
+        <field name="category">material</field>
+        <field name="task_id" ref="demo_task_a1"/>
+        <field name="name">Beton C25/30</field>
+        <field name="uom_name">mc</field>
+        <field name="qty">40</field>
+        <field name="price_unit">430</field>
+    </record>
+    <record id="demo_deviz_a_l2" model="construction.deviz.line">
+        <field name="deviz_id" ref="demo_deviz_a"/>
+        <field name="category">labor</field>
+        <field name="task_id" ref="demo_task_a2"/>
+        <field name="name">Manoperă montaj armătură</field>
+        <field name="uom_name">ore</field>
+        <field name="qty">120</field>
+        <field name="price_unit">50</field>
+    </record>
+
+    <record id="demo_stmt_a" model="construction.work.statement">
+        <field name="project_id" ref="demo_project_a"/>
+        <field name="deviz_id" ref="demo_deviz_a"/>
+        <field name="sequence_no">1</field>
+        <field name="diriginte_id" ref="demo_partner_alfa"/>
+        <field name="state">diriginte</field>
+    </record>
+    <record id="demo_stmt_a_l1" model="construction.work.statement.line">
+        <field name="statement_id" ref="demo_stmt_a"/>
+        <field name="category">material</field>
+        <field name="task_id" ref="demo_task_a1"/>
+        <field name="name">Beton C25/30</field>
+        <field name="uom_name">mc</field>
+        <field name="qty_contract">40</field>
+        <field name="qty_period">25</field>
+        <field name="price_unit">430</field>
+    </record>
+    <record id="demo_stmt_a_l2" model="construction.work.statement.line">
+        <field name="statement_id" ref="demo_stmt_a"/>
+        <field name="category">labor</field>
+        <field name="task_id" ref="demo_task_a2"/>
+        <field name="name">Manoperă montaj armătură</field>
+        <field name="uom_name">ore</field>
+        <field name="qty_contract">120</field>
+        <field name="qty_period">70</field>
+        <field name="price_unit">50</field>
+    </record>
+
+    <!-- ================= Site B ================= -->
+    <record id="demo_project_b" model="project.project">
+        <field name="name">Hală industrială B (demo)</field>
+        <field name="is_construction_site" eval="True"/>
+        <field name="partner_id" ref="demo_partner_beta"/>
+    </record>
+    <record id="demo_task_b1" model="project.task">
+        <field name="name">Platformă (demo)</field>
+        <field name="project_id" ref="demo_project_b"/>
+    </record>
+    <record id="demo_mat_b1" model="project.task.product">
+        <field name="task_id" ref="demo_task_b1"/>
+        <field name="product_id" ref="demo_product_beton"/>
+        <field name="planned_qty">80</field>
+    </record>
+    <record id="demo_deviz_b" model="construction.deviz">
+        <field name="project_id" ref="demo_project_b"/>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="demo_deviz_b_l1" model="construction.deviz.line">
+        <field name="deviz_id" ref="demo_deviz_b"/>
+        <field name="category">material</field>
+        <field name="task_id" ref="demo_task_b1"/>
+        <field name="name">Beton platformă</field>
+        <field name="uom_name">mc</field>
+        <field name="qty">80</field>
+        <field name="price_unit">430</field>
+    </record>
+    <record id="demo_stmt_b" model="construction.work.statement">
+        <field name="project_id" ref="demo_project_b"/>
+        <field name="deviz_id" ref="demo_deviz_b"/>
+        <field name="sequence_no">1</field>
+        <field name="diriginte_id" ref="demo_partner_beta"/>
+        <field name="state">diriginte</field>
+    </record>
+    <record id="demo_stmt_b_l1" model="construction.work.statement.line">
+        <field name="statement_id" ref="demo_stmt_b"/>
+        <field name="category">material</field>
+        <field name="task_id" ref="demo_task_b1"/>
+        <field name="name">Beton platformă</field>
+        <field name="uom_name">mc</field>
+        <field name="qty_contract">80</field>
+        <field name="qty_period">30</field>
+        <field name="price_unit">430</field>
+    </record>
+
+    <!-- Site A – a doua situație de lucrări (perioadă cumulativă):
+         executat anterior 25/70, acum încă 10/30 -> cumulat & rest vizibile. -->
+    <record id="demo_stmt_a2" model="construction.work.statement">
+        <field name="project_id" ref="demo_project_a"/>
+        <field name="deviz_id" ref="demo_deviz_a"/>
+        <field name="sequence_no">2</field>
+        <field name="previous_statement_id" ref="demo_stmt_a"/>
+        <field name="diriginte_id" ref="demo_partner_alfa"/>
+        <field name="state">diriginte</field>
+    </record>
+    <record id="demo_stmt_a2_l1" model="construction.work.statement.line">
+        <field name="statement_id" ref="demo_stmt_a2"/>
+        <field name="category">material</field>
+        <field name="task_id" ref="demo_task_a1"/>
+        <field name="name">Beton C25/30</field>
+        <field name="uom_name">mc</field>
+        <field name="qty_contract">40</field>
+        <field name="qty_prev">25</field>
+        <field name="qty_period">10</field>
+        <field name="price_unit">430</field>
+    </record>
+    <record id="demo_stmt_a2_l2" model="construction.work.statement.line">
+        <field name="statement_id" ref="demo_stmt_a2"/>
+        <field name="category">labor</field>
+        <field name="task_id" ref="demo_task_a2"/>
+        <field name="name">Manoperă montaj armătură</field>
+        <field name="uom_name">ore</field>
+        <field name="qty_contract">120</field>
+        <field name="qty_prev">70</field>
+        <field name="qty_period">30</field>
+        <field name="price_unit">50</field>
+    </record>
+</odoo>
