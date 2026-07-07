@@ -6,3 +6,30 @@
  target: origin 19.0
  merges:
    - origin 19.0
+
+./project_management:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:dakai-soft/project_management.git
+ target: origin 19.0
+ merges:
+   - origin 19.0
+
+./l10n_romania:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:dakai-soft/l10n-romania.git
+ target: origin 19.0
+ merges:
+   - origin 19.0
+
+./sales_advance:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:dakai-soft/sales-advance.git
+ target: origin 19.0
+ merges:
+   - origin 19.0

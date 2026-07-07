@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_cashflow_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.cashflow.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Planificare Cash Flow" name="cash_flow_planning" invisible="not cash_flow_display">
+                    <group string="Sumar Buget">
+                        <group>
+                            <field name="total_planned_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                    </group>
+
+                    <separator string="Linii Detaliate de Cheltuieli (Forecast)"/>
+                    <field name="budget_line_ids" nolabel="1" domain="[('task_id', '=', 'id')]">
+                        <list editable="bottom" class="o_project_cashflow_list" decoration-success="type == 'income'" decoration-danger="type == 'expense'">
+                            <field name="date"/>
+                            <field name="category"/>
+                            <field name="type" />
+                            <field name="name" placeholder="Descriere cheltuială (ex: Achiziție Ciment)"/>
+                            <field name="amount" sum="Total Planificat"/>
+                            <field name="currency_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

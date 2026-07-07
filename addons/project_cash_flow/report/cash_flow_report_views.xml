@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_project_cash_flow_report_list" model="ir.ui.view">
+        <field name="name">project.cash.flow.report.list</field>
+        <field name="model">project.cash.flow.report</field>
+        <field name="arch" type="xml">
+            <list string="Cash Flow Zilnic" create="false" edit="false" delete="false">
+                <field name="date" widget="date"/>
+                <field name="project_id" widget="many2one_avatar_project"/>
+                <field name="category"/>
+                <field name="flow_type" widget="badge" decoration-info="flow_type == 'in'" decoration-warning="flow_type == 'out'"/>
+                <field name="planned" sum="Total Planificat" widget="monetary"/>
+                <field name="invoiced" sum="Total Realizat (Facturat)" widget="monetary"/>
+                <field name="paid" sum="Total Plătit" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_cash_flow_report_pivot" model="ir.ui.view">
+        <field name="name">project.cash.flow.report.pivot</field>
+        <field name="model">project.cash.flow.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Analiză Cash Flow" display_quantity="false" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="project_id" type="row"/>
+                <field name="category" type="row"/>
+                <field name="flow_type" type="col"/>
+                <field name="planned" type="measure"/>
+                <field name="invoiced" type="measure"/>
+                <field name="paid" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_project_cash_flow_report_graph" model="ir.ui.view">
+        <field name="name">project.cash.flow.report.graph</field>
+        <field name="model">project.cash.flow.report</field>
+        <field name="arch" type="xml">
+            <graph string="Evoluție Cash Flow" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="invoiced" type="measure"/>
+                <field name="planned" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_project_cash_flow_report_search" model="ir.ui.view">
+        <field name="name">project.cash.flow.report.search</field>
+        <field name="model">project.cash.flow.report</field>
+        <field name="arch" type="xml">
+            <search string="Căutare Cash Flow">
+                <field name="project_id" string="Proiect"/>
+                <field name="date" string="Data"/>
+
+                <filter string="Încasări (Venituri)" name="income" domain="[('flow_type', '=', 'in')]"/>
+                <filter string="Cheltuieli (Costuri)" name="expense" domain="[('flow_type', '=', 'out')]"/>
+                <separator/>
+                <filter string="Luna Curentă" name="current_month"
+                        domain="[('date', '&gt;=', context_today().strftime('%Y-%m-01')),
+                                ('date', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+
+                <group>
+                    <filter string="Proiect" name="group_by_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Dată (Lună)" name="group_by_month" context="{'group_by': 'date:month'}"/>
+                    <filter string="Tip Flux" name="group_by_type" context="{'group_by': 'flow_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_project_cash_flow_report" model="ir.actions.act_window">
+        <field name="name">Analiză Cash Flow</field>
+        <field name="res_model">project.cash.flow.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_project_cash_flow_report_search"/>
+        <field name="context">{'search_default_group_by_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nu s-au găsit date pentru Cash Flow.
+            </p>
+            <p>
+                Asigurați-vă că:
+                1. Proiectele au Milestones cu deadline și sume corelate în Sales Order.
+                2. Task-urile au linii de buget planificate.
+                3. Există facturi validate sau pontaje pe contul analitic al proiectului.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_project_cash_flow_root"
+              name="Cash Flow"
+              parent="project.menu_project_report"
+              action="action_project_cash_flow_report"
+              sequence="100"/>
+
+</odoo>

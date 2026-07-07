@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- 
+    <record id="dumy_action" model="ir.actions.server">
+		<field name="name">Dumy Action</field>
+    </record>
+-->
+
+        <record forcecreate="True" id="ir_cron_scheduler_action" model="ir.cron">
+            <field name="name">Execute Related in SmartContract: action.run()</field>
+            <field name="model_id" ref="model_smart_contract_related"/>
+            <field name="state">code</field>
+            <field name="code">
+model.RelatedExecute()
+            </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field eval="False" name="doall"/>-->
+        </record>
+
+        <!-- Declarative parser configuration (sc-var spans) -->
+        <record forcecreate="True" id="parser_max_depth" model="ir.config_parameter">
+            <field name="key">smart_contract.parser.max_depth</field>
+            <field name="value">10</field>
+        </record>
+        <record forcecreate="True" id="parser_method_allowlist" model="ir.config_parameter">
+            <field name="key">smart_contract.parser.method_allowlist</field>
+            <field name="value"></field>
+        </record>
+        <record forcecreate="True" id="parser_field_blocklist" model="ir.config_parameter">
+            <field name="key">smart_contract.parser.field_blocklist</field>
+            <field name="value"></field>
+        </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_contract_send_batch_wizard_form" model="ir.ui.view">
+    <field name="name">contract.contract.send.batch.wizard.form</field>
+    <field name="model">contract.contract.send.batch.wizard</field>
+    <field name="arch" type="xml">
+        <form>
+            <group>
+                <field name="template_id"/>
+            </group>
+            <group string="Contracts to send">
+                <field name="summary" nolabel="1" colspan="2"/>
+            </group>
+            <field name="contract_ids" invisible="1"/>
+            <field name="contracts_without_email" invisible="1"/>
+            <footer>
+                <button string="Send" name="action_send_batch" 
+                        type="object" class="btn-primary"/>
+                <button string="Cancel" class="btn-secondary" 
+                        special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_cashflow_budget_line_user,project.cashflow.budget.line.user,model_project_cashflow_budget_line,project.group_project_user,1,1,1,1
+access_project_cashflow_budget_line_admin,project.cashflow.budget.line.admin,model_project_cashflow_budget_line,project.group_project_manager,1,1,1,1
+access_project_cash_flow_report_user,project.cash.flow.report.user,model_project_cash_flow_report,project.group_project_user,1,0,0,0
+access_project_cash_flow_report_admin,project.cash.flow.report.admin,model_project_cash_flow_report,project.group_project_manager,1,0,0,0

@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        ============================================================
+        SMART CONTRACT - DATE DEMO (nucleu)
+        ============================================================
+        Date demo asemănătoare cu producția, încărcate doar când baza
+        de date are demo activat. Furnizează:
+          - parteneri (client + furnizor) cu persoane de contact
+          - secvențe de numerotare + serii (Contract Sets)
+          - șabloane de contract (vânzare + act adițional) cu
+            capitole / articole / alineate și chei (KV)
+          - contracte demo: vânzare, adițional și act adițional
+        Variabilele folosesc formatul declarativ <span class="sc-var">
+        cu spațiile de nume contract.* / attrelation.* / localrelation.*
+    -->
+
+    <!-- ============================================================
+         1. PARTENERI
+         ============================================================ -->
+    <record id="demo_partner_client" model="res.partner">
+        <field name="name">Demo Imobiliare SRL</field>
+        <field name="is_company" eval="True"/>
+        <field name="vat">RO12345678</field>
+        <field name="street">Str. Aviatorilor nr. 10</field>
+        <field name="city">București</field>
+        <field name="zip">011853</field>
+        <field name="email">contact@demo-imobiliare.example</field>
+        <field name="phone">+40 21 100 1000</field>
+        <field name="website">https://demo-imobiliare.example</field>
+    </record>
+    <record id="demo_partner_client_person" model="res.partner">
+        <field name="name">Ion Popescu</field>
+        <field name="parent_id" ref="demo_partner_client"/>
+        <field name="function">Administrator</field>
+        <field name="email">ion.popescu@demo-imobiliare.example</field>
+        <field name="phone">+40 721 100 100</field>
+    </record>
+
+    <record id="demo_partner_supplier" model="res.partner">
+        <field name="name">Demo Servicii IT SRL</field>
+        <field name="is_company" eval="True"/>
+        <field name="vat">RO87654321</field>
+        <field name="street">Bd. Decebal nr. 25</field>
+        <field name="city">Cluj-Napoca</field>
+        <field name="zip">400000</field>
+        <field name="email">office@demo-it.example</field>
+        <field name="phone">+40 264 200 2000</field>
+        <field name="supplier_rank">1</field>
+    </record>
+    <record id="demo_partner_supplier_person" model="res.partner">
+        <field name="name">Maria Ionescu</field>
+        <field name="parent_id" ref="demo_partner_supplier"/>
+        <field name="function">Director Comercial</field>
+        <field name="email">maria.ionescu@demo-it.example</field>
+    </record>
+
+    <!-- ============================================================
+         2. SECVENȚE + SERII (Contract Sets)
+         ============================================================ -->
+    <record id="demo_seq_contract" model="ir.sequence">
+        <field name="name">Demo - Serie contracte vânzare</field>
+        <field name="code">smart.contract.demo.contract</field>
+        <field name="prefix">CTR-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="demo_seq_addendum" model="ir.sequence">
+        <field name="name">Demo - Serie acte adiționale</field>
+        <field name="code">smart.contract.demo.addendum</field>
+        <field name="prefix">ACT-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="demo_regulation_contract" model="smart.contract.regulation">
+        <field name="name">Demo - Contracte (vânzare)</field>
+        <field name="serial_id" ref="demo_seq_contract"/>
+        <field name="document_type">contract</field>
+    </record>
+    <record id="demo_regulation_addendum" model="smart.contract.regulation">
+        <field name="name">Demo - Acte adiționale</field>
+        <field name="serial_id" ref="demo_seq_addendum"/>
+        <field name="document_type">act</field>
+    </record>
+
+    <!-- ============================================================
+         3. ȘABLON CONTRACT DE VÂNZARE (Contract / custommer)
+         ============================================================ -->
+    <record id="demo_template_sale" model="smart.contract.template">
+        <field name="name">Demo - Contract prestări servicii (vânzare)</field>
+        <field name="document_type">contract</field>
+        <field name="type">custommer</field>
+        <field name="regulation_id" ref="demo_regulation_contract"/>
+    </record>
+
+    <!-- Cap. I -->
+    <record id="demo_tmpl_sale_cap1" model="smart.contract.template.element">
+        <field name="name">Părțile contractante</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_sale"/>
+    </record>
+    <record id="demo_tmpl_sale_art1_1" model="smart.contract.template.element">
+        <field name="name">Identificarea părților</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap1"/>
+        <field name="text"><![CDATA[<p>Prezentul contract se încheie între
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.company_id.name" data-type="text">[Prestator]</span>,
+în calitate de <b>Prestator</b>, și
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Client]</span>,
+CUI <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.vat" data-type="text">[CUI]</span>,
+reprezentat legal prin
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.legal_partner_id.name" data-type="text">[Reprezentant]</span>,
+în calitate de <b>Beneficiar</b>.</p>]]></field>
+    </record>
+
+    <!-- Cap. II -->
+    <record id="demo_tmpl_sale_cap2" model="smart.contract.template.element">
+        <field name="name">Obiectul și durata contractului</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_sale"/>
+    </record>
+    <record id="demo_tmpl_sale_art2_1" model="smart.contract.template.element">
+        <field name="name">Obiectul contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap2"/>
+        <field name="text"><![CDATA[<p>Obiectul contractului îl constituie prestarea serviciilor de
+mentenanță și suport, conform descrierii de mai jos.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_sale_art2_1_alin_a" model="smart.contract.template.element">
+        <field name="name">Servicii incluse</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_tmpl_sale_art2_1"/>
+        <field name="text"><![CDATA[<p>a) mentenanță preventivă lunară a sistemelor;</p>]]></field>
+    </record>
+    <record id="demo_tmpl_sale_art2_1_alin_b" model="smart.contract.template.element">
+        <field name="name">Suport tehnic</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_tmpl_sale_art2_1"/>
+        <field name="text"><![CDATA[<p>b) suport tehnic în timpul de răspuns de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.sla.text" data-type="text">[SLA]</span>.</p>]]></field>
+    </record>
+    <!-- KV local (localrelation) pe alineatul de mai sus -->
+    <record id="demo_tmpl_sale_kv_sla" model="smart.contract.related.template.data">
+        <field name="name">sla</field>
+        <field name="element_id" ref="demo_tmpl_sale_art2_1_alin_b"/>
+        <field name="type">text</field>
+        <field name="text">4 ore lucrătoare</field>
+    </record>
+    <record id="demo_tmpl_sale_art2_2" model="smart.contract.template.element">
+        <field name="name">Durata contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap2"/>
+        <field name="text"><![CDATA[<p>Contractul este valabil de la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_start" data-type="date">[Început]</span>
+până la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_end" data-type="date">[Sfârșit]</span>,
+cu termen de notificare a încetării de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen.text" data-type="text">[Termen]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_sale_kv_termen" model="smart.contract.related.template.data">
+        <field name="name">termen</field>
+        <field name="element_id" ref="demo_tmpl_sale_art2_2"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile</field>
+    </record>
+
+    <!-- Cap. III -->
+    <record id="demo_tmpl_sale_cap3" model="smart.contract.template.element">
+        <field name="name">Prețul, garanția și penalitățile</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_sale"/>
+    </record>
+    <record id="demo_tmpl_sale_art3_1" model="smart.contract.template.element">
+        <field name="name">Prețul contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap3"/>
+        <field name="text"><![CDATA[<p>Valoarea totală (cu TVA) este de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare" data-type="monetary">[Valoare]</span>,
+din care fără TVA
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare_fara_tva" data-type="monetary">[Valoare fără TVA]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_sale_art3_2" model="smart.contract.template.element">
+        <field name="name">Garanția de bună execuție</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap3"/>
+        <field name="text"><![CDATA[<p>Beneficiarul constituie o garanție de bună execuție de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.garantie.number" data-type="monetary">[Garanție]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_sale_art3_3" model="smart.contract.template.element">
+        <field name="name">Penalități de întârziere</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_sale_cap3"/>
+        <field name="text"><![CDATA[<p>Pentru întârzieri se aplică penalități de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.penalitati.number_float" data-type="float">[Penalități]</span>% pe zi.</p>]]></field>
+    </record>
+
+    <!-- ============================================================
+         4. ȘABLON ACT ADIȚIONAL (Act / custommer)
+         ============================================================ -->
+    <record id="demo_template_addendum" model="smart.contract.template">
+        <field name="name">Demo - Act adițional standard</field>
+        <field name="document_type">act</field>
+        <field name="type">custommer</field>
+    </record>
+    <record id="demo_tmpl_add_cap1" model="smart.contract.template.element">
+        <field name="name">Obiectul actului adițional</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_addendum"/>
+    </record>
+    <record id="demo_tmpl_add_art1_1" model="smart.contract.template.element">
+        <field name="name">Modificări</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_add_cap1"/>
+        <field name="text"><![CDATA[<p>Părțile convin modificarea contractului încheiat cu
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Client]</span>,
+după cum urmează:
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.descriere_modificare.text" data-type="text">[Descriere]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_add_kv_descriere" model="smart.contract.related.template.data">
+        <field name="name">descriere_modificare</field>
+        <field name="element_id" ref="demo_tmpl_add_art1_1"/>
+        <field name="type">text</field>
+        <field name="text">extinderea ariei de servicii și actualizarea prețului</field>
+    </record>
+
+    <!-- ============================================================
+         5. CONTRACT DEMO - VÂNZARE (sale / contract)
+         ============================================================ -->
+    <record id="demo_contract_sale" model="smart.contract">
+        <field name="partner_id" ref="demo_partner_client"/>
+        <field name="legal_partner_id" ref="demo_partner_client_person"/>
+        <field name="type">custommer</field>
+        <field name="contract_type">sale</field>
+        <field name="document_type">contract</field>
+        <field name="regulation_id" ref="demo_regulation_contract"/>
+        <field name="regulation_adition_id" ref="demo_regulation_addendum"/>
+        <field name="template_contract_id" ref="demo_template_sale"/>
+        <field name="date_start">2025-01-01</field>
+        <field name="date_end">2026-01-01</field>
+        <field name="valoare_fixa">24000</field>
+    </record>
+    <!-- KV contract (attrelation) -->
+    <record id="demo_contract_sale_kv_garantie" model="smart.contract.related.data">
+        <field name="name">garantie</field>
+        <field name="contract_id" ref="demo_contract_sale"/>
+        <field name="type">currency</field>
+        <field name="number">2400</field>
+    </record>
+    <record id="demo_contract_sale_kv_penalitati" model="smart.contract.related.data">
+        <field name="name">penalitati</field>
+        <field name="contract_id" ref="demo_contract_sale"/>
+        <field name="type">float</field>
+        <field name="number_float">0.1</field>
+    </record>
+    <!-- Structură contract -->
+    <record id="demo_contract_sale_cap1" model="smart.contract.element">
+        <field name="name">Părțile contractante</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_sale"/>
+    </record>
+    <record id="demo_contract_sale_art1_1" model="smart.contract.element">
+        <field name="name">Identificarea părților</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_sale_cap1"/>
+        <field name="text"><![CDATA[<p>Prezentul contract se încheie între
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.company_id.name" data-type="text">[Prestator]</span>
+și <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Client]</span>,
+CUI <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.vat" data-type="text">[CUI]</span>,
+reprezentat prin
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.legal_partner_id.name" data-type="text">[Reprezentant]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_sale_cap2" model="smart.contract.element">
+        <field name="name">Obiectul și durata</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_sale"/>
+    </record>
+    <record id="demo_contract_sale_art2_1" model="smart.contract.element">
+        <field name="name">Durata contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_sale_cap2"/>
+        <field name="text"><![CDATA[<p>Contractul este valabil de la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_start" data-type="date">[Început]</span>
+până la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_end" data-type="date">[Sfârșit]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_sale_art2_1_alin_a" model="smart.contract.element">
+        <field name="name">Prelungire</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_contract_sale_art2_1"/>
+        <field name="text"><![CDATA[<p>a) Contractul se prelungește automat dacă nu este notificată
+încetarea cu cel puțin
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen.text" data-type="text">[Termen]</span> înainte.</p>]]></field>
+    </record>
+    <record id="demo_contract_sale_kv_termen" model="smart.contract.related.data">
+        <field name="name">termen</field>
+        <field name="element_id" ref="demo_contract_sale_art2_1_alin_a"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile</field>
+    </record>
+    <record id="demo_contract_sale_cap3" model="smart.contract.element">
+        <field name="name">Prețul și garanția</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_sale"/>
+    </record>
+    <record id="demo_contract_sale_art3_1" model="smart.contract.element">
+        <field name="name">Prețul și garanția</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_sale_cap3"/>
+        <field name="text"><![CDATA[<p>Valoarea totală (cu TVA) este
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare" data-type="monetary">[Valoare]</span>,
+iar garanția de bună execuție este de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.garantie.number" data-type="monetary">[Garanție]</span>.</p>]]></field>
+    </record>
+
+    <!-- ============================================================
+         6. CONTRACT DEMO - ADIȚIONAL (additional / contract)
+         ============================================================ -->
+    <record id="demo_contract_additional" model="smart.contract">
+        <field name="partner_id" ref="demo_partner_client"/>
+        <field name="legal_partner_id" ref="demo_partner_client_person"/>
+        <field name="type">custommer</field>
+        <field name="contract_type">additional</field>
+        <field name="document_type">contract</field>
+        <field name="regulation_id" ref="demo_regulation_contract"/>
+        <field name="date_start">2025-01-01</field>
+        <field name="date_end">2026-01-01</field>
+        <field name="valoare_fixa">5000</field>
+    </record>
+    <record id="demo_contract_additional_cap1" model="smart.contract.element">
+        <field name="name">Dispoziții generale</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_additional"/>
+    </record>
+    <record id="demo_contract_additional_art1_1" model="smart.contract.element">
+        <field name="name">Obiect</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_additional_cap1"/>
+        <field name="text"><![CDATA[<p>Document adițional încheiat cu
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Client]</span>
+pentru servicii ocazionale, în valoare de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.suma.number" data-type="monetary">[Sumă]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_additional_kv_suma" model="smart.contract.related.data">
+        <field name="name">suma</field>
+        <field name="contract_id" ref="demo_contract_additional"/>
+        <field name="type">currency</field>
+        <field name="number">5000</field>
+    </record>
+
+    <!-- ============================================================
+         7. CONTRACT DEMO - ACT ADIȚIONAL (act), legat de vânzare
+         ============================================================ -->
+    <record id="demo_contract_addendum" model="smart.contract">
+        <field name="partner_id" ref="demo_partner_client"/>
+        <field name="legal_partner_id" ref="demo_partner_client_person"/>
+        <field name="type">custommer</field>
+        <field name="contract_type">additional</field>
+        <field name="document_type">act</field>
+        <field name="parent_id" ref="demo_contract_sale"/>
+        <field name="template_contract_id" ref="demo_template_addendum"/>
+        <field name="valoare_fixa">3000</field>
+    </record>
+    <record id="demo_contract_addendum_cap1" model="smart.contract.element">
+        <field name="name">Obiectul actului adițional</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_addendum"/>
+    </record>
+    <record id="demo_contract_addendum_art1_1" model="smart.contract.element">
+        <field name="name">Modificarea valorii</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_addendum_cap1"/>
+        <field name="text"><![CDATA[<p>Se modifică valoarea contractului încheiat cu
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Client]</span>,
+suplimentând cu
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.valoare_suplimentara.number" data-type="monetary">[Supliment]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_addendum_art1_1_alin_a" model="smart.contract.element">
+        <field name="name">Detaliere</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_contract_addendum_art1_1"/>
+        <field name="text"><![CDATA[<p>a) Suplimentarea acoperă servicii adiționale de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.detaliu.text" data-type="text">[Detaliu]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_addendum_kv_valoare" model="smart.contract.related.data">
+        <field name="name">valoare_suplimentara</field>
+        <field name="contract_id" ref="demo_contract_addendum"/>
+        <field name="type">currency</field>
+        <field name="number">3000</field>
+    </record>
+    <record id="demo_contract_addendum_kv_detaliu" model="smart.contract.related.data">
+        <field name="name">detaliu</field>
+        <field name="element_id" ref="demo_contract_addendum_art1_1_alin_a"/>
+        <field name="type">text</field>
+        <field name="text">consultanță și instruire</field>
+    </record>
+
+    <!-- ============================================================
+         PURCHASE: SECVENȚĂ + REGULAMENT
+         ============================================================ -->
+    <record id="demo_seq_purchase" model="ir.sequence">
+        <field name="name">Demo - Serie contracte achiziție</field>
+        <field name="code">smart.contract.demo.purchase</field>
+        <field name="prefix">ACH-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+    <record id="demo_regulation_purchase" model="smart.contract.regulation">
+        <field name="name">Demo - Contracte (achiziție)</field>
+        <field name="serial_id" ref="demo_seq_purchase"/>
+        <field name="document_type">contract</field>
+    </record>
+
+    <!-- ============================================================
+         PURCHASE: ȘABLON CONTRACT
+         ============================================================ -->
+    <record id="demo_template_purchase" model="smart.contract.template">
+        <field name="name">Demo - Contract achiziție servicii IT</field>
+        <field name="document_type">contract</field>
+        <field name="type">supplier</field>
+        <field name="regulation_id" ref="demo_regulation_purchase"/>
+    </record>
+
+    <!-- Cap. I -->
+    <record id="demo_tmpl_purchase_cap1" model="smart.contract.template.element">
+        <field name="name">Părțile contractante</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_purchase"/>
+    </record>
+    <record id="demo_tmpl_purchase_art1_1" model="smart.contract.template.element">
+        <field name="name">Identificarea părților</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap1"/>
+        <field name="text"><![CDATA[<p>Prezentul contract se încheie între
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.company_id.name" data-type="text">[Cumpărător]</span>,
+în calitate de <b>Beneficiar</b>, și
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Furnizor]</span>,
+CUI <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.vat" data-type="text">[CUI Furnizor]</span>,
+reprezentat legal prin
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.legal_partner_id.name" data-type="text">[Reprezentant Furnizor]</span>,
+în calitate de <b>Prestator</b>.</p>]]></field>
+    </record>
+
+    <!-- Cap. II -->
+    <record id="demo_tmpl_purchase_cap2" model="smart.contract.template.element">
+        <field name="name">Obiectul și durata contractului</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_purchase"/>
+    </record>
+    <record id="demo_tmpl_purchase_art2_1" model="smart.contract.template.element">
+        <field name="name">Obiectul contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap2"/>
+        <field name="text"><![CDATA[<p>Obiectul contractului îl constituie achiziționarea de servicii de
+dezvoltare software, conform specificațiilor tehnice din Anexa 1.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_purchase_art2_1_alin_a" model="smart.contract.template.element">
+        <field name="name">Servicii achiziționate</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_art2_1"/>
+        <field name="text"><![CDATA[<p>a) dezvoltare software la comandă conform specificațiilor agreate;</p>]]></field>
+    </record>
+    <record id="demo_tmpl_purchase_art2_1_alin_b" model="smart.contract.template.element">
+        <field name="name">Termen de livrare</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_art2_1"/>
+        <field name="text"><![CDATA[<p>b) livrarea produselor în termen de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen_livrare.text" data-type="text">[Termen livrare]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_purchase_kv_termen_livrare" model="smart.contract.related.template.data">
+        <field name="name">termen_livrare</field>
+        <field name="element_id" ref="demo_tmpl_purchase_art2_1_alin_b"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile lucrătoare</field>
+    </record>
+    <record id="demo_tmpl_purchase_art2_2" model="smart.contract.template.element">
+        <field name="name">Durata contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap2"/>
+        <field name="text"><![CDATA[<p>Contractul este valabil de la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_start" data-type="date">[Început]</span>
+până la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_end" data-type="date">[Sfârșit]</span>.</p>]]></field>
+    </record>
+
+    <!-- Cap. III -->
+    <record id="demo_tmpl_purchase_cap3" model="smart.contract.template.element">
+        <field name="name">Prețul și condițiile de plată</field>
+        <field name="tip">capitol</field>
+        <field name="template_id" ref="demo_template_purchase"/>
+    </record>
+    <record id="demo_tmpl_purchase_art3_1" model="smart.contract.template.element">
+        <field name="name">Prețul contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap3"/>
+        <field name="text"><![CDATA[<p>Valoarea totală (cu TVA) este de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare" data-type="monetary">[Valoare]</span>,
+din care fără TVA
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare_fara_tva" data-type="monetary">[Valoare fără TVA]</span>.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_purchase_art3_2" model="smart.contract.template.element">
+        <field name="name">Condiții de plată</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap3"/>
+        <field name="text"><![CDATA[<p>Plata se efectuează în termen de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen_plata.text" data-type="text">[Termen plată]</span>
+de la primirea facturii.</p>]]></field>
+    </record>
+    <record id="demo_tmpl_purchase_kv_termen_plata" model="smart.contract.related.template.data">
+        <field name="name">termen_plata</field>
+        <field name="element_id" ref="demo_tmpl_purchase_art3_2"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile</field>
+    </record>
+    <record id="demo_tmpl_purchase_art3_3" model="smart.contract.template.element">
+        <field name="name">Penalități de întârziere la plată</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_tmpl_purchase_cap3"/>
+        <field name="text"><![CDATA[<p>În caz de întârziere la plată se aplică penalități de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.penalitati_plata.number_float" data-type="float">[Penalități]</span>% pe zi.</p>]]></field>
+    </record>
+
+    <!-- ============================================================
+         8. CONTRACT DEMO - ACHIZIȚIE (purchase / supplier)
+         ============================================================ -->
+    <record id="demo_contract_purchase" model="smart.contract">
+        <field name="partner_id" ref="demo_partner_supplier"/>
+        <field name="legal_partner_id" ref="demo_partner_supplier_person"/>
+        <field name="type">supplier</field>
+        <field name="contract_type">purchase</field>
+        <field name="document_type">contract</field>
+        <field name="regulation_id" ref="demo_regulation_purchase"/>
+        <field name="template_contract_id" ref="demo_template_purchase"/>
+        <field name="date_start">2025-01-01</field>
+        <field name="date_end">2026-01-01</field>
+        <field name="valoare_fixa">18000</field>
+    </record>
+    <!-- KV contract (attrelation) -->
+    <record id="demo_contract_purchase_kv_penalitati" model="smart.contract.related.data">
+        <field name="name">penalitati_plata</field>
+        <field name="contract_id" ref="demo_contract_purchase"/>
+        <field name="type">float</field>
+        <field name="number_float">0.05</field>
+    </record>
+    <!-- Structură contract -->
+    <record id="demo_contract_purchase_cap1" model="smart.contract.element">
+        <field name="name">Părțile contractante</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_purchase"/>
+    </record>
+    <record id="demo_contract_purchase_art1_1" model="smart.contract.element">
+        <field name="name">Identificarea părților</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_purchase_cap1"/>
+        <field name="text"><![CDATA[<p>Prezentul contract se încheie între
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.company_id.name" data-type="text">[Cumpărător]</span>
+și <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.name" data-type="text">[Furnizor]</span>,
+CUI <span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.partner_id.vat" data-type="text">[CUI]</span>,
+reprezentat prin
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.legal_partner_id.name" data-type="text">[Reprezentant]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_purchase_cap2" model="smart.contract.element">
+        <field name="name">Obiectul și durata</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_purchase"/>
+    </record>
+    <record id="demo_contract_purchase_art2_1" model="smart.contract.element">
+        <field name="name">Durata contractului</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_purchase_cap2"/>
+        <field name="text"><![CDATA[<p>Contractul este valabil de la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_start" data-type="date">[Început]</span>
+până la
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.date_end" data-type="date">[Sfârșit]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_purchase_art2_1_alin_a" model="smart.contract.element">
+        <field name="name">Termen de livrare</field>
+        <field name="tip">alineat</field>
+        <field name="parent_id" ref="demo_contract_purchase_art2_1"/>
+        <field name="text"><![CDATA[<p>a) Livrarea se va efectua în termen de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen_livrare.text" data-type="text">[Termen livrare]</span>.</p>]]></field>
+    </record>
+    <record id="demo_contract_purchase_kv_termen_livrare" model="smart.contract.related.data">
+        <field name="name">termen_livrare</field>
+        <field name="element_id" ref="demo_contract_purchase_art2_1_alin_a"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile lucrătoare</field>
+    </record>
+    <record id="demo_contract_purchase_cap3" model="smart.contract.element">
+        <field name="name">Prețul și condițiile de plată</field>
+        <field name="tip">capitol</field>
+        <field name="contract_rel_id" ref="demo_contract_purchase"/>
+    </record>
+    <record id="demo_contract_purchase_art3_1" model="smart.contract.element">
+        <field name="name">Prețul și plata</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_purchase_cap3"/>
+        <field name="text"><![CDATA[<p>Valoarea totală (cu TVA) este de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="contract.valoare" data-type="monetary">[Valoare]</span>.
+Plata se efectuează în termen de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="localrelation.termen_plata.text" data-type="text">[Termen plată]</span>
+de la primirea facturii.</p>]]></field>
+    </record>
+    <record id="demo_contract_purchase_kv_termen_plata" model="smart.contract.related.data">
+        <field name="name">termen_plata</field>
+        <field name="element_id" ref="demo_contract_purchase_art3_1"/>
+        <field name="type">text</field>
+        <field name="text">30 de zile</field>
+    </record>
+    <record id="demo_contract_purchase_art3_2" model="smart.contract.element">
+        <field name="name">Penalități la plată</field>
+        <field name="tip">articol</field>
+        <field name="parent_id" ref="demo_contract_purchase_cap3"/>
+        <field name="text"><![CDATA[<p>Penalitățile de întârziere la plată sunt de
+<span class="sc-var sc-var--pull" data-sens="pull" data-name="attrelation.penalitati_plata.number_float" data-type="float">[Penalități]</span>% pe zi.</p>]]></field>
+    </record>
+</odoo>

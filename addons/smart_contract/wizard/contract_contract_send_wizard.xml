@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id='contract_contract_send_wizard_form' model='ir.ui.view'>
+        <field name='name'>contract.contract.send.wizard.form</field>
+        <field name='model'>contract.contract.send.wizard</field>
+        <field name='arch' type='xml'>
+            <form>
+                <field name='contract_id' invisible='1'/>
+
+                <group>
+                    <field name="mail_partner_ids"
+                                   widget="many2many_tags_email"
+                                   placeholder="Add contacts to notify..."
+                                   options="{'no_quick_create': True}"
+                                   context="{'show_email': True, 'form_view_ref': 'base.view_partner_simple_form'}"/>
+                    <field name="subject" placeholder="Subject..."/>
+                </group>
+
+                <field name="body" class="oe-bordered-editor" widget="html_mail"/>
+
+                <field name="mail_attachments_widget"
+                       widget="mail_attachments"
+                       string="Attach a file"
+                       nolabel="1"
+                       colspan="2"/>
+
+                <footer>
+                    <button string='Send' name='action_send_and_print' type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

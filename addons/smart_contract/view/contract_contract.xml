@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <template id="smart_contract_view_element_template">
+            <t t-set="elemente" t-value="elements"/>
+            <t t-foreach="elemente" t-as="elem">
+                <div style="padding-left:20px;">
+                    <t t-if="elem.tip=='capitol'">
+                        <div class="title" style="margin-bottom:10px;font-size: 16px;"> <b><span t-esc="elem.numar"/></b> <span t-esc="elem.name"/>
+                            <t t-if="elem.cleartext">
+                                <span t-att-data-oe-readonly="contract.status not in ['draft','intocmit']" t-field="elem.text"/>
+                            </t>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="title" style="margin-bottom:10px;font-size: 16px;"> <b><span t-esc="elem.numar"/></b> <span t-esc="elem.name"/>
+                            <span t-att-data-oe-readonly="contract.status not in ['draft','intocmit']" t-field="elem.text"/>
+                        </div>
+                    </t>
+                    <t t-if="elem.child_ids" style="font-size: 16px;">
+                        <t t-call="smart_contract.smart_contract_view_element_template">
+                            <t t-set="elements" t-value="elem.child_ids"/>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </template>
+
+        <template id="smart_contract_view" name="Smart Contract View">
+            <t t-set="no_footer">1</t>
+            <style>
+                .o_header_affix, #oe_snippets, .o_affix_enabled, .o_footer{
+                    display:none !important;
+                }
+                html body.editor_enable.editor_has_snippets{
+                    padding-left: 0 !important;
+                }
+            </style>
+            <t t-call="website.layout">
+                <t t-set="pageName" t-value="'Contract %s' % contract.name"/>
+                <div id="wrap" style="background: url(/web/static/src/img/form_sheetbg.png);">
+                    <div class="container">
+                        <a  data-oe-readonly="1" role="button" style="margin-top: 20px;" t-attf-href="/web#view_type=form&amp;model=smart.contract&amp;id=#{contract.id}&amp;action=smart_contract.action_contract" class="btn btn-primary"><i class="fa fa-arrow-left"/> Back to Contract Form</a>
+                        <div class="oe_structure oe_empty" style="padding: 20px;margin: 20px 0;border: 1px solid #c8c8d3;box-shadow: 0 4px 20px rgb(0 0 0 / 15%);background: #ffff;">
+                            <div class="text-center font-weight-bold">
+            					<h2>
+            						<span data-oe-readonly="1" t-if="contract.document_type=='contract'">
+            							Contract
+            						</span>
+            						<span data-oe-readonly="1" t-if="contract.document_type=='act'">
+            							Contract Addendum
+            						</span>
+            						<t data-oe-readonly="1" t-if="not contract.nr_document">
+            							DRAFT "<span t-esc="contract.name"/>" / <span t-field="contract.create_date"/>
+            						</t>
+            						<t data-oe-readonly="1" t-if="contract.nr_document">
+            							<span>Nr. <span t-esc="contract.nr_document"/></span>
+            						</t>
+            						<span data-oe-readonly="1" t-if="contract.document_type=='act'">
+            							to Contract
+                                        <t data-oe-readonly="1" t-if="not contract.parent_id.nr_document">
+                                            DRAFT "<span t-esc="contract.parent_id.name"/>" / <span t-field="contract.parent_id.create_date"/>
+                                        </t>
+                                        <t data-oe-readonly="1" t-if="contract.parent_id.nr_document">
+                                            <span>Nr. <span t-esc="contract.parent_id.nr_document"/></span>
+                                        </t>
+            						</span>
+            					</h2>
+            				</div>
+            				<div>
+            					<t t-call="smart_contract.smart_contract_view_element_template">
+                                    <t t-set="elements" t-value="contract.elemente_ids"/>
+                                </t>
+            				</div>
+            				<div class="w-100" style="padding-left:20px;" data-oe-readonly="1">
+            					<p data-oe-readonly="1">Closed today <span data-oe-readonly="1" t-field="contract.signed_date"/> in 2 original copies, signed and stamped by the parties on each page.</p>
+            				</div>
+            				<div data-oe-readonly="1">
+            					<div class="row" data-oe-readonly="1">
+            						<div class="col" style="padding-left:20px;" data-oe-readonly="1">
+            							<span class="font-weight-bold" data-oe-readonly="1">Provider:</span><br/>
+            							<span data-oe-readonly="1" t-esc="res_company.name"/>
+            						</div>
+            						<div class="col" data-oe-readonly="1"/>
+            						<div data-oe-readonly="1" class="col text-center">
+            							<span data-oe-readonly="1" class="font-weight-bold">Client:</span><br/>
+            							<span data-oe-readonly="1" t-esc="contract.partner_id.name"/>
+            						</div>
+            					</div>
+            				</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+
+    <record id="contract_form" model="ir.ui.view">
+            <field name="name">smart.contract.form</field>
+            <field name="model">smart.contract</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button type="object" name="cancel" string="Cancel" invisible="status not in ['semnat','receptionat']"/>
+                        <button type="object" name="intocmire" string="Ready" invisible="status != 'draft'"/>
+                        <button type="object" class="btn-primary" name="setNumber" string="Set Number" invisible="status in ['draft', 'anulat', 'semnat','receptionat'] or nr_document != False"/>
+                        <button type="object" class="btn-primary" name="set_signed" string="Sign" invisible="status in ['draft', 'anulat', 'semnat','receptionat']"/>
+                        <button name="toggle_active" string="Restore" type="object" invisible="active == True"/>
+                        <button string="Web Edit" type="object" name="web_edit" class="btn btn-primary" invisible="status not in ['draft','intocmit']"/>
+                        <button string="Send" type="object" name="action_contract_sent" class="btn btn-primary" invisible="status not in ['draft','intocmit']"/>
+                        <field name="status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <field name="active" invisible="1"/>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active == True"/>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Contract Name"/>
+                            </h1>
+                            <div class="o_row" invisible="nr_document == False">
+                                Document No.: <field name="nr_document"/>
+                            </div>
+                        </div>
+                        <group>
+                            <group string="Client" invisible="contract_type != 'sale'">
+                                <label for="partner_id" string="Customer"/>
+                                <field name="partner_id"
+                                    nolabel="1"
+                                    required="1"
+                                    readonly="nr_document != False"/>
+                                <field name="legal_partner_id" required="1" context="{'default_parent_id': partner_id, 'default_type': 'contact'}" domain="[('parent_id', '=', partner_id),('is_company','=',False)]"/>
+                            </group>
+                            <group string="Furnizor" invisible="contract_type != 'purchase'">
+                                <label for="partner_id" string="Supplier"/>
+                                <field name="partner_id"
+                                    nolabel="1"
+                                    required="1"
+                                    readonly="nr_document != False"/>
+                                <field name="legal_partner_id" required="1" context="{'default_parent_id': partner_id, 'default_type': 'contact'}" domain="[('parent_id', '=', partner_id),('is_company','=',False)]"/>
+                            </group>
+                            <group string="Data">
+                                <field name="date_start" readonly="status in ['semnat','anulat']"/>
+                                <field name="date_end" readonly="status in ['semnat','anulat']"/>
+<!--                                <field name="create_date" attrs="{'readonly':[('nr_document','!=', False)]}"/>-->
+                                <field name="signed_date" readonly="status in ['anulat', 'semnat']" required="status not in ['draft']"/>
+                                <field name="recive_date" invisible="status in ['anulat','draft']"/>
+                                <button type="object" name="set_recive" string="Received" invisible="recive_date == False or status in ['anulat','draft','receptionat']"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Template">
+                                <field name="id" invisible="1"/>
+                                <field name="show_regulation" invisible="1"/>
+                                <field name="required_regulation" invisible="1"/>
+                                <field name="document_type" readonly="nr_document != False"/>
+                                <field name="is_child" invisible="1"/>
+                                <field name="parent_id" invisible="document_type == 'contract' or is_child == True" readonly="nr_document != False" domain="[('partner_id','=',partner_id),('parent_id','=',False)]"/>
+                                <field name="template_contract_id" readonly="status in ['semnat','anulat']" options="{'no_create': True}" domain="[('company_id', '=', company_id)]"/>
+                                <span class="o_form_label o_td_label" invisible="status in ['semnat','anulat'] or template_contract_id == False">
+                                    <b/>
+                                </span>
+                                <div invisible="status in ['semnat','anulat'] or template_contract_id == False">
+                                    <button string="Populate" type="object" invisible="status in ['semnat','anulat'] or template_contract_id == False" name="populate_with_data" class="btn btn-primary"/>
+                                </div>
+                            </group>
+                            <group/>
+                        </group>
+                        <notebook>
+                            <page name="contract_details" string="Details">
+                              <group>
+                                <group name="contract_serials" string="Serials">
+                                    <label for="contract_type" string="Customer" invisible="contract_type != 'sale'"/>
+                                    <label for="contract_type" string="Supplier" invisible="contract_type != 'purchase'"/>
+                                    <field name="contract_type" nolabel='1' string="Contract Type" widget="radio"/>
+                                    <field name="company_id" readonly="nr_document != False" groups="base.group_multi_company"/>
+                                    <field name="regulation_id" domain="[('document_type','in',[document_type, False]), ('company_id', '=', company_id)]" invisible="document_type == 'act'" readonly="show_regulation == False" required="required_regulation == True"/>
+                                    <field name="can_change_regulation_adition_id" invisible="1"/>
+                                    <field name="regulation_adition_id" invisible="document_type =='act' or can_change_regulation_adition_id == False" domain="[('document_type','=','act')]"/>
+                                    <field name="payment_term_id"/>
+                                </group>
+                                <group name="contract_values" string="Values">
+                                  <field name="currency_id" readonly="nr_document != False"/>
+                                  <field name="valoare_fixa" readonly="nr_document != False"/>
+                                  <field name="valoare_fara_tva" readonly="nr_document != False"/>
+                                  <field name="valoare" readonly="nr_document != False"/>
+	                              </group>
+	                             </group>
+                            </page>
+                            <page name="elements_page" string="Articles">
+                            	<group>
+                            		<group>
+                                  <span class="o_form_label o_td_label">
+                                      <b>Variable Count:</b>
+                                  </span>
+                                  <div>
+                                      <field name="variable_count" style="width:10%;vertical-align: super;"/>
+                                      <field name="variable_unresolved_count" invisible="1"/>
+                                      <field name="variable_status_json" invisible="1"/>
+                                      <button style="width:90%;" string="Parse Variables" type="object" name="ParseVariable" class="btn btn-primary" invisible="variable_count == 0"/>
+                                  </div>
+                            		</group>
+                            		<group>
+                                  <span class="o_form_label o_td_label">
+                                      <b/>
+                                  </span>
+                                  <div>
+                                      <button string="Re-Order" type="object" name="reNumber" class="btn btn-primary float-end"/>
+                                  </div>
+
+                            		</group>
+                            	</group>
+                                <separator string="Articles" colspan="4" 
+                                    invisible="document_type == 'act' or child_ids == False"/>
+                                <field name="elemente_ids" nolabel='1' context="{'contract_id':id, 'type':'contract', 'element':None}" readonly="nr_document != False"/>
+                                <div class="alert alert-warning" role="alert" invisible="variable_unresolved_count == 0">
+                                    <strong>Variabile nerezolvate:</strong>
+                                    <field name="variable_unresolved_count" class="oe_inline" readonly="1"/>
+                                    <button string="Arată variabilele nerezolvate" type="object"
+                                            name="action_show_unresolved_variables" class="btn btn-link"/>
+                                    <details class="mt-2">
+                                        <summary>Detalii stare parsare (JSON)</summary>
+                                        <field name="variable_status_json" widget="text" readonly="1" nolabel="1"/>
+                                    </details>
+                                </div>
+                                <p class="oe_grey oe_edit_only">
+                                    <strong>Variabile disponibile (etichete <code>&lt;span class="sc-var"&gt;</code>):</strong><br/>
+                                    • <code>data-name="contract.field"</code> sau <code>data-name="contract.metoda()"</code> — câmpuri/metode globale ale contractului (doar <em>pull</em>, citire)<br/>
+                                    • <code>data-name="attrelation.key"</code> — valoare KV la nivel de contract<br/>
+                                    • <code>data-name="localrelation.key"</code> — valoare KV locală (doar acest element)<br/>
+                                    • <code>data-sens=</code><code>pull</code> (citire) sau <code>add</code> (completabil);<br/>
+                                    • <code>data-type=</code>text|integer|float|monetary|datetime|date<br/>
+                                    • <code>data-type="value"</code><br/>
+                                </p>
+                                <group>
+                                    <separator string="Contract Addendums" colspan="4" 
+                                        invisible="document_type == 'act' or child_ids == False"/>
+                                    <field name="child_ids" readonly="1" nolabel="1" colspan="4"
+                                        invisible="document_type == 'act' or child_ids == False"/>
+                                </group>
+                            </page>
+                            <page name="order_page" string="Sale Orders" invisible="not sale_ids">
+                                <field name="sale_ids" widget="many2many"/>
+                            </page>
+                            <page name="purchase_order_page" string="Purchase Orders" invisible="not purchase_ids">
+                                <field name="purchase_ids" widget="many2many"/>
+                            </page>
+                            <page name="execution_page" string="Execution Destination">
+                                <field name="execution_ids" readonly="nr_document != False"/>
+                            </page>
+                            <page name="relation_page" string="Contract Actions (In relationship with other objects)">
+                            	<field name="id" invisible="1"/>
+                                <field name="related_object_ids" context="{'default_contract_id': id}" readonly="nr_document != False">
+                                	<list>
+                                		<field name="object_id"/>
+                                		<field name="autoexec"/>
+                                		<field name="exec_date"/>
+                                	</list>
+                                	<form string="Related Object">
+                                		<sheet>
+                                			<group>
+                                				<field name="name" domain="[('id','in',[parent.id])]"/>
+                                				<field name="object_id"/>
+                                				<field name="server_action"/>
+                                				<field name="autoexec"/>
+                                				<field name="racursiv"/>
+                                				<field name="exec_date"/>
+                                			</group>
+                                		</sheet>
+                                		<notebook>
+                                			<page string="Keys">
+                                                <field name="contract_origin_id" invisible="1"/>
+                                				<field name="aditional_data_ids" context="{'default_contract_id': contract_origin_id}"/>
+                                			</page>
+                                		</notebook>
+                                	</form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+    </record>
+
+    <record id="contract_tree" model="ir.ui.view">
+        <field name="name">smart.contract Tree</field>
+        <field name="model">smart.contract</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_contract_sent_batch"
+                            type="object"
+                            string="Send"/>
+                </header>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="company_id" />
+                <field name="document_type" />
+                <field name="create_date" />
+                <field name="nr_document" />
+                <field name="status" />
+                <field name="signed_date" />
+            </list>
+        </field>
+    </record>
+
+    <record id="contract_search" model="ir.ui.view">
+        <field name="name">smart.contract.view.search</field>
+        <field name="model">smart.contract</field>
+        <field name="arch" type="xml">
+            <search string="Contract">
+                <group>
+                    <filter name="search_default_document_type" string="Document type" context="{'group_by': 'document_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <odoo>
+        <record id="action_smart_contract" model="ir.actions.act_window">
+            <field name="name">Contracte</field>
+            <field name="res_model">smart.contract</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'group_by': ['document_type']}</field>
+        </record>
+    </odoo>
+
+    <menuitem id="root_menu_contracts"
+        name="Contracts"
+        sequence="35"
+        web_icon="smart_contract,static/description/icon.png"
+    />
+
+    <record id="action_contract_sale" model="ir.actions.act_window">
+        <field name="name">Sale Contracts</field>
+        <field name="res_model">smart.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_type', '=', 'sale')]</field>
+        <field name="context">{'default_contract_type': 'sale'}</field>
+    </record>
+
+    <menuitem id="menu_contracts_sale"
+    name="Sale Contracts"
+    parent="root_menu_contracts"
+    sequence="0"
+    action="action_contract_sale" />
+
+    <record id="action_contract_purchase" model="ir.actions.act_window">
+        <field name="name">Purchase Contracts</field>
+        <field name="res_model">smart.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_type', '=', 'purchase')]</field>
+        <field name="context">{'default_contract_type': 'purchase'}</field>
+    </record>
+
+    <menuitem id="menu_contracts_purchase"
+        name="Purchase Contracts"
+        parent="root_menu_contracts"
+        sequence="1"
+        action="action_contract_purchase" />
+
+    <record id="action_contract" model="ir.actions.act_window">
+        <field name="name">Additional Contracts</field>
+        <field name="res_model">smart.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_type', '=', 'additional')]</field>
+        <field name="context">{'default_contract_type': 'additional'}</field>
+    </record>
+
+    <menuitem id="menu_contracts"
+    name="Additional Contracts"
+    parent="root_menu_contracts"
+    sequence="2"
+    action="action_contract" />
+
+    <record id="contract_element_form" model="ir.ui.view">
+            <field name="name">smart.contract.element.form</field>
+            <field name="model">smart.contract.element</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                	<sheet>
+                		<group>
+                			<group>
+                				<field name="name"/>
+                				<field name="tip"/>
+                				<field name="id" invisible="1"/>
+                			</group>
+                			<group>
+                				<field name="numar"/>
+                				<field name="parent_id" invisible="1"/>
+                			</group>
+                		</group>
+                		<notebook>
+                			<page string="Content">
+                				<field name="text"/>
+                			</page>
+                			<page string="Attributes">
+                				<field name="attribute_ids">
+                                    <list>
+                                        <field name='name'></field>
+                                        <field name='type'></field>
+                                        <field name='text'></field>
+                                        <field name='data'></field>
+                                        <field name='number_float'></field>
+                                        <field name='number'></field>
+                                        <field name='currency_id'></field>
+                                    </list>
+                                </field>
+                			</page>
+                			<page string="Sub Units" invisible="tip == 'alineat'">
+                				<field name="child_ids" context="{'contract_id':None, 'type':tip, 'element':id}"/>
+                			</page>
+                		</notebook>
+                	</sheet>
+                </form>
+            </field>
+	</record>
+
+    <record id="contract_element_tree" model="ir.ui.view">
+           <field name="name">smart.contract.element.tree</field>
+           <field name="model">smart.contract.element</field>
+           <field name="type">list</field>
+           <field name="arch" type="xml">
+               <list>
+               		<field name='order' widget='handle'/>
+               		<field name="name"/>
+               		<field name="tip"/>
+               		<field name="numar"/>
+               		<field name="parent_id" invisible="1"/>
+               </list>
+           </field>
+    </record>
+</odoo>

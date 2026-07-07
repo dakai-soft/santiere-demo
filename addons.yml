@@ -28,3 +28,14 @@ construction_site:
   - project_category_sale
   - project_import_timesheets
   - project_type
+
+project_management:
+  - project_cash_flow
+
+l10n_romania:
+  - l10n_ro_config
+  - l10n_ro_stock
+  - l10n_ro_stock_account
+
+sales_advance:
+  - smart_contract
