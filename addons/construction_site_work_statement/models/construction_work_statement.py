@@ -77,11 +77,22 @@ class ConstructionWorkStatement(models.Model):
         "construction.work.statement.line", "statement_id", string="Lines",
         copy=True,
     )
+    amount_manopera_period = fields.Monetary(
+        string="Manoperă (perioadă)", compute="_compute_amounts", store=True,
+        currency_field="currency_id",
+    )
+    amount_manopera_cumulated = fields.Monetary(
+        string="Manoperă (cumulat)", compute="_compute_amounts", store=True,
+        currency_field="currency_id",
+    )
     amount_period = fields.Monetary(
-        compute="_compute_amounts", store=True, currency_field="currency_id"
+        string="Total Perioadă", compute="_compute_amounts", store=True,
+        currency_field="currency_id",
+        help="Valoarea executată în perioadă = material + manoperă normată.",
     )
     amount_cumulated = fields.Monetary(
-        compute="_compute_amounts", store=True, currency_field="currency_id"
+        string="Total Cumulat", compute="_compute_amounts", store=True,
+        currency_field="currency_id",
     )
     amount_deviz = fields.Monetary(
         related="deviz_id.amount_total", string="Deviz Total", readonly=True
@@ -105,11 +116,26 @@ class ConstructionWorkStatement(models.Model):
              "prin decont. Ar trebui să fie 0 când decontul reflectă situația.",
     )
 
-    @api.depends("line_ids.amount_period", "line_ids.amount_cumulated")
+    @api.depends(
+        "line_ids.amount_period", "line_ids.amount_cumulated",
+        "line_ids.manopera_amount_period", "line_ids.manopera_amount_cumulated",
+    )
     def _compute_amounts(self):
         for stmt in self:
-            stmt.amount_period = sum(stmt.line_ids.mapped("amount_period"))
-            stmt.amount_cumulated = sum(stmt.line_ids.mapped("amount_cumulated"))
+            material_period = sum(stmt.line_ids.mapped("amount_period"))
+            material_cumulated = sum(stmt.line_ids.mapped("amount_cumulated"))
+            stmt.amount_manopera_period = sum(
+                stmt.line_ids.mapped("manopera_amount_period")
+            )
+            stmt.amount_manopera_cumulated = sum(
+                stmt.line_ids.mapped("manopera_amount_cumulated")
+            )
+            # The statement value that feeds the decont is the full executed
+            # work: material + coupled normed manoperă.
+            stmt.amount_period = material_period + stmt.amount_manopera_period
+            stmt.amount_cumulated = (
+                material_cumulated + stmt.amount_manopera_cumulated
+            )
 
     @api.depends(
         "invoice_ids", "invoice_ids.state", "invoice_ids.invoice_id.amount_untaxed",
@@ -179,8 +205,17 @@ class ConstructionWorkStatement(models.Model):
             )
 
         self.line_ids.unlink()
+        Task = self.env["project.task"]
+        rate_by_task = {}
         vals = []
-        for index, row in enumerate(rows):
+        index = 0
+        for row in rows:
+            # Labor is coupled to the material article via the installation
+            # norm (below); the standalone 'labor' rows are not listed on the
+            # statement document, exactly as on the deviz.
+            if row["category"] == "labor":
+                continue
+            index += 1
             bl_id = row["budget_line_id"]
             deviz_line = deviz_by_budget.get(bl_id)
             qty_contract = deviz_line.qty if deviz_line else row["qty_planned"]
@@ -190,8 +225,22 @@ class ConstructionWorkStatement(models.Model):
             # the increment for this period is what has not been billed in a
             # previous statement yet.
             qty_period = max(0.0, row["qty_executed"] - qty_prev)
+            # Norm + rate: reuse the deviz line's coupled values when present
+            # (statement stays consistent with the contracted deviz), else
+            # resolve from the row + the task's labor rate.
+            if deviz_line:
+                norm_time_unit = deviz_line.norm_time_unit
+                manopera_rate = deviz_line.manopera_rate
+            else:
+                norm_time_unit = row.get("norm_time_unit", 0.0) or 0.0
+                manopera_rate = 0.0
+                if norm_time_unit and row["task_id"]:
+                    tid = row["task_id"]
+                    if tid not in rate_by_task:
+                        rate_by_task[tid] = Task.browse(tid)._deviz_labor_rate()
+                    manopera_rate = rate_by_task[tid]
             vals.append((0, 0, {
-                "sequence": (index + 1) * 10,
+                "sequence": index * 10,
                 "category": row["category"],
                 "task_id": row["task_id"],
                 "budget_line_id": bl_id,
@@ -205,6 +254,8 @@ class ConstructionWorkStatement(models.Model):
                 "qty_prev": qty_prev,
                 "qty_period": qty_period,
                 "price_unit": price_unit,
+                "norm_time_unit": norm_time_unit,
+                "manopera_rate": manopera_rate,
             }))
         self.line_ids = vals
         return True
@@ -311,6 +362,37 @@ class ConstructionWorkStatement(models.Model):
                 ))
         return groups
 
+    # -- Per-article (normed) presentation -----------------------------------
+    def material_lines(self):
+        """Material articles carrying their coupled (normed) manoperă."""
+        self.ensure_one()
+        return self.line_ids.filtered(lambda l: l.category == "material")
+
+    def other_category_groups(self):
+        """Non-material, non-labor categories (plain value presentation)."""
+        self.ensure_one()
+        groups = []
+        for category in CATEGORY_ORDER:
+            if category in ("material", "labor"):
+                continue
+            lines = self.line_ids.filtered(lambda l, c=category: l.category == c)
+            if lines:
+                groups.append((
+                    CATEGORY_LABELS[category],
+                    lines,
+                    sum(lines.mapped("amount_period")),
+                    sum(lines.mapped("amount_cumulated")),
+                ))
+        return groups
+
+    def lines_without_norm(self):
+        """Material articles executed in the period but lacking an
+        installation norm (hence no coupled manoperă) — flagged on the PDF."""
+        self.ensure_one()
+        return self.material_lines().filtered(
+            lambda l: l.qty_period and not l.norm_time_unit
+        )
+
 
 class ConstructionWorkStatementLine(models.Model):
     _name = "construction.work.statement.line"
@@ -355,6 +437,39 @@ class ConstructionWorkStatementLine(models.Model):
         string="Cumulated Amount", compute="_compute_amounts", store=True,
         currency_field="currency_id",
     )
+    # -- Coupled (normed) labor, executed per period / cumulated -------------
+    norm_time_unit = fields.Float(
+        string="Norm (min/unit)",
+        help="Timpul de manoperă normat pe unitatea de material (minute).",
+    )
+    manopera_rate = fields.Monetary(
+        string="Tarif Manoperă", currency_field="currency_id",
+    )
+    manopera_hours_period = fields.Float(
+        string="Manoperă ore (perioadă)", compute="_compute_manopera",
+        store=True, help="Ore normate executate în perioadă = "
+                         "cantitate perioadă × normă / 60.",
+    )
+    manopera_hours_cumulated = fields.Float(
+        string="Manoperă ore (cumulat)", compute="_compute_manopera", store=True,
+    )
+    manopera_amount_period = fields.Monetary(
+        string="Valoare Manoperă (perioadă)", compute="_compute_manopera",
+        store=True, currency_field="currency_id",
+    )
+    manopera_amount_cumulated = fields.Monetary(
+        string="Valoare Manoperă (cumulat)", compute="_compute_manopera",
+        store=True, currency_field="currency_id",
+    )
+    article_amount_period = fields.Monetary(
+        string="Total Articol (perioadă)", compute="_compute_manopera",
+        store=True, currency_field="currency_id",
+        help="Material + manoperă normată, pe perioadă.",
+    )
+    article_amount_cumulated = fields.Monetary(
+        string="Total Articol (cumulat)", compute="_compute_manopera",
+        store=True, currency_field="currency_id",
+    )
     currency_id = fields.Many2one(
         "res.currency", related="statement_id.currency_id", readonly=True
     )
@@ -370,3 +485,28 @@ class ConstructionWorkStatementLine(models.Model):
         for line in self:
             line.amount_period = line.qty_period * line.price_unit
             line.amount_cumulated = line.qty_cumulated * line.price_unit
+
+    @api.depends(
+        "qty_period", "qty_cumulated", "norm_time_unit", "manopera_rate",
+        "amount_period", "amount_cumulated",
+    )
+    def _compute_manopera(self):
+        for line in self:
+            line.manopera_hours_period = (
+                line.qty_period * line.norm_time_unit / 60.0
+            )
+            line.manopera_hours_cumulated = (
+                line.qty_cumulated * line.norm_time_unit / 60.0
+            )
+            line.manopera_amount_period = (
+                line.manopera_hours_period * line.manopera_rate
+            )
+            line.manopera_amount_cumulated = (
+                line.manopera_hours_cumulated * line.manopera_rate
+            )
+            line.article_amount_period = (
+                line.amount_period + line.manopera_amount_period
+            )
+            line.article_amount_cumulated = (
+                line.amount_cumulated + line.manopera_amount_cumulated
+            )

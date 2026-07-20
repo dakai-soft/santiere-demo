@@ -17,7 +17,7 @@ Editable planning Gantt for the employee lines of construction tasks.
 Installed automatically when both Construction Site Resource Planning
 and Construction Site Employee are installed.
 """,
-    "version": "19.0.0.0.1",
+    "version": "19.0.0.0.2",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",

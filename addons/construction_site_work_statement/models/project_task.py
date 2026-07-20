@@ -29,6 +29,28 @@ class ProjectTask(models.Model):
         help="Rest de facturat = contractat − facturat.",
     )
 
+    def _deviz_labor_rate(self):
+        """Hourly labor rate used to value the normed manoperă coupled to
+        this task's materials.
+
+        Resolution (per the norm/deviz convention): the rate of the labor
+        actually assigned to the task — average of the task's labor lines'
+        ``hourly_cost``, each of which already resolves employee → department
+        → task on its own. When the task has no labor line, fall back to the
+        task-level ``hourly_cost``. Accessed defensively so the module keeps
+        working when the employee bridge is not installed (rate = 0 → only
+        normed hours are shown, no manoperă value)."""
+        self.ensure_one()
+        lines = getattr(self, "task_employee_ids", False)
+        if lines:
+            rates = [
+                l.hourly_cost for l in lines
+                if getattr(l, "hourly_cost", 0.0)
+            ]
+            if rates:
+                return sum(rates) / len(rates)
+        return getattr(self, "hourly_cost", 0.0) or 0.0
+
     def _compute_ws_invoicing(self):
         DevizLine = self.env["construction.deviz.line"]
         AML = self.env["account.move.line"]

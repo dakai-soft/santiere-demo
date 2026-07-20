@@ -7,11 +7,11 @@
  merges:
    - origin 19.0
 
-./project_management:
+./project-management:
  defaults:
    depth: 20
  remotes:
-   origin: git@github.com:dakai-soft/project_management.git
+   origin: git@github.com:dakai-soft/project-management.git
  target: origin 19.0
  merges:
    - origin 19.0
@@ -25,11 +25,11 @@
  merges:
    - origin 19.0
 
-./sales_advance:
+./contracts:
  defaults:
    depth: 20
  remotes:
-   origin: git@github.com:dakai-soft/sales-advance.git
+   origin: git@github.com:dakai-soft/contracts.git
  target: origin 19.0
  merges:
    - origin 19.0

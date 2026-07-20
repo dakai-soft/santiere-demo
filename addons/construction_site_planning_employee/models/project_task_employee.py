@@ -14,7 +14,19 @@ class TaskEmployees(models.Model):
         related="task_id.project_id", store=True, index=True
     )
 
-    @api.depends("planned_date", "planned_hours")
+    def _planning_calendar(self):
+        # The labor is laid out on the WORKING SCHEDULE of the employee;
+        # lines without an employee (department level) use the company
+        # schedule.
+        self.ensure_one()
+        return (
+            self.employee_id.resource_calendar_id
+            or super()._planning_calendar()
+        )
+
+    @api.depends(
+        "planned_date", "planned_hours", "employee_id.resource_calendar_id"
+    )
     def _compute_planned_dates(self):
         return super()._compute_planned_dates()
 

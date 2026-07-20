@@ -31,7 +31,7 @@
   'demo': [
     'demo/demo.xml',
   ],
-    'depends': ['base', 'sale','website','purchase', 'account'],
+    'depends': ['base', 'sale','website','purchase', 'account', 'dakai_sequence_code'],
     'assets': {
         'web.assets_backend': [
             'smart_contract/static/src/scss/parser.scss',

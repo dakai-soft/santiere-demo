@@ -7,19 +7,19 @@
         <field name="inherit_id" ref="project.edit_project"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_refresh_invoiced_amounts" 
-                        type="object" 
+                <button name="action_refresh_invoiced_amounts"
+                        type="object"
                         string="Refresh Invoiced Amounts"
                         class="btn-secondary"
                         invisible="not cash_flow_display"/>
             </xpath>
-            
+
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_cashflow"
                         type="object"
                         class="oe_stat_button"
                         icon="fa-money"
-                        help="Vizualizare analiză Cash Flow pentru acest proiect"
+                        help="View the Cash Flow analysis for this project"
                         invisible="not cash_flow_display">
                     <div class="o_stat_info">
                         <span class="o_stat_text">Cash Flow</span>
@@ -28,9 +28,9 @@
             </xpath>
 
             <xpath expr="//notebook" position="inside">
-                <page string="Sumar Financiar" name="financial_summary" invisible="not cash_flow_display">
+                <page string="Financial Summary" name="financial_summary" invisible="not cash_flow_display">
                     <group>
-                        <group string="Previziuni Totale">
+                        <group string="Total Forecast">
                             <field name="total_planned_revenue" widget="monetary"/>
                             <field name="total_planned_expense" widget="monetary"/>
                         </group>
@@ -39,16 +39,16 @@
             </xpath>
 
             <xpath expr="//notebook" position="inside">
-                <page string="Planificare Cash Flow" name="cash_flow_planning" invisible="not cash_flow_display">
+                <page string="Cash Flow Planning" name="cash_flow_planning" invisible="not cash_flow_display">
                     <field name="budget_line_ids" nolabel="1">
                         <list editable="bottom" class="o_project_cashflow_list" decoration-success="type == 'income'" decoration-danger="type == 'expense'">
                             <field name='project_id' />
                             <field name='task_id' domain="[('project_id', '=', project_id)]"/>
-                            <field name="name" placeholder="Descriere cheltuială (ex: Achiziție Ciment)"/>
+                            <field name="name" placeholder="Expense description (e.g. Cement Purchase)"/>
                             <field name="type" />
                             <field name="category"/>
                             <field name="date"/>
-                            <field name="amount" sum="Total Planificat"/>
+                            <field name="amount" sum="Total Planned"/>
                             <field name="currency_id" column_invisible="True"/>
                         </list>
                     </field>

@@ -44,6 +44,19 @@ class ConstructionProductNorm(models.Model):
              "E.g. mounting 1 valve = 10 minutes.",
     )
     remarks = fields.Text(string="Remarks")
+    norm_scope = fields.Selection(
+        [
+            ("general", "General Catalog"),
+            ("project", "Project Catalog"),
+        ],
+        string="Scope",
+        compute="_compute_norm_scope",
+    )
+
+    @api.depends("project_id")
+    def _compute_norm_scope(self):
+        for norm in self:
+            norm.norm_scope = "project" if norm.project_id else "general"
 
     @api.constrains("product_id", "project_id", "company_id", "active")
     def _check_unique_norm(self):
@@ -63,25 +76,64 @@ class ConstructionProductNorm(models.Model):
                       or _(" in the general catalog"))
                 )
 
+    # ------------------------------------------------------------------
+    # Resolution API (pricelist-like: the project catalog overrides the
+    # general catalog, product by product)
+    # ------------------------------------------------------------------
     @api.model
-    def _get_norm_minutes(self, product, project=None):
-        """Resolve the applicable norm: project override first, then the
-        general catalog. Returns minutes per unit (0.0 = no norm)."""
+    def get_norm_time(self, product, project=None):
+        """Return the normed time (minutes per unit) applicable to
+        `product`, whatever the source: the norm of the `project` catalog
+        if there is one, otherwise the general catalog, otherwise 0.0.
+
+        This is the single entry point to read a norm, similar to how the
+        sale price is resolved through the pricelists.
+        """
         if not product:
             return 0.0
+        return self.get_norm_times(product, project).get(product.id, 0.0)
+
+    @api.model
+    def get_norm_times(self, products, project=None):
+        """Batch version of :meth:`get_norm_time`.
+
+        Returns {product_id: minutes per unit} for every product in
+        `products` (0.0 when no norm applies).
+        """
+        result = dict.fromkeys(products.ids, 0.0)
+        if not products:
+            return result
         company = (project and project.company_id) or self.env.company
         domain = [
-            ("product_id", "=", product.id),
+            ("product_id", "in", products.ids),
             ("company_id", "in", [False, company.id]),
         ]
+        for norm in self.search(domain + [("project_id", "=", False)]):
+            result[norm.product_id.id] = norm.time_unit
         if project:
-            norm = self.search(
-                domain + [("project_id", "=", project.id)], limit=1
-            )
-            if norm:
-                return norm.time_unit
-        norm = self.search(domain + [("project_id", "=", False)], limit=1)
-        return norm.time_unit
+            # The project catalog REPLACES the general catalog.
+            for norm in self.search(domain + [("project_id", "=", project.id)]):
+                result[norm.product_id.id] = norm.time_unit
+        return result
+
+    @api.model
+    def _get_norm_minutes(self, product, project=None):
+        """Deprecated alias, kept for backward compatibility: use
+        :meth:`get_norm_time` instead."""
+        return self.get_norm_time(product, project)
+
+    @api.model
+    def _get_applicable_norms(self, project):
+        """The norms effectively applicable on `project`: its own catalog
+        plus the general norms it does not override."""
+        company = project.company_id or self.env.company
+        domain = [("company_id", "in", [False, company.id])]
+        project_norms = self.search(domain + [("project_id", "=", project.id)])
+        general_norms = self.search(domain + [
+            ("project_id", "=", False),
+            ("product_id", "not in", project_norms.product_id.ids),
+        ])
+        return project_norms | general_norms
 
     def _recompute_task_product_lines(self, products=None):
         """Refresh the stored normed time on the material lines impacted
@@ -125,6 +177,40 @@ class ProjectProject(models.Model):
         string="Installation Norms",
         help="Project specific norms overriding the general norm catalog.",
     )
+    applicable_norm_count = fields.Integer(
+        compute="_compute_applicable_norm_count",
+        string="Applicable Norms",
+    )
+
+    def _compute_applicable_norm_count(self):
+        norm_model = self.env["construction.product.norm"]
+        for project in self:
+            if not project.id:
+                project.applicable_norm_count = 0
+                continue
+            project.applicable_norm_count = len(
+                norm_model._get_applicable_norms(project)
+            )
+
+    def action_view_applicable_norms(self):
+        """Smart button: the norms effectively applicable on this project
+        (its own catalog + the general norms it does not override)."""
+        self.ensure_one()
+        norms = self.env["construction.product.norm"]._get_applicable_norms(self)
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Applicable Norms"),
+            "res_model": "construction.product.norm",
+            "view_mode": "list,form",
+            "domain": [("id", "in", norms.ids)],
+            "views": [
+                (self.env.ref(
+                    "construction_site.construction_product_norm_view_list_applicable"
+                ).id, "list"),
+                (False, "form"),
+            ],
+            "context": {"create": False},
+        }
 
 
 class ProjectTaskProduct(models.Model):
@@ -155,10 +241,15 @@ class ProjectTaskProduct(models.Model):
     @api.depends("product_id", "task_id.project_id")
     def _compute_norm_time_unit(self):
         norm_model = self.env["construction.product.norm"]
+        lines_by_project = {}
         for line in self:
-            line.norm_time_unit = norm_model._get_norm_minutes(
-                line.product_id, line.task_id.project_id
-            )
+            project = line.task_id.project_id
+            lines_by_project.setdefault(project, self.browse())
+            lines_by_project[project] |= line
+        for project, lines in lines_by_project.items():
+            times = norm_model.get_norm_times(lines.mapped("product_id"), project)
+            for line in lines:
+                line.norm_time_unit = times.get(line.product_id.id, 0.0)
 
     @api.depends("planned_qty", "norm_time_unit")
     def _compute_normed_hours(self):

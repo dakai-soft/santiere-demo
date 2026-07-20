@@ -87,13 +87,25 @@
                                     <field name="uom_name" string="UoM"/>
                                     <field name="qty"/>
                                     <field name="price_unit"/>
-                                    <field name="amount" sum="Total"/>
+                                    <field name="amount" sum="Material"/>
+                                    <field name="norm_time_unit" string="Normă (min)"
+                                           optional="show"/>
+                                    <field name="manopera_hours" string="Manoperă (ore)"
+                                           optional="show"/>
+                                    <field name="manopera_rate" string="Tarif"
+                                           optional="hide"/>
+                                    <field name="manopera_amount" string="Val. manoperă"
+                                           sum="Manoperă" optional="show"/>
+                                    <field name="article_amount" string="Total articol"
+                                           sum="Total" optional="show"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="source_model" column_invisible="1"/>
                                     <field name="source_res_id" column_invisible="1"/>
                                 </list>
                             </field>
                             <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_material" widget="monetary"/>
+                                <field name="amount_manopera" widget="monetary"/>
                                 <field name="amount_total" widget="monetary"/>
                             </group>
                         </page>

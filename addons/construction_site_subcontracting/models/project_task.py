@@ -127,6 +127,7 @@ class Task(models.Model):
                 "date_order": fields.Date.today(),
                 "origin": task.name,
                 "contract_id": task.contract_id.id,
+                "task_id": task.id,
             })
 
             for line in task.task_subcontracting_ids:

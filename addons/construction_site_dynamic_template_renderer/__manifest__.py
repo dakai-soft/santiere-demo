@@ -2,7 +2,7 @@
 {
     'name': 'Construction site dynamic template renderer',
     'description': "",
-    'version': '19.0.0.0.1',
+    'version': '19.0.0.0.2',
     'author': 'Dakai SOFT',
     'data': [
         'security/ir.model.access.csv',
@@ -15,6 +15,6 @@
     'installable': True,
     'depends': ['project', 'construction_site'],
     'external_dependencies': {
-        'python' : ['python-docx'],
+        'python' : ['python-docx', 'docxcompose', 'PyPDF2'],
     },
 }

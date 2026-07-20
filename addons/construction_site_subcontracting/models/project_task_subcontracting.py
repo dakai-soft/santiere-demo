@@ -142,15 +142,17 @@ class TaskSubcontracting(models.Model):
             task_subcontracting.effective_cost_unit = cost / qty if qty else 0.0
 
     def syncAnalyticLines(self):
-        self_sudo = self.sudo()
-        ptime_id = self_sudo.env.ref('sale_timesheet.time_product_product_template')
+        # The subcontracting quantity is expressed in the UNIT OF MEASURE
+        # of the subcontracted product (a real uom.uom record, not a
+        # product template id).
         for subcontracting in self:
+            uom_id = subcontracting.product_id.uom_id.id or False
             analytic_account_line_id = subcontracting.analytic_account_line_id
             if not analytic_account_line_id:
                 subcontracting.analytic_account_line_id = analytic_account_line_id.create({
                     'name': _('Subcontracting %s') % subcontracting.product_id.name,
                     'unit_amount': subcontracting.effective_qty,
-                    'product_uom_id': ptime_id.id,
+                    'product_uom_id': uom_id,
                     'amount': subcontracting.effective_cost,
                     'account_id': subcontracting.task_id.project_id.account_id.id
                 })
@@ -158,6 +160,7 @@ class TaskSubcontracting(models.Model):
                 analytic_account_line_id.write({
                     'unit_amount': subcontracting.effective_qty,
                     'amount': subcontracting.effective_cost,
+                    'product_uom_id': uom_id,
                 })
 
     def _incrementParentTask(self, tasks=None):

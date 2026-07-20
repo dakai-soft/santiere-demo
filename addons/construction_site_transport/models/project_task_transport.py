@@ -121,14 +121,18 @@ class TaskTransport(models.Model):
 
     def syncAnalyticLines(self):
         self_sudo = self.sudo()
-        ptime_id = self_sudo.env.ref('sale_timesheet.time_product_product_template')
+        # The transport quantity is recorded in kilometers, so the unit of
+        # measure must be the KM uom (a real uom.uom record, not a product
+        # template id).
+        uom_km = self_sudo.env.ref('uom.product_uom_km', raise_if_not_found=False)
+        uom_km_id = uom_km.id if uom_km else False
         for transport in self:
             analytic_account_line_id = transport.analytic_account_line_id
             if not analytic_account_line_id:
                 transport.analytic_account_line_id = analytic_account_line_id.create({
                     'name': _('Transport %s') % transport.transport_id.name,
                     'unit_amount': transport.effective_kms,
-                    'product_uom_id': ptime_id.id,
+                    'product_uom_id': uom_km_id,
                     'amount': transport.effective_cost,
                     'account_id': transport.task_id.project_id.account_id.id
                 })
@@ -136,6 +140,7 @@ class TaskTransport(models.Model):
                 analytic_account_line_id.write({
                     'unit_amount': transport.effective_kms,
                     'amount': transport.effective_cost,
+                    'product_uom_id': uom_km_id,
                 })
 
     def _incrementParentTask(self, tasks=None):

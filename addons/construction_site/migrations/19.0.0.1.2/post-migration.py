@@ -22,6 +22,18 @@ TARGETS = [
 
 def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
+    projects = env['project.project'].with_context(active_test=False).search([])
+    company_currency = env.company.currency_id
+    fixed = 0
+    for project in projects:
+        currency = project.sale_order_id.pricelist_id.currency_id
+        if currency and currency != company_currency and project.currency_id == company_currency:
+            project.currency_id = currency.id
+            fixed += 1
+    _logger.info(
+        "construction_site: corrected currency_id on %s project(s)", fixed
+    )
+
     for model_name, field_names in TARGETS:
         if model_name not in env:
             continue

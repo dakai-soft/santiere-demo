@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Project Cash Flow Expert',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.3',
     'summary': """
-        Urmărire flux de numerar pe proiecte: Planificat vs Facturat vs Plătit.
+        Project cash flow tracking: Planned vs Invoiced vs Paid.
     """,
     'description': """
-        Modul avansat pentru managementul Cash Flow-ului în proiecte:
-        - Planificare venituri bazată pe Milestones (Sales Order).
-        - Planificare cheltuieli detaliată pe Task-uri (OCA Style).
-        - Realizat calculat automat din Facturi Client/Furnizor și Deconturi.
-        - Integrare cu sistemul de pontaj (Timesheets) pentru costuri de personal.
-        - Raportare zilnică prin SQL View (Pivot, Graph, List).
+        Advanced project Cash Flow management module:
+        - Revenue planning based on Milestones (Sales Order).
+        - Detailed expense planning per Task (OCA Style).
+        - Actuals automatically computed from Customer/Vendor Invoices and Settlements.
+        - Integration with the Timesheets system for labor costs.
+        - Daily reporting through a SQL View (Pivot, Graph, List).
     """,
     'author': 'Dakai Soft SRL',
     'website': 'http://www.dakai.ro',
@@ -21,7 +21,7 @@
         'base',
         'project',
         'sale_project',
-        'hr_timesheet', 
+        'hr_timesheet',
         'account',
     ],
     'data': [

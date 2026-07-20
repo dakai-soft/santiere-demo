@@ -40,23 +40,74 @@
                             </div>
                         </div>
 
-                        <t t-set="categories" t-value="doc.lines_by_category()"/>
-                        <t t-foreach="categories" t-as="cat">
-                            <h6 class="mt-2 mb-1"><span t-esc="cat[0]"/></h6>
-                            <table class="table table-sm table-bordered" style="font-size:0.75rem;">
+                        <!-- Articole: material + manoperă normată cuplată -->
+                        <t t-set="materials" t-value="doc.material_lines()"/>
+                        <t t-if="materials">
+                            <h6 class="mt-2 mb-1">Articole (material + manoperă normată)</h6>
+                            <table class="table table-sm table-bordered" style="font-size:0.72rem;">
                                 <thead class="table-light">
                                     <tr>
                                         <th class="text-center" style="width:3%;">Nr.</th>
-                                        <th style="width:26%;">Denumire lucrare / resursă</th>
+                                        <th style="width:20%;">Denumire articol</th>
+                                        <th class="text-center" style="width:5%;">U.M.</th>
+                                        <th class="text-end" style="width:8%;">Cant. contr.</th>
+                                        <th class="text-end" style="width:8%;">Exec. perioadă</th>
+                                        <th class="text-end" style="width:7%;">Cumulat</th>
+                                        <th class="text-end" style="width:6%;">Rest</th>
+                                        <th class="text-end" style="width:10%;">Material perioadă</th>
+                                        <th class="text-end" style="width:10%;">Manoperă perioadă</th>
+                                        <th class="text-end" style="width:11%;">Total perioadă</th>
+                                        <th class="text-end" style="width:12%;">Total cumulat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="materials" t-as="line">
+                                        <td class="text-center"><span t-esc="line_index + 1"/></td>
+                                        <td>
+                                            <span t-field="line.name"/>
+                                            <t t-if="line.task_id">
+                                                <br/><small class="text-muted"><span t-field="line.task_id.name"/></small>
+                                            </t>
+                                        </td>
+                                        <td class="text-center"><span t-field="line.uom_name"/></td>
+                                        <td class="text-end"><span t-esc="'%.3f' % line.qty_contract"/></td>
+                                        <td class="text-end"><span t-esc="'%.3f' % line.qty_period"/></td>
+                                        <td class="text-end"><span t-esc="'%.3f' % line.qty_cumulated"/></td>
+                                        <td class="text-end"><span t-esc="'%.3f' % line.qty_remaining"/></td>
+                                        <td class="text-end"><span t-field="line.amount_period"/></td>
+                                        <td class="text-end">
+                                            <span t-field="line.manopera_amount_period"/>
+                                            <t t-if="line.qty_period and not line.norm_time_unit">
+                                                <sup class="text-danger">*</sup>
+                                            </t>
+                                        </td>
+                                        <td class="text-end fw-bold"><span t-field="line.article_amount_period"/></td>
+                                        <td class="text-end"><span t-field="line.article_amount_cumulated"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <t t-set="no_norm" t-value="doc.lines_without_norm()"/>
+                            <p t-if="no_norm" class="text-danger fst-italic" style="font-size:0.72rem;">
+                                <sup>*</sup> Articole executate fără normă de manoperă (manoperă = 0).
+                            </p>
+                        </t>
+
+                        <!-- Celelalte resurse (necuplate prin normă) -->
+                        <t t-set="others" t-value="doc.other_category_groups()"/>
+                        <t t-foreach="others" t-as="cat">
+                            <h6 class="mt-2 mb-1"><span t-esc="cat[0]"/></h6>
+                            <table class="table table-sm table-bordered" style="font-size:0.72rem;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center" style="width:3%;">Nr.</th>
+                                        <th style="width:31%;">Denumire resursă</th>
                                         <th class="text-center" style="width:6%;">U.M.</th>
-                                        <th class="text-end" style="width:9%;">Cant. contractată</th>
-                                        <th class="text-end" style="width:8%;">Executat anterior</th>
-                                        <th class="text-end" style="width:8%;">Executat perioadă</th>
-                                        <th class="text-end" style="width:8%;">Cumulat</th>
+                                        <th class="text-end" style="width:10%;">Cant. contr.</th>
+                                        <th class="text-end" style="width:10%;">Exec. perioadă</th>
+                                        <th class="text-end" style="width:9%;">Cumulat</th>
                                         <th class="text-end" style="width:8%;">Rest</th>
-                                        <th class="text-end" style="width:8%;">Preț unitar</th>
-                                        <th class="text-end" style="width:8%;">Valoare perioadă</th>
-                                        <th class="text-end" style="width:8%;">Valoare cumulată</th>
+                                        <th class="text-end" style="width:11%;">Valoare perioadă</th>
+                                        <th class="text-end" style="width:12%;">Valoare cumulată</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -65,16 +116,14 @@
                                         <td><span t-field="line.name"/></td>
                                         <td class="text-center"><span t-field="line.uom_name"/></td>
                                         <td class="text-end"><span t-esc="'%.3f' % line.qty_contract"/></td>
-                                        <td class="text-end"><span t-esc="'%.3f' % line.qty_prev"/></td>
                                         <td class="text-end"><span t-esc="'%.3f' % line.qty_period"/></td>
                                         <td class="text-end"><span t-esc="'%.3f' % line.qty_cumulated"/></td>
                                         <td class="text-end"><span t-esc="'%.3f' % line.qty_remaining"/></td>
-                                        <td class="text-end"><span t-field="line.price_unit"/></td>
                                         <td class="text-end"><span t-field="line.amount_period"/></td>
                                         <td class="text-end"><span t-field="line.amount_cumulated"/></td>
                                     </tr>
                                     <tr class="fw-bold table-light">
-                                        <td colspan="9" class="text-end">Subtotal <span t-esc="cat[0]"/></td>
+                                        <td colspan="7" class="text-end">Subtotal <span t-esc="cat[0]"/></td>
                                         <td class="text-end">
                                             <span t-esc="cat[2]"
                                                   t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
@@ -88,18 +137,29 @@
                             </table>
                         </t>
 
-                        <t t-if="not categories">
+                        <t t-if="not materials and not others">
                             <p class="text-muted fst-italic">Situația nu conține linii.</p>
                         </t>
 
                         <table class="table table-sm mt-2" style="font-size:0.85rem;">
+                            <tr>
+                                <td class="text-end">Din care manoperă:</td>
+                                <td class="text-end" style="width:18%;">
+                                    <span>Perioadă: </span>
+                                    <span t-field="doc.amount_manopera_period"/>
+                                </td>
+                                <td class="text-end" style="width:18%;">
+                                    <span>Cumulat: </span>
+                                    <span t-field="doc.amount_manopera_cumulated"/>
+                                </td>
+                            </tr>
                             <tr class="border-top fw-bold">
-                                <td class="text-end">TOTAL SITUAȚIE:</td>
-                                <td class="text-end" style="width:15%;">
+                                <td class="text-end">TOTAL SITUAȚIE (material + manoperă):</td>
+                                <td class="text-end">
                                     <span>Perioadă: </span>
                                     <span t-field="doc.amount_period"/>
                                 </td>
-                                <td class="text-end" style="width:15%;">
+                                <td class="text-end">
                                     <span>Cumulat: </span>
                                     <span t-field="doc.amount_cumulated"/>
                                 </td>

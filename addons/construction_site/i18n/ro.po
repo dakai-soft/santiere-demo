@@ -2572,3 +2572,32 @@ msgstr "Timp normat (planificat vs realizat)"
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_norms_inherited
 msgid "Worked Hours (timesheets)"
 msgstr "Ore lucrate (pontaje)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_product_norm__norm_scope
+msgid "Scope"
+msgstr "Domeniu"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_product_norm.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_project__applicable_norm_count
+#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_norms_inherit
+msgid "Applicable Norms"
+msgstr "Norme aplicabile"
+
+#. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.action_construction_product_norm
+msgid "General Norm Catalog"
+msgstr "Catalog general de norme"
+
+#. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.action_construction_product_norm_projects
+#: model:ir.ui.menu,name:construction_site.construction_site_menu_norms_projects
+msgid "Project Norm Catalogs"
+msgstr "Cataloage de norme pe proiecte"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_product_norm__norm_scope__project
+msgid "Project Catalog"
+msgstr "Catalog de proiect"

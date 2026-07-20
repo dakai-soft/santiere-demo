@@ -2,7 +2,7 @@
 {
     'name': 'Construction site transport',
     'description': "",
-    'version': '19.0.0.0.6',
+    'version': '19.0.0.0.7',
     'author': 'Dakai SOFT',
     'website': 'https://dakai.ro',
     'maintainers': ["adrian-dks"],

@@ -5,9 +5,8 @@ from docx import Document
 import zipfile
 import base64
 import re
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docxcompose.composer import Composer
+
+DOCX_MIMETYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
 
 class DocumentTemplate(models.Model):
@@ -29,37 +28,52 @@ class DocumentTemplate(models.Model):
     )
     prefix_document = fields.Char("Prefix Document")
 
-    @api.model
-    def create(self, vals):
-        for val in vals:
-            self._validate_attachments(val.get('attachment_ids', []))
-        for record in self:
-            if 'attachment_ids' in vals:
-                for att in record.attachment_ids:
-                    att.document_template_id = record.id
-        return super(DocumentTemplate, self).create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._validate_attachments(vals.get('attachment_ids', []))
+        records = super(DocumentTemplate, self).create(vals_list)
+        records._link_attachments()
+        return records
 
     def write(self, vals):
         if 'attachment_ids' in vals:
-            for val in vals:
-                self._validate_attachments(val['attachment_ids'])
-            for record in self:
-                for att in record.attachment_ids:
-                    att.document_template_id = record.id
-        return super(DocumentTemplate, self).write(vals)
+            self._validate_attachments(vals['attachment_ids'])
+        res = super(DocumentTemplate, self).write(vals)
+        if 'attachment_ids' in vals:
+            self._link_attachments()
+        return res
+
+    def _link_attachments(self):
+        for record in self:
+            attachments = record.attachment_ids.filtered(
+                lambda att, rec=record: att.document_template_id != rec
+            )
+            if attachments:
+                attachments.write({'document_template_id': record.id})
 
     def _validate_attachments(self, attachment_data):
         attachment_ids = []
-        for item in attachment_data:
-            if isinstance(item, (list, tuple)) and len(item) >= 3 and item[0] == 6:
-                attachment_ids.extend(item[2])
-            elif isinstance(item, (list, tuple)) and len(item) >= 2:
-                attachment_ids.append(item[1])
+        for item in attachment_data or []:
+            if isinstance(item, (list, tuple)) and item:
+                command = item[0]
+                if command == 6 and len(item) >= 3:
+                    attachment_ids.extend(item[2] or [])
+                elif command in (1, 4) and len(item) >= 2:
+                    attachment_ids.append(item[1])
+                # 0 (create) has no attachment yet; 2/3/5 remove links:
+                # nothing to validate for those commands.
             elif isinstance(item, int):
                 attachment_ids.append(item)
+        attachment_ids = [
+            att_id for att_id in attachment_ids
+            if isinstance(att_id, int) and att_id > 0
+        ]
         for attachment in self.env['ir.attachment'].browse(attachment_ids):
-            if attachment.mimetype != 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-                raise ValidationError(f"The file '{attachment.name}' is not a valid")
+            if attachment.mimetype != DOCX_MIMETYPE:
+                raise ValidationError(
+                    f"The file '{attachment.name}' is not a valid .docx document."
+                )
 
     def extract_text_from_docx(self, document):
         text = []
@@ -142,14 +156,26 @@ class DocumentTemplate(models.Model):
                 start_idx = full_text.find(key, start_idx + len(value))
 
     def render(self, record_id, record_model):
-        # if not self.attachment_ids:
-        #     raise ValueError("No document template uploaded.")
-
         record = self.env[record_model].browse(record_id)
 
-        for opis_param in record.opis_parameter_ids:
+        if 'opis_parameter_ids' in record._fields:
+            sources = [
+                (opis_param.document_sablon_id, opis_param)
+                for opis_param in record.opis_parameter_ids
+                if opis_param.document_sablon_id
+            ]
+        else:
+            # Records without OPIS lines (e.g. projects) render the raw
+            # template attachments, without the OPIS specific markers.
+            sources = [
+                (attachment, None)
+                for template in record.document_template_ids
+                for attachment in template.attachment_ids
+            ]
+
+        for attachment, opis_param in sources:
             try:
-                document_bytes = base64.b64decode(opis_param.document_sablon_id.datas)
+                document_bytes = base64.b64decode(attachment.datas)
             except Exception as e:
                 raise ValueError(f"The file could not be decoded: {e}")
 
@@ -162,9 +188,12 @@ class DocumentTemplate(models.Model):
                 raise ValueError("The file in the template is not a valid .docx file.")
             replacements = {f'{{{{{param.key}}}}}': param.value if param.value else '' for param in record.parameter_ids}
             replacements.update({
-                '[[prefix_document]]': opis_param.prefix_document or '',
-                '[[cod_document]]': opis_param.cod_document or '',
-                '[[data_document]]': opis_param.data_document.strftime('%d.%m.%Y') if opis_param.data_document else ''
+                '[[prefix_document]]': opis_param and opis_param.prefix_document or '',
+                '[[cod_document]]': opis_param and opis_param.cod_document or '',
+                '[[data_document]]': (
+                    opis_param and opis_param.data_document
+                    and opis_param.data_document.strftime('%d.%m.%Y') or ''
+                ),
             })
             for paragraph in document.paragraphs:
                 self.replace_placeholder_across_runs(paragraph, replacements)
@@ -178,10 +207,19 @@ class DocumentTemplate(models.Model):
             document.save(output_stream)
             output_stream.seek(0)
 
-            cod = opis_param.cod_document or ''
-            prefix = opis_param.prefix_document or ''
-            denumire = opis_param.denumire_document_opis or ''
-            file_name = f"{cod}_{prefix}_{denumire}.docx"
+            if opis_param:
+                name_parts = [
+                    part for part in (
+                        opis_param.cod_document,
+                        opis_param.prefix_document,
+                        opis_param.denumire_document_opis,
+                    ) if part
+                ]
+                file_name = (
+                    "_".join(name_parts) + ".docx" if name_parts else attachment.name
+                )
+            else:
+                file_name = attachment.name
 
             self.env['ir.attachment'].create({
                 'name': file_name,
@@ -190,7 +228,7 @@ class DocumentTemplate(models.Model):
                 'res_model': record_model,
                 'res_id': record_id,
                 'attachment_source': 'processed',
-                'document_template_id': self.id,
+                'document_template_id': attachment.document_template_id.id,
             })
         return True
 

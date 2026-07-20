@@ -29,7 +29,7 @@ construction_site:
   - project_import_timesheets
   - project_type
 
-project_management:
+project-management:
   - project_cash_flow
 
 l10n_romania:
@@ -37,5 +37,5 @@ l10n_romania:
   - l10n_ro_stock
   - l10n_ro_stock_account
 
-sales_advance:
+contracts:
   - smart_contract

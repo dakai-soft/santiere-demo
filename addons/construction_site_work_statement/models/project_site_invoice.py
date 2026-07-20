@@ -187,7 +187,9 @@ class ProjectSiteInvoice(models.Model):
                     "task": line.task_id, "product": product, "amount": 0.0,
                 }
                 order.append(key)
-            grouped[key]["amount"] += line.amount_period
+            # Bill the full executed article value: material + coupled
+            # (normed) manoperă for the period.
+            grouped[key]["amount"] += line.article_amount_period
         seq = 0
         vals = []
         for key in order:

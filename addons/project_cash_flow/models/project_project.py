@@ -6,24 +6,24 @@ class Project(models.Model):
     cashflow_report_ids = fields.One2many(
         'project.cash.flow.report',
         'project_id',
-        string='Linii Cash Flow'
+        string='Cash Flow Lines'
     )
-    
+
     budget_line_ids = fields.One2many(
         'project.cashflow.budget.line',
         'project_id',
-        string='Linii Buget Planificat'
+        string='Planned Budget Lines'
     )
-    
+
     currency_id = fields.Many2one('res.currency', compute="_compute_currency_id", string="Currency", readonly=True, export_string_translation=False, store=True)
 
     invoiced_revenue = fields.Float(string="Invoiced Revenue", currency_field='currency_id',)
-    
+
     invoiced_expense = fields.Float(string="Invoiced Expense", currency_field='currency_id',)
 
     total_planned_revenue = fields.Monetary(compute='_compute_cashflow_totals')
     total_planned_expense = fields.Monetary(compute='_compute_cashflow_totals')
-    
+
     cash_flow_display = fields.Boolean()
 
     def _compute_cashflow_totals(self):
@@ -46,7 +46,7 @@ class Project(models.Model):
             'domain': [('project_id', '=', self.id)],
             'context': {'default_project_id': self.id},
         }
-            
+
     def _get_analytic_lines(self, project):
         if not project.account_id:
             return self.env['account.analytic.line']
@@ -57,7 +57,7 @@ class Project(models.Model):
         return all_lines.filtered(
             lambda l: analytic_id in (l.analytic_distribution or {})
         )
-        
+
     def compute_invoiced_revenue(self, projects):
         for project in projects:
             if not project.account_id:
@@ -87,7 +87,7 @@ class Project(models.Model):
                 project._get_distributed_amount(l, analytic_id, project_currency)
                 for l in lines
             )
-        
+
     def _get_distributed_amount(self, line, analytic_id, project_currency):
         company = self.company_id or self.env.company
         amount = line.currency_id._convert(line.amount, project_currency, company, line.date)
@@ -100,7 +100,7 @@ class Project(models.Model):
             return 0.0
 
         return amount * percentage / 100
-    
+
     def action_refresh_invoiced_amounts(self):
         self.compute_invoiced_revenue(self)
         self.compute_invoiced_expense(self)

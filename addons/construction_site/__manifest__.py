@@ -4,7 +4,7 @@
 {
     "name": "Construction Site",
     "summary": "Construction Site",
-    "version": "19.0.0.1.5",
+    "version": "19.0.0.1.6",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",

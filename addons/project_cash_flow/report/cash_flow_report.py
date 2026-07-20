@@ -3,32 +3,32 @@ from odoo import models, fields, tools
 
 class ProjectCashFlowReport(models.Model):
     _name = 'project.cash.flow.report'
-    _description = 'Raport Cash Flow Proiect (Zilnic)'
+    _description = 'Project Cash Flow Report (Daily)'
     _auto = False
     _order = 'date desc'
 
     id = fields.Id()
-    date = fields.Date('Dată', readonly=True)
-    project_id = fields.Many2one('project.project', 'Proiect', readonly=True)
-    currency_id = fields.Many2one('res.currency', 'Monedă', readonly=True)
-    planned = fields.Monetary('Planificat', readonly=True, currency_field='currency_id')
-    invoiced = fields.Monetary('Facturat (Realizat)', readonly=True, currency_field='currency_id')
-    paid = fields.Monetary('Plătit', readonly=True, currency_field='currency_id')
+    date = fields.Date('Date', readonly=True)
+    project_id = fields.Many2one('project.project', 'Project', readonly=True)
+    currency_id = fields.Many2one('res.currency', 'Currency', readonly=True)
+    planned = fields.Monetary('Planned', readonly=True, currency_field='currency_id')
+    invoiced = fields.Monetary('Invoiced', readonly=True, currency_field='currency_id')
+    paid = fields.Monetary('Paid', readonly=True, currency_field='currency_id')
     flow_type = fields.Selection([
-        ('in', 'Încasare'),
-        ('out', 'Cheltuială')
-    ], string='Tip Flux')
+        ('in', 'Income'),
+        ('out', 'Expense')
+    ], string='Flow Type')
     category = fields.Selection([
-        ('labor', 'Forță de muncă'),
-        ('material', 'Materiale'),
-        ('subcon', 'Subcontractori'),
-        ('other', 'Altele')
-    ], string='Categorie', readonly=True)
-    
-   # VENITURI - select
+        ('labor', 'Labor'),
+        ('material', 'Materials'),
+        ('subcon', 'Subcontractors'),
+        ('other', 'Other')
+    ], string='Category', readonly=True)
+
+   # INCOME - select
     def _select_in(self):
         return """
-            SELECT 
+            SELECT
                 bl.id * 10 + 1 as id,
                 bl.date as date,
                 bl.project_id,
@@ -40,23 +40,23 @@ class ProjectCashFlowReport(models.Model):
                 bl.category
              FROM project_cashflow_budget_line bl
         """
-        
-    # VENITURI - join
+
+    # INCOME - join
     def _join_in(self):
         return """
            JOIN project_project p ON bl.project_id = p.id
         """
-        
-    # VENITURI - where
+
+    # INCOME - where
     def _where_in(self):
         return """
             WHERE bl.type = 'income'
         """
-        
-    # CHELTUIELI - select
+
+    # EXPENSE - select
     def _select_out(self):
         return """
-            SELECT 
+            SELECT
                 bl.id * 10 + 2 as id,
                 bl.date,
                 bl.project_id,
@@ -68,19 +68,19 @@ class ProjectCashFlowReport(models.Model):
                 bl.category
             FROM project_cashflow_budget_line bl
         """
-        
-    # CHELTUIELI - join
+
+    # EXPENSE - join
     def _join_out(self):
         return """
            JOIN project_project p ON bl.project_id = p.id
         """
-        
-    # CHELTUIELI - where
+
+    # EXPENSE - where
     def _where_out(self):
         return """
             WHERE bl.type = 'expense'
         """
-        
+
     def _query_parts(self):
         return [
             self._select_in() + self._join_in() + self._where_in(),

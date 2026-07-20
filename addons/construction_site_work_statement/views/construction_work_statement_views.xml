@@ -106,13 +106,26 @@
                                     <field name="qty_cumulated" string="Cumulated"/>
                                     <field name="qty_remaining" string="Remaining"/>
                                     <field name="price_unit"/>
-                                    <field name="amount_period" sum="Period"/>
-                                    <field name="amount_cumulated" sum="Cumulated"
+                                    <field name="amount_period" string="Material perioadă"
+                                           sum="Material perioadă"/>
+                                    <field name="norm_time_unit" string="Normă (min)"
+                                           optional="hide"/>
+                                    <field name="manopera_amount_period"
+                                           string="Manoperă perioadă"
+                                           sum="Manoperă perioadă" optional="show"/>
+                                    <field name="article_amount_period"
+                                           string="Total perioadă" sum="Total perioadă"
                                            optional="show"/>
+                                    <field name="article_amount_cumulated"
+                                           string="Total cumulat" sum="Total cumulat"
+                                           optional="show"/>
+                                    <field name="amount_cumulated"
+                                           string="Material cumulat" optional="hide"/>
                                     <field name="currency_id" column_invisible="1"/>
                                 </list>
                             </field>
                             <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_manopera_period" widget="monetary"/>
                                 <field name="amount_period" widget="monetary"/>
                                 <field name="amount_cumulated" widget="monetary"/>
                             </group>

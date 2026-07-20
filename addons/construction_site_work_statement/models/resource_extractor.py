@@ -68,6 +68,9 @@ class ConstructionResourceExtractor(models.AbstractModel):
                 "qty_planned": lambda l: l.planned_qty,
                 "qty_executed": self._material_executed_qty,
                 "price_unit": self._material_price_unit,
+                # Installation-time norm (minutes / material unit), used to
+                # couple the labor (manoperă) to the material on one line.
+                "norm": lambda l: getattr(l, "norm_time_unit", 0.0) or 0.0,
             },
             "project.task.employee": {
                 "name": lambda l: (
@@ -170,6 +173,9 @@ class ConstructionResourceExtractor(models.AbstractModel):
                 uom_name = accessors["uom"](src) or ""
                 price_unit = accessors["price_unit"](src) or 0.0
                 name = accessors["name"](src) or bl.name
+                norm_time_unit = (
+                    accessors["norm"](src) if "norm" in accessors else 0.0
+                )
                 source_model = src._name
                 source_res_id = src.id
             else:
@@ -181,6 +187,7 @@ class ConstructionResourceExtractor(models.AbstractModel):
                 uom_name = ""
                 price_unit = amount_planned
                 name = bl.name
+                norm_time_unit = 0.0
                 source_model = False
                 source_res_id = False
             rows.append({
@@ -196,6 +203,10 @@ class ConstructionResourceExtractor(models.AbstractModel):
                 "qty_executed": qty_executed,
                 "price_unit": price_unit,
                 "amount_planned": amount_planned,
+                # Minutes of labor per material unit (0 for non-material or
+                # unnormed lines). The deviz/statement couples the manoperă
+                # from this: hours = qty * norm_time_unit / 60.
+                "norm_time_unit": norm_time_unit or 0.0,
             })
         rows.sort(key=lambda r: (
             task_pos.get(r["task_id"], 0),

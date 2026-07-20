@@ -1021,21 +1021,38 @@ class ContractElement(models.Model):
 
 class RegulatorNumere(models.Model):
     _name = "smart.contract.regulation"
+    _inherit = ["dakai.sequence.code.mixin"]
     _description = "Contract regulation numbers and series"
 
+    # --- configurare mixin: secventa se creeaza automat, prefix editabil ---
+    _sequence_field = "serial_id"
+    _sequence_prefix_field = "sequence_prefix"
+    _sequence_padding = 5
+
     name = fields.Char(string="Set name")
-    serial_id = fields.Many2one("ir.sequence", string="Serial Sequence", required=True)
+    # Prefixul din care se construieste automat secventa (ex. "CTR2026" -> "CTR2026-").
+    sequence_prefix = fields.Char(
+        string="Sequence Prefix",
+        help="Prefixul folosit la crearea automata a secventei (ex. CTR2026). "
+             "La modificare, prefixul secventei legate se actualizeaza automat.")
+    # Nu mai e required: daca lipseste, se creeaza automat (mixin). Poate fi
+    # inca setat manual catre o secventa existenta.
+    serial_id = fields.Many2one("ir.sequence", string="Serial Sequence", copy=False)
     company_id = fields.Many2one('res.company', string="Company", default=lambda self: self.env.company, required=True)
     sequence_current = fields.Char(string="Current Sequence")
     document_type = fields.Selection(selection=[("contract", "Contract"),
                                                 ("act", "Contract Addendum")],
                                      string="Document type", default="contract")
 
+    def _sequence_name(self):
+        self.ensure_one()
+        return "%s - %s" % (self.name or _("Contract Set"),
+                            dict(self._fields["document_type"].selection).get(
+                                self.document_type, self.document_type or ""))
 
     def getNext(self):
         self.ensure_one()
-        if not self.serial_id:
-            raise UserError("Please set a serial sequence on your contract set!")
-        number = self.serial_id.next_by_id()
+        # get-or-create: secventa se creeaza automat daca lipseste (nu mai aruncam eroare)
+        number = self._next_code()
         self.sequence_current = number
         return number

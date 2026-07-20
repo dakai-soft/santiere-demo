@@ -1,5 +1,6 @@
 from odoo import fields, models, _
 
+
 class SaleProjectConstruction(models.Model):
     _inherit = "sale.order"
 
@@ -8,7 +9,9 @@ class SaleProjectConstruction(models.Model):
     def copy(self, default=None):
         default = dict(default or {})
         default['project_id'] = False
+        default['contract_id'] = False
         return super().copy(default)
+      
 
     def _prepare_analytic_account_data(self, prefix=None):
         res = super()._prepare_analytic_account_data(prefix=prefix)

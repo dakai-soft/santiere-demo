@@ -5,7 +5,7 @@ class CustomDecont(models.Model):
     _inherit = 'project.custom.decont'
 
     def action_validate(self):
-        """ Extindem metoda de validare pentru a scrie în Analytic Lines """
+        """ Extend the validation method to write to Analytic Lines """
         res = super().action_validate()
         AnalyticLine = self.env['account.analytic.line']
 
@@ -14,8 +14,8 @@ class CustomDecont(models.Model):
                 AnalyticLine.create({
                     'name': f"Decont: {record.name}",
                     'account_id': record.project_id.analytic_account_id.id,
-                    'date': record.date,  # Data realizării
-                    'amount': -record.total_amount,  # Cheltuială
+                    'date': record.date,  # Actual date
+                    'amount': -record.total_amount,  # Expense
                     'project_id': record.project_id.id,
                     'unit_amount': 1,
                 })

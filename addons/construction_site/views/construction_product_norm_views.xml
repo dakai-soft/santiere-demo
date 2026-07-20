@@ -10,7 +10,7 @@
                 <field name="product_id"/>
                 <field name="uom_id"/>
                 <field name="time_unit"/>
-                <field name="project_id" optional="show"/>
+                <field name="project_id" optional="hide"/>
                 <field name="remarks" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
@@ -60,12 +60,32 @@
         </field>
     </record>
 
+    <!-- The norms applicable on a project: its own catalog + the general
+         norms it does not override. Opened from the project smart button. -->
+    <record id="construction_product_norm_view_list_applicable" model="ir.ui.view">
+        <field name="name">construction.product.norm.list.applicable</field>
+        <field name="model">construction.product.norm</field>
+        <field name="arch" type="xml">
+            <list string="Applicable Norms" create="0" delete="0"
+                  decoration-info="norm_scope == 'project'">
+                <field name="product_id"/>
+                <field name="uom_id"/>
+                <field name="time_unit"/>
+                <field name="norm_scope"/>
+                <field name="project_id" optional="hide"/>
+                <field name="remarks" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- General catalog: the norms applicable on any project that does
+         not override them. -->
     <record id="action_construction_product_norm" model="ir.actions.act_window">
-        <field name="name">Installation Norms</field>
+        <field name="name">General Norm Catalog</field>
         <field name="res_model">construction.product.norm</field>
         <field name="view_mode">list,form</field>
+        <field name="domain">[('project_id', '=', False)]</field>
         <field name="search_view_id" ref="construction_product_norm_view_search"/>
-        <field name="context">{'search_default_general': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Define your installation norms
@@ -73,8 +93,8 @@
             <p>
                 A norm is the installation/execution time in minutes for one
                 unit of a product (e.g. mounting 1 valve = 10 minutes).
-                Norms without a project form the general catalog; a norm
-                with a project overrides the general one on that project.
+                The general catalog applies to every project; a project can
+                override a norm from its own "Installation Norms" tab.
             </p>
         </field>
     </record>
@@ -86,15 +106,58 @@
         parent="construction_site.construction_site_menu_config"
         sequence="30"/>
 
-    <!-- Project: specific norms tab -->
+    <!-- Project specific catalogs, grouped per project. -->
+    <record id="action_construction_product_norm_projects" model="ir.actions.act_window">
+        <field name="name">Project Norm Catalogs</field>
+        <field name="res_model">construction.product.norm</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('project_id', '!=', False)]</field>
+        <field name="search_view_id" ref="construction_product_norm_view_search"/>
+        <field name="context">{'search_default_group_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No project norm catalogs yet
+            </p>
+            <p>
+                A project overrides the general norms from the
+                "Installation Norms" tab of its form. Only the overridden
+                products appear here; everything else follows the general
+                catalog.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="construction_site_menu_norms_projects"
+        name="Project Norm Catalogs"
+        action="action_construction_product_norm_projects"
+        parent="construction_site.construction_site_menu_config"
+        sequence="31"/>
+
+    <!-- Project: specific norms tab + applicable norms smart button -->
     <record id="project_view_form_norms_inherit" model="ir.ui.view">
         <field name="name">project.view.form.norms.inherit</field>
         <field name="model">project.project</field>
         <field name="inherit_id" ref="project.edit_project"/>
         <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_view_applicable_norms"
+                        class="oe_stat_button"
+                        icon="fa-clock-o"
+                        invisible="is_construction_site == False or applicable_norm_count == 0">
+                    <field name="applicable_norm_count" widget="statinfo" string="Applicable Norms"/>
+                </button>
+            </xpath>
             <notebook position="inside">
                 <page string="Installation Norms" name="norm_ids"
                       invisible="is_construction_site == False">
+                    <div class="text-muted mb-2">
+                        Project catalog: these norms override the general
+                        catalog on this project only. Products without an
+                        override follow the general catalog (see the
+                        "Applicable Norms" button above).
+                    </div>
                     <field name="norm_ids"
                            context="{'default_project_id': id}">
                         <list editable="bottom">

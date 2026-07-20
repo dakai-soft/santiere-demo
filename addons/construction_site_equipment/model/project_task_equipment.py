@@ -119,14 +119,18 @@ class TaskEquipment(models.Model):
 
     def syncAnalyticLines(self):
         self_sudo = self.sudo()
-        ptime_id = self_sudo.env.ref('sale_timesheet.time_product_product_template')
+        # The equipment hours are recorded on the analytic line, so the
+        # unit of measure must be the HOURS uom (a real uom.uom record,
+        # not a product template id).
+        uom_hour = self_sudo.env.ref('uom.product_uom_hour', raise_if_not_found=False)
+        uom_hour_id = uom_hour.id if uom_hour else False
         for equipment in self:
             analytic_account_line_id = equipment.analytic_account_line_id
             if not analytic_account_line_id:
                 equipment.analytic_account_line_id = analytic_account_line_id.create({
                     'name': _('Equipment %s') % equipment.equipment_id.name,
                     'unit_amount': equipment.effective_hours,
-                    'product_uom_id': ptime_id.id,
+                    'product_uom_id': uom_hour_id,
                     'amount': equipment.effective_cost,
                     'account_id': equipment.task_id.project_id.account_id.id
                 })
@@ -134,6 +138,7 @@ class TaskEquipment(models.Model):
                 analytic_account_line_id.write({
                     'unit_amount': equipment.effective_hours,
                     'amount': equipment.effective_cost,
+                    'product_uom_id': uom_hour_id,
                 })
 
     def _incrementParentTask(self, tasks=None):

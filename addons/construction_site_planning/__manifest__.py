@@ -26,7 +26,7 @@ Scheduling rules:
 - start date = the planned consumption date of the resource line;
 - end date = start date + allocated hours.
 """,
-    "version": "19.0.0.0.1",
+    "version": "19.0.0.0.2",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",
