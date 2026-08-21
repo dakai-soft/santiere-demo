@@ -25,6 +25,15 @@
  merges:
    - origin 19.0
 
+./product-pack:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:OCA/product-pack.git
+ target: origin 19.0
+ merges:
+   - origin 19.0
+
 ./contracts:
  defaults:
    depth: 20

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Task material lines: normed time on the line dialog. The Products tab
+         of the task keeps only its three columns, so the normed time is shown
+         where the line is edited. -->
+    <record id="project_task_product_dialog_form_norms" model="ir.ui.view">
+        <field name="name">project.task.product.dialog.form.norms</field>
+        <field name="model">project.task.product</field>
+        <field name="inherit_id" ref="construction_site.project_task_product_dialog_form"/>
+        <field name="arch" type="xml">
+            <field name="planned_date" position="after">
+                <field name="norm_time_unit"/>
+                <field name="normed_hours" widget="float_time"/>
+            </field>
+            <xpath expr="//group[@name='progress']" position="inside">
+                <field name="effective_normed_hours" widget="float_time"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Task form: normed hours total on the Products page and next to
+         the material costs -->
+    <record id="view_task_form2_norms_inherited" model="ir.ui.view">
+        <field name="name">project.task.form.norms.inherited</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="construction_site.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='task_product_ids']/field[@name='task_product_ids']" position="before">
+                <group string="Normed Time (planned vs done)" name="normed_time">
+                    <group>
+                        <field name="material_normed_hours" widget="float_time"/>
+                        <field name="material_effective_normed_hours" widget="float_time"/>
+                    </group>
+                    <group>
+                        <field name="effective_hours" widget="float_time" string="Worked Hours (timesheets)"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='costmaterial']" position="inside">
+                <field name="material_normed_hours" widget="float_time"/>
+                <field name="material_effective_normed_hours" widget="float_time"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

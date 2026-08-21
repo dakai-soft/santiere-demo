@@ -24,6 +24,7 @@ construction_site:
   - construction_site_subcontracting
   - construction_site_transport
   - construction_site_work_statement
+  - construction_site_norms
   - product_pack_addons
   - project_category_sale
   - project_import_timesheets
@@ -31,6 +32,9 @@ construction_site:
 
 project-management:
   - project_cash_flow
+
+product-pack:
+  - product_pack
 
 l10n_romania:
   - l10n_ro_config

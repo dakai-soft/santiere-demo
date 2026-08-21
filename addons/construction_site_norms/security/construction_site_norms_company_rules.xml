@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Multi-company record rules: a user only sees records that belong to
+         one of the companies he is currently allowed to work in (or that are
+         global, i.e. company_id = False). -->
+
+    <record id="construction_product_norm_company_rule" model="ir.rule">
+        <field name="name">construction.product.norm: multi-company</field>
+        <field name="model_id" ref="model_construction_product_norm"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

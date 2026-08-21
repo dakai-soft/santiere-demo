@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Project: specific norms tab + applicable norms smart button -->
+    <record id="project_view_form_norms_inherit" model="ir.ui.view">
+        <field name="name">project.view.form.norms.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_view_applicable_norms"
+                        class="oe_stat_button"
+                        icon="fa-clock-o"
+                        invisible="is_construction_site == False or applicable_norm_count == 0">
+                    <field name="applicable_norm_count" widget="statinfo" string="Applicable Norms"/>
+                </button>
+            </xpath>
+            <notebook position="inside">
+                <page string="Installation Norms" name="norm_ids"
+                      invisible="is_construction_site == False">
+                    <div class="text-muted mb-2">
+                        Project catalog: these norms override the general
+                        catalog on this project only. Products without an
+                        override follow the general catalog (see the
+                        "Applicable Norms" button above).
+                    </div>
+                    <field name="norm_ids"
+                           context="{'default_project_id': id}">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="uom_id"/>
+                            <field name="time_unit"/>
+                            <field name="remarks" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>
