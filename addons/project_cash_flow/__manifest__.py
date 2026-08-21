@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Project Cash Flow Expert',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.5',
     'summary': """
         Project cash flow tracking: Planned vs Invoiced vs Paid.
     """,
@@ -30,8 +30,14 @@
         'views/project_cashflow_views.xml',
         'views/project_task_views.xml',
         'views/project_project_views.xml',
+        'views/project_milestone_views.xml',
         'report/cash_flow_report_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'project_cash_flow/static/src/scss/milestone_list.scss',
+        ],
+    },
     'installable': True,
     'application': True,
     'auto_install': False,

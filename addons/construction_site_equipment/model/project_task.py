@@ -9,7 +9,7 @@ class Task(models.Model):
     _inherit = "project.task"
 
     task_equipment_ids = fields.One2many(
-        "project.task.equipment", "task_id", string="Equipments", copy=True,
+        "project.task.equipment", "task_id", string="Equipment", copy=True,
     )
     equipment_planned_cost = fields.Monetary(
         compute="_compute_equipment_cost", string="Equipment Planned Cost", store=True
@@ -74,6 +74,6 @@ class Task(models.Model):
         return res
 
     def action_open_reports_equipment(self):
-        action = self.env.ref('construction_site_equipment.project_task_equipment_report_action').read()[0]
+        action = self.sudo().env.ref('construction_site_equipment.project_task_equipment_report_action').read()[0]
         action.update({'domain': [('project_id', '=', self.project_id.id), '|', ('parent_id', '=', self.project_id.id), ('task_id', '=', self.id)]})
         return action

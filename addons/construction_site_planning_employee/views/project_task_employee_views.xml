@@ -131,17 +131,9 @@
         parent="construction_site_planning.construction_site_menu_planning"
         sequence="3"/>
 
-    <!-- Make the planned date visible by default in the employee tab of
-         the task form, since it drives the planning Gantt. -->
-    <record id="project_task_employee_view_list" model="ir.ui.view">
-        <field name="name">project.task.employee.list.planning.date</field>
-        <field name="model">project.task.employee</field>
-        <field name="inherit_id" ref="construction_site_employee.project_task_employee_view_list"/>
-        <field name="arch" type="xml">
-            <field name="planned_date" position="attributes">
-                <attribute name="optional">show</attribute>
-            </field>
-        </field>
-    </record>
+    <!-- The planned date that drives the planning Gantt is edited on the
+         dialog form of the employee line (construction_site_employee.
+         project_task_employee_view_form), not as a column of the employee
+         tab of the task form. -->
 
 </odoo>

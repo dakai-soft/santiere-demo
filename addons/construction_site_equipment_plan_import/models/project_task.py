@@ -1,22 +1,31 @@
 from odoo import models
-from odoo.exceptions import ValidationError
+
+from odoo.addons.construction_site_product_import.models.xls_reader import (
+    cell,
+    to_float,
+)
 
 
 class ProjectTask(models.Model):
     _inherit = "project.task"
-    
-    def _agregate(self, line):
-        vals = super(ProjectTask, self)._agregate(line)
-        hours_qty = cost = 0
-        if len(line) < 6:
+
+    def _agregate(self, line, columns=None, row_number=0):
+        if columns is None:
+            columns = self._importColumns()
+        vals = super(ProjectTask, self)._agregate(
+            line, columns=columns, row_number=row_number
+        )
+        if not vals:
             return vals
-        if len(line)>=6:
-            hours_qty = float(line[5]) #nr ore
-        if len(line)>=7:
-            cost = float(line[6]) #cost/ora
+        # A blank cell counts as zero: a materials-only file leaves the hour
+        # columns empty and still has to import.
         vals.update({
-            'ehours_qty': hours_qty,
-            'ehours_cost': cost,
+            'ehours_qty': to_float(
+                cell(line, columns, 'ehours_qty'), 'ehours_qty', row_number, columns
+            ),  #nr ore
+            'ehours_cost': to_float(
+                cell(line, columns, 'ehours_cost'), 'ehours_cost', row_number, columns
+            ),  #cost/ora
             })
         return vals
     

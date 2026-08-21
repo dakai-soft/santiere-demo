@@ -7,9 +7,10 @@ msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-28 11:33+0000\n"
-"PO-Revision-Date: 2026-05-28 11:33+0000\n"
+"PO-Revision-Date: 2026-08-14 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -17,75 +18,56 @@ msgstr ""
 
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "<b>COST SUBCONTRACTARE:</b>"
-msgstr ""
+msgid "<b>Actual cost:</b>"
+msgstr "<b>Cost efectiv:</b>"
 
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "<b>Cost efectiv:</b>"
-msgstr ""
+msgid "<b>Planned cost:</b>"
+msgstr "<b>Cost planificat:</b>"
 
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "<b>Cost planificat:</b>"
-msgstr ""
+msgid "<b>SUBCONTRACTING COST:</b>"
+msgstr "<b>COST SUBCONTRACTARE:</b>"
 
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
 msgid "<span>Subcontracting Report</span>"
-msgstr ""
+msgstr "<span>Raport subcontractare</span>"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__analytic_account_line_id
 msgid "Analytic Account Line"
-msgstr ""
+msgstr "Linie cont analitic"
 
 #. module: construction_site_subcontracting
-#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__user_ids
-msgid "Assignees"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__budget_line_id
+msgid "Budget Line"
+msgstr "Linie de buget"
 
 #. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Cantitate efectiva"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Cantitate planificata"
-msgstr ""
-
-#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__company_id
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__company_id
 msgid "Company"
-msgstr ""
+msgstr "Companie"
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/models/project_task.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__contract_id
 msgid "Contract"
-msgstr ""
+msgstr "Contract"
 
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
-msgid "Contracte"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Cost efectiv"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Cost planificat"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Cost planificat unitar"
-msgstr ""
+msgid "Contracts"
+msgstr "Contracte"
 
 #. module: construction_site_subcontracting
 #: model:ir.model,website_form_label:construction_site_subcontracting.model_project_task
@@ -101,27 +83,34 @@ msgstr "Creare contract"
 #. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
 msgid "Create purchase for subcontracting"
-msgstr ""
+msgstr "Creare achiziție pentru subcontractare"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat pe"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__currency_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__currency_id
 msgid "Currency"
-msgstr ""
+msgstr "Monedă"
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr "Linii de buget detaliate"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__name
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
 msgid "Description"
-msgstr ""
+msgstr "Descriere"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__display_name
@@ -132,13 +121,29 @@ msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
+msgid "Effective"
+msgstr "Efectiv"
+
+#. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/models/project_task_subcontracting.py:0
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
 msgid "Effective Cost"
-msgstr ""
+msgstr "Cost efectiv"
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr "Cost efectiv (companie)"
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost_company
+msgid "Effective Cost Company"
+msgstr "Cost efectiv companie"
 
 #. module: construction_site_subcontracting
 #. odoo-python
@@ -147,12 +152,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_qty
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_qty
 msgid "Effective Qty"
-msgstr ""
+msgstr "Cantitate efectivă"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Effective Quantity"
+msgstr "Cantitate efectivă"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost_unit
-msgid "Effective unit cost"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Effective Unit Cost"
+msgstr "Cost unitar efectiv"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__id
@@ -160,35 +171,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__id
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_purchase_order_line__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare pe"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/models/project_task.py:0
 msgid "No subcontracting lines found for this task."
-msgstr ""
+msgstr "Nu există linii de subcontractare pentru această sarcină."
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__ord
 msgid "Ord"
-msgstr ""
+msgstr "Nr. crt."
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__parent_id
 msgid "Parent Task"
-msgstr ""
+msgstr "Sarcină părinte"
 
 #. module: construction_site_subcontracting
 #. odoo-python
@@ -196,8 +207,19 @@ msgstr ""
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
 msgid "Planned Cost"
-msgstr ""
+msgstr "Cost planificat"
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr "Cost planificat (companie)"
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost_company
+msgid "Planned Cost Company"
+msgstr "Cost planificat companie"
 
 #. module: construction_site_subcontracting
 #. odoo-python
@@ -206,12 +228,23 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_qty
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_qty
 msgid "Planned Qty"
-msgstr ""
+msgstr "Cantitate planificată"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Planned Quantity"
+msgstr "Cantitate planificată"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost_unit
-msgid "Planned unit cost"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Planned Unit Cost"
+msgstr "Cost unitar planificat"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
+msgid "Planning"
+msgstr "Planificare"
 
 #. module: construction_site_subcontracting
 #. odoo-python
@@ -219,93 +252,99 @@ msgstr ""
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__product_id
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__product_id
-msgid "Product"
-msgstr ""
-
-#. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
-msgid "Produs"
-msgstr ""
+msgid "Product"
+msgstr "Produs"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__project_id
 msgid "Project"
-msgstr ""
+msgstr "Proiect"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__manager_id
 msgid "Project Manager"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting-report_graph
-msgid "Project Product Procurement Graph"
-msgstr ""
+msgstr "Manager de proiect"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__project_status_id
 msgid "Project State"
-msgstr ""
+msgstr "Stare proiect"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting-report_graph
+msgid "Project Subcontracting Graph"
+msgstr "Grafic subcontractare proiect"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_pivot
+msgid "Project Subcontracting Pivot"
+msgstr "Pivot subcontractare proiect"
 
 #. module: construction_site_subcontracting
 #: model:ir.model,name:construction_site_subcontracting.model_project_task_subcontracting_report
 msgid "Project Subcontracting Purchase"
-msgstr ""
+msgstr "Achiziție subcontractare proiect"
 
 #. module: construction_site_subcontracting
 #: model:ir.actions.act_window,name:construction_site_subcontracting.project_task_subcontracting_report_action
 msgid "Project Subcontracting Report"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_pivot
-msgid "Project subcontracting Pivot"
-msgstr ""
+msgstr "Raport subcontractare proiect"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__purchase_order_created
 msgid "Purchase Order Created"
-msgstr ""
+msgstr "Comandă de achiziție creată"
 
 #. module: construction_site_subcontracting
+#. odoo-python
+#: code:addons/construction_site_subcontracting/models/project_task_subcontracting.py:0
 #: model:ir.model,name:construction_site_subcontracting.model_purchase_order_line
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__purchase_order_line_id
 msgid "Purchase Order Line"
 msgstr "Linie comandă de achiziție"
 
 #. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__remarks
+msgid "Remarks"
+msgstr "Observații"
+
+#. module: construction_site_subcontracting
 #: model:ir.ui.menu,name:construction_site_subcontracting.project_task_subcontracting_report_menu
 msgid "Report Subcontracting"
-msgstr ""
+msgstr "Raport subcontractare"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__user_ids
 msgid "Responsible"
-msgstr ""
+msgstr "Responsabil"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Secvență"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_ok
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__task_subcontracting_ids
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cashflow_budget_line__subcontracting_id
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
 msgid "Subcontracting"
-msgstr "Subcnotracting"
+msgstr "Subcontractare"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/models/project_task_subcontracting.py:0
 msgid "Subcontracting %s"
-msgstr ""
+msgstr "Subcontractare %s"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_cost
@@ -313,9 +352,14 @@ msgid "Subcontracting Cost"
 msgstr "Cost subcontractare"
 
 #. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_cost_company
+msgid "Subcontracting Cost Company"
+msgstr "Cost subcontractare companie"
+
+#. module: construction_site_subcontracting
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
 msgid "Subcontracting Costs"
-msgstr "Cost subcontractare"
+msgstr "Costuri subcontractare"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_planned_cost
@@ -323,9 +367,14 @@ msgid "Subcontracting Planned Cost"
 msgstr "Cost planificat subcontractare"
 
 #. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_planned_cost_company
+msgid "Subcontracting Planned Cost Company"
+msgstr "Cost planificat subcontractare companie"
+
+#. module: construction_site_subcontracting
 #: model:ir.model,name:construction_site_subcontracting.model_project_task_subcontracting
 msgid "Subcontracting linked to Site Work"
-msgstr ""
+msgstr "Subcontractare asociată lucrării de șantier"
 
 #. module: construction_site_subcontracting
 #. odoo-python
@@ -338,26 +387,25 @@ msgid "Task"
 msgstr "Sarcină"
 
 #. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__task_edit_price
+msgid "Task Edit Price"
+msgstr "Editare preț în sarcină"
+
+#. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/reports/report_subcontracting.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__stage_id
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapă sarcină"
 
 #. module: construction_site_subcontracting
 #. odoo-python
 #: code:addons/construction_site_subcontracting/models/purchase.py:0
 #: model:ir.model.fields,field_description:construction_site_subcontracting.field_purchase_order_line__task_subcontracting_ids
-msgid "Task Subcontracting"
-msgstr ""
-
-#. module: construction_site_subcontracting
-#. odoo-python
-#: code:addons/construction_site_subcontracting/models/project_task_subcontracting.py:0
-#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__purchase_order_line_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
 #: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_list
-msgid "Task subcontracting"
-msgstr ""
+msgid "Task Subcontracting"
+msgstr "Subcontractare sarcină"
 
 #. module: construction_site_subcontracting
 #: model:ir.model.fields,help:construction_site_subcontracting.field_project_task__display_name

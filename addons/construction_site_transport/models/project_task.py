@@ -67,6 +67,6 @@ class Task(models.Model):
         return res
 
     def action_open_reports_transports(self):
-        action = self.env.ref('construction_site_transport.project_task_transport_report_action').read()[0]
+        action = self.sudo().env.ref('construction_site_transport.project_task_transport_report_action').read()[0]
         action.update({'domain': [('project_id', '=', self.project_id.id), '|', ('parent_id', '=', self.id), ('task_id', '=', self.id)]})
         return action

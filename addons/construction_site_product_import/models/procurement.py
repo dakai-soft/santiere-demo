@@ -1,8 +1,8 @@
 from odoo import api, fields, models, _
 from collections import defaultdict
-import xlrd
-import base64
 from odoo.exceptions import ValidationError
+
+from .xls_reader import as_text, cell, read_table, to_float
 
 
 class MakeProcurement(models.Model):
@@ -11,31 +11,25 @@ class MakeProcurement(models.Model):
     attachment_id = fields.Binary(string=_("Import XLS File"))
     merge_to_planned = fields.Boolean()
 
-    def __parseExcel(self, s):
-        temparray = []
-        for row in range(s.nrows):
-            values = []
-            for col in range(s.ncols):
-                values.append(s.cell(row, col).value)
-            temparray.append(values)
-        return temparray[1:]
+    def _importColumns(self):
+        """Column layout to assume when the file carries no usable header."""
+        return self.env['project.task.product.import']._rowDict()
 
-    def _agregate(self, line):
-        cols = self.env['project.task.product.import']._rowDict()
-        if len(line) < 3:
-            return {}
+    def _agregate(self, line, columns=None, row_number=0):
+        if columns is None:
+            columns = self._importColumns()
         is_product_match = True
 
-        cel_product = line[cols.get('product', 0)]
-        product = cel_product
-
-        if not cols.get('product_uom') and '/' in cel_product:
-            product = "/".join(cel_product.split('/')[:-1])
-
-        uom_idx = cols.get('product_uom', 3)
-        product_uom = line[uom_idx] if len(line) > uom_idx else ''
-        if not product_uom:
-            product_uom = cel_product[-1]
+        product = as_text(cell(line, columns, "product"))
+        product_uom = as_text(cell(line, columns, "product_uom"))
+        if columns.get('product_uom') is None and '/' in product:
+            # With no column of its own, the template carries the unit of
+            # measure glued to the name, as in "Ciment/kg".
+            product, _sep, product_uom = product.rpartition('/')
+            product = product.strip()
+            product_uom = product_uom.strip()
+        if not product:
+            return {}
 
         product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
 
@@ -59,8 +53,8 @@ class MakeProcurement(models.Model):
         #             'partner_id': self.env.company.partner_id.id,
         #         })]
         #     })
-        task = line[cols.get('task', 1)]
-        qty = float(line[cols.get('qty', 2)])
+        task = as_text(cell(line, columns, "task"))
+        qty = to_float(cell(line, columns, "qty"), "qty", row_number, columns)
         out = {
             "product_id": product_id,
             "product_name": product,
@@ -72,23 +66,15 @@ class MakeProcurement(models.Model):
         return out
 
     def parse_xls_data(self):
-        try:
-            decoded_data = base64.decodebytes(self.attachment_id)
-            wb = xlrd.open_workbook(file_contents=decoded_data)
-            st = wb.sheet_by_index(0)
-            rowx = 1
-            vals = []
-            for line in self.__parseExcel(st):
-                val = self._agregate(line)
+        columns, rows = read_table(self.attachment_id, self._importColumns())
+        vals = []
+        for offset, line in enumerate(rows):
+            # Numbered the way the user sees it in Excel: 1 for the header row
+            # plus 1 because spreadsheet rows start at 1.
+            val = self._agregate(line, columns=columns, row_number=offset + 2)
+            if val:
                 vals.append(val)
-                rowx += 1
-            return vals
-        except xlrd.XLRDError:
-            raise ValidationError(
-                _("Invalid file style, only .xls or .xlsx file allowed")
-            )
-        except Exception as e:
-            raise e
+        return vals
 
     def _setItemLineKey(self, d):
         return f"{d.get('task_id').id}-{d.get('product_id') and d.get('product_id').id or d.get('product_name')}"

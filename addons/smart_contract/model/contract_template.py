@@ -18,7 +18,12 @@ class TemplateContract(models.Model):
     company_id = fields.Many2one(comodel_name='res.company', string="Supplier", required=True, default=lambda self: self.env.company)
     child_ids = fields.One2many(comodel_name="smart.contract.template", inverse_name="parent_id",
                                 string="Contract Addendums", copy=True)
-    parent_id = fields.Many2one(comodel_name="smart.contract.template", string="Contract Parent", ondelete="cascade")
+    # Mirror of ``smart.contract.parent_id``: the parent of a template is always
+    # a contract template, never an addendum template and never an annex
+    # template (an annex template belongs to its contract template through its
+    # own link - see ``smart_contract_annex``).
+    parent_id = fields.Many2one(comodel_name="smart.contract.template", string="Contract Parent", ondelete="cascade",
+                                domain=[('document_type', '=', 'contract')])
     document_type = fields.Selection(selection=[("contract", "Contract"), ("act", "Contract Addendum")],
                                      string="Document Type", default="contract", required=True)
     elemente_ids = fields.One2many(comodel_name="smart.contract.template.element",

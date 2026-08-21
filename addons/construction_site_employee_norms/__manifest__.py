@@ -16,10 +16,10 @@ several workers. The generated lines carry the planned date and hours,
 so they show up in the labor cost and, if installed, in the employee
 planning Gantt.
 
-Installed automatically when both Construction Site (with its norm
-catalog) and Construction Site Employee are installed.
+Installed automatically when both Construction Site Installation Norms
+(the norm catalog) and Construction Site Employee are installed.
 """,
-    "version": "19.0.0.0.1",
+    "version": "19.0.0.0.2",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",
@@ -29,6 +29,7 @@ catalog) and Construction Site Employee are installed.
     "auto_install": True,
     "depends": [
         "construction_site_employee",
+        "construction_site_norms",
     ],
     "data": [
         "security/ir.model.access.csv",

@@ -33,6 +33,7 @@ class Project(models.Model):
     )
     task_edit_price = fields.Boolean()
 
+
     def _compute_count_docs(self):
         procurement_obj = self.env['project.site.procurement']
         for s in self:

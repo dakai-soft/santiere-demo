@@ -1,7 +1,7 @@
 from odoo import models, fields, _
-import xlrd
-import base64
 from odoo.exceptions import ValidationError
+
+from .xls_reader import cell, read_table, to_float
 
 
 class ProjectTask(models.Model):
@@ -10,10 +10,18 @@ class ProjectTask(models.Model):
     reference = fields.Char(_("Internal Reference"))
     upload_materials_excel = fields.Binary(string=_("Import Products XLS File"))
 
+    def _importColumns(self):
+        """Column layout to assume when the file carries no usable header."""
+        return self.env['project.task.product.import']._rowDict()
 
-    def _agregate(self, line):
-        
-        product = line[0]
+    def _agregate(self, line, columns=None, row_number=0):
+        if columns is None:
+            columns = self._importColumns()
+        product = cell(line, columns, "product")
+        if not product:
+            raise ValidationError(
+                _("Row %s: the product column is empty.", row_number)
+            )
         product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
         if not product_id:
             product_id = self.env['product.product'].create({
@@ -25,41 +33,24 @@ class ProjectTask(models.Model):
                 #    'partner_id': self.env.company.partner_id.id,
                 #})]
             })
-        task = line[1]
-        qty = float(line[2])
         return {
             "product": product_id.id,
-            "task": task,
-            "qty": qty,
+            "task": cell(line, columns, "task"),
+            "qty": to_float(cell(line, columns, "qty"), "qty", row_number, columns),
         }
-        
-    def __parseExcel(self, s):
-        temparray = []
-        for row in range(s.nrows):
-            values = []
-            for col in range(s.ncols):
-                values.append(s.cell(row,col).value)
-            temparray.append(values)
-        return temparray[1:]
 
     def parse_xls_data(self):
-        try:
-            decoded_data = base64.decodebytes(self.upload_materials_excel)
-            wb = xlrd.open_workbook(file_contents=decoded_data)
-            st = wb.sheet_by_index(0)
-            rowx = 1
-            vals = []
-            for line in self.__parseExcel(st):
-                val = self._agregate(line)
+        columns, rows = read_table(
+            self.upload_materials_excel, self._importColumns()
+        )
+        vals = []
+        for offset, line in enumerate(rows):
+            # Numbered the way the user sees it in Excel: 1 for the header row
+            # plus 1 because spreadsheet rows start at 1.
+            val = self._agregate(line, columns=columns, row_number=offset + 2)
+            if val:
                 vals.append(val)
-                rowx += 1
-            return vals
-        except xlrd.XLRDError:
-            raise ValidationError(
-                _("Invalid file style, only .xls or .xlsx file allowed")
-            )
-        except Exception as e:
-            raise e
+        return vals
 
     def import_xls(self):
         if not self.upload_materials_excel:

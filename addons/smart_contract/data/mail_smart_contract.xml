@@ -10,14 +10,14 @@
             <field name="lang">{{ object.partner_id.lang }}</field>
             <field name="body_html" type="html">
                 <div style="margin: 0px; padding: 0px;">
-                    <p>Bună ziua <t t-out="object.partner_id.name or ''"/>,</p>
+                    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
                     <p>
-                        Vă transmitem atașat contractul <strong t-out="object.name or ''"/>.
+                        We are sending you the contract attached. <strong t-out="object.name or ''"/>.
                     </p>
                     <p>
-                        Vă rugăm să îl revizuiți și să ne contactați dacă aveți întrebări.
+                        Please review it and contact us if you have any questions.
                     </p>
-                    <p>Cu stimă,<br/><t t-out="user.name or ''"/></p>
+                    <p>Best regards,<br/><t t-out="user.name or ''"/></p>
                 </div>
             </field>
         </record>

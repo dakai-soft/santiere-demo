@@ -8,8 +8,8 @@
             <div name="button_box" position="inside">
                 <button class="oe_stat_button" type="object"
                         name="action_open_smart_contract"
-                        icon="fa-file" string="Documente juridice" invisible="smart_contract_count == 0">
-                    <field name="smart_contract_count" widget="statinfo" string="Documente juridice"/>
+                        icon="fa-file" string="Legal documents" invisible="smart_contract_count == 0">
+                    <field name="smart_contract_count" widget="statinfo" string="Legal documents"/>
                 </button>
             </div>
         </field>

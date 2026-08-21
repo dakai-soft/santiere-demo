@@ -4,18 +4,21 @@
 
 from odoo import api, fields, models, _
 
+from .procurement_chatter import mirror_chatter_message, should_mirror
+
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    project_id = fields.Many2one("project.project", compute="_getProject", store=True)
+    project_id = fields.Many2one("project.project")
+    # project_id = fields.Many2one("project.project", compute="_getProject", store=True)
     construction_invoice_id = fields.Many2one("account.move")
     
-    @api.depends('move_ids')
-    def _getProject(self):
-        for s in self:
-            project = s.move_ids.mapped("task_id.project_id.id")
-            s.project_id = project and project[0] or None
+    # @api.depends('move_ids')
+    # def _getProject(self):
+    #     for s in self:
+    #         project = s.move_ids.mapped("task_id.project_id.id")
+    #         s.project_id = project and project[0] or None
 
     def checkIfTrue(self):
         pick = self
@@ -26,13 +29,13 @@ class StockPicking(models.Model):
             res = True
         return res
     
-    def message_post(self, *args, **kwargs):
-        res = super(StockPicking, self).message_post(*args, **kwargs)
-        if res and not self._context.get('prevent_recursion', None) and self.move_ids.mapped("procurement_ids"):
-            construction_procurement = self.with_context(prevent_recursion=True).mapped("move_ids.procurement_ids")
-            for procurement in construction_procurement:
-                procurement.message_post(*args, **kwargs)
-        return res
+    def message_post(self, **kwargs):
+        message = super().message_post(**kwargs)
+        if should_mirror(self, message):
+            mirror_chatter_message(self, message, [
+                self.sudo().move_ids.mapped("procurement_ids"),
+            ])
+        return message
 
 
 class StockMove(models.Model):

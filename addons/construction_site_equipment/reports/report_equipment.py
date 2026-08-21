@@ -40,7 +40,7 @@ class ReportEquipments(models.Model):
     #purchase_date = fields.Date(_("Purchase Date"))
     company_id = fields.Many2one("res.company")
     currency_id = fields.Many2one("res.currency")
-    company_currency_id = fields.Many2one("res.currency", string="Company Currency")
+    company_currency_id = fields.Many2one("res.currency", related="project_id.currency_id", string="Company Currency")
  
     planned_cost_company = fields.Monetary(currency_field="company_currency_id", string="Planned Cost (Company)")
     effective_cost_company = fields.Monetary(currency_field="company_currency_id", string="Effective Cost (Company)")

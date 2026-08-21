@@ -89,6 +89,48 @@ class ReportMaterials(models.Model):
             LEFT JOIN project_project pp ON (pp.id = tpp.project_id)
         """
 
+    def _union(self):
+        return """
+            UNION ALL
+            
+            SELECT
+                (-1000000000 - ts.id) AS id,
+                ts.create_date AS create_date,
+                ts.product_id AS product_id,
+                NULL AS task_product_id,
+                pt.id AS task_id,
+                pt.parent_id AS parent_id,
+                pt.stage_id AS stage_id,
+    
+                pp.id AS project_id,
+                pp.user_id AS manager_id,
+                pp.stage_id AS project_status_id,
+    
+                ts.planned_cost_unit AS unit_price,
+                ts.planned_cost AS price_subtotal,
+    
+                ts.planned_qty AS required_qty,
+                ts.planned_qty AS planned_qty,
+                0 AS purchase_qty,
+                0 AS received_qty,
+                ts.effective_qty AS billed_qty,
+    
+                NULL AS state,
+                NULL AS warehouse_id,
+    
+                NULL AS purchase_id,
+                NULL AS purchase_user_id,
+                NULL AS purchase_date,
+    
+                ts.company_id AS company_id
+    
+            FROM project_task_subcontracting ts
+            LEFT JOIN project_task pt
+                ON pt.id = ts.task_id
+            LEFT JOIN project_project pp
+                ON pp.id = pt.project_id
+        """
+
 
     @api.model
     def _where(self):
@@ -100,6 +142,4 @@ class ReportMaterials(models.Model):
 
     @property
     def _table_query(self):
-        return '%s %s %s' % (self._select(), self._from(), self._where())
-
-
+        return '%s %s %s %s' % (self._select(), self._from(), self._union(), self._where())

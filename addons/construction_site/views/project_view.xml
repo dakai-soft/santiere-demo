@@ -115,20 +115,21 @@
     </record>
     
 
-    <record id="view_project_project_filter" model="ir.ui.view">
-        <field name="name">project.view.search.inherit</field>
-        <field name="model">project.project</field>
-        <field
-            name="inherit_id"
-            ref="project.view_project_project_filter"
-        />
-        <field name="arch" type="xml">
-        	<xpath expr="//filter[@name='my_projects']" position="after">
-        		<filter string="Construction Projects" name="is_construction" domain="[('is_construction_site', '=', True)]"/>
-        	</xpath>
-        </field>
-     </record>
+<record id="view_project_project_filter_inherit" model="ir.ui.view">
+    <field name="name">project.project.search.inherit</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.view_project_project_filter"/>
+    <field name="arch" type="xml">
 
+        <xpath expr="//group" position="inside">
+            <filter
+                string="Warehouse"
+                name="group_by_warehouse"
+                context="{'group_by':'warehouse_id'}"/>
+        </xpath>
+
+    </field>
+</record>
     <record id="project.open_view_project_all" model="ir.actions.act_window">
         <field name="domain">[('is_internal_project', '=', False),('is_construction_site', '=', False)]</field>
     </record>

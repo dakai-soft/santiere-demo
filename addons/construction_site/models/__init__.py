@@ -2,6 +2,7 @@ from . import account_move_line
 from . import project_project
 from . import project_task
 from . import project_task_product
+from . import procurement_chatter
 from . import procurement
 from . import purchase
 from . import stock_move
@@ -13,4 +14,3 @@ from . import product
 from . import res_company
 from . import res_config_settings
 from . import project_budget_line
-from . import construction_product_norm

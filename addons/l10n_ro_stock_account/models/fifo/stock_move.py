@@ -278,12 +278,13 @@ class StockMove(models.Model):
         return res
 
     def _split_for_fifo_assignment(self):
-        """Splits moves based on FIFO list coming from product _run_fifo."""
+        """Splits moves based on FIFO list coming from product
+        _run_fifo_layers."""
         fifo_split_vals_list = []
         for move in self:
             fifo_list = move.product_id.with_context(
                 location=move.location_id.ids
-            )._run_fifo(move.product_qty, location=move.location_id)
+            )._run_fifo_layers(move.product_qty, location=move.location_id)
             quantity = move.product_qty
             while quantity >= move.quantity and fifo_list:
                 fifo_split_vals_list, quantity = self._l10n_ro_process_fifo_split(
@@ -308,8 +309,18 @@ class StockMove(models.Model):
         """Processes the FIFO split for a given move."""
         fifo_item = fifo_list.pop(0)
         fifo_quantity = fifo_item["quantity"]
-        if fifo_quantity < quantity:
+        # A slice with nothing left to consume (a stack move with zero valued
+        # quantity, or a rounding residue) carries no value and cannot become
+        # a stock move: ``_split`` returns no values for a quantity that is
+        # zero at the UoM rounding. Drop it and keep consuming the next one.
+        if move.product_id.uom_id.compare(fifo_quantity, 0) <= 0:
+            return fifo_split_vals_list, quantity
+        if move.product_id.uom_id.compare(fifo_quantity, quantity) < 0:
             new_move_vals_list = move._split(fifo_quantity)
+            if not new_move_vals_list:
+                # Nothing could be split off; leave the quantity on the
+                # original move instead of losing it.
+                return fifo_split_vals_list, quantity
             new_move_vals_list[0].update(
                 {
                     "value_manual": fifo_item["value"],
@@ -335,8 +346,8 @@ class StockMove(models.Model):
                 move_vals["fifo_neg_origin_value"] = unit * move.quantity
             move.write(move_vals)
             new_move_vals_list = []
-        if fifo_item:
-            move._l10n_ro_update_fifo_move(fifo_item, move)
+            if fifo_item:
+                move._l10n_ro_update_fifo_move(fifo_item, move)
         if new_move_vals_list:
             for new_move_vals in new_move_vals_list:
                 self._l10n_ro_update_fifo_split_move_vals(

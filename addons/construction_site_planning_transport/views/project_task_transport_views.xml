@@ -130,18 +130,16 @@
         parent="construction_site_planning.construction_site_menu_planning"
         sequence="4"/>
 
-    <!-- Make the planned date visible by default in the transport tab of
-         the task form, and expose the computed planned hours. -->
-    <record id="project_task_transport_view_list" model="ir.ui.view">
-        <field name="name">project.task.transport.list.planning.date</field>
+    <!-- The planned date that drives the planning Gantt is edited on the
+         dialog form of the transport line, so only the computed planned hours
+         have to be added there. -->
+    <record id="project_task_transport_view_form" model="ir.ui.view">
+        <field name="name">project.task.transport.form.planning.hours</field>
         <field name="model">project.task.transport</field>
-        <field name="inherit_id" ref="construction_site_transport.project_task_transport_view_list"/>
+        <field name="inherit_id" ref="construction_site_transport.project_task_transport_view_form"/>
         <field name="arch" type="xml">
-            <field name="planned_date" position="attributes">
-                <attribute name="optional">show</attribute>
-            </field>
             <field name="planned_kms" position="after">
-                <field name="planned_hours" widget="float_time" optional="hide"/>
+                <field name="planned_hours" widget="float_time"/>
             </field>
         </field>
     </record>

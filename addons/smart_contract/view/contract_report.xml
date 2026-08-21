@@ -64,14 +64,14 @@
 			<div style="padding-left:20px;">
 				<t t-if="elem.tip=='capitol'">
 					<div class="title" style="font-size: 16px;"> <b><span t-esc="elem.numar"/></b> <span t-esc="elem.name"/>
-						<t t-if="elem.cleartext">
-							<span t-field="elem.cleartext"/>
+						<t t-if="elem.text">
+							<span t-field="elem.text"/>
 						</t>
 					</div>
 				</t>
 				<t t-else="">
 					<div class="title" style="font-size: 16px;"> <b><span t-esc="elem.numar"/></b> <span t-esc="elem.name"/>
-						<span t-field="elem.cleartext"/>
+						<span t-field="elem.text"/>
 					</div>
 				</t>
 				<t t-if="elem.child_ids" style="font-size: 16px;">

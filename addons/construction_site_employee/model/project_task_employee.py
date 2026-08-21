@@ -17,6 +17,7 @@ class TaskEmployees(models.Model):
     employee_id = fields.Many2one("hr.employee", string="Employee", copy=False)
     hr_department_id = fields.Many2one("hr.department", string="Department", copy=False)
     currency_id = fields.Many2one(related="employee_id.currency_id")
+    task_company_currency_id = fields.Many2one(related="task_id.currency_id")
     hourly_cost = fields.Monetary(compute="_compute_hourly_cost", store=True)
     hourly_cost_company = fields.Float(compute="_compute_hourly_cost", store=True)
 
@@ -157,11 +158,11 @@ class TaskEmployees(models.Model):
             task_empl.manual_effective_hours = max(0.0, task_empl.effective_hours - task_empl.planned_hours)
 
             # Costul fix dedus pentru orele înregistrate
-            effective_cost -= task_empl.hourly_cost * task_empl.effective_hours
-            effective_cost_company -= task_empl.hourly_cost_company * task_empl.effective_hours
+            # effective_cost -= task_empl.hourly_cost * task_empl.effective_hours
+            # effective_cost_company -= task_empl.hourly_cost_company * task_empl.effective_hours
+            task_empl.effective_cost = effective_cost
             task_empl.effective_cost_company = effective_cost_company
     
-            task_empl.effective_cost = effective_cost
 
     
     def _incrementParentTask(self, tasks=None):

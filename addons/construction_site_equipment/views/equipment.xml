@@ -19,7 +19,7 @@
 
         <menuitem
             id="construction_site_menu_equipment"
-            name="Equipments"
+            name="Equipment"
             action="maintenance.hr_equipment_action"
             groups="maintenance.group_equipment_manager,base.group_user"
             parent="construction_site.construction_site_menu_product_menu"

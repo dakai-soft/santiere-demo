@@ -19,7 +19,7 @@ Editable planning Gantt for the transport lines of construction tasks.
 Installed automatically when both Construction Site Resource Planning
 and Construction Site Transport are installed.
 """,
-    "version": "19.0.0.0.2",
+    "version": "19.0.0.0.3",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",

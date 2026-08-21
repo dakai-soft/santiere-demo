@@ -10,7 +10,7 @@
             <t t-if="lines_equipment">
                 <tr>
                     <td colspan="5">
-                            <h4>Equipments:</h4>
+                            <h4>Equipment:</h4>
                     </td>
                 </tr>
                 <t t-foreach="lines_equipment" t-as="line">

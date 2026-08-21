@@ -58,7 +58,7 @@
                     domain="[('project_id','in',[project_id])]"
                 />
                 <field
-                    name="task_product_ids" invisible="1"
+                    name="task_product_ids" column_invisible="1"
                 />
             </xpath>
         </field>

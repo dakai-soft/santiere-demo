@@ -129,7 +129,7 @@
                             <field name="material_planned_cost"/>
                             <field name="material_cost"/>
                         </group>
-                        <group string="Profit">
+                        <group string="Profit" invisible="parent_id">
                         	<field name="planned_revenue" readonly="1"/>
                             <field name="revenue" />
                             <field name="cost" />
@@ -151,7 +151,8 @@
                     invisible="is_construction_site == False or site_management == True or product_ok == False"
 
                 >
-                    <field name="task_product_ids"></field>
+                    <field name="task_product_ids"
+                           context="{'form_view_ref': 'construction_site.project_task_product_dialog_form'}"/>
                 </page>
             </xpath>
         </field>

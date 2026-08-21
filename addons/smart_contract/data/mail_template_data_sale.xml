@@ -9,9 +9,9 @@
             <field name="email_to">${object.partner_id.id}</field>
             <field name="body_html">
                 <![CDATA[
-                <p>Bună ziua,</p>
-                <p>Vă trimitem atașat contractul pentru comanda dvs. <b>${object.name}</b>.</p>
-                <p>Cu stimă,<br/>Echipa noastră</p>
+                <p>Hello</p>
+                <p>We are sending you the contract for your order attached.<b>${object.name}</b>.</p>
+                <p>Best regards,<br/>Our team</p>
             ]]>
             </field>
         </record>

@@ -66,7 +66,12 @@ class Contract(models.Model):
                                          ("receptionat", "Received"),
                                          ('anulat', "Terminated")], string="Status", default="draft")
     child_ids = fields.One2many(comodel_name="smart.contract", inverse_name="parent_id", string="Contract Addendums")
-    parent_id = fields.Many2one(comodel_name="smart.contract", string="Contract parent", ondelete="restrict")
+    # The parent of a document is always a contract: addendums, notifications,
+    # GDPR documents (and any other type added by an add-on module) hang off a
+    # contract, never off one another and never off an annex - an annex belongs
+    # to its contract through its own link (see ``smart_contract_annex``).
+    parent_id = fields.Many2one(comodel_name="smart.contract", string="Contract parent", ondelete="restrict",
+                                domain=[('document_type', '=', 'contract')])
     is_child = fields.Boolean()
     document_type = fields.Selection(selection=[("contract", "Contract"),
                                                 ("act", "Contract Addendum")],
@@ -98,12 +103,12 @@ class Contract(models.Model):
     contract_type = fields.Selection([
         ('sale', 'Sales'),
         ('purchase', 'Purchase'),
-        ('additional', 'Adiționale'),
-    ], string="Tip Contract", required=True, default='additional')
+        ('additional', 'Additional'),
+    ], string="Contract Type", required=True, default='additional')
 
     payment_term_id = fields.Many2one(
         'account.payment.term',
-        string='Termen de plată',
+        string='Payment Term',
     )
     
     def action_contract_sent(self):
@@ -242,12 +247,21 @@ class Contract(models.Model):
 
     @api.onchange("template_contract_id")
     def populate_with_data_change(self):
-        if not self.template_contract_id:
+        template = self.template_contract_id
+        if not template:
             return
-        self.company_id = self.template_contract_id.company_id.id
-        self.document_type = self.template_contract_id.document_type
-        self.type = self.template_contract_id.type
-        self.regulation_id = self.template_contract_id.regulation_id.id
+        self.company_id = template.company_id.id
+        self.document_type = template.document_type
+        # ``type`` and ``regulation_id`` are only copied when the template
+        # actually carries them: a template that leaves them empty must not
+        # erase what the document already has. Both are required on the
+        # contract - the Contract Set is what numbers it - so blanking them
+        # left the document unsavable ("Contract Set" empty) after simply
+        # picking a template.
+        if template.type:
+            self.type = template.type
+        if template.regulation_id:
+            self.regulation_id = template.regulation_id.id
 
 
     def populate_with_data(self):
@@ -288,11 +302,19 @@ class Contract(models.Model):
     def change_partner(self):
         if self.parent_id:
             self.partner_id = self.parent_id.partner_id.id
+            self.legal_partner_id = self.parent_id.legal_partner_id.id
 
     @api.model_create_multi
     def create(self, values):
         for value in values:
             value['is_child'] = False
+            parent_id = value.get('parent_id')
+            if parent_id:
+                parent = self.browse(parent_id)
+                if not value.get('partner_id') and parent.partner_id:
+                    value['partner_id'] = parent.partner_id.id
+                if not value.get('legal_partner_id') and parent.legal_partner_id:
+                    value['legal_partner_id'] = parent.legal_partner_id.id
         res = super(Contract, self).create(values)
         return res
 
@@ -328,16 +350,16 @@ class Contract(models.Model):
             
             if s.document_type == 'contract':
                 if s.nr_document:
-                    s.name = _("Contract %s din %s") % (s.nr_document, date)
+                    s.name = _("Contract %s from %s") % (s.nr_document, date)
                 else:
-                    s.name = _("Draft Contract din %s") % date
+                    s.name = _("Draft Contract from %s") % date
                     
             elif s.document_type == 'act':
                 if s.nr_document:
                     parent_nr = s.parent_id.nr_document if s.parent_id else ''
-                    s.name = _("Contract Addendum %s for %s din %s") % (s.nr_document, parent_nr, date)
+                    s.name = _("Contract Addendum %s for %s from %s") % (s.nr_document, parent_nr, date)
                 else:
-                    s.name = _("Draft Contract Addendum din %s") % date
+                    s.name = _("Draft Contract Addendum from %s") % date
                 
     def set_signed(self):
         if not self.signed_date:
@@ -493,8 +515,13 @@ class Contract(models.Model):
 
     @api.depends('nr_document', 'document_type')
     def _regulation_show(self):
-        res = self._compute_show_regulation()
-        self.show_regulation = res
+        # Compute methods can receive a recordset of any size (e.g. when
+        # several contracts/annexes are read together). Iterate so the
+        # per-record helper (_compute_show_regulation, which add-on modules
+        # override and which reads singleton fields) is always called on one
+        # record at a time.
+        for rec in self:
+            rec.show_regulation = rec._compute_show_regulation()
 
     required_regulation = fields.Boolean(string="Require regulation", compute="_get_regulation_required")
 
@@ -507,32 +534,150 @@ class Contract(models.Model):
 
     @api.depends('document_type')
     def _get_regulation_required(self):
-        res = self._get_regulation_required_compute()
-        self.required_regulation = res
+        # Same reason as _regulation_show: iterate over the recordset so the
+        # singleton helper runs once per record.
+        for rec in self:
+            rec.required_regulation = rec._get_regulation_required_compute()
+
+    # ------------------------------------------------------------------
+    #  Generated PDF (report attachment)
+    # ------------------------------------------------------------------
+    #  Every flow that mails or attaches the contract PDF goes through the
+    #  helpers below, so a contract is never shipped with an outdated copy: a
+    #  stored PDF is reused only while nothing the report renders has changed
+    #  since it was produced, and re-rendered otherwise. Without this, sending
+    #  a contract twice reused the PDF built for the first send and edits made
+    #  in between (article texts, annexes, product tables) never reached the
+    #  recipient.
+    REPORT_REF = "smart_contract.smart_contract_pdf_report"
+
+    def _report_attachment_name(self):
+        """File name under which the generated contract PDF is stored."""
+        self.ensure_one()
+        if not self.name:
+            # ``name`` is filled in by set_name() as a side effect of computing
+            # ``nr_document``, which may still be pending on a contract created
+            # in this very request. Without this, the PDF would be stored under a
+            # placeholder name and never recognised as the contract's PDF again.
+            self.set_name()
+        return '%s.pdf' % (self.name or _('Contract'),)
+
+    def _report_content_records(self):
+        """Records whose data is rendered inside this contract's PDF.
+
+        Returned as a *list of recordsets* because several models are involved.
+        Used by :meth:`_report_content_last_update` to tell whether an already
+        generated PDF still matches the document. Modules that add content to
+        the report extend this list (``smart_contract_annex`` adds the annexes
+        bundled into the same PDF).
+        """
+        self.ensure_one()
+        elements = self.env['smart.contract.element'].browse(
+            [elem.id for elem in self._iter_all_elements()])
+        return [self, elements, elements.attribute_ids, self.related_data_ids]
+
+    def _report_content_last_update(self):
+        """Latest write date over everything the contract PDF renders."""
+        self.ensure_one()
+        stamps = [
+            record.write_date
+            for records in self._report_content_records()
+            for record in records
+        ]
+        return max((stamp for stamp in stamps if stamp), default=None)
+
+    @staticmethod
+    def _attachment_generated_after(attachment, last_update):
+        """Return ``True`` when ``attachment`` was produced after ``last_update``.
+
+        All writes of a single transaction share the same timestamp, so a PDF
+        rendered right after an edit counts as produced after it.
+        """
+        generated_at = attachment and (attachment.write_date or attachment.create_date)
+        if not generated_at:
+            return False
+        return not last_update or generated_at >= last_update
+
+    def _is_report_attachment_current(self, attachment):
+        """Return ``True`` when ``attachment`` was generated after the last
+        change made to the contract, i.e. it still matches the document."""
+        self.ensure_one()
+        return self._attachment_generated_after(
+            attachment, self._report_content_last_update())
+
+    def _find_report_attachments(self, res_model=None, res_id=None):
+        """Stored PDFs of this contract on the given record, newest first.
+
+        Defaults to the copies stored on the contract itself.
+        """
+        self.ensure_one()
+        return self.env['ir.attachment'].search([
+            ('res_model', '=', res_model or self._name),
+            ('res_id', '=', res_id or self.id),
+            ('name', '=', self._report_attachment_name()),
+        ], order='id desc')
+
+    def _find_current_report_attachment(self, res_model=None, res_id=None):
+        """Stored PDF that still matches the contract, empty recordset when the
+        contract changed since the last one was generated."""
+        self.ensure_one()
+        last_update = self._report_content_last_update()
+        for attachment in self._find_report_attachments(res_model, res_id):
+            if self._attachment_generated_after(attachment, last_update):
+                return attachment
+        return self.env['ir.attachment']
+
+    def _render_report_pdf(self):
+        """Render the contract PDF and return its raw bytes."""
+        self.ensure_one()
+        return self.env['ir.actions.report']._render_qweb_pdf(
+            self.REPORT_REF, self.id)[0]
+
+    def _build_report_attachment(self, res_model=None, res_id=None):
+        """Render the contract PDF and store it as a new attachment."""
+        self.ensure_one()
+        return self.env['ir.attachment'].create({
+            'name': self._report_attachment_name(),
+            'type': 'binary',
+            'datas': base64.b64encode(self._render_report_pdf()),
+            'res_model': res_model or self._name,
+            'res_id': res_id or self.id,
+            'mimetype': 'application/pdf',
+        })
+
+    def _get_report_attachment(self):
+        """Return an up-to-date PDF of this contract, stored on the contract.
+
+        Re-renders it whenever the contract changed after the last stored copy
+        was produced, so re-sending a contract always ships its current
+        content. Outdated copies are kept: they may already be attached to
+        messages sent earlier, which must keep showing what was actually sent.
+        """
+        self.ensure_one()
+        return self._find_current_report_attachment() or self._build_report_attachment()
+
+    def _attach_report_to_record(self, record):
+        """Store an up-to-date contract PDF on ``record`` (a sale/purchase
+        order) and return that attachment.
+
+        A copy already attached under the same name is refreshed in place
+        rather than duplicated, so the order never keeps an outdated contract
+        PDF next to the current one.
+        """
+        self.ensure_one()
+        existing = self._find_report_attachments(record._name, record.id)[:1]
+        if existing and self._is_report_attachment_current(existing):
+            return existing
+        if existing:
+            existing.write({'datas': base64.b64encode(self._render_report_pdf())})
+            return existing
+        return self._build_report_attachment(record._name, record.id)
 
     def action_add_attachment(self):
-        pdf = self.env['ir.actions.report']._render_qweb_pdf("smart_contract.smart_contract_pdf_report", self.id)
-        b64_pdf = base64.b64encode(pdf[0])
-        name = f'{self.name}.pdf'
-
-        for sale_id in self.sale_ids:
-            existing_attachment = self.env['ir.attachment'].search([
-                ('res_model', '=', sale_id._name),
-                ('res_id', '=', sale_id.id),
-                ('name', '=', name)
-            ], limit=1)
-
-            if not existing_attachment:
-                self.env['ir.attachment'].create({
-                    'name': name,
-                    'type': 'binary',
-                    'datas': b64_pdf,
-                    'store_fname': name,
-                    'res_model': sale_id._name,
-                    'res_id': sale_id.id,
-                    'mimetype': 'application/pdf'
-                })
-
+        """Attach the (re)generated contract PDF to the sale orders it covers."""
+        for contract in self:
+            for sale in contract.sale_ids:
+                contract._attach_report_to_record(sale)
         return True
 
 
@@ -694,7 +839,7 @@ class ContractElement(models.Model):
         head = name.split('.', 1)[0]
         if head == 'contract':
             if sens == 'add':
-                raise ParsePathError("'add' nu poate scrie pe camp de contract: %s" % name)
+                raise ParsePathError("'add' cannot write in the contract field: %s" % name)
             return self._resolve_contract(name)
         if head in ('attrelation', 'localrelation'):
             return self._resolve_kv(sens, head, name, vtype)
@@ -711,12 +856,12 @@ class ContractElement(models.Model):
             is_last = (i == len(parts) - 1)
             if part.endswith('()'):
                 if not is_last:
-                    raise ParsePathError("Apel de metoda doar la final: %s" % name)
+                    raise ParsePathError("Method call only at the end: %s" % name)
                 return self._call_method(obj, part[:-2], name)
             if not isinstance(obj, models.BaseModel):
-                raise ParsePathError("Nu pot traversa non-recordset: %s" % name)
+                raise ParsePathError("Cannot traverse non-recordset: %s" % name)
             if part not in obj._fields or part in blocklist:
-                raise ParsePathError("Camp nepermis '%s' in %s" % (part, name))
+                raise ParsePathError("Forbidden field '%s' in %s" % (part, name))
             obj = obj[part]
             if is_last:
                 return obj
@@ -726,10 +871,10 @@ class ContractElement(models.Model):
         allow = {m.strip() for m in self._parser_param('method_allowlist', '').split(',') if m.strip()}
         if meth not in allow:
             raise ParsePathError(
-                "Metoda nepermisa '%s' (adauga in smart_contract.parser.method_allowlist)" % meth)
+                "Forbidden method '%s' (add to smart_contract.parser.method_allowlist)" % meth)
         func = getattr(obj, meth, None)
         if not callable(func):
-            raise ParsePathError("Nu e metoda apelabila: %s" % name)
+            raise ParsePathError("Not a callable method: %s" % name)
         return func()
 
     _TYPE_FIELD = {'text': 'text', 'integer': 'number_int', 'float': 'number_float',
@@ -1011,11 +1156,24 @@ class ContractElement(models.Model):
                     else:
                         value['order'] = len(x) + 1
         res = super(ContractElement, self).create(values)
-        if res.parent_id:
-            res.contract_id = res.parent_id.contract_id.id
-        elif res.contract_rel_id:
-            res.contract_id = res.contract_rel_id.id
-        res.contract_id.reNumber()
+        # ``create`` is @api.model_create_multi, so ``res`` may hold several
+        # elements belonging to different contracts (e.g. saving a contract
+        # with several annexes batches all their element creates together).
+        # Resolve ``contract_id`` per record - a plain ``res.contract_rel_id.id``
+        # would raise "Expected singleton" as soon as the batch spans more than
+        # one contract.
+        contracts = self.env['smart.contract']
+        for element in res:
+            if element.parent_id:
+                element.contract_id = element.parent_id.contract_id.id
+            elif element.contract_rel_id:
+                element.contract_id = element.contract_rel_id.id
+            contracts |= element.contract_id
+        # Renumber each affected contract on its own: ``smart.contract.reNumber``
+        # flattens ``elemente_ids``, so a single multi-contract call would mix
+        # the numbering across contracts.
+        for contract in contracts:
+            contract.reNumber()
         return res
 
 
@@ -1033,8 +1191,8 @@ class RegulatorNumere(models.Model):
     # Prefixul din care se construieste automat secventa (ex. "CTR2026" -> "CTR2026-").
     sequence_prefix = fields.Char(
         string="Sequence Prefix",
-        help="Prefixul folosit la crearea automata a secventei (ex. CTR2026). "
-             "La modificare, prefixul secventei legate se actualizeaza automat.")
+        help="The prefix used for automatic sequence creation (e.g. CTR2026)."
+             "When modified, the linked sequence prefix is automatically updated.")
     # Nu mai e required: daca lipseste, se creeaza automat (mixin). Poate fi
     # inca setat manual catre o secventa existenta.
     serial_id = fields.Many2one("ir.sequence", string="Serial Sequence", copy=False)

@@ -1,6 +1,4 @@
 from odoo import models, fields, api, tools
-import base64
-import logging
 
 
 class ContractContractSendWizard(models.TransientModel):
@@ -44,13 +42,18 @@ class ContractContractSendWizard(models.TransientModel):
     
     def _compute_mail_attachments_widget(self):
         for w in self:
-            name = f'{w.contract_id.name}.pdf'
-            existing = self.env['ir.attachment'].search([
-                ('res_model', '=', 'smart.contract'),
-                ('res_id', '=', w.contract_id.id),
-                ('name', '=', name),
-            ], limit=1)
-            
+            contract = w.contract_id
+            if not contract:
+                w.mail_attachments_widget = []
+                continue
+            name = contract._report_attachment_name()
+            # A PDF generated for an earlier send is offered again only while it
+            # still matches the contract. Once the contract or one of its
+            # annexes has been edited, a placeholder is shown instead so
+            # action_send_and_print renders a fresh PDF and the recipient gets
+            # the current content rather than the previously sent copy.
+            existing = contract._find_current_report_attachment()
+
             if existing:
                 w.mail_attachments_widget = [{
                     'id': existing.id,
@@ -154,18 +157,10 @@ class ContractContractSendWizard(models.TransientModel):
             if isinstance(attch.get('id'), int) and not attch.get('placeholder'):
                 attachments |= self.env['ir.attachment'].browse(attch['id']).exists()
             else:
-                pdf = self.env['ir.actions.report']._render_qweb_pdf(
-                    "smart_contract.smart_contract_pdf_report", self.contract_id.id
-                )
-                b64_pdf = base64.b64encode(pdf[0])
-                attachments |= self.env['ir.attachment'].create({
-                    'name': attch['name'],
-                    'type': 'binary',
-                    'datas': b64_pdf,
-                    'res_model': 'smart.contract',
-                    'res_id': self.contract_id.id,
-                    'mimetype': 'application/pdf',
-                })
+                # Placeholder: the contract PDF still has to be produced. It is
+                # rendered now, from the current content of the contract and of
+                # its annexes.
+                attachments |= self.contract_id._get_report_attachment()
         
         self.contract_id.message_post(
             body=self.body or '',

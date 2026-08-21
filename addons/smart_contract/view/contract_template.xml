@@ -16,9 +16,11 @@
                             <group>
                             	<field name="regulation_id" domain="[('company_id', '=', company_id)]"/>
                                 <field name="document_type" />
+	                            <!-- Same rule as on the contract: only a contract template
+	                                 can be a parent template. -->
 	                            <field name="parent_id"
 	                                   invisible="document_type == 'contract'"
-	                                   domain="[('parent_id', '=', None)]" />
+	                                   domain="[('parent_id', '=', None), ('document_type', '=', 'contract')]" />
                             </group>
                         </group>
                         <notebook>

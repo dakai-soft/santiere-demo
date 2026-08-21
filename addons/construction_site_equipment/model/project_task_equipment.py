@@ -3,7 +3,7 @@ from datetime import datetime
 
 class TaskEquipment(models.Model):
     _name = "project.task.equipment"
-    _description = "Equipments linked to Site Work"
+    _description = "Equipment linked to Site Work"
     _order = "sequence,id"
 
     ord = fields.Integer(compute="_genOrd")

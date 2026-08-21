@@ -10,8 +10,8 @@
                         <header>
                             <button name="executeProcurement" string="Execute" class="oe_highlight"
                                     type="object" invisible="state =='done'" />
-                            <button name="load_materials_planned" string="Load Planned Materials" type="object" class="oe_highlight" confirm="Action will replace materials list. Proceed?"/>
-                            <button name="cancelProcurement" string="Cancel" type="object" class="oe_highlight" confirm="Action will cancel procurement. Proceed?" invisible="state == 'done'"/>
+                            <button name="load_materials_planned" string="Load Planned Materials" type="object" class="oe_highlight" confirm="Action will replace materials list. Proceed?" invisible="state =='done'"/>
+                            <button name="cancelProcurement" string="Cancel" type="object" class="oe_highlight" confirm="Action will cancel procurement. Proceed?"/>
                             <field name="state" widget="statusbar"/>
                         </header>
                         <sheet>
@@ -89,7 +89,7 @@
                                             <field name="project_id" column_invisible='1'/>
                                             <field name="restrict_product" column_invisible='1' widget="boolean_toggle" style="width:70px"/>
                                             <field name="task_id" column_invisible='1'/>
-                                            <field name="product_id"/>
+                                            <field name="product_id" string="Odoo Product"/>
                                             <field name="name" widget="section_and_note_text" optional="show"/>
                                             <field name="product_uom_id"/>
                                             <field name="supplier_id"/>
@@ -140,6 +140,7 @@
                                 </page>
                             </notebook>
                         </sheet>
+                     <chatter/>
                     </form>
                 </field>
         </record>
@@ -149,25 +150,39 @@
             <field name="name">project.site.procurement list</field>
             <field name="model">project.site.procurement</field>
             <field name="arch" type="xml">
-            	<list>
+            	<list default_order="create_date desc">
             		<field name="create_uid" readonly="1"/>
             		<field name="name" readonly="1"/>
+            		<field name="create_date" readonly="1" optional="show"/>
             		<field name="procurement_type" readonly="1"/>
             		<field name="warehouse_id" readonly="1"/>
             		<field name="project_id" readonly="1"/>
             		<field name="task_id" readonly="1"/>
             		<field name="route_id" readonly="1"/>
             		<field name="executed_date" readonly="1"/>
-            		<field name="state" readonly="1"/>
+            		<field name="state" readonly="1" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'to-purchase'" decoration-info="state == 'draft'" decoration-danger="state == 'cancel'"/>
             	</list>
             </field>
         </record>
     
-        <record id="project_site_procurement_action" model="ir.actions.act_window"> 
+        <record id="project_site_procurement_search" model="ir.ui.view">
+            <field name="name">project.site.procurement.search</field>
+            <field name="model">project.site.procurement</field>
+            <field name="arch" type="xml">
+                <search>
+                    <filter name="my_draft_and_procure" string="Draft &amp; Procure"
+                    domain="[('state','in',['draft','to-purchase']),('purchase_inform_user_ids','in',[uid])]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_site_procurement_action" model="ir.actions.act_window">
             <field name="name">project.site.procurement Action</field>
             <field name="res_model">project.site.procurement</field>
             <field name="view_mode">list,form</field>
             <field name="target">current</field>
+            <field name="search_view_id" ref="project_site_procurement_search"/>
+            <field name="context">{"search_default_my_draft_and_procure": 1}</field>
         </record>
     
 </odoo>

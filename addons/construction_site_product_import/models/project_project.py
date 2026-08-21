@@ -1,7 +1,7 @@
 from odoo import models, fields, _
-import xlrd
-import base64
 from odoo.exceptions import ValidationError
+
+from .xls_reader import cell, read_table, to_float
 
 
 class ProjectProject(models.Model):
@@ -9,41 +9,43 @@ class ProjectProject(models.Model):
 
     upload_materials_excel = fields.Binary(string=_("Import Products XLS File"))
 
+    def _importColumns(self):
+        """Column layout to assume when the file carries no usable header."""
+        return self.env['project.task.product.import']._rowDict()
+
     def parse_xls_data(self):
-        try:
-            decoded_data = base64.decodebytes(self.upload_materials_excel)
-            wb = xlrd.open_workbook(file_contents=decoded_data)
-            st = wb.sheet_by_index(0)
-            rowx = 1
-            vals = []
-            while rowx < st.nrows:
-                product = st.cell(rowx, 0).value
-                product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
-                if not product_id:
-                    product_id = self.env['product.product'].create({
-                        'name': product,
-                        'type': 'consu',
-                        'project_id': False,
-                        'service_tracking': 'no',
-                        #'seller_ids': [(0, 0, {
-                        #    'partner_id': self.env.company.partner_id.id,
-                        #})]
-                    })
-                task = st.cell(rowx, 1).value
-                qty = st.cell(rowx, 2).value
-                vals.append({
-                    "product": product_id.id,
-                    "task": task,
-                    "qty": qty,
+        columns, rows = read_table(
+            self.upload_materials_excel, self._importColumns()
+        )
+        vals = []
+        for offset, line in enumerate(rows):
+            # Numbered the way the user sees it in Excel: 1 for the header row
+            # plus 1 because spreadsheet rows start at 1.
+            row_number = offset + 2
+            product = cell(line, columns, "product")
+            if not product:
+                raise ValidationError(
+                    _("Row %s: the product column is empty.", row_number)
+                )
+            product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
+            if not product_id:
+                product_id = self.env['product.product'].create({
+                    'name': product,
+                    'type': 'consu',
+                    'project_id': False,
+                    'service_tracking': 'no',
+                    #'seller_ids': [(0, 0, {
+                    #    'partner_id': self.env.company.partner_id.id,
+                    #})]
                 })
-                rowx += 1
-            return vals
-        except xlrd.XLRDError:
-            raise ValidationError(
-                _("Invalid file style, only .xls or .xlsx file allowed")
-            )
-        except Exception as e:
-            raise e
+            vals.append({
+                "product": product_id.id,
+                "task": cell(line, columns, "task"),
+                "qty": to_float(
+                    cell(line, columns, "qty"), "qty", row_number, columns
+                ),
+            })
+        return vals
 
     def import_xls(self):
         if not self.upload_materials_excel:

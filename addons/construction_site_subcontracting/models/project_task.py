@@ -161,6 +161,6 @@ class Task(models.Model):
             }
 
     def action_open_reports_subcontracting(self):
-        action = self.env.ref('construction_site_subcontracting.project_task_subcontracting_report_action').read()[0]
+        action = self.sudo().env.ref('construction_site_subcontracting.project_task_subcontracting_report_action').read()[0]
         action.update({'domain': [('project_id', '=', self.project_id.id), '|', ('parent_id', '=', self.project_id.id), ('task_id', '=', self.id)]})
         return action

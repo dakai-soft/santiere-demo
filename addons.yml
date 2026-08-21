@@ -39,3 +39,4 @@ l10n_romania:
 
 contracts:
   - smart_contract
+  - dakai_sequence_code

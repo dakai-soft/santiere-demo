@@ -88,6 +88,6 @@ class Task(models.Model):
         }
 
     def action_open_reports_employees(self):
-        action = self.env.ref('construction_site_employee.project_task_employee_report_action').read()[0]
+        action = self.sudo().env.ref('construction_site_employee.project_task_employee_report_action').read()[0]
         action.update({'domain': [('project_id', '=', self.project_id.id), '|', ('parent_id', '=', self.id), ('task_id', '=', self.id)]})
         return action

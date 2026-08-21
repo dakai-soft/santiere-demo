@@ -17,7 +17,7 @@ Editable planning Gantt for the equipment lines of construction tasks.
 Installed automatically when both Construction Site Resource Planning
 and Construction Site Equipment are installed.
 """,
-    "version": "19.0.0.0.2",
+    "version": "19.0.0.0.3",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",

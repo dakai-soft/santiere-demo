@@ -19,7 +19,7 @@ class Project(models.Model):
                     'number': len(equipment_ids),
                     'sequence': 4,
                     'show': True,
-                    'text': _("Used Equipments")
+                    'text': _("Used Equipment")
                 }]
                 panel_data['profitability_labels']['construction_picking'] = _("Delivery from Supply WH")
                 args = ['construction_equipment', [('id', 'in', equipment_ids.ids)]]

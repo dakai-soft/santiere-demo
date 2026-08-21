@@ -5,6 +5,8 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 
+from .procurement_chatter import mirror_chatter_message, should_mirror
+
 
 class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
@@ -39,13 +41,13 @@ class PurchaseOrder(models.Model):
         return super().copy(default=default)
     
     
-    def message_post(self, *args, **kwargs):
-        res = super(PurchaseOrder, self).message_post(*args, **kwargs)
-        if res and not self._context.get('prevent_recursion', None):
-            procurements = self.order_line.mapped("procurement_ids")
-            for proc in procurements:
-                proc.with_context(prevent_recursion=True).message_post(*args, **kwargs)
-        return res
+    def message_post(self, **kwargs):
+        message = super().message_post(**kwargs)
+        if should_mirror(self, message):
+            mirror_chatter_message(self, message, [
+                self.sudo().order_line.mapped("procurement_ids"),
+            ])
+        return message
     
     def button_confirm(self):
         self.mapped('order_line')._pushProductToTask()

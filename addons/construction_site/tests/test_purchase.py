@@ -97,11 +97,24 @@ class TestPurchase(TransactionCase):
 
         pol.procurement_ids = [(4, procurement.id)]
 
-        msg = self.purchase_order.message_post(body="Test message")
+        # What the chatter does when the buyer answers on the order. A bare
+        # message_post() would be a 'notification', and system messages are
+        # deliberately kept on the document that produced them.
+        msg = self.purchase_order.message_post(
+            body="Test message",
+            message_type='comment',
+            subtype_xmlid='mail.mt_comment',
+        )
         self.assertTrue(msg, "Message was not created on the purchase order")
 
-        msgs = procurement.message_ids.filtered(lambda m: "Test message" in m.body)
-        self.assertTrue(msgs, "Message was not propagated to procurement")
+        msgs = procurement.message_ids.filtered(lambda m: "Test message" in (m.body or ""))
+        self.assertEqual(len(msgs), 1, "Message was not propagated to procurement exactly once")
+        self.assertEqual(
+            msgs.subtype_id, self.env.ref('mail.mt_note'),
+            "The copy has to be an internal note, otherwise the procurement followers are mailed again")
+        self.assertFalse(
+            self.env['mail.notification'].search([('mail_message_id', '=', msgs.id)]),
+            "The copy must notify nobody, the original message already did")
 
     # def test_button_confirm_pushes_product_to_task(self):
     #     route = self.env['stock.route'].create({'name': 'Test Route'})

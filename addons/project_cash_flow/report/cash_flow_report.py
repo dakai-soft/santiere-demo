@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from odoo import models, fields, tools
 
+
 class ProjectCashFlowReport(models.Model):
     _name = 'project.cash.flow.report'
     _description = 'Project Cash Flow Report (Daily)'
@@ -18,14 +19,19 @@ class ProjectCashFlowReport(models.Model):
         ('in', 'Income'),
         ('out', 'Expense')
     ], string='Flow Type')
-    category = fields.Selection([
-        ('labor', 'Labor'),
-        ('material', 'Materials'),
-        ('subcon', 'Subcontractors'),
-        ('other', 'Other')
-    ], string='Category', readonly=True)
+    # Mirrors the budget line categories, so that values added through
+    # selection_add by other modules show up here with their own label.
+    category = fields.Selection(selection='_selection_category', string='Category', readonly=True)
 
-   # INCOME - select
+    def _selection_category(self):
+        budget_line = self.env['project.cashflow.budget.line']
+        return budget_line._fields['category']._description_selection(self.env)
+
+    # ------------------------------------------------------------------
+    # Planned: the budget lines, on the date they are planned for
+    # ------------------------------------------------------------------
+
+    # INCOME - select
     def _select_in(self):
         return """
             SELECT
@@ -34,8 +40,8 @@ class ProjectCashFlowReport(models.Model):
                 bl.project_id,
                 p.currency_id,
                 bl.amount as planned,
-                p.invoiced_revenue as invoiced,
-                0  as paid,
+                0.0 as invoiced,
+                0.0 as paid,
                 'in' as flow_type,
                 bl.category
              FROM project_cashflow_budget_line bl
@@ -62,8 +68,8 @@ class ProjectCashFlowReport(models.Model):
                 bl.project_id,
                 p.currency_id,
                 -bl.amount as planned,
-                p.invoiced_expense as invoiced,
-                NULL as paid,
+                0.0 as invoiced,
+                0.0 as paid,
                 'out' as flow_type,
                 bl.category
             FROM project_cashflow_budget_line bl
@@ -81,10 +87,37 @@ class ProjectCashFlowReport(models.Model):
             WHERE bl.type = 'expense'
         """
 
+    # ------------------------------------------------------------------
+    # Actuals: the analytic lines, on the date they actually happened.
+    # Analytic lines carry no budget category and nothing links them back
+    # to a budget line, so actuals are reported as uncategorized.
+    # ------------------------------------------------------------------
+
+    def _select_invoiced(self, flow_type, sign_operator, id_offset):
+        return f"""
+            SELECT
+                aal.id * 10 + {id_offset} as id,
+                aal.date as date,
+                p.id as project_id,
+                p.currency_id,
+                0.0 as planned,
+                aal.amount as invoiced,
+                0.0 as paid,
+                '{flow_type}' as flow_type,
+                'other' as category
+            FROM account_analytic_line aal
+            JOIN project_project p ON aal.account_id = p.account_id
+            WHERE aal.amount {sign_operator} 0
+        """
+
+    # ------------------------------------------------------------------
+
     def _query_parts(self):
         return [
             self._select_in() + self._join_in() + self._where_in(),
             self._select_out() + self._join_out() + self._where_out(),
+            self._select_invoiced('in', '>', 3),
+            self._select_invoiced('out', '<', 4),
         ]
 
     def init(self):

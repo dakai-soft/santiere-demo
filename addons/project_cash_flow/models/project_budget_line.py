@@ -7,6 +7,7 @@ class ProjectCashflowBudgetLine(models.Model):
     name = fields.Char('Description', required=True)
     task_id = fields.Many2one('project.task', ondelete='cascade')
     project_id = fields.Many2one('project.project')
+    milestone_id = fields.Many2one('project.milestone')
     date = fields.Date('Planned Date', required=True, index=True)
     category = fields.Selection([
         ('labor', 'Labor'),

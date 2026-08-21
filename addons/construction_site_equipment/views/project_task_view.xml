@@ -5,8 +5,12 @@
         <field name="name">project.task.equipment.list</field>
         <field name="model">project.task.equipment</field>
         <field name="arch" type="xml">
-            <list string="Task Equipment" editable="bottom">
+            <!-- The line is edited in a dialog (see the form view below), so
+                 the list only carries the columns the user reads at a glance.
+                 Everything else lives on the dialog form. -->
+            <list string="Task Equipment">
                 <field name="task_id" column_invisible="1" />
+                <field name="currency_id" column_invisible="1"/>
                 <field name="equipment_id" />
                 <field name='description' />
                 <field name='remarks' />
@@ -14,7 +18,7 @@
                 <field name="planned_date" optional="hide"/>
                 <field name="effective_hours" />
                 <field name="hour_cost" />
-                <field name="planned_cost" />
+                <field name="planned_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                 <field name="effective_cost" />
             </list>
         </field>
@@ -26,18 +30,23 @@
             <form string="Task Equipment">
                 <sheet>
                     <group>
-                        <group>
+                        <group name="planned" string="Planning">
                             <field name="task_id" invisible="1" />
+                            <field name="currency_id" invisible="1" />
                             <field name="equipment_id" />
                             <field name="planned_hours" />
                             <field name="planned_date" />
+                            <field name="planned_cost" />
                         </group>
-                        <group>
+                        <group name="effective" string="Effective">
                             <field name="effective_hours" />
                             <field name="hour_cost" />
-                            <field name="planned_cost" />
                             <field name="effective_cost" />
                         </group>
+                    </group>
+                    <group name="notes">
+                        <field name="description" />
+                        <field name="remarks" />
                     </group>
                 </sheet>
             </form>
@@ -71,11 +80,12 @@
             </div>
             <xpath expr="//notebook/page[@name='task_product_ids']" position="after">
                 <page
-                    string="Equipments"
+                    string="Equipment"
                     name="task_equipment_ids"
                     invisible="is_construction_site == False or site_management == True or equipment_ok == False"
                 >
-                    <field name="task_equipment_ids"/>
+                    <field name="task_equipment_ids"
+                           context="{'form_view_ref': 'construction_site_equipment.project_task_equipment_view_form'}"/>
                 </page>
             </xpath>
             <xpath expr="//button[@name='action_open_decont']" position="after">
@@ -83,7 +93,8 @@
                         name="action_open_reports_equipment"
                         class="oe_stat_button"
                         icon="fa-solid fa-gear"
-                        invisible="is_construction_site == False">
+                        invisible="is_construction_site == False"
+                        groups="construction_site.group_construction_manager">
                     <span>Equipment Report</span>
                 </button>
             </xpath>

@@ -15,6 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+
 #. module: construction_site
 #: model:ir.actions.report,print_report_name:construction_site.action_cost_struct_construction_site
 msgid "'Cost Analysis - %s ' % object.name"
@@ -71,7 +72,7 @@ msgstr "<span>Achiziții</span>"
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "<span>Settlement</span>"
-msgstr ""
+msgstr "Decont"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
@@ -981,6 +982,12 @@ msgstr "Eroare de livrare mesaj"
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_ids
 msgid "Messages"
 msgstr "Mesaje"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/procurement_chatter.py:0
+msgid "Message written on"
+msgstr "Mesaj scris pe"
 
 #. module: construction_site
 #. odoo-python
@@ -2136,7 +2143,7 @@ msgstr "Produs sintetic pe sarcină"
 #. odoo-python
 #: code:addons/construction_site/models/procurement.py:0
 msgid "TODO: %(user)s require for %(object_name)s"
-msgstr ""
+msgstr "DE FĂCUT: %(user)s solicită pentru %(object_name)s"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__tag_ids
@@ -2498,106 +2505,3 @@ msgstr "Acțiune Depozit Șantier"
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "unit_price"
 msgstr ""
-
-#. module: construction_site
-#: model:ir.ui.menu,name:construction_site.construction_site_menu_norms
-#: model:ir.actions.act_window,name:construction_site.action_construction_product_norm
-#: model:ir.model.fields,field_description:construction_site.field_project_project__norm_ids
-msgid "Installation Norms"
-msgstr "Norme de montaj"
-
-#. module: construction_site
-#: model:ir.model,name:construction_site.model_construction_product_norm
-msgid "Product Installation Time Norm"
-msgstr "Normă de timp montaj produs"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_construction_product_norm__time_unit
-msgid "Minutes / Unit"
-msgstr "Minute / UM"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task_product__norm_time_unit
-msgid "Norm (min/unit)"
-msgstr "Normă (min/UM)"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task_product__normed_hours
-msgid "Normed Hours"
-msgstr "Ore normate"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task__material_normed_hours
-msgid "Normed Hours (materials)"
-msgstr "Ore normate (materiale)"
-
-#. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.construction_product_norm_view_search
-msgid "General Catalog"
-msgstr "Catalog general"
-
-#. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.construction_product_norm_view_search
-msgid "Project Overrides"
-msgstr "Suprascrieri pe proiect"
-
-#. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/construction_product_norm.py:0
-msgid " on project '%s'"
-msgstr " pe proiectul '%s'"
-
-#. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/construction_product_norm.py:0
-msgid " in the general catalog"
-msgstr " în catalogul general"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task_product__effective_normed_hours
-msgid "Normed Hours Done"
-msgstr "Ore normate realizate"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task__material_effective_normed_hours
-msgid "Normed Hours Done (materials)"
-msgstr "Ore normate realizate (materiale)"
-
-#. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_norms_inherited
-msgid "Normed Time (planned vs done)"
-msgstr "Timp normat (planificat vs realizat)"
-
-#. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_norms_inherited
-msgid "Worked Hours (timesheets)"
-msgstr "Ore lucrate (pontaje)"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_construction_product_norm__norm_scope
-msgid "Scope"
-msgstr "Domeniu"
-
-#. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/construction_product_norm.py:0
-#: model:ir.model.fields,field_description:construction_site.field_project_project__applicable_norm_count
-#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_norms_inherit
-msgid "Applicable Norms"
-msgstr "Norme aplicabile"
-
-#. module: construction_site
-#: model:ir.actions.act_window,name:construction_site.action_construction_product_norm
-msgid "General Norm Catalog"
-msgstr "Catalog general de norme"
-
-#. module: construction_site
-#: model:ir.actions.act_window,name:construction_site.action_construction_product_norm_projects
-#: model:ir.ui.menu,name:construction_site.construction_site_menu_norms_projects
-msgid "Project Norm Catalogs"
-msgstr "Cataloage de norme pe proiecte"
-
-#. module: construction_site
-#: model:ir.model.fields.selection,name:construction_site.selection__construction_product_norm__norm_scope__project
-msgid "Project Catalog"
-msgstr "Catalog de proiect"

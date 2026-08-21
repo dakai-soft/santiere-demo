@@ -1,6 +1,5 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
-import base64
 
 
 class ContractContractSendBatchWizard(models.TransientModel):
@@ -49,37 +48,21 @@ class ContractContractSendBatchWizard(models.TransientModel):
                     no_mail |= c
                     lines.append(
                         f'<li class="text-warning">{c.name} → '
-                        f'{partner.display_name or "?"} (fără email)</li>'
+                        f'{partner.display_name or "?"} (without email)</li>'
                     )
             w.summary = f'<ul>{"".join(lines)}</ul>' if lines else ''
             w.contracts_without_email = no_mail
 
     def _get_or_build_attachment(self, contract):
-        name = f'{contract.name}.pdf'
-        existing = self.env['ir.attachment'].search([
-            ('res_model', '=', 'smart.contract'),
-            ('res_id', '=', contract.id),
-            ('name', '=', name),
-        ], limit=1)
-        if existing:
-            return existing
-
-        pdf = self.env['ir.actions.report']._render_qweb_pdf(
-            'smart_contract.smart_contract_pdf_report', contract.id,
-        )
-        return self.env['ir.attachment'].create({
-            'name': name,
-            'type': 'binary',
-            'datas': base64.b64encode(pdf[0]),
-            'res_model': 'smart.contract',
-            'res_id': contract.id,
-            'mimetype': 'application/pdf',
-        })
+        # A PDF stored for an earlier send is reused only while it still matches
+        # the contract; once the contract or one of its annexes has been edited
+        # it is re-rendered, so a re-send never ships the previous PDF.
+        return contract._get_report_attachment()
 
     def action_send_batch(self):
         self.ensure_one()
         if not self.template_id:
-            raise UserError(_("Selectează un template de email."))
+            raise UserError(_("Select an email template."))
 
         sent = self.env['smart.contract']
         for contract in self.contract_ids:

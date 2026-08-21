@@ -13,6 +13,7 @@
                                     <field name="employee_id"/>
                                 </group>
                                 <group>
+                                    <field name="date_attendance"/>
                                     <field name="consumed_hours"/>
                                 </group>
                             </group>
@@ -20,7 +21,7 @@
                                 <page string="Tasks">
                                     <field name="employee_ids">
                                         <list
-                                            create="0">
+                                        create="0">
                                                 <field name="name" readonly="1"/>
                                                 <field name="work_phone" readonly="1"/>
                                                 <field name="work_email" readonly="1"/>
@@ -44,4 +45,3 @@
             <field name="view_mode">form</field>
         </record>
 </odoo>
-

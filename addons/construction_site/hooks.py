@@ -22,11 +22,11 @@ def _project_stage_actions(env):
 
 def uninstall_hook(env):
     _project_stage_actions(env).write({
-        'domain': "[]"
+        'domain': "[]",
         })
 
 
 def post_init_hook(env):
     _project_stage_actions(env).write({
-        'domain': "[('is_construction_site','=',False)]"
+        'domain': "[('is_construction_site','=',False)]",
         })

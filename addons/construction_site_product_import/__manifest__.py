@@ -23,4 +23,8 @@
   'depends': [
       'construction_site',
       ],
+  'external_dependencies': {
+      # openpyxl reads .xlsx, xlrd only reads legacy .xls since its 2.0 release.
+      'python': ['openpyxl', 'xlrd'],
+      },
 }

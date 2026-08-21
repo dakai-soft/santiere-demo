@@ -9,6 +9,8 @@ class ProjectTaskEmployeeAttendance(models.TransientModel):
         domain="[('child_ids', '!=', False)]")
     employee_ids = fields.Many2many('hr.employee', string="Employees")
     consumed_hours = fields.Integer(string="Time Consumed")
+    date_attendance = fields.Date(string="Date", required=True, default=fields.Date.context_today)
+
 
     @api.onchange('employee_id')
     def _onchange_employee_id(self):
@@ -22,7 +24,7 @@ class ProjectTaskEmployeeAttendance(models.TransientModel):
                 'employee_id': employee.id,
                 'unit_amount': self.consumed_hours,
                 'name': self.task_id.name,
-                'date': fields.Date.today(),
+                'date': self.date_attendance,
             })
             task_employee_id = self.task_id.task_employee_ids.filtered(lambda x: x.employee_id.id == employee.id)
             if task_employee_id:

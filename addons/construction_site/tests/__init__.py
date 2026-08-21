@@ -10,5 +10,4 @@ from . import test_project_overview
 from . import test_project_task
 from . import test_project_warehouse
 from . import test_project_project
-from . import test_construction_product_norm
 

@@ -1,7 +1,13 @@
 from odoo import api, fields, models, _
-import xlrd
-import base64
 from odoo.exceptions import ValidationError
+
+from odoo.addons.construction_site_product_import.models.xls_reader import (
+    DEFAULT_COLUMNS,
+    as_text,
+    cell,
+    read_table,
+    to_float,
+)
 
 class ProjectTaskProductImport(models.TransientModel):
     _name = "project.task.product.import"
@@ -11,59 +17,57 @@ class ProjectTaskProductImport(models.TransientModel):
     task_id = fields.Many2one("project.task", _("Parent Task"))
 
     def _rowDict(self, cols=None):
-        if not cols:
-            cols = {}
-        if not cols.get('product'):
-            cols['product'] = 0
-        if not cols.get('task'):
-            cols['task'] = 1
-        if not cols.get('qty'):
-            cols['qty'] = 2
+        """Column positions of the import template.
+
+        These are only the fallback: when the uploaded file has a header row we
+        recognise, the positions are read from that header instead, so a
+        template with or without a unit of measure column both import
+        correctly.
+        """
+        cols = dict(cols or {})
+        for key in ('product', 'task', 'qty', 'product_uom'):
+            cols.setdefault(key, DEFAULT_COLUMNS[key])
         return cols
 
-    def _agregate(self, st, rowx):
-        cols = self._rowDict()
-        cel_product = st.cell(rowx, cols.get('product',0)).value.split('/')
-        if len(cel_product) == 1:
-            cel_product += [""]
+    def _agregate(self, line, columns=None, row_number=0):
+        if columns is None:
+            columns = self._rowDict()
 
-        product = "/".join(cel_product[:-1])
-        product_uom = None
-        if cols.get('product_uom'):
-            product_uom = st.cell(rowx, cols.get('product_uom')).value
-        if not product_uom:
-            product_uom = cel_product[-1]
+        product = as_text(cell(line, columns, "product"))
+        product_uom = as_text(cell(line, columns, "product_uom"))
+        if columns.get('product_uom') is None and '/' in product:
+            # With no column of its own, the template carries the unit of
+            # measure glued to the name, as in "Ciment/kg".
+            product, _sep, product_uom = product.rpartition('/')
+            product = product.strip()
+            product_uom = product_uom.strip()
+        if not product:
+            return {}
 
         product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
         if not product_id:
             raise ValidationError(
-                _("Product '%s' not found in Odoo!" % product)
+                _("Row %(row)s: product '%(product)s' not found in Odoo!",
+                  row=row_number, product=product)
             )
-        task = st.cell(rowx, cols.get('task',1)).value
-        qty = st.cell(rowx, cols.get('qty',2)).value
         return {
             "product": product_id.id,
-            "task": task,
+            "task": as_text(cell(line, columns, "task")),
             "product_uom": product_uom,
-            "qty": qty,
+            "qty": to_float(cell(line, columns, "qty"), "qty", row_number, columns),
         }
 
 
     def parse_xls_data(self):
-        try:
-            decoded_data = base64.decodebytes(self.attachment_id)
-            wb = xlrd.open_workbook(file_contents=decoded_data)
-            st = wb.sheet_by_index(0)
-            rowx = 1
-            vals = []
-            while rowx < st.nrows:
-                vals.append(self._agregate(st, rowx))
-                rowx += 1
-            return vals
-        except xlrd.XLRDError:
-            raise ValidationError(
-                _("Invalid file style, only .xls or .xlsx file allowed")
-            )
+        columns, rows = read_table(self.attachment_id, self._rowDict())
+        vals = []
+        for offset, line in enumerate(rows):
+            # Numbered the way the user sees it in Excel: 1 for the header row
+            # plus 1 because spreadsheet rows start at 1.
+            val = self._agregate(line, columns=columns, row_number=offset + 2)
+            if val:
+                vals.append(val)
+        return vals
 
     def execute(self):
         data = self.parse_xls_data()

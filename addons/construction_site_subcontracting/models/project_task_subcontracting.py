@@ -14,13 +14,21 @@ class TaskSubcontracting(models.Model):
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     product_id = fields.Many2one("product.product", string=_("Product"), copy=False, required=True)
 
-    planned_cost_unit = fields.Integer(string="Planned unit cost")
-    effective_cost_unit = fields.Integer(string="Effective unit cost")
+    planned_cost_unit = fields.Integer(string="Planned Unit Cost")
+    effective_cost_unit = fields.Integer(string="Effective Unit Cost")
     planned_qty = fields.Float(string=_("Planned Qty"))
     effective_qty = fields.Float(string=_("Effective Qty"))
 
     planned_cost = fields.Float(
-        string=_("Planned Cost"), compute="_compute_planned_cost", store=True
+        string=_("Planned Cost"), compute="_compute_planned_cost", store=True,
+        # readonly=False is what actually makes the cost editable with
+        # task_edit_price. Without it Odoo treats the field as a readonly
+        # computed field, and then: an onchange on an existing line recomputes
+        # it instead of taking the value from the record being edited (see
+        # Field.__get__, "new record w/ origin"), which falls back to 0 because
+        # the compute below deliberately assigns nothing; and create()/write()
+        # do not protect the value, so what the user typed is recomputed away.
+        readonly=False,
     )
     planned_cost_company = fields.Float(compute="_compute_planned_cost", store=True)
     effective_cost = fields.Float(
@@ -29,7 +37,7 @@ class TaskSubcontracting(models.Model):
     effective_cost_company = fields.Float(compute="_compute_effective_cost", store=True)
     currency_id = fields.Many2one(related="task_id.currency_id")
     analytic_account_line_id = fields.Many2one('account.analytic.line', ondelete="cascade")
-    purchase_order_line_id = fields.Many2one("purchase.order.line", _("Task subcontracting"), ondelete="cascade")
+    purchase_order_line_id = fields.Many2one("purchase.order.line", _("Purchase Order Line"), ondelete="cascade")
     name = fields.Text(
             string='Description', compute='_compute_name', store=True, readonly=False)
     remarks = fields.Text(string='Remarks', readonly=False)
@@ -101,16 +109,17 @@ class TaskSubcontracting(models.Model):
     @api.depends("planned_qty", "planned_cost_unit", "task_edit_price")
     def _compute_planned_cost(self):
         for task_subcontracting in self:
-            if task_subcontracting.task_edit_price:
-                task_subcontracting.planned_cost = 0
-                task_subcontracting.planned_cost_company = 0
-            else:
+            # With task_edit_price the cost is typed by the user, so the compute
+            # must not assign anything: a stored computed field that is left
+            # unassigned keeps its stored value. Assigning 0 here was what wiped
+            # the manual cost on every recompute.
+            if not task_subcontracting.task_edit_price:
                 task_subcontracting.planned_cost = (
                         -1 * task_subcontracting.planned_qty * task_subcontracting.planned_cost_unit
                 )
                 task_subcontracting.planned_cost_company = -1 * task_subcontracting.planned_qty * task_subcontracting.convert_company(
                     task_subcontracting.planned_cost_unit, task_subcontracting.currency_id, task_subcontracting.task_id.create_date)
-                
+
     @api.onchange('planned_cost')
     def _onchange_cost(self):
         for line in self:
@@ -211,5 +220,6 @@ class TaskSubcontracting(models.Model):
         tasks = self.mapped("task_id")
         budget_line_ids = self.mapped('budget_line_id')
         budget_line_ids.unlink()
-        return super(TaskSubcontracting, self).unlink()
-        self._incrementParentTask(tasks=tasks)
+        # Already deleted on budget_line_unlink because of cascade
+        # return super(TaskSubcontracting, self).unlink()
+        # self._incrementParentTask(tasks=tasks)

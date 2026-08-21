@@ -12,18 +12,16 @@ def action_open_smart_contract_util(self):
     return action
 
 def action_add_attachment_util(self):
-    pdf = self.env['ir.actions.report']._render_qweb_pdf("smart_contract.smart_contract_pdf_report", self.contract_id.id)
-    b64_pdf = base64.b64encode(pdf[0])
-    name = self.contract_id.name
-    return self.env['ir.attachment'].create({
-        'name': f'{name}.pdf',
-        'type': 'binary',
-        'datas': b64_pdf,
-        'store_fname': name,
-        'res_model': self._name,
-        'res_id': self.id,
-        'mimetype': 'application/x-pdf'
-    })
+    """Attach an up-to-date contract PDF to this order.
+
+    Delegates to ``smart.contract._attach_report_to_record`` so the PDF is
+    re-rendered whenever the contract changed since the copy already attached
+    here was produced (see the report-attachment helpers on smart.contract).
+    """
+    self.ensure_one()
+    if not self.contract_id:
+        return self.env['ir.attachment']
+    return self.contract_id._attach_report_to_record(self)
     
 def action_send_contract_via_message_compose_util(self):
         self.ensure_one()

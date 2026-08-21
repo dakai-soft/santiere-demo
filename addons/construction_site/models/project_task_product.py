@@ -575,4 +575,5 @@ class ProjectTaskProduct(models.Model):
         self._incrementParentTask()
         budget_line_ids = self.mapped('budget_line_id')
         budget_line_ids.unlink()
-        return super(ProjectTaskProduct, self).unlink()
+        # Already unlinked because of cascade on budget_line
+        # return super(ProjectTaskProduct, self).unlink()

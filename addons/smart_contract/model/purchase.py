@@ -7,6 +7,15 @@ class Purchase(models.Model):
 
     contract_id = fields.Many2one("smart.contract", string="Contract")
     
+    def copy_data(self, default=None):
+        vals_list = super().copy_data(default)
+        
+        for vals in vals_list:
+            if vals.get('contract_id'):
+                vals['contract_id'] = False
+
+        return vals_list
+    
     def sm_action_create_contract(self):
         action_create_contract_util(self, 'purchase')
         

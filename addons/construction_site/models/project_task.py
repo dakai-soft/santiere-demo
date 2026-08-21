@@ -393,6 +393,7 @@ class Task(models.Model):
                 raise UserError(_("No route Consume [project_task/consumeProducts]"))
             #migrare16 - aici am inlocuit user_id dupa task cu manager proiect
             replenishment = self.env['stock.reference'].create({
+                    'name': f"{task.project_id.name} / {task.name}",   
                     'partner_id': task.project_id.user_id.partner_id.id,
                     'task_id': task.id
                 })

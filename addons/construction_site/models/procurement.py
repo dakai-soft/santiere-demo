@@ -6,6 +6,8 @@ import logging
 from odoo.tools import get_lang
 from odoo.tools.misc import clean_context
 
+from .procurement_chatter import mirror_chatter_message, should_mirror
+
 _logger = logging.getLogger(__name__)
 
 class MakeProcurement(models.Model):
@@ -55,12 +57,26 @@ class MakeProcurement(models.Model):
     
     company_id = fields.Many2one("res.company", related="warehouse_id.company_id", store=True)
     tag_ids = fields.Many2many(comodel_name="project.tags")
+
+    @api.onchange('warehouse_id')
+    def _compute_default_route(self):
+        if self.warehouse_id:
+            self.route_id = self.warehouse_id.buy_pull_id.route_id
     
-    @api.depends('procurement_type', 'route_id', 'task_id')
+    
+    @api.depends('name', 'procurement_type', 'route_id', 'task_id')
     def _compute_display_name(self):
         values = dict(self._fields['procurement_type'].selection)
         for s in self:
-            s.display_name = f"{values[s.procurement_type]} => {s.route_id.display_name}/{s.task_id.display_name}"
+            # Once the procurement has been executed it carries its own
+            # sequence number (e.g. PROC/1/00001); show it so purchase orders
+            # and origin links reference the procurement number. Drafts share
+            # name='/', so fall back to a descriptive label to keep them
+            # distinguishable in the creation wizard.
+            if s.name and s.name != '/':
+                s.display_name = s.name
+            else:
+                s.display_name = f"{values[s.procurement_type]} => {s.route_id.display_name}/{s.task_id.display_name}"
 
     @api.depends('project_id')
     def _compute_wh_ids(self):
@@ -175,56 +191,54 @@ class MakeProcurement(models.Model):
             }) for t in task_ids.mapped('task_product_ids') if t.planned_qty - t.requested_qty > 0]
         return res
 
-    def message_post(self, *args, **kwargs):
-        res = super(MakeProcurement, self).message_post(*args, **kwargs)
-        if res and (self.purchase_line_ids or self.stock_move_ids) and not self._context.get('prevent_recursion', None):
-            self_prevent = self.with_context(prevent_recursion=True)
-            if self.purchase_line_ids:
-                for po in self_prevent.purchase_line_ids.mapped("order_id"):
-                    po.message_post(*args, **kwargs)
-            if self.stock_move_ids:
-                for s in self_prevent.stock_move_ids.mapped("picking_id"):
-                    s.message_post(*args, **kwargs)
-        return res
+    def message_post(self, **kwargs):
+        message = super().message_post(**kwargs)
+        if should_mirror(self, message):
+            # sudo() on the reads: the poster may have no access to purchase
+            # orders or pickings, the links themselves are not confidential.
+            linked = self.sudo()
+            mirror_chatter_message(self, message, [
+                linked.purchase_line_ids.mapped("order_id"),
+                linked.stock_move_ids.mapped("picking_id"),
+            ])
+        return message
 
     def informUsers(self):
-        #notificari
-        targetObj = (self.purchase_line_ids or self.stock_move_ids) or None
-        if self.purchase_inform_user_ids:
-            
-            def postAction(objs=None, user=None):
-                if not objs or not user:
-                    return None
-                objs.activity_schedule(
+        """Tell the buyers / storekeepers that this procurement needs them.
+
+        Every user is subscribed to the document once and gets one open To-Do.
+        ``executeProcurement`` calls this both on Execute and once the purchase
+        orders / transfers are generated, so without that de-duplication the
+        same person received the same notification twice.
+        """
+        todo_type = self.env.ref('mail.mail_activity_data_todo')
+        for procurement in self:
+            # Buyers and storekeepers are notified independently: a transfer
+            # procurement has no purchase user at all and used to be silent.
+            users = procurement.purchase_inform_user_ids | procurement.stock_inform_user_ids
+            if not users:
+                continue
+            procurement_sudo = procurement.sudo()
+
+            # Follow the document, so that a message written in its chatter
+            # reaches them through the standard Odoo notification - once.
+            partners = users.partner_id - procurement_sudo.message_follower_ids.partner_id
+            if partners:
+                procurement_sudo.message_subscribe(partner_ids=partners.ids)
+
+            # mail.activity notifies its assignee on its own, so a second
+            # To-Do for the same user means a second mail.
+            pending_users = procurement_sudo.activity_ids.filtered(
+                lambda activity: activity.activity_type_id == todo_type
+            ).user_id
+            for user in users - pending_users:
+                procurement.activity_schedule(
                     'mail.mail_activity_data_todo',
                     note=_('TODO: %(user)s require for %(object_name)s',
                         user=self.env.user.name,
-                        object_name=objs._description),
+                        object_name=procurement.display_name),
                     user_id=user.id
                     )
-            if self.purchase_inform_user_ids:
-                for user in self.purchase_inform_user_ids:
-                    postAction(objs=self or None, user=user)
-
-            if self.stock_inform_user_ids:
-                for user in self.stock_inform_user_ids:
-                    postAction(objs=self or None, user=user)
-
-        attachement_ids = self.env['ir.attachment'].search([('res_id','=',self.id),('res_model','=',self._name)])
-        messages = self.message_ids[1:]
-
-        if messages:
-            for message in messages:
-                for p in self.purchase_line_ids.mapped("order_id"):
-                    message.copy({
-                        'res_id': p.id,
-                        'model': p._name,
-                        })
-                for pik in self.stock_move_ids.mapped("picking_id"):
-                    message.copy({
-                        'res_id': pik.id,
-                        'model': pik._name,
-                        })
 
     def _getSequence(self):
         seq_id = None
@@ -304,9 +318,18 @@ class MakeProcurement(models.Model):
         self.state = 'done'
         self.executed_date = fields.Datetime().now()
         if self.purchase_line_ids:
-            self.purchase_line_ids.mapped("order_id").write({
+            orders = self.purchase_line_ids.mapped("order_id")
+            orders.write({
                 'user_id': self.env.user.id,
-                })
+            })
+            for order in orders:
+                # Posted as a 'notification', so it is not mirrored back on the
+                # procurement it already points to.
+                order.message_post_with_source(
+                    'mail.message_origin_link',
+                    render_values={'self': order, 'origin': self},
+                    subtype_xmlid='mail.mt_note',
+                )
         self.informUsers()
         return True
                     
@@ -377,6 +400,7 @@ class MakeProcurement(models.Model):
 
 class MakeProcurementProduct(models.Model):
     _name = "project.site.procurement.product"
+    _inherit = ['portal.mixin', 'mail.thread']
 
     procurement_id = fields.Many2one("project.site.procurement", ondelete="cascade")
     project_id = fields.Many2one("project.project", _("Project"), required=True)

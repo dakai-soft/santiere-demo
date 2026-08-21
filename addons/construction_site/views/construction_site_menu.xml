@@ -18,7 +18,7 @@
         <field name="name">Construction Site Projects</field>
         <field name="res_model">project.project</field>
         <field name="domain">[('is_construction_site', '=', True)]</field>
-        <field name="context">{'default_is_construction_site': True, 'search_default_groupby_stage': 1}</field>
+        <field name="context">{'search_default_group_by_warehouse': 1}</field>
         <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="project.view_project_project_filter"/>
         <field name="target">main</field>

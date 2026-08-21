@@ -1,26 +1,38 @@
 from odoo import models
-from odoo.exceptions import ValidationError
+
+from odoo.addons.construction_site_product_import.models.xls_reader import (
+    DEFAULT_COLUMNS,
+    cell,
+    to_float,
+)
 
 
 class ProjectTaskProductImport(models.TransientModel):
     _inherit = "project.task.product.import"
-    
+
     def _rowDict(self, cols=None):
         cols = super()._rowDict(cols)
-        if not cols.get('ehours_qty'):
-            cols['ehours_qty'] = 5
-        if not cols.get('ehours_cost'):
-            cols['ehours_cost'] = 6
+        cols.setdefault('ehours_qty', DEFAULT_COLUMNS['ehours_qty'])
+        cols.setdefault('ehours_cost', DEFAULT_COLUMNS['ehours_cost'])
         return cols
 
-    def _agregate(self, st, rowx):
-        cols = self._rowDict()
-        vals = super(ProjectTaskProductImport, self)._agregate(st, rowx)
-        hours_qty = st.cell(rowx, cols.get('ehours_qty', 5)).value #nr ore
-        cost = st.cell(rowx, cols.get('ehours_cost', 6)).value #cost/ora
+    def _agregate(self, line, columns=None, row_number=0):
+        if columns is None:
+            columns = self._rowDict()
+        vals = super(ProjectTaskProductImport, self)._agregate(
+            line, columns=columns, row_number=row_number
+        )
+        if not vals:
+            return vals
+        # A blank cell counts as zero: a materials-only file leaves the hour
+        # columns empty and still has to import.
         vals.update({
-            'ehours_qty': hours_qty or 0,
-            'ehours_cost': cost or 0,
+            'ehours_qty': to_float(
+                cell(line, columns, 'ehours_qty'), 'ehours_qty', row_number, columns
+            ),  #nr ore
+            'ehours_cost': to_float(
+                cell(line, columns, 'ehours_cost'), 'ehours_cost', row_number, columns
+            ),  #cost/ora
             })
         return vals
     

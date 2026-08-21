@@ -11,7 +11,7 @@
             		<field name="contract_id" domain="[('partner_id.id','=',partner_id)]" context="{'partner_id':partner_id}" readonly="state in ['sale','done']" invisible="1"/>
             	</field>
                 <xpath expr="//button[@name='action_cancel']" position="after">
-                    <button string="Creare contract" name="sm_action_create_contract" type="object" invisible="contract_id != False"/>
+                    <button string="Create contract" name="sm_action_create_contract" type="object" invisible="contract_id != False"/>
                 </xpath>
                 <div name="button_box" position="inside">
                     <button class="oe_stat_button" type="object"
@@ -28,7 +28,7 @@
             <a class="btn btn-secondary ms-1 mb-1"
                t-att-href="'/report/pdf/smart_contract.smart_contract_pdf_report/%s' % (sale_order.contract_id.id)"
                target="_blank">
-                Descarcă contract
+                Download contract
             </a>
         </xpath>
     </template>

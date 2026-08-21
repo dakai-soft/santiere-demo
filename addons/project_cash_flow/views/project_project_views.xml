@@ -44,6 +44,7 @@
                         <list editable="bottom" class="o_project_cashflow_list" decoration-success="type == 'income'" decoration-danger="type == 'expense'">
                             <field name='project_id' />
                             <field name='task_id' domain="[('project_id', '=', project_id)]"/>
+                            <field name='milestone_id' domain="[('project_id', '=', project_id)]"/>
                             <field name="name" placeholder="Expense description (e.g. Cement Purchase)"/>
                             <field name="type" />
                             <field name="category"/>

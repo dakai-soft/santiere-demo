@@ -5,7 +5,7 @@
             <field name="name">Project Subcontracting Pivot</field>
             <field name="model">project.task.subcontracting.report</field>
             <field name="arch" type="xml">
-                <pivot string="Project subcontracting Pivot" sample="1">
+                <pivot string="Project Subcontracting Pivot" sample="1">
                     <field name="project_id" type="row"/>
                     <field name="task_id" type="row"/>
                     <field name="product_id" type="row"/>
@@ -21,7 +21,7 @@
             <field name="name">Project subcontracting Graph</field>
             <field name="model">project.task.subcontracting.report</field>
             <field name="arch" type="xml">
-                <graph string="Project Product Procurement Graph" sample="1">
+                <graph string="Project Subcontracting Graph" sample="1">
                     <field name="product_id"/>
                     <field name="planned_qty" type="measure"/>
                     <field name="planned_cost" type="measure"/>

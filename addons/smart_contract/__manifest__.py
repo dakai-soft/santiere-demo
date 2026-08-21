@@ -2,7 +2,7 @@
 {
   'name':'Smart Contract',
   'description': "",
-  'version':'19.0.1.0.6',
+  'version':'19.0.1.0.9',
   'author':'Dakai SOFT',
   'website': 'https://www.dakai.ro',
   'data': [
@@ -31,15 +31,15 @@
   'demo': [
     'demo/demo.xml',
   ],
-    'depends': ['base', 'sale','website','purchase', 'account', 'dakai_sequence_code'],
-    'assets': {
-        'web.assets_backend': [
-            'smart_contract/static/src/scss/parser.scss',
-        ],
-    },
-    'category': 'Sales',
-    'installable': True,
-    'application': True,
-    'auto_install': False,
-    'license': 'OPL-1',
+  'depends': ['base', 'sale','website','purchase', 'account', 'dakai_sequence_code'],
+  'assets': {
+      'web.assets_backend': [
+          'smart_contract/static/src/scss/parser.scss',
+      ],
+  },
+  'category': 'Sales',
+  'installable': True,
+  'application': True,
+  'auto_install': False,
+  'license': 'OPL-1',
 }

@@ -5,16 +5,17 @@
         <field name="name">project.task.transport.list</field>
         <field name="model">project.task.transport</field>
         <field name="arch" type="xml">
-            <list string="Task Transport" editable="bottom">
+            <!-- The line is edited in a dialog (see the form view below), so
+                 the list only carries the columns the user reads at a glance.
+                 Everything else lives on the dialog form. -->
+            <list string="Task Transport">
                 <field name="task_id" column_invisible="1" />
+                <field name="currency_id" column_invisible="1"/>
                 <field name="transport_id" />
-                <field name='description' />
-                <field name='remarks' />
                 <field name="planned_kms" />
-                <field name="planned_date" optional="hide"/>
                 <field name="effective_kms" />
                 <field name="km_cost" />
-                <field name="planned_cost" />
+                <field name="planned_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                 <field name="effective_cost" />
             </list>
         </field>
@@ -26,18 +27,23 @@
             <form string="Task Transport">
                 <sheet>
                     <group>
-                        <group>
+                        <group name="planned" string="Planning">
                             <field name="task_id" invisible="1" />
+                            <field name="currency_id" invisible="1" />
                             <field name="transport_id" />
                             <field name="planned_kms" />
                             <field name="planned_date" />
+                            <field name="planned_cost" />
                         </group>
-                        <group>
+                        <group name="effective" string="Effective">
                             <field name="effective_kms" />
                             <field name="km_cost" />
-                            <field name="planned_cost" />
                             <field name="effective_cost" />
                         </group>
+                    </group>
+                    <group name="notes">
+                        <field name="description" />
+                        <field name="remarks" />
                     </group>
                 </sheet>
             </form>
@@ -75,7 +81,8 @@
                     name="task_transport_ids"
                     invisible="is_construction_site == False or site_management == True or transport_ok == False"
                 >
-                    <field name="task_transport_ids" mode="list,kanban" />
+                    <field name="task_transport_ids" mode="list,kanban"
+                           context="{'form_view_ref': 'construction_site_transport.project_task_transport_view_form'}"/>
                 </page>
             </xpath>
             <xpath expr="//button[@name='action_open_decont']" position="after">
@@ -83,7 +90,8 @@
                         name="action_open_reports_transports"
                         class="oe_stat_button"
                         icon="fa-regular fa-truck"
-                        invisible="is_construction_site == False">
+                        invisible="is_construction_site == False"
+                        groups="construction_site.group_construction_manager">
                     <span>Transport Report</span>
                 </button>
             </xpath>
