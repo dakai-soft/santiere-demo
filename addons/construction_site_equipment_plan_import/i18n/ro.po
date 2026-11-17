@@ -95,3 +95,19 @@ msgstr ""
 #: model:ir.model,name:construction_site_equipment_plan_import.model_project_site_procurement_product
 msgid "project.site.procurement.product"
 msgstr "Aprovizionare produse"
+
+#. module: construction_site_equipment_plan_import
+#: code:addons/construction_site_equipment_plan_import/models/construction_import_mixin.py:0
+msgid "Equipment"
+msgstr "Utilaje"
+
+#. module: construction_site_equipment_plan_import
+#: code:addons/construction_site_equipment_plan_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: '%(name)s' is not registered as equipment.\n"
+"\n"
+"Add the machine under Maintenance first, so the plan can use its cost per hour."
+msgstr ""
+"Rândul %(row)s: '%(name)s' nu este înregistrat ca utilaj.\n"
+"\n"
+"Adaugă mai întâi utilajul în Mentenanță, ca planul să îi poată folosi costul pe oră."

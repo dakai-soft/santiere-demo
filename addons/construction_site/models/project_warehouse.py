@@ -1,5 +1,5 @@
 from odoo import fields, models, api, _
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 import logging
 
 
@@ -16,6 +16,13 @@ class Project(models.Model):
 
     def createLogistic(self):
         logging.info('create logistic method')
+        if not self.env.user.has_group('construction_site.group_construction_manager'):
+            raise AccessError(_("Only a Construction Site Administrator can generate the warehouse."))
+        # depozitul, locatiile si rutele cer Inventar: Administrator; dreptul
+        # de a le genera il da rolul de Administrator santier
+        return self.sudo()._createLogistic()
+
+    def _createLogistic(self):
         if not self.category_id:
             raise UserError(_("Project Category is required!"))
         if not self.category_id.project_sequence_id:
@@ -38,7 +45,7 @@ class Project(models.Model):
             'project_id': self.id,
             'code': self.sudo().category_id.project_sequence_id.next_by_id(),
             'is_construction_site': True,
-            'buy_to_resupply': False,
+            'buy_to_resupply': True,
             'partner_id': (self.sale_order_id.partner_shipping_id or self.partner_id).id,
         }
 
@@ -71,17 +78,26 @@ class StockWarehouse(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        whs = super(StockWarehouse, self).create(values)
+        sites = all(vals.get('is_construction_site') for vals in values)
+        whs = super(StockWarehouse, self.with_context(construction_site_partner=sites)).create(values)
+        whs = whs.with_env(self.env)
         for wh in whs:
             if wh.is_construction_site and not self.env.context.get('skip_construction_rules'):
                 wh.create_rules()
         return whs
 
+    def _update_partner_data(self, partner_id, company_id):
+        # the partner of a site warehouse is the client, not a company of the group:
+        # Odoo would move his customer and vendor locations to the transit location
+        if self.env.context.get('construction_site_partner') or (self and all(self.mapped('is_construction_site'))):
+            return
+        return super()._update_partner_data(partner_id, company_id)
+
     def _get_consume_route_values(self):
         return {
             'name': "%s: Consume" % self.name,
             'product_categ_selectable': True,
-            'product_selectable': True,
+            'product_selectable': False,
             'warehouse_selectable': True,
             'warehouse_ids': [(6, 0, self.ids)],
             'rule_ids': [(0, 0, {
@@ -94,6 +110,7 @@ class StockWarehouse(models.Model):
                 'location_src_id': self.lot_stock_id.id,
                 'location_dest_id': self.project_id.consume_loc_id.id,
                 'procure_method': 'make_to_stock',
+                'location_dest_from_rule': True,
                 'warehouse_id': self.id,
             })]
         }
@@ -121,6 +138,7 @@ class StockWarehouse(models.Model):
                     'location_src_id': self.lot_stock_id.id,
                     'location_dest_id': spl_wh.lot_stock_id.id,
                     'procure_method': 'make_to_stock',
+                    'location_dest_from_rule': True,
                     'warehouse_id': spl_wh.id,
                     'auto': 'manual',
                 })]

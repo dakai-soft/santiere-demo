@@ -13,7 +13,7 @@ class PurchaseOrder(models.Model):
 
     construction_project_count = fields.Integer(compute="_project_construction")
     construction_project_ids = fields.Many2many(comodel_name="project.project", compute="_project_construction")
-    project_id = fields.Many2one("project.project", domain=[('is_construction_site', '=', True)])
+    # project_id = fields.Many2one("project.project", domain=[('is_construction_site', '=', True)])
     task_id = fields.Many2one("project.task")
 
     @api.onchange('project_id')
@@ -107,12 +107,20 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         res = super(PurchaseOrderLine, self)._prepare_account_move_line(move)
+        
+        project = self.project_id or self.order_id.project_id or False
+        task = self.task_id or self.order_id.task_id or False
+
+        if project and project.analytic_account_id:
+            analytic_id = project.analytic_account_id.id if project and project.analytic_account_id else False
+            distribution = {str(analytic_id): 100.0} if analytic_id else {}
+        else:
+            distribution = res.get('analytic_distribution') or self.analytic_distribution or {}
+        
         res.update({
-            'project_id': self.order_id.task_id.project_id.id,
-            'task_id': self.order_id.task_id.id,
-            'analytic_distribution' : {
-                self.order_id.task_id.project_id.analytic_account_id.id: 100
-            }
+            'project_id': project.id if project else False,
+            'task_id': task.id if task else False,
+            'analytic_distribution': distribution
         })
         return res
 
@@ -225,7 +233,7 @@ class PurchaseOrderLine(models.Model):
                 'state': 'done',
                 })
         for s in self:
-            if s.task_id and not s.task_product_ids and s.product_id.is_storable:
+            if s.task_id and not s.task_product_ids and s.product_id.type == 'consu' and s.product_id.is_storable:
                 project_id = s.task_id.project_id.id
                 proc = proc_by_project.get(project_id)
                 if not proc:

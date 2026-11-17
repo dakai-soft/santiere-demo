@@ -225,7 +225,7 @@ msgstr "Venituri facturate"
 #: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cashflow_budget_line__category__labor
 #: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cashflow_budget_line_search
 msgid "Labor"
-msgstr "Forță de muncă"
+msgstr "Manoperă"
 
 #. module: project_cash_flow
 #: model:ir.model.fields,field_description:project_cash_flow.field_project_cashflow_budget_line__write_uid
@@ -249,6 +249,12 @@ msgstr ""
 "                1. Proiectele au Milestones cu deadline și sume corelate în Sales Order.\n"
 "                2. Task-urile au linii de buget planificate.\n"
 "                3. Există facturi validate sau pontaje pe contul analitic al proiectului."
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__category__equipment
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cashflow_budget_line__category__equipment
+msgid "Equipment"
+msgstr "Echipamente"
 
 #. module: project_cash_flow
 #: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__category__material

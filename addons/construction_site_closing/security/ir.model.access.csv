@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_construction_site_closing_manager,construction.site.closing manager,model_construction_site_closing,construction_site.group_construction_manager,1,1,1,1
+access_construction_site_closing_check_manager,construction.site.closing.check manager,model_construction_site_closing_check,construction_site.group_construction_manager,1,1,1,1

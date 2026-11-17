@@ -19,8 +19,8 @@ class ProjectProject(models.Model):
     invoice_in_ids = fields.Many2many("account.move", compute="_computeInvoice")
     invoice_out_ids = fields.Many2many("account.move", compute="_computeInvoice")
 
-    to_consume = fields.Boolean(compute="_compute_need_btn")
-    to_invoice = fields.Boolean(compute="_compute_need_btn")
+    to_consume = fields.Boolean(compute="_compute_need_btn", compute_sudo=True)
+    to_invoice = fields.Boolean(compute="_compute_need_btn", compute_sudo=True)
 
     def _compute_need_btn(self):
         for s in self:

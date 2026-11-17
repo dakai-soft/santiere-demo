@@ -1,3 +1,5 @@
+from . import currency_mixin
+from . import project_task_cashflow_mixin
 from . import account_move_line
 from . import project_project
 from . import project_task
@@ -14,3 +16,5 @@ from . import product
 from . import res_company
 from . import res_config_settings
 from . import project_budget_line
+from . import stock_rule
+from . import project_cash_flow_report

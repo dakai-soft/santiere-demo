@@ -1,5 +1,8 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_smart_contract,access_smart_contract,model_smart_contract,base.group_user,1,1,1,0
+access_smart_contract,access_smart_contract,model_smart_contract,base.group_user,1,0,0,0
+access_smart_contract_purchase_user,smart.contract achizitii,model_smart_contract,purchase.group_purchase_user,1,1,1,0
+access_smart_contract_sale_user,smart.contract vanzari,model_smart_contract,sales_team.group_sale_salesman,1,1,1,0
+access_smart_contract_signer,smart.contract semnatar,model_smart_contract,smart_contract.group_smart_contract_signer,1,1,0,0
 access_smart_contract_element,access_smart_contract_element,model_smart_contract_element,base.group_user,1,1,0,0
 access_smart_contract_template,access_smart_contract_template,model_smart_contract_template,base.group_user,1,0,0,0
 access_smart_contract_template_element,access_smart_contract_template_element,model_smart_contract_template_element,base.group_user,1,0,0,0

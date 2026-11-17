@@ -15,6 +15,12 @@
                             Generate purchase from procurment regardless supply warehouse stock.
                         </div>
                     </setting>
+                    <setting name="construction_procure_services">
+                        <field name="procure_services"/>
+                        <div class="text-muted">
+                            Generate RFQ from procurement for service products.
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

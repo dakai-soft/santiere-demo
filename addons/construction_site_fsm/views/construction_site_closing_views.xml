@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_site_closing_form_fsm" model="ir.ui.view">
+        <field name="name">construction.site.closing.form.fsm</field>
+        <field name="model">construction.site.closing</field>
+        <field name="inherit_id" ref="construction_site_closing.construction_site_closing_view_form"/>
+        <field name="arch" type="xml">
+            <field name="warranty_months" position="after">
+                <field name="fsm_enabled" invisible="not fsm_enabled"/>
+            </field>
+        </field>
+    </record>
+</odoo>

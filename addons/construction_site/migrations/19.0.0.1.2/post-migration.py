@@ -28,7 +28,15 @@ def migrate(cr, version):
     for project in projects:
         currency = project.sale_order_id.pricelist_id.currency_id
         if currency and currency != company_currency and project.currency_id == company_currency:
-            project.currency_id = currency.id
+            # This is a data correction (the stored figures below are forced
+            # to recompute fresh in the corrected currency), not a real
+            # currency switch -- skip the FX-conversion write() applies
+            # automatically (it would incorrectly rescale already-stale
+            # values instead of letting them recompute), and allow it past
+            # the write() guard.
+            project.with_context(
+                allow_currency_update=True, skip_currency_conversion=True
+            ).currency_id = currency.id
             fixed += 1
     _logger.info(
         "construction_site: corrected currency_id on %s project(s)", fixed

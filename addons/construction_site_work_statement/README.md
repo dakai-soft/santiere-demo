@@ -61,7 +61,10 @@ deconturile existente (`project.site.invoice`) primesc explicit
 `settlement_type = 'client'`.
 
 ## Utilizare
-- Din formularul de proiect: butoanele *Devize* / *Situații*.
+- Din formularul de proiect: butoanele *Devize* / *Situații*, vizibile doar echipei de
+  șantier (`construction_site.group_construction_employee` și grupurile care îl
+  moștenesc), ca ACL-ul de citire; ceilalți utilizatori de proiect deschid formularul
+  fără ele (`tests/test_access_rights.py`).
 - Meniu: **Construction Site → Devize** (Devize, Situații de Lucrări,
   Generează Deviz).
 - Completare/extragere prin wizard; ambele documente se descarcă ca **PDF

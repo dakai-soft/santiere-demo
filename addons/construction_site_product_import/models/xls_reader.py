@@ -17,6 +17,7 @@ column and older ones that do not.
 """
 
 import base64
+import datetime
 import io
 import logging
 import unicodedata
@@ -77,6 +78,7 @@ COLUMN_NAMES = {
     "hours_cost": "Manpower Cost per Hour",
     "ehours_qty": "Equipment Hours",
     "ehours_cost": "Equipment Cost per Hour",
+    "cost": "Planned Unit Cost",
 }
 
 
@@ -202,6 +204,112 @@ def to_float(value, key, row_number=0, columns=None):
                 value=repr(value),
             )
         )
+
+
+DATE_FORMATS = ("%Y-%m-%d", "%d.%m.%Y", "%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d",
+                "%d.%m.%y", "%d/%m/%y", "%Y-%m-%d %H:%M:%S")
+
+# Excel counts days from 1900-01-01 but keeps a 29 February 1900 that never
+# existed, so serial 1 is 1900-01-01 only if the epoch is put two days earlier.
+EXCEL_EPOCH = datetime.date(1899, 12, 30)
+
+
+def fold(value):
+    """Lower case, diacritics folded, ends trimmed -- for comparing names.
+
+    Postgres folds neither case nor diacritics on its own: ``=`` is exact and
+    ``ilike`` only ignores case, so "Sarcina" and "Sarcină" are two different
+    strings to it unless the unaccent extension is installed.  Names are
+    therefore compared here, in Python.
+    """
+    if value == "" or value is None or value is False:
+        return ""
+    decomposed = unicodedata.normalize("NFKD", str(value))
+    without_accents = "".join(
+        char for char in decomposed if not unicodedata.combining(char)
+    )
+    return without_accents.strip().lower()
+
+
+# The plain letters a Romanian diacritic is built on: a (ă â), i (î), s (ș),
+# t (ț).  Both directions have to work -- a file typed without diacritics
+# finding the accented name in the database is the common one, and it is the
+# direction a pattern built only from the file's own accents would miss.
+DIACRITIC_ROOTS = "aist"
+
+
+def like_pattern(value):
+    """``value`` as an ``ilike`` pattern that ignores diacritics.
+
+    ``_`` matches any single character, so one query finds "Sarcina" and
+    "Sarcină" alike with no database extension.  Deliberately loose: what the
+    wildcards let through is thrown out afterwards by comparing :func:`fold`
+    values, so the looseness costs candidates to check, never correctness.
+    """
+    pattern = []
+    for char in str(value or ""):
+        if char in "%_\\":
+            # A wildcard inside a name is a literal, not a wildcard.
+            pattern.append("\\" + char)
+        elif ord(char) > 127 or fold(char) in DIACRITIC_ROOTS:
+            pattern.append("_")
+        else:
+            pattern.append(char)
+    return "".join(pattern)
+
+
+def to_date(value, row_number=0, column=None):
+    """Read ``value`` as a date, or ``None`` for an empty cell.
+
+    A date cell reaches us as a ``datetime`` from openpyxl, as a serial number
+    from xlrd, and as free text from anyone who formatted the column as text --
+    all three have to end up as the same date.
+    """
+    if value == "" or value is None or value is False:
+        return None
+    if isinstance(value, datetime.datetime):
+        return value.date()
+    if isinstance(value, datetime.date):
+        return value
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return EXCEL_EPOCH + datetime.timedelta(days=int(value))
+    text = str(value).strip()
+    for date_format in DATE_FORMATS:
+        try:
+            return datetime.datetime.strptime(text, date_format).date()
+        except ValueError:
+            continue
+    raise ValidationError(
+        _(
+            "Row %(row)s, column %(column)s: %(value)s is not a date.\n\n"
+            "Write it as 2026-03-01 or 01.03.2026, or leave the cell empty.",
+            row=row_number,
+            column=column_letter(column) if column is not None else "",
+            value=repr(value),
+        )
+    )
+
+
+def looks_like_date(value):
+    """Whether ``value`` would be read as a date rather than as a name.
+
+    A serial number is deliberately *not* a date here: told apart from text
+    only by being a number, it would turn a quantity into a date.
+    """
+    if isinstance(value, (datetime.datetime, datetime.date)):
+        return True
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    return any(_parses(text, fmt) for fmt in DATE_FORMATS)
+
+
+def _parses(text, date_format):
+    try:
+        datetime.datetime.strptime(text, date_format)
+    except ValueError:
+        return False
+    return True
 
 
 def is_blank(line):

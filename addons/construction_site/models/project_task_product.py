@@ -12,16 +12,27 @@ from datetime import datetime
 _logger = logging.getLogger(__name__)
 
 class ProjectTaskProduct(models.Model):
-    _inherit = ["portal.mixin", "mail.thread.cc", "mail.activity.mixin", "rating.mixin"]
+    _inherit = ["portal.mixin", "mail.thread.cc", "mail.activity.mixin", "rating.mixin", "currency.mixin",
+                "project.task.cashflow.mixin"]
     _name = "project.task.product"
     _description = "Plan products on tasks"
     _rec_name = "product_id"
     _order = "sequence,id"
 
+    # unit_cost_override feeds planned_cost_unit's compute as a raw per-task
+    # negotiated price (see _compute_planned_cost_unit): it must be converted
+    # too, or a stale old-currency value corrupts planned_cost_unit the next
+    # time that compute reruns (e.g. task_edit_price is toggled).
+    _price_fields = ["planned_cost_unit", "unit_cost_override"]
+    _cashflow_category = "material"
+    _cashflow_link_field = "task_product_id"
+    _cashflow_amount_field = "material_planned_cost"
+
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company.id, index=True)
     task_id = fields.Many2one("project.task", _("Task"), required=True, ondelete="cascade")
+    currency_id = fields.Many2one("res.currency", related="project_id.currency_id")
     project_id = fields.Many2one("project.project", "Project", related="task_id.project_id")
     partner_id = fields.Many2one("res.partner", string=_("Customer"), related="project_id.partner_id")
     commercial_partner_id = fields.Many2one(related="task_id.partner_id")
@@ -102,11 +113,19 @@ class ProjectTaskProduct(models.Model):
         string=_("Invoiced Quantity"), compute="_compute_inv_quantities"
     )
 
-    currency_id = fields.Many2one("res.currency", related="pricelist_id.currency_id")
     pricelist_id = fields.Many2one("product.pricelist", related="task_id.project_id.pricelist_id")
 
     material_planned_cost = fields.Float(
-        compute="_compute_material_planned_cost", string=_("Planned Cost"), store=True
+        compute="_compute_material_planned_cost", string=_("Planned Cost"), store=True,
+        # The form already offers this for editing when the project plans prices
+        # per task (readonly="not task_edit_price"), and the compute below
+        # deliberately assigns nothing in that case so a typed value survives.
+        # Without readonly=False the ORM still treats it as a readonly computed
+        # field: the view attribute is ignored, and create()/write() do not
+        # protect the value, so what the user -- or an import -- writes is
+        # recomputed away. Same reasoning as
+        # project.task.subcontracting.planned_cost.
+        readonly=False,
     )
     material_cost = fields.Float(
         compute="_compute_material_cost", string=_("Material Cost"), store=True
@@ -133,8 +152,60 @@ class ProjectTaskProduct(models.Model):
         string='Task Edit Price',
         store=True,
     )
+
+    planned_cost_unit = fields.Float(
+        string="Planned Unit Cost", compute="_compute_planned_cost_unit",
+        store=True,
+        # The list offers this for editing when the project plans prices per
+        # task (readonly="not task_edit_price"), and the compute below assigns
+        # 0 in that case so a typed value has somewhere to live. Without
+        # readonly=False the ORM still treats it as a readonly computed field:
+        # the view attribute is ignored, and create()/write() do not protect
+        # the value, so what the user -- or an import -- writes is recomputed
+        # away. Same reasoning as project.task.subcontracting.planned_cost.
+        readonly=False,
+    )
+    
+    unit_cost_override = fields.Float(
+        string="Planned Unit Cost Given",
+        copy=True,
+        help="Unit cost named by the plan this line came from, instead of the "
+             "product's own cost price. Zero means no price was named and the "
+             "cost price is used.",
+        # The unit cost below is derived from the catalogue, so a value written
+        # into it is recomputed away the first time anything it depends on
+        # moves. This field is where a named price lives instead: the compute
+        # reads it, so the price survives every recompute, while a line that
+        # names none keeps following the catalogue as it always has.
+    )
+
     remarks = fields.Text(string='Remarks', readonly=False)
-    budget_line_id = fields.Many2one('project.cashflow.budget.line', copy=False, ondelete='cascade')
+
+
+    # Conversie explicita
+    @api.depends('product_id', 'product_id.standard_price', 'task_edit_price',
+                 'unit_cost_override')
+    def _compute_planned_cost_unit(self):
+        for line in self:
+            # With task_edit_price the unit cost is typed by the user, so the
+            # compute must not assign anything: a stored computed field that is
+            # left unassigned keeps its stored value. Assigning 0 here was what
+            # wiped the manual price on every recompute.
+            if not line.task_edit_price:
+                line.planned_cost_unit = float(
+                    line.unit_cost_override
+                    or line.product_id.standard_price
+                    or 0.0
+                )
+            # from_currency = self.env['res.currency'].browse(line.project_id.currency_history[1]['currency_id'])
+            # line.planned_cost_unit = line.convert_price(
+            #     line.planned_cost_unit, 
+            #     from_currency ,
+            #     line.project_id.sale_order_id.date_order
+            # )
+            # _logger.warning(
+            #     "From currency: %s, %s", from_currency, line.planned_cost_unit
+            # )
 
     @api.depends('product_id')
     def _compute_name(self):
@@ -227,24 +298,18 @@ class ProjectTaskProduct(models.Model):
                 s.price_total_consummed = 0.0
                 s.price_total_invoiced = 0.0
     
-    @api.depends("product_id", "planned_qty", "task_edit_price")
+    @api.depends("product_id", "planned_qty", "planned_cost_unit")
     def _compute_material_planned_cost(self):
         for line in self:
-            if not line.task_edit_price:
-                line.material_planned_cost = (
-                    (-1) * line.convert_price(
-                        line.product_id.standard_price,
-                        line.product_id.currency_id,
-                        line.task_id.create_date
-                        ) * line.planned_qty
-                )
-                line.material_planned_cost_company = (
-                    (-1) * line.convert_company(
-                        line.product_id.standard_price,
-                        line.product_id.currency_id,
-                        line.task_id.create_date
-                        ) * line.planned_qty
-                )
+            line.material_planned_cost = (-1) * line.planned_cost_unit * line.planned_qty
+            
+            line.material_planned_cost_company = (
+                (-1) * line.convert_company(
+                    line.planned_cost_unit,
+                    line.project_id.currency_id,
+                    line.task_id.create_date
+                    ) * line.planned_qty
+            )
     
     @api.onchange('material_planned_cost')
     def _onchange_cost(self):
@@ -252,18 +317,33 @@ class ProjectTaskProduct(models.Model):
             if line.task_edit_price:
                 line.material_planned_cost = (-1) * line.material_planned_cost
 
+    def _get_site_return_moves(self):
+        """Done moves taking the goods out of the site warehouse, other than
+        consumption: returns to the supplier or to the supply warehouse."""
+        self.ensure_one()
+        wh = self.task_id.project_id.warehouse_id
+        return self.stock_move_ids.filtered(
+            lambda m: m.state == 'done'
+            and m.location_id.warehouse_id == wh
+            and m.location_dest_id.warehouse_id != wh
+        )
+
     @api.depends(
         "stock_receive_ids",
         "stock_receive_ids.value",
+        "currency_id",
+        "stock_move_ids.state",
     )
     def _compute_material_cost(self):
         for line in self:
             cost = 0
             cost_company = 0
-            for svl in line.stock_receive_ids:
+            moves = [(m, 1) for m in line.stock_receive_ids]
+            moves += [(m, -1) for m in line._get_site_return_moves()]
+            for svl, sign in moves:
                 at_date = svl.picking_id.create_date
-                cost += line.convert_price(svl.value, svl.company_currency_id, at_date)
-                cost_company += line.convert_company(svl.value, svl.company_currency_id, at_date)
+                cost += sign * line.convert_price(svl.value, svl.company_currency_id, at_date)
+                cost_company += sign * line.convert_company(svl.value, svl.company_currency_id, at_date)
             line.material_cost = (-1) * cost
             line.material_cost_company = (-1) * cost_company
 
@@ -279,7 +359,10 @@ class ProjectTaskProduct(models.Model):
     def _compute_in_quantities(self):
         for line in self:
             line.purchase_qty = sum(line.purchase_line_ids.mapped("received_qty"))
-            line.received_qty = sum(line.stock_receive_ids.mapped("product_uom_qty"))
+            line.received_qty = (
+                sum(line.stock_receive_ids.mapped("quantity"))
+                - sum(line._get_site_return_moves().mapped("quantity"))
+            )
             line.billed_qty = sum(line.purchase_line_ids.mapped("billed_qty"))
 
     @api.depends(
@@ -344,6 +427,7 @@ class ProjectTaskProduct(models.Model):
         "stock_outer_ids.value",
         "purchase_qty",
         "billed_qty",
+        "currency_id",
     )
     def _compute_account_cost(self):
         for line in self:
@@ -366,8 +450,11 @@ class ProjectTaskProduct(models.Model):
             stock = s.stock_move_ids
             wh = s.task_id.project_id.warehouse_id
             spl = s.task_id.project_id.supply_warehouse_id
+            # entries into the site only: internal steps (Input -> Stock) are not receptions
             s.stock_receive_ids = [(6, 0, stock.filtered(
-                lambda x: x.state=='done' and x.location_dest_id.warehouse_id==wh and x.location_dest_id!=s.task_id.project_id.consume_loc_id
+                lambda x: x.state=='done' and x.location_dest_id.warehouse_id==wh
+                and x.location_id.warehouse_id!=wh
+                and x.location_dest_id!=s.task_id.project_id.consume_loc_id
                 ).ids)]
             s.stock_consume_ids = [(6, 0, stock.filtered(
                 lambda x: x.state=='done' and x.location_dest_id==s.task_id.project_id.consume_loc_id
@@ -379,17 +466,29 @@ class ProjectTaskProduct(models.Model):
                 ).ids
             s.stock_outer_ids = [(6, 0, stock_outer_ids)]
 
-    @api.depends('task_id.project_id.warehouse_id', 'product_id', 'purchase_line_ids.purchase_qty', 'purchase_line_ids.received_qty')
+    @api.depends(
+        'task_id.project_id.warehouse_id',
+        'purchase_line_ids.state',
+        'purchase_line_ids.purchase_qty',
+        'purchase_line_ids.received_qty',
+        'purchase_line_ids.warehouse_id',
+        'stock_move_ids.state',
+        'stock_move_ids.product_qty',
+    )
     def _get_quantity_in_progress(self):
         for pline in self:
-            pid = pline.product_id.id
-
-            swh = pline.task_id.project_id.supply_warehouse_id
             wh = pline.task_id.project_id.warehouse_id
-
-            dict_qty = wh and pline.mapped('product_id').with_context(warehouse=wh.ids, task=pline.task_id.id)._compute_quantities_dict(None, None, None) or {}
-
-            pline.product_qty_in_progress = (dict_qty.get(pid, None) and dict_qty[pid]['incoming_qty'] or 0)
+            purchases = pline.purchase_line_ids.filtered(lambda x: x.state != 'cancel')
+            transfers = pline.stock_move_ids.filtered(
+                lambda m: m.state not in ('done', 'cancel')
+                and m.location_dest_id.warehouse_id == wh
+                and m.location_id.warehouse_id != wh
+                and m.location_id.usage != 'supplier'
+            )
+            pline.product_qty_in_progress = sum(
+                line.purchase_qty - line.received_qty
+                for line in purchases.filtered(lambda x: x.warehouse_id == wh)
+            ) + sum(transfers.mapped('product_qty'))
             pline.purchase_qty_in_progress = sum(pline.purchase_line_ids.mapped('planned_qty')) - sum(pline.purchase_line_ids.mapped('received_qty'))
             
     def _move_planned_date(self, task_date):
@@ -397,10 +496,9 @@ class ProjectTaskProduct(models.Model):
                 
     def default_get(self, fieldList):
         res = super(ProjectTaskProduct, self).default_get(fieldList)
-        task_date = None
-        if res.get('task_id'):
-            task_date = self.env['project.task'].browse(res.get('task_id')).planned_date_begin
-        res['planned_date'] = task_date or fields.Date().today()
+        task_date = self.env['project.task'].browse(res.get('task_id'))._planned_day()
+        if task_date:
+            res['planned_date'] = task_date
         return res
 
     def moveBySetting(self, strType):
@@ -535,45 +633,28 @@ class ProjectTaskProduct(models.Model):
         else:
             self.mapped("task_id")._incrementCostTask()
     
+    def _cashflow_name(self):
+        return self.product_id.display_name
+
     @api.model_create_multi
     def create(self, values):
+        # Fără dată, materialul se planifică pe ziua sarcinii (nu pe ziua
+        # creării): importuri, vânzare, adăugare din cod.
+        tasks = self.env['project.task']
+        for vals in values:
+            if vals.get('task_id') and not vals.get('planned_date'):
+                vals['planned_date'] = tasks.browse(vals['task_id'])._planned_day()
         records = super(ProjectTaskProduct, self).create(values)
-        for res in records:
-            budget_line = self.env['project.cashflow.budget.line'].create({
-                'name': res.product_id.display_name,
-                'task_id': res.task_id.id,
-                'project_id': res.task_id.project_id.id,
-                'date': datetime.today().strftime('%Y-%m-%d'),
-                'category': 'material',
-                'amount': res.material_planned_cost,
-                'type': 'expense',
-                'task_product_id': res.id
-            })
-            res.budget_line_id = budget_line.id
+        records._create_budget_lines()
         records._incrementParentTask()
         return records
     
     def write(self, values):
         res = super(ProjectTaskProduct, self).write(values)
-        if res:
-            for rec in self:
-                if rec.budget_line_id:
-                    rec.budget_line_id.write({
-                        'name': rec.product_id.display_name,
-                        'task_id': rec.task_id.id,
-                        'project_id': rec.task_id.project_id.id,
-                        'date': datetime.today().strftime('%Y-%m-%d'),
-                        'category': 'material',
-                        'amount': rec.material_planned_cost,
-                        'type': 'expense',
-                        'task_product_id': rec.id
-                    })
+        self._sync_budget_lines()
         self._incrementParentTask()
         return res
     
     def unlink(self):
         self._incrementParentTask()
-        budget_line_ids = self.mapped('budget_line_id')
-        budget_line_ids.unlink()
-        # Already unlinked because of cascade on budget_line
-        # return super(ProjectTaskProduct, self).unlink()
+        return super().unlink()

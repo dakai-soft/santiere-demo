@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_site_portfolio_report_list" model="ir.ui.view">
+        <field name="name">construction.site.portfolio.report.list</field>
+        <field name="model">construction.site.portfolio.report</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"
+                  decoration-danger="risk_level == '2_risk'"
+                  decoration-warning="risk_level == '1_warning'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="project_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="stage_id" optional="hide"/>
+                <field name="site_state" widget="badge" optional="show"
+                       decoration-info="site_state == 'execution'"
+                       decoration-warning="site_state == 'warranty'"
+                       decoration-muted="site_state == 'closed'"/>
+                <field name="closing_date" optional="hide"/>
+                <field name="warranty_end_date" optional="hide"/>
+                <field name="warranty_cost" sum="Total" optional="hide"/>
+                <field name="guarantee_balance" sum="Total" optional="hide"/>
+                <field name="contract_value" sum="Total"/>
+                <field name="progress" widget="percentage"/>
+                <field name="contracted" sum="Total" optional="hide"/>
+                <field name="executed" sum="Total" optional="show"/>
+                <field name="invoiced" sum="Total"/>
+                <field name="paid" sum="Total"/>
+                <field name="planned_cost" sum="Total"/>
+                <field name="budget_at_progress" sum="Total" optional="hide"/>
+                <field name="cost" sum="Total"/>
+                <field name="cost_overrun" sum="Total" optional="show"/>
+                <field name="estimated_cost" sum="Total" optional="hide"/>
+                <field name="planned_margin" sum="Total" optional="hide"/>
+                <field name="margin" sum="Total"/>
+                <field name="forecast_margin" sum="Total"/>
+                <field name="executed_not_invoiced" sum="Total" optional="show"/>
+                <field name="unpaid" sum="Total" optional="hide"/>
+                <field name="risk_level" widget="badge"
+                       decoration-danger="risk_level == '2_risk'"
+                       decoration-warning="risk_level == '1_warning'"
+                       decoration-success="risk_level == '0_ok'"/>
+                <field name="risk_reason" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_site_portfolio_report_pivot" model="ir.ui.view">
+        <field name="name">construction.site.portfolio.report.pivot</field>
+        <field name="model">construction.site.portfolio.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Portofoliu șantiere" sample="1">
+                <field name="project_id" type="row"/>
+                <field name="invoiced" type="measure"/>
+                <field name="cost" type="measure"/>
+                <field name="margin" type="measure"/>
+                <field name="forecast_margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="construction_site_portfolio_report_graph" model="ir.ui.view">
+        <field name="name">construction.site.portfolio.report.graph</field>
+        <field name="model">construction.site.portfolio.report</field>
+        <field name="arch" type="xml">
+            <graph string="Portofoliu șantiere" type="bar" sample="1">
+                <field name="project_id"/>
+                <field name="margin" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="construction_site_portfolio_report_search" model="ir.ui.view">
+        <field name="name">construction.site.portfolio.report.search</field>
+        <field name="model">construction.site.portfolio.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="execution" string="În execuție" domain="[('site_state', '=', 'execution')]"/>
+                <filter name="warranty" string="În garanție" domain="[('site_state', '=', 'warranty')]"/>
+                <filter name="closed" string="Închise" domain="[('site_state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="at_risk" string="Risc" domain="[('risk_level', '=', '2_risk')]"/>
+                <filter name="warning" string="Atenție" domain="[('risk_level', '=', '1_warning')]"/>
+                <filter name="overrun" string="Cost peste buget" domain="[('cost_overrun', '&gt;', 0)]"/>
+                <filter name="wip" string="Executat nefacturat" domain="[('executed_not_invoiced', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_state" string="Stare șantier" context="{'group_by': 'site_state'}"/>
+                    <filter name="group_risk" string="Nivel risc" context="{'group_by': 'risk_level'}"/>
+                    <filter name="group_manager" string="Manager proiect" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_partner" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_stage" string="Etapă" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="construction_site_portfolio_report_action" model="ir.actions.act_window">
+        <field name="name">Portofoliu șantiere</field>
+        <field name="res_model">construction.site.portfolio.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="construction_site_portfolio_report_search"/>
+        <field name="context">{'search_default_execution': 1}</field>
+    </record>
+
+    <menuitem id="construction_site_portfolio_report_menu"
+              name="Portofoliu șantiere"
+              parent="construction_site.construction_site_menu_reports"
+              action="construction_site_portfolio_report_action"
+              groups="construction_site.group_construction_team_leader"
+              sequence="5"/>
+</odoo>

@@ -28,9 +28,9 @@ class ProjectTask(models.Model):
             ),  #cost/ora
             })
         return vals
-    
-    def import_xls(self):
-        data = super(ProjectTask, self).import_xls()
+
+    def _import_flat_xls(self):
+        data = super(ProjectTask, self)._import_flat_xls()
         colect = {}
         for d in data:
             if d.get('hours_qty', 0) == 0:
@@ -40,13 +40,14 @@ class ProjectTask(models.Model):
             if d.get('hours_cost', 0) not in colect[d.get('task_id')]:
                 colect[d.get('task_id')][d.get('hours_cost')] = 0
             colect[d.get('task_id')][d.get('hours_cost')] += d.get('hours_qty')
-        
+
         for task_id, hours_dict in colect.items():
+            # hourly_cost is computed (an HR field), the file's cost is not written
             task_id.task_employee_ids = [
                 (0, 0, {
                     'planned_hours': hours,
-                    'hourly_cost': cost,
                     })
-                for cost, hours in hours_dict.items()
+                for hours in hours_dict.values()
                 ]
+            self._import_reveal(task_id, 'employee')
         return data

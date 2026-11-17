@@ -39,12 +39,13 @@ class ProjectTask(models.Model):
         → task on its own. When the task has no labor line, fall back to the
         task-level ``hourly_cost``. Accessed defensively so the module keeps
         working when the employee bridge is not installed (rate = 0 → only
-        normed hours are shown, no manoperă value)."""
+        normed hours are shown, no manoperă value). The lines' ``hourly_cost``
+        is an HR field, read as sudo for whoever draws up the deviz."""
         self.ensure_one()
         lines = getattr(self, "task_employee_ids", False)
         if lines:
             rates = [
-                l.hourly_cost for l in lines
+                l.hourly_cost for l in lines.sudo()
                 if getattr(l, "hourly_cost", 0.0)
             ]
             if rates:

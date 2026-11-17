@@ -4,7 +4,7 @@
 {
     "name": "Construction Site",
     "summary": "Construction Site",
-    "version": "19.0.0.2.5",
+    "version": "19.0.0.4.13",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",
@@ -29,6 +29,7 @@
         "security/construction_site_company_rules.xml",
         "wizard/task_consume_products.xml",
         "wizard/create_invoice.xml",
+        "wizard/change_project_currency.xml",
         "views/construction_site_menu.xml",
         "views/account_move_line_view.xml",
         "views/purchase_order_line_view.xml",

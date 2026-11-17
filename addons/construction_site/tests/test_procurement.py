@@ -289,6 +289,33 @@ class TestProcurement(TransactionCase):
         found = any(d[2]['task_product_id'] == task_product.id for d in res['task_product_ids'])
         self.assertTrue(found, "Created task_product not found in _load_materials() result")
 
+    def test_match_keeps_the_plan_line_of_each_description(self):
+        # The same product planned twice on one task and date, told apart by
+        # the description: each procurement line keeps its own plan line.
+        day = fields.Date.today()
+        lines = self.env['project.task.product'].create([{
+            'task_id': self.task.id, 'product_id': self.product.id,
+            'planned_qty': qty, 'planned_date': day, 'name': name,
+        } for name, qty in (('radier', 5), ('pereti', 3))])
+        self.procurement.task_product_ids = [(0, 0, {
+            'project_id': self.project.id, 'task_id': self.task.id,
+            'task_product_id': line.id, 'product_id': self.product.id,
+            'name': line.name, 'to_procure_qty': line.planned_qty,
+            'planned_date': day,
+        }) for line in lines]
+        # a line typed by hand finds the plan line of its description
+        self.procurement.task_product_ids = [(0, 0, {
+            'project_id': self.project.id, 'task_id': self.task.id,
+            'product_id': self.product.id, 'name': 'pereti',
+            'to_procure_qty': 1, 'planned_date': day,
+        })]
+        self.procurement._match_task_products()
+        self.assertEqual(
+            {(p.name, p.task_product_id.name) for p in self.procurement.task_product_ids},
+            {('radier', 'radier'), ('pereti', 'pereti')},
+        )
+        self.assertEqual(len(self.task.task_product_ids), 2, "no plan line created")
+
     def test_make_procurement_product_onchange_restrict_product_domain(self):
         task = self.env['project.task'].create({
             'name': 'Task',

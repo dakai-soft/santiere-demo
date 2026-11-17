@@ -82,10 +82,12 @@
                 <field name="product_qty_in_progress" column_invisible="1"/>
                 <field name="task_edit_price" column_invisible="1"/>
                 <field name="product_id"/>
+                <field name="name"/>
+                <!-- column_invisible="not task_edit_price" -> undefined -->
+                <field name="planned_cost_unit" readonly="not task_edit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                 <field name="planned_qty" readonly="product_qty_in_progress > 0"/>
                 <field name="planned_date"/>
-                <field name="product_qty_in_progress" invisible="1"/>
-                <field name="task_edit_price" column_invisible="1"/>
+                <field name="product_qty_in_progress" column_invisible="1"/>
                 <field name="material_planned_cost" readonly="not task_edit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
             </list>
         </field>
@@ -109,6 +111,7 @@
                             <field name="product_qty_in_progress" invisible="1"/>
                             <field name="product_id"/>
                             <field name="uom_id"/>
+                            <field name="planned_cost_unit" readonly="not task_edit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                             <field name="planned_qty" readonly="product_qty_in_progress > 0"/>
                             <field name="material_planned_cost" readonly="not task_edit_price"/>
                             <field name="planned_date"/>

@@ -3,7 +3,7 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
     "name": "Construction Site - Billing Progress Dashboard",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.2.2",
     "category": "Productivity/Dashboard",
     "summary": "Dashboard de facturare progresivă (deviz / executat / facturat / "
                "rest) peste situațiile de lucrări și deconturi, cu reprezentări "

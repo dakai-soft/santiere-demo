@@ -12,6 +12,11 @@ class ProjectProfitability(models.Model):
     parent_id = fields.Many2one("project.task")
     project_manager_id = fields.Many2one("res.users")
     partner_id = fields.Many2one("res.partner", string="Customer")
+    # Produsul din linia de contract (comanda de vânzare) a task-ului; pentru un
+    # sub-task, cel al task-ului părinte.
+    product_id = fields.Many2one("product.product", string="Product")
+    product_categ_id = fields.Many2one("product.category", string="Product Category")
+    product_parent_categ_id = fields.Many2one("product.category", string="Parent Product Category")
     assigned_users = fields.Char()
     purchase_users = fields.Char()
     stock_users = fields.Char()
@@ -53,6 +58,22 @@ class ProjectProfitability(models.Model):
     transport_cost_company = fields.Monetary(currency_field="company_currency_id", string="Transport Cost (Company)")
     material_cost_company = fields.Monetary(currency_field="company_currency_id", string="Material Cost (Company)")
 
+    # Costurile pe resurse sunt definite de modulele opționale (employee,
+    # equipment, transport, subcontracting): coloana lipsește din
+    # project_task dacă modulul nu e instalat.
+    _optional_cost_fields = (
+        "employee_cost", "subcontracting_cost", "equipment_cost", "transport_cost",
+        "employee_cost_company", "subcontracting_cost_company",
+        "equipment_cost_company", "transport_cost_company",
+    )
+
+    def _optional_cost_columns(self):
+        task_fields = self.env["project.task"]._fields
+        return {
+            fname: f"t.{fname}" if fname in task_fields else "0.0"
+            for fname in self._optional_cost_fields
+        }
+
     def _select(self):
         return """
     SELECT
@@ -63,6 +84,9 @@ class ProjectProfitability(models.Model):
         p.company_id as company_id,
         p.user_id as project_manager_id,
         p.partner_id as partner_id,
+        sol.product_id as product_id,
+        ptmpl.categ_id as product_categ_id,
+        COALESCE(pcat.parent_id, pcat.id) as product_parent_categ_id,
         p.currency_id as currency_id,
         t.company_currency_id as company_currency_id,
 
@@ -99,10 +123,10 @@ class ProjectProfitability(models.Model):
 
        (t.planned_revenue + t.planned_cost) as planned_profit,
        (t.revenue + t.cost) as real_profit,
-       t.employee_cost as employee_cost,
-       t.subcontracting_cost as subcontracting_cost,
-       t.equipment_cost as equipment_cost,
-       t.transport_cost as transport_cost,
+       {employee_cost} as employee_cost,
+       {subcontracting_cost} as subcontracting_cost,
+       {equipment_cost} as equipment_cost,
+       {transport_cost} as transport_cost,
        t.material_cost as material_cost,
 
        -- Company-currency (RON) figures, aggregatable across project currencies
@@ -112,19 +136,26 @@ class ProjectProfitability(models.Model):
        t.cost_company as real_cost_company,
        (t.planned_revenue_company + t.planned_cost_company) as planned_profit_company,
        (t.revenue_company + t.cost_company) as real_profit_company,
-       t.employee_cost_company as employee_cost_company,
-       t.subcontracting_cost_company as subcontracting_cost_company,
-       t.equipment_cost_company as equipment_cost_company,
-       t.transport_cost_company as transport_cost_company,
+       {employee_cost_company} as employee_cost_company,
+       {subcontracting_cost_company} as subcontracting_cost_company,
+       {equipment_cost_company} as equipment_cost_company,
+       {transport_cost_company} as transport_cost_company,
        t.material_cost_company as material_cost_company
        -- TODO: ceva calcule de randament ar fi utile: real_profit/planned_profit ar trebui sa fie >= 1
 
-    """
+    """.format(**self._optional_cost_columns())
 
     def _from(self):
         return """
     FROM project_task t
         LEFT JOIN project_project p on (t.project_id=p.id)
+
+        -- Produsul liniei de contract (al task-ului sau al părintelui)
+        LEFT JOIN project_task pt_parent on (pt_parent.id=t.parent_id)
+        LEFT JOIN sale_order_line sol on (sol.id=COALESCE(t.sale_line_id, pt_parent.sale_line_id))
+        LEFT JOIN product_product prod on (prod.id=sol.product_id)
+        LEFT JOIN product_template ptmpl on (ptmpl.id=prod.product_tmpl_id)
+        LEFT JOIN product_category pcat on (pcat.id=ptmpl.categ_id)
 
         -- Concat Task Useri
         LEFT JOIN project_task_user_rel ptur on (t.id=ptur.task_id)
@@ -146,7 +177,8 @@ class ProjectProfitability(models.Model):
         return """ WHERE t.is_construction_site = TRUE """
 
     def _groupby(self):
-        return " GROUP BY t.id, p.id, p.currency_id, p.company_id, t.company_currency_id, p.partner_id"
+        return (" GROUP BY t.id, p.id, p.currency_id, p.company_id, t.company_currency_id, p.partner_id,"
+                " sol.product_id, ptmpl.categ_id, pcat.parent_id, pcat.id")
 
     @property
     def _table_query(self):

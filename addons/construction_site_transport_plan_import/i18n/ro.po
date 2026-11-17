@@ -1,0 +1,32 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_transport_plan_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-25 00:00+0000\n"
+"PO-Revision-Date: 2026-08-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_transport_plan_import
+#: code:addons/construction_site_transport_plan_import/models/construction_import_mixin.py:0
+msgid "Transport"
+msgstr "Transport"
+
+#. module: construction_site_transport_plan_import
+#: code:addons/construction_site_transport_plan_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: '%(name)s' is not a vehicle in the fleet.\n"
+"\n"
+"Write the licence plate, or add the vehicle under Fleet first. The import never creates vehicles."
+msgstr ""
+"Rândul %(row)s: '%(name)s' nu este un vehicul din parcul auto.\n"
+"\n"
+"Scrie numărul de înmatriculare sau adaugă mai întâi vehiculul în Parc Auto. Importul nu creează niciodată vehicule."

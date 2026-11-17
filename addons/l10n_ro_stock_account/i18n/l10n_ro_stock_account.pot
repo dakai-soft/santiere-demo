@@ -14,6 +14,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_ro_stock_account
+#. odoo-python
+#: code:addons/l10n_ro_stock_account/models/stock_move.py:0
+msgid "%(quantity)s %(uom)s at the cost of the source warehouse"
+msgstr ""
+
+#. module: l10n_ro_stock_account
 #: model:ir.model,name:l10n_ro_stock_account.model_account_account
 msgid "Account"
 msgstr ""
@@ -49,6 +55,12 @@ msgid "Consumption Return"
 msgstr ""
 
 #. module: l10n_ro_stock_account
+#. odoo-python
+#: code:addons/l10n_ro_stock_account/models/account_move_line.py:0
+msgid "Currency exchange rate difference"
+msgstr ""
+
+#. module: l10n_ro_stock_account
 #: model:ir.model.fields.selection,name:l10n_ro_stock_account.selection__stock_move__l10n_ro_move_type__delivery
 msgid "Delivery"
 msgstr ""
@@ -72,6 +84,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_account__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account.field_l10n_ro_stock_scenario_loader__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_category__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_product__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_template__display_name
@@ -141,6 +154,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_account__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account.field_l10n_ro_stock_scenario_loader__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_category__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_product__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_template__id
@@ -226,6 +240,11 @@ msgid "L10N Ro Reception In Progress"
 msgstr ""
 
 #. module: l10n_ro_stock_account
+#: model:ir.model,name:l10n_ro_stock_account.model_l10n_ro_stock_scenario_loader
+msgid "Loads the Romanian stock scenarios as demo data"
+msgstr ""
+
+#. module: l10n_ro_stock_account
 #: model:ir.model.fields.selection,name:l10n_ro_stock_account.selection__stock_move__l10n_ro_move_type__minus_inventory
 msgid "Minus Inventory"
 msgstr ""
@@ -269,7 +288,7 @@ msgstr ""
 
 #. module: l10n_ro_stock_account
 #. odoo-python
-#: code:addons/l10n_ro_stock_account/tests/common.py:0
+#: code:addons/l10n_ro_stock_account/scenario.py:0
 msgid ""
 "No picking type found for type %(picking_type)s and locations %(location)s "
 "%(location1)s."
@@ -494,6 +513,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_stock_account/models/fifo/stock_move.py:0
 msgid "Value based on origin move %(reference)s"
+msgstr ""
+
+#. module: l10n_ro_stock_account
+#. odoo-python
+#: code:addons/l10n_ro_stock_account/models/fifo/stock_move.py:0
+msgid ""
+"Verificare de consistență FIFO eșuată la transferul %(picking)s, produsul "
+"%(product)s: se livrează %(shipping)s dar %(accounted)s a fost procesat la "
+"validare. Nimic nu a fost livrat încă - anulează și reia operația (verifică "
+"rezervarea/cantitatea)."
 msgstr ""
 
 #. module: l10n_ro_stock_account

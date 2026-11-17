@@ -22,9 +22,9 @@ class ReportSubcontracting(models.Model):
     project_status_id = fields.Many2one("project.project.stage", _("Project State"))
     manager_id = fields.Many2one("res.users", _("Project Manager"))
     company_id = fields.Many2one("res.company")
-    currency_id = fields.Many2one("res.currency")    
+    currency_id = fields.Many2one("res.currency",related="project_id.currency_id")    
     # company_currency_id = fields.Many2one("res.currency", string="Company Currency")
-    company_currency_id = fields.Many2one(related="project_id.currency_id", string="Company Currency")
+    company_currency_id = fields.Many2one("res.currency", related="company_id.currency_id")
  
     planned_cost_company = fields.Monetary(currency_field="company_currency_id", string="Planned Cost (Company)")
     effective_cost_company = fields.Monetary(currency_field="company_currency_id", string="Effective Cost (Company)")

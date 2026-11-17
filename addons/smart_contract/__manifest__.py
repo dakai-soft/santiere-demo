@@ -2,10 +2,11 @@
 {
   'name':'Smart Contract',
   'description': "",
-  'version':'19.0.1.0.9',
+  'version':'19.0.1.2.1',
   'author':'Dakai SOFT',
   'website': 'https://www.dakai.ro',
   'data': [
+    'security/contract_groups.xml',
     'security/contract_security.xml',
     'security/ir.model.access.csv',
     'data/add_attachment.xml',

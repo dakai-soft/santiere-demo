@@ -2,260 +2,509 @@
  "version": "18.5.10",
  "sheets": [
   {
-   "id": "fin-dash-0001",
-   "name": "Dashboard",
-   "colNumber": 14,
-   "rowNumber": 44,
-   "rows": {},
-   "cols": {},
+   "id": "f45e1879-92d4-51f7-8241-5a548fa2228b",
+   "name": "Facturare",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "24": {
+     "size": 18
+    },
+    "25": {
+     "size": 40
+    },
+    "26": {
+     "size": 10
+    },
+    "27": {
+     "size": 280
+    },
+    "28": {
+     "size": 18
+    },
+    "29": {
+     "size": 40
+    },
+    "30": {
+     "size": 10
+    },
+    "31": {
+     "size": 34
+    },
+    "32": {
+     "size": 30
+    },
+    "33": {
+     "size": 30
+    },
+    "34": {
+     "size": 30
+    },
+    "35": {
+     "size": 30
+    },
+    "36": {
+     "size": 30
+    },
+    "37": {
+     "size": 30
+    },
+    "38": {
+     "size": 30
+    },
+    "39": {
+     "size": 30
+    },
+    "40": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 250
+    },
+    "1": {
+     "size": 170
+    },
+    "2": {
+     "size": 170
+    },
+    "3": {
+     "size": 170
+    },
+    "4": {
+     "size": 170
+    },
+    "5": {
+     "size": 170
+    }
+   },
    "merges": [],
    "cells": {
-    "A1": "Financiar — Planificat vs Realizat"
+    "A1": "[Facturare progresivă](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A2": "Deviz contractat → executat (situații de lucrări) → facturat. Sume în moneda companiei.",
+    "A7": "[Progres pe șantier](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A9": "=PIVOT(2,12)",
+    "A26": "[Situații de lucrări](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A30": "[Ultimele situații de lucrări](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A32": "=ODOO.LIST.HEADER(1,\"name\",\"Situație\")",
+    "B32": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
+    "C32": "=ODOO.LIST.HEADER(1,\"date_to\",\"Până la\")",
+    "D32": "=ODOO.LIST.HEADER(1,\"state\",\"Stare\")",
+    "E32": "=ODOO.LIST.HEADER(1,\"amount_period\",\"Valoare perioadă\")",
+    "F32": "=ODOO.LIST.HEADER(1,\"amount_cumulated\",\"Valoare cumulată\")",
+    "A33": "=ODOO.LIST(1,1,\"name\")",
+    "B33": "=ODOO.LIST(1,1,\"project_id\")",
+    "C33": "=ODOO.LIST(1,1,\"date_to\")",
+    "D33": "=ODOO.LIST(1,1,\"state\")",
+    "E33": "=ODOO.LIST(1,1,\"amount_period\")",
+    "F33": "=ODOO.LIST(1,1,\"amount_cumulated\")",
+    "A34": "=ODOO.LIST(1,2,\"name\")",
+    "B34": "=ODOO.LIST(1,2,\"project_id\")",
+    "C34": "=ODOO.LIST(1,2,\"date_to\")",
+    "D34": "=ODOO.LIST(1,2,\"state\")",
+    "E34": "=ODOO.LIST(1,2,\"amount_period\")",
+    "F34": "=ODOO.LIST(1,2,\"amount_cumulated\")",
+    "A35": "=ODOO.LIST(1,3,\"name\")",
+    "B35": "=ODOO.LIST(1,3,\"project_id\")",
+    "C35": "=ODOO.LIST(1,3,\"date_to\")",
+    "D35": "=ODOO.LIST(1,3,\"state\")",
+    "E35": "=ODOO.LIST(1,3,\"amount_period\")",
+    "F35": "=ODOO.LIST(1,3,\"amount_cumulated\")",
+    "A36": "=ODOO.LIST(1,4,\"name\")",
+    "B36": "=ODOO.LIST(1,4,\"project_id\")",
+    "C36": "=ODOO.LIST(1,4,\"date_to\")",
+    "D36": "=ODOO.LIST(1,4,\"state\")",
+    "E36": "=ODOO.LIST(1,4,\"amount_period\")",
+    "F36": "=ODOO.LIST(1,4,\"amount_cumulated\")",
+    "A37": "=ODOO.LIST(1,5,\"name\")",
+    "B37": "=ODOO.LIST(1,5,\"project_id\")",
+    "C37": "=ODOO.LIST(1,5,\"date_to\")",
+    "D37": "=ODOO.LIST(1,5,\"state\")",
+    "E37": "=ODOO.LIST(1,5,\"amount_period\")",
+    "F37": "=ODOO.LIST(1,5,\"amount_cumulated\")",
+    "A38": "=ODOO.LIST(1,6,\"name\")",
+    "B38": "=ODOO.LIST(1,6,\"project_id\")",
+    "C38": "=ODOO.LIST(1,6,\"date_to\")",
+    "D38": "=ODOO.LIST(1,6,\"state\")",
+    "E38": "=ODOO.LIST(1,6,\"amount_period\")",
+    "F38": "=ODOO.LIST(1,6,\"amount_cumulated\")",
+    "A39": "=ODOO.LIST(1,7,\"name\")",
+    "B39": "=ODOO.LIST(1,7,\"project_id\")",
+    "C39": "=ODOO.LIST(1,7,\"date_to\")",
+    "D39": "=ODOO.LIST(1,7,\"state\")",
+    "E39": "=ODOO.LIST(1,7,\"amount_period\")",
+    "F39": "=ODOO.LIST(1,7,\"amount_cumulated\")",
+    "A40": "=ODOO.LIST(1,8,\"name\")",
+    "B40": "=ODOO.LIST(1,8,\"project_id\")",
+    "C40": "=ODOO.LIST(1,8,\"date_to\")",
+    "D40": "=ODOO.LIST(1,8,\"state\")",
+    "E40": "=ODOO.LIST(1,8,\"amount_period\")",
+    "F40": "=ODOO.LIST(1,8,\"amount_cumulated\")"
    },
    "styles": {
-    "A1": 1
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A26": "2",
+    "A30": "2",
+    "A32": "4",
+    "B32": "4",
+    "C32": "4",
+    "D32": "4",
+    "E32": "5",
+    "F32": "5",
+    "A33": "7",
+    "B33": "6",
+    "C33": "6",
+    "D33": "6",
+    "E33": "6",
+    "F33": "6",
+    "A34": "7",
+    "B34": "6",
+    "C34": "6",
+    "D34": "6",
+    "E34": "6",
+    "F34": "6",
+    "A35": "7",
+    "B35": "6",
+    "C35": "6",
+    "D35": "6",
+    "E35": "6",
+    "F35": "6",
+    "A36": "7",
+    "B36": "6",
+    "C36": "6",
+    "D36": "6",
+    "E36": "6",
+    "F36": "6",
+    "A37": "7",
+    "B37": "6",
+    "C37": "6",
+    "D37": "6",
+    "E37": "6",
+    "F37": "6",
+    "A38": "7",
+    "B38": "6",
+    "C38": "6",
+    "D38": "6",
+    "E38": "6",
+    "F38": "6",
+    "A39": "7",
+    "B39": "6",
+    "C39": "6",
+    "D39": "6",
+    "E39": "6",
+    "F39": "6",
+    "A40": "7",
+    "B40": "6",
+    "C40": "6",
+    "D40": "6",
+    "E40": "6",
+    "F40": "6"
    },
-   "formats": {},
-   "borders": {},
+   "formats": {
+    "E33": "1",
+    "F33": "1",
+    "E34": "1",
+    "F34": "1",
+    "E35": "1",
+    "F35": "1",
+    "E36": "1",
+    "F36": "1",
+    "E37": "1",
+    "F37": "1",
+    "E38": "1",
+    "F38": "1",
+    "E39": "1",
+    "F39": "1",
+    "E40": "1",
+    "F40": "1"
+   },
+   "borders": {
+    "A7:F7": "1",
+    "A26:F26": "1",
+    "A30:F30": "1",
+    "A32:F32": "1",
+    "A33:F33": "2",
+    "A34:F34": "2",
+    "A35:F35": "2",
+    "A36:F36": "2",
+    "A37:F37": "2",
+    "A38:F38": "2",
+    "A39:F39": "2",
+    "A40:F40": "2"
+   },
    "conditionalFormats": [],
    "dataValidationRules": [],
    "figures": [
     {
-     "id": "f2000000-0000-0000-0000-000000000001",
-     "width": 219,
-     "height": 107,
+     "id": "9332d95b-681f-57bc-a2a5-1d97f4670951",
+     "width": 350,
+     "height": 112,
      "tag": "chart",
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Deviz contractat (lei)",
-       "align": "left",
+       "text": "Contractat (deviz)",
        "bold": true,
        "color": "#434343"
       },
+      "keyValue": "Date!B1",
+      "background": "#F8FAFC",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "chartId": "9332d95b-681f-57bc-a2a5-1d97f4670951"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "725fdf16-1785-51f2-a5e2-17d42b255f9e",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Executat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B2",
       "background": "#EFF6FF",
-      "baselineMode": "difference",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "keyValue": "Data!B2",
-      "humanize": true,
-      "chartId": "f2000000-0000-0000-0000-000000000001"
+      "baseline": "Date!B6",
+      "chartId": "725fdf16-1785-51f2-a5e2-17d42b255f9e"
      },
      "offset": {
-      "x": 0,
-      "y": 45
+      "x": 374,
+      "y": 0
      },
      "col": 0,
-     "row": 0
+     "row": 3
     },
     {
-     "id": "f2000000-0000-0000-0000-000000000002",
-     "width": 219,
-     "height": 107,
+     "id": "844e435f-1733-57cd-bddc-4064bb42a060",
+     "width": 350,
+     "height": 112,
      "tag": "chart",
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Executat cumulat (lei)",
-       "align": "left",
+       "text": "Executat nefacturat",
        "bold": true,
        "color": "#434343"
       },
-      "background": "#F0FDF4",
-      "baselineMode": "difference",
-      "baselineColorUp": "#00A04A",
-      "baselineColorDown": "#DC6965",
-      "keyValue": "Data!B3",
-      "humanize": true,
-      "baseline": "Data!B2",
-      "chartId": "f2000000-0000-0000-0000-000000000002"
-     },
-     "offset": {
-      "x": 235,
-      "y": 45
-     },
-     "col": 0,
-     "row": 0
-    },
-    {
-     "id": "f2000000-0000-0000-0000-000000000003",
-     "width": 219,
-     "height": 107,
-     "tag": "chart",
-     "data": {
-      "type": "scorecard",
-      "title": {
-       "text": "Facturat (lei)",
-       "align": "left",
-       "bold": true,
-       "color": "#434343"
-      },
+      "keyValue": "Date!B4",
       "background": "#FFFBEB",
-      "baselineMode": "difference",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "keyValue": "Data!B4",
-      "humanize": true,
-      "baseline": "Data!B2",
-      "chartId": "f2000000-0000-0000-0000-000000000003"
+      "baseline": "Date!B7",
+      "chartId": "844e435f-1733-57cd-bddc-4064bb42a060"
      },
      "offset": {
-      "x": 470,
-      "y": 45
+      "x": 748,
+      "y": 0
      },
      "col": 0,
-     "row": 0
+     "row": 3
     },
     {
-     "id": "f2000000-0000-0000-0000-000000000004",
-     "width": 219,
-     "height": 107,
+     "id": "47aeebbc-9bfe-5d86-9420-adf2cfd128cb",
+     "width": 538,
+     "height": 280,
      "tag": "chart",
      "data": {
-      "type": "scorecard",
+      "type": "odoo_bar",
       "title": {
-       "text": "Rest de facturat (lei)",
-       "align": "left",
-       "bold": true,
+       "text": "Situații pe stare",
        "color": "#434343"
       },
-      "background": "#FEF2F2",
-      "baselineMode": "difference",
-      "baselineColorUp": "#00A04A",
-      "baselineColorDown": "#DC6965",
-      "keyValue": "Data!B5",
-      "humanize": true,
-      "chartId": "f2000000-0000-0000-0000-000000000004"
-     },
-     "offset": {
-      "x": 705,
-      "y": 45
-     },
-     "col": 0,
-     "row": 0
-    },
-    {
-     "id": "f2000000-0000-0000-0000-000000000005",
-     "width": 460,
-     "height": 220,
-     "tag": "chart",
-     "data": {
-      "type": "bar",
-      "title": {
-       "text": "Progres: Deviz / Executat / Facturat / Rest (lei)"
-      },
       "background": "#FFFFFF",
       "legendPosition": "none",
-      "dataSetsHaveTitle": true,
+      "metaData": {
+       "groupBy": [
+        "state"
+       ],
+       "measure": "__count",
+       "order": null,
+       "resModel": "construction.work.statement",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "state",
+         "!=",
+         "cancel"
+        ]
+       ],
+       "groupBy": [
+        "state"
+       ],
+       "orderBy": []
+      },
       "dataSets": [
-       {
-        "dataRange": "Data!B11:B15"
-       }
+       {}
       ],
-      "labelRange": "Data!A12:A15",
+      "verticalAxisPosition": "left",
       "stacked": false,
-      "aggregated": false,
-      "horizontal": false,
-      "chartId": "f2000000-0000-0000-0000-000000000005"
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "d9cf6575-52be-5445-87ff-42a797736893": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1e8a97fb-74b3-5f1c-8732-864a6d371f3e": {
+        "chain": "project_id.user_id",
+        "type": "many2one"
+       },
+       "14936591-46bf-5d7d-9d1f-84178d63e0b9": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "3de49cac-25ba-5837-a7fe-a8305dd7c852": {
+        "chain": "project_id.site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "47aeebbc-9bfe-5d86-9420-adf2cfd128cb"
      },
      "offset": {
       "x": 0,
-      "y": 175
+      "y": 0
      },
      "col": 0,
-     "row": 0
+     "row": 27
     },
     {
-     "id": "f2000000-0000-0000-0000-000000000006",
-     "width": 460,
-     "height": 220,
+     "id": "3fed4f94-e810-57fd-9e4b-ec37d4c39e50",
+     "width": 538,
+     "height": 280,
      "tag": "chart",
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Rest de facturat pe șantier (lei)"
+       "text": "Executat nefacturat pe șantier",
+       "color": "#434343"
       },
       "background": "#FFFFFF",
       "legendPosition": "none",
       "metaData": {
-       "resModel": "construction.site.billing.report",
-       "measure": "remaining_to_invoice_company",
        "groupBy": [
         "project_id"
        ],
-       "mode": "bar",
-       "order": "DESC",
-       "cumulatedStart": false
-      },
-      "searchParams": {
-       "comparison": null,
-       "context": {},
-       "domain": [],
-       "groupBy": [
-        "project_id"
-       ],
-       "orderBy": []
-      },
-      "dataSets": [],
-      "verticalAxisPosition": "left",
-      "stacked": false,
-      "fieldMatching": {},
-      "chartId": "f2000000-0000-0000-0000-000000000006"
-     },
-     "offset": {
-      "x": 480,
-      "y": 175
-     },
-     "col": 0,
-     "row": 0
-    },
-    {
-     "id": "f2000000-0000-0000-0000-000000000007",
-     "width": 460,
-     "height": 220,
-     "tag": "chart",
-     "data": {
-      "type": "odoo_bar",
-      "title": {
-       "text": "Executat nefacturat pe șantier (lei)"
-      },
-      "background": "#FFFFFF",
-      "legendPosition": "none",
-      "metaData": {
-       "resModel": "construction.site.billing.report",
        "measure": "executed_not_invoiced_company",
-       "groupBy": [
-        "project_id"
-       ],
-       "mode": "bar",
        "order": "DESC",
-       "cumulatedStart": false
+       "resModel": "construction.site.billing.report",
+       "cumulatedStart": false,
+       "mode": "bar"
       },
       "searchParams": {
        "comparison": null,
-       "context": {},
-       "domain": [],
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "executed_not_invoiced_company",
+         ">",
+         0
+        ]
+       ],
        "groupBy": [
         "project_id"
        ],
        "orderBy": []
       },
-      "dataSets": [],
+      "dataSets": [
+       {}
+      ],
       "verticalAxisPosition": "left",
       "stacked": false,
-      "fieldMatching": {},
-      "chartId": "f2000000-0000-0000-0000-000000000007"
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "d9cf6575-52be-5445-87ff-42a797736893": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1e8a97fb-74b3-5f1c-8732-864a6d371f3e": {
+        "chain": "project_id.user_id",
+        "type": "many2one"
+       },
+       "14936591-46bf-5d7d-9d1f-84178d63e0b9": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "3de49cac-25ba-5837-a7fe-a8305dd7c852": {
+        "chain": "project_id.site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "3fed4f94-e810-57fd-9e4b-ec37d4c39e50"
      },
      "offset": {
-      "x": 0,
-      "y": 360
+      "x": 562,
+      "y": 0
      },
      "col": 0,
-     "row": 0
+     "row": 27
     }
    ],
    "tables": [],
-   "areGridLinesVisible": true,
+   "areGridLinesVisible": false,
    "isVisible": true,
    "headerGroups": {
     "ROW": [],
@@ -264,57 +513,62 @@
    "comments": {}
   },
   {
-   "id": "fin-data-0001",
-   "name": "Data",
-   "colNumber": 8,
-   "rowNumber": 20,
+   "id": "3eb41988-2f7e-57b7-bedb-4d71d5adc762",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
    "rows": {},
-   "cols": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
    "merges": [],
    "cells": {
-    "A1": "KPI (lei)",
-    "A2": "Deviz contractat",
-    "B2": "=PIVOT.VALUE(1,\"deviz_contracted_company\")",
-    "A3": "Executat cumulat",
-    "B3": "=PIVOT.VALUE(1,\"executed_cumulated_company\")",
-    "A4": "Facturat",
-    "B4": "=PIVOT.VALUE(1,\"invoiced_company\")",
-    "A5": "Rest de facturat",
-    "B5": "=PIVOT.VALUE(1,\"remaining_to_invoice_company\")",
-    "A6": "Rest de executat",
-    "B6": "=PIVOT.VALUE(1,\"remaining_to_execute_company\")",
-    "A7": "Executat nefacturat",
-    "B7": "=PIVOT.VALUE(1,\"executed_not_invoiced_company\")",
-    "A8": "% facturare",
-    "B8": "=IFERROR(B4/B2,0)",
-    "A9": "% execuție",
-    "B9": "=IFERROR(B3/B2,0)",
-    "A11": "Etapă",
-    "B11": "Valoare (lei)",
-    "A12": "Deviz",
-    "B12": "=B2",
-    "A13": "Executat",
-    "B13": "=B3",
-    "A14": "Facturat",
-    "B14": "=B4",
-    "A15": "Rest de facturat",
-    "B15": "=B5"
+    "A1": "deviz_contracted_company",
+    "B1": "=PIVOT.VALUE(1,\"deviz_contracted_company\")",
+    "A2": "executed_cumulated_company",
+    "B2": "=PIVOT.VALUE(1,\"executed_cumulated_company\")",
+    "A3": "invoiced_company",
+    "B3": "=PIVOT.VALUE(1,\"invoiced_company\")",
+    "A4": "executed_not_invoiced_company",
+    "B4": "=PIVOT.VALUE(1,\"executed_not_invoiced_company\")",
+    "A5": "remaining_to_execute_company",
+    "B5": "=PIVOT.VALUE(1,\"remaining_to_execute_company\")",
+    "A6": "exec_txt",
+    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" din contract\"",
+    "A7": "inv_txt",
+    "B7": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" din executat\""
    },
-   "styles": {
-    "A1:A10": 2,
-    "B7:C7": 2
-   },
+   "styles": {},
    "formats": {
-    "B2:B7": 1,
-    "B8:B9": 2,
-    "B12:B15": 1
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1"
    },
    "borders": {},
    "conditionalFormats": [],
    "dataValidationRules": [],
    "figures": [],
    "tables": [],
-   "areGridLinesVisible": true,
+   "areGridLinesVisible": false,
    "isVisible": false,
    "headerGroups": {
     "ROW": [],
@@ -325,84 +579,283 @@
  ],
  "styles": {
   "1": {
+   "textColor": "#01666B",
    "bold": true,
-   "fontSize": 16,
-   "textColor": "#01666B"
+   "fontSize": 18,
+   "verticalAlign": "middle"
   },
   "2": {
-   "bold": true
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
   }
  },
  "formats": {
   "1": "#,##0",
-  "2": "0.0%"
+  "2": "0%",
+  "3": "#,##0.0"
  },
- "borders": {},
- "revisionId": "START_REVISION",
- "uniqueFigureIds": true,
- "settings": {
-  "locale": {
-   "name": "English (US)",
-   "code": "en_US",
-   "thousandsSeparator": ",",
-   "decimalSeparator": ".",
-   "dateFormat": "mm/dd/yyyy",
-   "timeFormat": "hh:mm:ss",
-   "formulaArgSeparator": ",",
-   "weekStart": 7
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
   }
  },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
  "pivots": {
   "1": {
    "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
    "model": "construction.site.billing.report",
-   "name": "Facturare progresivă șantiere",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "deviz_contracted_company",
+     "fieldName": "deviz_contracted_company"
+    },
+    {
+     "id": "executed_cumulated_company",
+     "fieldName": "executed_cumulated_company"
+    },
+    {
+     "id": "invoiced_company",
+     "fieldName": "invoiced_company"
+    },
+    {
+     "id": "executed_not_invoiced_company",
+     "fieldName": "executed_not_invoiced_company"
+    },
+    {
+     "id": "remaining_to_execute_company",
+     "fieldName": "remaining_to_execute_company"
+    }
+   ],
+   "fieldMatching": {
+    "d9cf6575-52be-5445-87ff-42a797736893": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1e8a97fb-74b3-5f1c-8732-864a6d371f3e": {
+     "chain": "project_id.user_id",
+     "type": "many2one"
+    },
+    "14936591-46bf-5d7d-9d1f-84178d63e0b9": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "3de49cac-25ba-5837-a7fe-a8305dd7c852": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe șantier",
+   "model": "construction.site.billing.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "project_id"
+    }
+   ],
+   "columns": [],
    "measures": [
     {
      "id": "deviz_contracted_company",
      "fieldName": "deviz_contracted_company",
-     "aggregator": "sum"
+     "userDefinedName": "Contractat"
     },
     {
      "id": "executed_cumulated_company",
      "fieldName": "executed_cumulated_company",
-     "aggregator": "sum"
+     "userDefinedName": "Executat"
     },
     {
      "id": "invoiced_company",
      "fieldName": "invoiced_company",
-     "aggregator": "sum"
-    },
-    {
-     "id": "remaining_to_invoice_company",
-     "fieldName": "remaining_to_invoice_company",
-     "aggregator": "sum"
-    },
-    {
-     "id": "remaining_to_execute_company",
-     "fieldName": "remaining_to_execute_company",
-     "aggregator": "sum"
+     "userDefinedName": "Facturat"
     },
     {
      "id": "executed_not_invoiced_company",
      "fieldName": "executed_not_invoiced_company",
-     "aggregator": "sum"
+     "userDefinedName": "Executat nefacturat"
+    },
+    {
+     "id": "remaining_to_execute_company",
+     "fieldName": "remaining_to_execute_company",
+     "userDefinedName": "Rest de executat"
     }
    ],
-   "columns": [],
-   "rows": [],
-   "domain": [],
-   "context": {},
-   "sortedColumn": null,
-   "fieldMatching": {},
-   "id": "1",
-   "formulaId": "1"
+   "fieldMatching": {
+    "d9cf6575-52be-5445-87ff-42a797736893": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1e8a97fb-74b3-5f1c-8732-864a6d371f3e": {
+     "chain": "project_id.user_id",
+     "type": "many2one"
+    },
+    "14936591-46bf-5d7d-9d1f-84178d63e0b9": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "3de49cac-25ba-5837-a7fe-a8305dd7c852": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "executed_not_invoiced_company",
+    "order": "desc",
+    "domain": []
+   }
   }
  },
- "pivotNextId": 2,
+ "pivotNextId": 3,
  "customTableStyles": {},
- "globalFilters": [],
- "lists": {},
- "listNextId": 1,
- "chartOdooMenusReferences": {}
+ "globalFilters": [
+  {
+   "id": "d9cf6575-52be-5445-87ff-42a797736893",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "1e8a97fb-74b3-5f1c-8732-864a6d371f3e",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "14936591-46bf-5d7d-9d1f-84178d63e0b9",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "3de49cac-25ba-5837-a7fe-a8305dd7c852",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state",
+   "defaultValue": {
+    "operator": "in",
+    "selectionValues": [
+     "execution",
+     "warranty"
+    ]
+   }
+  }
+ ],
+ "lists": {
+  "1": {
+   "id": "1",
+   "name": "Situații",
+   "model": "construction.work.statement",
+   "domain": [
+    [
+     "state",
+     "!=",
+     "cancel"
+    ]
+   ],
+   "context": {},
+   "columns": [
+    "name",
+    "project_id",
+    "date_to",
+    "state",
+    "amount_period",
+    "amount_cumulated"
+   ],
+   "orderBy": [
+    {
+     "name": "date_to",
+     "asc": false
+    },
+    {
+     "name": "id",
+     "asc": false
+    }
+   ],
+   "fieldMatching": {
+    "d9cf6575-52be-5445-87ff-42a797736893": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1e8a97fb-74b3-5f1c-8732-864a6d371f3e": {
+     "chain": "project_id.user_id",
+     "type": "many2one"
+    },
+    "14936591-46bf-5d7d-9d1f-84178d63e0b9": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "3de49cac-25ba-5837-a7fe-a8305dd7c852": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   }
+  }
+ },
+ "listNextId": 2,
+ "chartOdooMenusReferences": {
+  "9332d95b-681f-57bc-a2a5-1d97f4670951": "construction_site_work_statement.menu_construction_work_statement",
+  "725fdf16-1785-51f2-a5e2-17d42b255f9e": "construction_site_work_statement.menu_construction_work_statement",
+  "844e435f-1733-57cd-bddc-4064bb42a060": "construction_site_work_statement.menu_construction_work_statement",
+  "47aeebbc-9bfe-5d86-9420-adf2cfd128cb": "construction_site_work_statement.menu_construction_work_statement",
+  "3fed4f94-e810-57fd-9e4b-ec37d4c39e50": "construction_site_work_statement.menu_construction_work_statement"
+ }
 }

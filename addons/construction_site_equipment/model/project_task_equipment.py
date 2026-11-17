@@ -1,20 +1,40 @@
 from odoo import api, fields, models, _
-from datetime import datetime
+from odoo.tools.misc import clean_context
 
 class TaskEquipment(models.Model):
     _name = "project.task.equipment"
+    _inherit = ["currency.mixin", "project.task.cashflow.mixin"]
     _description = "Equipment linked to Site Work"
     _order = "sequence,id"
+
+    _price_fields = ["unit_cost_override","hour_cost"]
+    _effective_price_fields = ["hour_cost"]
+    _cashflow_category = "equipment"
+    _cashflow_link_field = "equipment_id"
+
+    @property
+    def _effective_conversion_date(self):
+        return self.planned_date or super()._effective_conversion_date
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
     task_id = fields.Many2one("project.task", string=_("Task"), ondelete="cascade")
+    project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     equipment_id = fields.Many2one(
         "maintenance.equipment", string=_("Equipment"), copy=True,
     )
     hour_cost = fields.Float(compute="_compute_hour_cost", store=True)
     hour_cost_company = fields.Float(compute="_compute_hour_cost", store=True)
+
+    unit_cost_override = fields.Float(
+        string=_("Planned Hour Cost Given"),
+        copy=True,
+        help="Hour cost named by the plan this line came from, instead of the "
+             "machine's own cost. Zero means no cost was named.",
+        # hour_cost is computed from the machine, so a value written into it is
+        # recomputed away. A named cost lives here and the compute reads it.
+    )
 
     planned_date = fields.Date(string=_("Planned Date"), copy=True,)
     planned_hours = fields.Float(string=_("Planned Hours"), copy=True,)
@@ -36,7 +56,6 @@ class TaskEquipment(models.Model):
     analytic_account_line_id = fields.Many2one('account.analytic.line', ondelete="cascade")
     description = fields.Char(string='Description')
     remarks = fields.Text(string='Remarks', readonly=False)
-    budget_line_id = fields.Many2one('project.cashflow.budget.line', copy=False, ondelete='cascade')
 
     def _genOrd(self):
         def Convert(tup, di):
@@ -98,9 +117,16 @@ class TaskEquipment(models.Model):
                 -1 * task_equip.effective_hours * task_equip.hour_cost_company
             )
 
-    @api.depends("equipment_id", "equipment_id.cost")
+    @api.depends("equipment_id", "equipment_id.cost", "unit_cost_override")
     def _compute_hour_cost(self):
         for s in self:
+            if s.unit_cost_override:
+                # A price named by the plan, already in the line's currency.
+                s.hour_cost = s.unit_cost_override
+                s.hour_cost_company = s.convert_company(
+                    s.unit_cost_override, s.currency_id, s.task_id.create_date
+                )
+                continue
             s.hour_cost = s.convert_price(s.equipment_id.cost, s.equipment_id.currency_id, s.task_id.create_date)
             s.hour_cost_company = s.convert_company(s.equipment_id.cost, s.equipment_id.currency_id, s.task_id.create_date)
 
@@ -108,11 +134,16 @@ class TaskEquipment(models.Model):
         'equipment_id.sale_hour_price',
         'hour_cost',
         'effective_hours',
-        'planned_hours'
-        )
+        'planned_hours',
+    )
     def _compute_prices(self):
         for s in self:
-            punit = s.convert_price(s.equipment_id.sale_hour_price or s.hour_cost, s.equipment_id.currency_id, s.task_id.create_date)
+            if s.equipment_id.sale_hour_price:
+                punit = s.convert_price(
+                    s.equipment_id.sale_hour_price, s.equipment_id.currency_id, s.task_id.create_date
+                )
+            else:
+                punit = s.hour_cost
             s.price_unit = punit
             s.price_total_planned = punit * s.planned_hours
             s.price_total_received = punit * s.effective_hours
@@ -127,7 +158,11 @@ class TaskEquipment(models.Model):
         for equipment in self:
             analytic_account_line_id = equipment.analytic_account_line_id
             if not analytic_account_line_id:
-                equipment.analytic_account_line_id = analytic_account_line_id.create({
+                # Fără valorile implicite din context: `default_project_id`
+                # de pe task ar face din linie un pontaj, iar `hr_timesheet`
+                # i-ar recalcula suma din costul orar al angajatului.
+                equipment.analytic_account_line_id = analytic_account_line_id.with_context(
+                    clean_context(self.env.context)).create({
                     'name': _('Equipment %s') % equipment.equipment_id.name,
                     'unit_amount': equipment.effective_hours,
                     'product_uom_id': uom_hour_id,
@@ -147,53 +182,30 @@ class TaskEquipment(models.Model):
         else:
             self.mapped("task_id")._incrementCostTask()
                 
+    def _cashflow_name(self):
+        return self.equipment_id.display_name
+
     @api.model_create_multi
     def create(self, values):
         records = super(TaskEquipment, self).create(values)
-        for res in records:
-            budget_line = self.env['project.cashflow.budget.line'].create({
-                'name': res.equipment_id.display_name,
-                'task_id': res.task_id.id,
-                'project_id': res.task_id.project_id.id,
-                'date': datetime.today().strftime('%Y-%m-%d'),
-                'category': 'equipment',
-                'amount': res.planned_cost,
-                'type': 'expense',
-                'equipment_id': res.id
-            })
-            res.budget_line_id = budget_line.id
+        records._create_budget_lines()
         records.syncAnalyticLines()
         records._incrementParentTask()
         return records
-    
+
     def write(self, values):
         res = super(TaskEquipment, self).write(values)
-        if res:
-            for rec in self:
-                if rec.budget_line_id:
-                    rec.budget_line_id.write({
-                        'name': rec.equipment_id.display_name,
-                        'task_id': rec.task_id.id,
-                        'project_id': rec.task_id.project_id.id,
-                        'date': datetime.today().strftime('%Y-%m-%d'),
-                        'category': 'equipment',
-                        'amount': rec.planned_cost,
-                        'type': 'expense',
-                        'equipment_id': rec.id
-                    })
+        self._sync_budget_lines()
         self.syncAnalyticLines()
         self._incrementParentTask()
         return res
-    
+
     def unlink(self):
         tasks = self.mapped("task_id")
-        budget_line_ids = self.mapped('budget_line_id').ids
         analytic_line_ids = self.mapped('analytic_account_line_id').ids
 
         result = super(TaskEquipment, self).unlink()
 
-        if budget_line_ids:
-            self.env['project.cashflow.budget.line'].sudo().browse(budget_line_ids).unlink()
         if analytic_line_ids:
             self.env['account.analytic.line'].sudo().browse(analytic_line_ids).unlink()
 

@@ -85,6 +85,7 @@ class StockWarehouse(models.Model):
                 'location_src_id': self.lot_stock_id.id,
                 'location_dest_id': self.l10n_ro_wh_consume_loc_id.id,
                 'procure_method': 'make_to_stock',
+                'location_dest_from_rule': True,
                 'warehouse_id': self.id,
             })]
         }

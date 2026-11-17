@@ -9,17 +9,27 @@ class AccountAnalyticLine(models.Model):
         for record in records:
             if not record.task_id or not record.employee_id:
                 continue
-            existing = self.env['project.task.employee'].search([
-                ('task_id', '=', record.task_id.id),
-                ('employee_id', '=', record.employee_id.id),
-            ], limit=1)
-            if not existing:
-                self.env['project.task.employee'].create({
-                    'task_id': record.task_id.id,
-                    'employee_id': record.employee_id.id,
-                    'effective_hours': record.unit_amount,
-                })
+            self._create_task_employee(record)
         return records
+
+    def write(self, vals):
+        if 'date' not in vals:
+            return super().write(vals)
+
+        old_dates = {rec.id: rec.date for rec in self}
+        res = super().write(vals)
+
+        for record in self:
+            if not record.task_id or not record.employee_id:
+                continue
+
+            old_date = old_dates.get(record.id)
+            new_date = vals['date']
+
+            if old_date and old_date != new_date:
+                self._create_task_employee(record)
+                
+        return res
         
     def unlink(self):
         if not self.env.context.get('skip_timesheet_sync'):
@@ -37,3 +47,18 @@ class AccountAnalyticLine(models.Model):
                         ('employee_id', '=', record.employee_id.id),
                     ]).with_context(skip_timesheet_sync=True).unlink()
         return super().unlink()
+
+
+    def _create_task_employee(self,record):
+        existing = self.env['project.task.employee'].search([
+            ('task_id', '=', record.task_id.id),
+            ('employee_id', '=', record.employee_id.id),
+            ('planned_date', '=', record.date)
+        ], limit=1)
+        if not existing:
+            self.env['project.task.employee'].create({
+                'task_id': record.task_id.id,
+                'employee_id': record.employee_id.id,
+                'effective_hours': record.unit_amount,
+                'planned_date': record.date
+            })

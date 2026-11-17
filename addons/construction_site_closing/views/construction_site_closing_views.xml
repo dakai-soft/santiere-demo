@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="construction_site_closing_view_form" model="ir.ui.view">
+        <field name="name">construction.site.closing.form</field>
+        <field name="model">construction.site.closing</field>
+        <field name="arch" type="xml">
+            <form string="Site Closing" create="false">
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_close" type="object" string="Close Site" class="btn-primary"
+                            invisible="state != 'reviewed'"
+                            confirm="The warehouse, the project with all its tasks and, if ticked, the analytic account will be archived. Continue?"/>
+                    <button name="action_refresh_checks" type="object" string="Refresh" invisible="state != 'new'"/>
+                    <button name="action_reset" type="object" string="Reset" invisible="state != 'reviewed'"/>
+                    <button name="action_close_definitively" type="object" string="Close Definitively" class="btn-primary"
+                            invisible="state != 'closed' or site_archived"
+                            confirm="The warehouse, the project with all its tasks and, if ticked, the analytic account will be archived. Continue?"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'"
+                            confirm="The site will be as before the closing: project, tasks, warehouse, analytic account and project stage. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button text-danger" icon="fa-exclamation-triangle" disabled="1"
+                                invisible="not unresolved_check_count">
+                            <field name="unresolved_check_count" widget="statinfo" string="Issues"/>
+                        </button>
+                        <button class="oe_stat_button text-success" icon="fa-check" disabled="1">
+                            <field name="resolved_check_count" widget="statinfo" string="Passed"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Closed" bg_color="text-bg-success" invisible="state != 'closed' or not site_archived"/>
+                    <widget name="web_ribbon" title="Closed, Site Kept" bg_color="text-bg-warning" invisible="state != 'closed' or site_archived"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="closing_type" widget="radio" options="{'horizontal': true}" readonly="state == 'closed'"/>
+                        <field name="warranty_months" invisible="closing_type != 'warranty'" readonly="site_archived"/>
+                        <field name="site_archived" invisible="1"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="archive_analytic" readonly="state == 'closed'"/>
+                        </group>
+                        <group>
+                            <field name="reviewed_date" invisible="not reviewed_date"/>
+                            <field name="reviewed_by_id" invisible="not reviewed_by_id"/>
+                            <field name="closed_date" invisible="not closed_date"/>
+                            <field name="warranty_end_date" invisible="not warranty_end_date"/>
+                            <field name="closed_by_id" invisible="not closed_by_id"/>
+                        </group>
+                    </group>
+                    <div class="d-flex flex-wrap gap-2 mb-3" name="stock_actions" invisible="state != 'new'">
+                        <button name="action_consume_remaining" type="object" string="Consume Remaining Materials"
+                                icon="fa-fire" class="btn-secondary"
+                                confirm="Consumption transfers will be created for all received and not consumed materials. Continue?"/>
+                        <button name="action_return_remaining" type="object" string="Transfer Remaining Materials"
+                                icon="fa-undo" class="btn-secondary"
+                                confirm="Transfers to the supply warehouse will be created for the remaining materials. Continue?"/>
+                        <button name="action_archive_warehouse" type="object" string="Archive Warehouse"
+                                icon="fa-archive" class="btn-secondary" invisible="not warehouse_id"
+                                confirm="The warehouse, its locations, operation types, routes and rules will be archived. Continue?"/>
+                    </div>
+                    <field name="check_ids" readonly="1">
+                        <list create="false" delete="false">
+                            <field name="closing_state" column_invisible="1"/>
+                            <field name="refresh_result" column_invisible="1"/>
+                            <field name="has_action" column_invisible="1"/>
+                            <field name="section" optional="hide"/>
+                            <field name="name" width="220px" class="fw-bold"/>
+                            <field name="message"/>
+                            <field name="result" widget="badge"
+                                   decoration-danger="result == 'anomaly'"
+                                   decoration-success="result == 'reviewed'"
+                                   decoration-info="result == 'todo'"/>
+                            <field name="approver_ids" widget="many2many_avatar_user" optional="show"/>
+                            <button name="action_review" type="object" title="Open the documents" icon="fa-search"
+                                    invisible="not has_action"/>
+                            <button name="action_mark_reviewed" type="object" string="Mark as Reviewed" icon="fa-check"
+                                    invisible="result == 'reviewed' or closing_state != 'new'"/>
+                            <button name="action_reset_result" type="object" title="Back to the automatic result"
+                                    icon="fa-refresh" invisible="refresh_result or closing_state != 'new'"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_site_closing_view_list" model="ir.ui.view">
+        <field name="name">construction.site.closing.list</field>
+        <field name="model">construction.site.closing</field>
+        <field name="arch" type="xml">
+            <list string="Site Closings" create="false"
+                  decoration-muted="state == 'closed'" decoration-danger="unresolved_check_count and state == 'new'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="warehouse_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="unresolved_check_count"/>
+                <field name="resolved_check_count"/>
+                <field name="closing_type"/>
+                <field name="closed_date"/>
+                <field name="warranty_end_date" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'new'" decoration-warning="state == 'reviewed'" decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_site_closing_view_search" model="ir.ui.view">
+        <field name="name">construction.site.closing.search</field>
+        <field name="model">construction.site.closing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <filter name="filter_open" string="In Progress" domain="[('state', '!=', 'closed')]"/>
+                <filter name="filter_closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <filter name="filter_site_kept" string="Closed, Site Kept" domain="[('state', '=', 'closed'), ('site_archived', '=', False)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_closing_type" string="Closing Type" context="{'group_by': 'closing_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_site_closing" model="ir.actions.act_window">
+        <field name="name">Site Closings</field>
+        <field name="res_model">construction.site.closing</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No site closing yet</p>
+            <p>Start the closing of a site with the <b>Close Site</b> button of its project.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_construction_site_closing"
+        name="Site Closings"
+        action="action_construction_site_closing"
+        parent="construction_site.construction_site_menu_root"
+        groups="construction_site.group_construction_manager"
+        sequence="2"/>
+
+</odoo>

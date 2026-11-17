@@ -1,0 +1,985 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "80ace833-6f8c-5a42-be4f-95e985dd7040",
+   "name": "Închise",
+   "colNumber": 7,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 24
+    },
+    "8": {
+     "size": 10
+    },
+    "9": {
+     "size": 320
+    },
+    "10": {
+     "size": 18
+    },
+    "11": {
+     "size": 40
+    },
+    "12": {
+     "size": 24
+    },
+    "13": {
+     "size": 10
+    },
+    "14": {
+     "size": 34
+    },
+    "15": {
+     "size": 30
+    },
+    "16": {
+     "size": 30
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "24": {
+     "size": 30
+    },
+    "25": {
+     "size": 30
+    },
+    "26": {
+     "size": 30
+    },
+    "27": {
+     "size": 30
+    },
+    "28": {
+     "size": 30
+    },
+    "29": {
+     "size": 30
+    },
+    "30": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 150
+    },
+    "2": {
+     "size": 120
+    },
+    "3": {
+     "size": 150
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    },
+    "6": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Șantiere închise](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A2": "Rezultatul final al șantierelor terminate: marja obținută față de cea planificată. Sume în moneda companiei.",
+    "A7": "[Marja finală față de plan](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A8": "Cele mai mari 10 șantiere închise.",
+    "A12": "[Rezultat pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A13": "Diferența negativă înseamnă marjă finală sub plan.",
+    "A15": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
+    "B15": "=ODOO.LIST.HEADER(1,\"partner_id\",\"Client\")",
+    "C15": "=ODOO.LIST.HEADER(1,\"closing_date\",\"Recepție\")",
+    "D15": "=ODOO.LIST.HEADER(1,\"earned_value\",\"Valoare realizată\")",
+    "E15": "=ODOO.LIST.HEADER(1,\"planned_margin\",\"Marjă planificată\")",
+    "F15": "=ODOO.LIST.HEADER(1,\"margin\",\"Marjă finală\")",
+    "G15": "Diferență",
+    "A16": "=ODOO.LIST(1,1,\"project_id\")",
+    "B16": "=ODOO.LIST(1,1,\"partner_id\")",
+    "C16": "=ODOO.LIST(1,1,\"closing_date\")",
+    "D16": "=ODOO.LIST(1,1,\"earned_value\")",
+    "E16": "=ODOO.LIST(1,1,\"planned_margin\")",
+    "F16": "=ODOO.LIST(1,1,\"margin\")",
+    "G16": "=IF(A16=\"\",\"\",F16-E16)",
+    "A17": "=ODOO.LIST(1,2,\"project_id\")",
+    "B17": "=ODOO.LIST(1,2,\"partner_id\")",
+    "C17": "=ODOO.LIST(1,2,\"closing_date\")",
+    "D17": "=ODOO.LIST(1,2,\"earned_value\")",
+    "E17": "=ODOO.LIST(1,2,\"planned_margin\")",
+    "F17": "=ODOO.LIST(1,2,\"margin\")",
+    "G17": "=IF(A17=\"\",\"\",F17-E17)",
+    "A18": "=ODOO.LIST(1,3,\"project_id\")",
+    "B18": "=ODOO.LIST(1,3,\"partner_id\")",
+    "C18": "=ODOO.LIST(1,3,\"closing_date\")",
+    "D18": "=ODOO.LIST(1,3,\"earned_value\")",
+    "E18": "=ODOO.LIST(1,3,\"planned_margin\")",
+    "F18": "=ODOO.LIST(1,3,\"margin\")",
+    "G18": "=IF(A18=\"\",\"\",F18-E18)",
+    "A19": "=ODOO.LIST(1,4,\"project_id\")",
+    "B19": "=ODOO.LIST(1,4,\"partner_id\")",
+    "C19": "=ODOO.LIST(1,4,\"closing_date\")",
+    "D19": "=ODOO.LIST(1,4,\"earned_value\")",
+    "E19": "=ODOO.LIST(1,4,\"planned_margin\")",
+    "F19": "=ODOO.LIST(1,4,\"margin\")",
+    "G19": "=IF(A19=\"\",\"\",F19-E19)",
+    "A20": "=ODOO.LIST(1,5,\"project_id\")",
+    "B20": "=ODOO.LIST(1,5,\"partner_id\")",
+    "C20": "=ODOO.LIST(1,5,\"closing_date\")",
+    "D20": "=ODOO.LIST(1,5,\"earned_value\")",
+    "E20": "=ODOO.LIST(1,5,\"planned_margin\")",
+    "F20": "=ODOO.LIST(1,5,\"margin\")",
+    "G20": "=IF(A20=\"\",\"\",F20-E20)",
+    "A21": "=ODOO.LIST(1,6,\"project_id\")",
+    "B21": "=ODOO.LIST(1,6,\"partner_id\")",
+    "C21": "=ODOO.LIST(1,6,\"closing_date\")",
+    "D21": "=ODOO.LIST(1,6,\"earned_value\")",
+    "E21": "=ODOO.LIST(1,6,\"planned_margin\")",
+    "F21": "=ODOO.LIST(1,6,\"margin\")",
+    "G21": "=IF(A21=\"\",\"\",F21-E21)",
+    "A22": "=ODOO.LIST(1,7,\"project_id\")",
+    "B22": "=ODOO.LIST(1,7,\"partner_id\")",
+    "C22": "=ODOO.LIST(1,7,\"closing_date\")",
+    "D22": "=ODOO.LIST(1,7,\"earned_value\")",
+    "E22": "=ODOO.LIST(1,7,\"planned_margin\")",
+    "F22": "=ODOO.LIST(1,7,\"margin\")",
+    "G22": "=IF(A22=\"\",\"\",F22-E22)",
+    "A23": "=ODOO.LIST(1,8,\"project_id\")",
+    "B23": "=ODOO.LIST(1,8,\"partner_id\")",
+    "C23": "=ODOO.LIST(1,8,\"closing_date\")",
+    "D23": "=ODOO.LIST(1,8,\"earned_value\")",
+    "E23": "=ODOO.LIST(1,8,\"planned_margin\")",
+    "F23": "=ODOO.LIST(1,8,\"margin\")",
+    "G23": "=IF(A23=\"\",\"\",F23-E23)",
+    "A24": "=ODOO.LIST(1,9,\"project_id\")",
+    "B24": "=ODOO.LIST(1,9,\"partner_id\")",
+    "C24": "=ODOO.LIST(1,9,\"closing_date\")",
+    "D24": "=ODOO.LIST(1,9,\"earned_value\")",
+    "E24": "=ODOO.LIST(1,9,\"planned_margin\")",
+    "F24": "=ODOO.LIST(1,9,\"margin\")",
+    "G24": "=IF(A24=\"\",\"\",F24-E24)",
+    "A25": "=ODOO.LIST(1,10,\"project_id\")",
+    "B25": "=ODOO.LIST(1,10,\"partner_id\")",
+    "C25": "=ODOO.LIST(1,10,\"closing_date\")",
+    "D25": "=ODOO.LIST(1,10,\"earned_value\")",
+    "E25": "=ODOO.LIST(1,10,\"planned_margin\")",
+    "F25": "=ODOO.LIST(1,10,\"margin\")",
+    "G25": "=IF(A25=\"\",\"\",F25-E25)",
+    "A26": "=ODOO.LIST(1,11,\"project_id\")",
+    "B26": "=ODOO.LIST(1,11,\"partner_id\")",
+    "C26": "=ODOO.LIST(1,11,\"closing_date\")",
+    "D26": "=ODOO.LIST(1,11,\"earned_value\")",
+    "E26": "=ODOO.LIST(1,11,\"planned_margin\")",
+    "F26": "=ODOO.LIST(1,11,\"margin\")",
+    "G26": "=IF(A26=\"\",\"\",F26-E26)",
+    "A27": "=ODOO.LIST(1,12,\"project_id\")",
+    "B27": "=ODOO.LIST(1,12,\"partner_id\")",
+    "C27": "=ODOO.LIST(1,12,\"closing_date\")",
+    "D27": "=ODOO.LIST(1,12,\"earned_value\")",
+    "E27": "=ODOO.LIST(1,12,\"planned_margin\")",
+    "F27": "=ODOO.LIST(1,12,\"margin\")",
+    "G27": "=IF(A27=\"\",\"\",F27-E27)",
+    "A28": "=ODOO.LIST(1,13,\"project_id\")",
+    "B28": "=ODOO.LIST(1,13,\"partner_id\")",
+    "C28": "=ODOO.LIST(1,13,\"closing_date\")",
+    "D28": "=ODOO.LIST(1,13,\"earned_value\")",
+    "E28": "=ODOO.LIST(1,13,\"planned_margin\")",
+    "F28": "=ODOO.LIST(1,13,\"margin\")",
+    "G28": "=IF(A28=\"\",\"\",F28-E28)",
+    "A29": "=ODOO.LIST(1,14,\"project_id\")",
+    "B29": "=ODOO.LIST(1,14,\"partner_id\")",
+    "C29": "=ODOO.LIST(1,14,\"closing_date\")",
+    "D29": "=ODOO.LIST(1,14,\"earned_value\")",
+    "E29": "=ODOO.LIST(1,14,\"planned_margin\")",
+    "F29": "=ODOO.LIST(1,14,\"margin\")",
+    "G29": "=IF(A29=\"\",\"\",F29-E29)",
+    "A30": "=ODOO.LIST(1,15,\"project_id\")",
+    "B30": "=ODOO.LIST(1,15,\"partner_id\")",
+    "C30": "=ODOO.LIST(1,15,\"closing_date\")",
+    "D30": "=ODOO.LIST(1,15,\"earned_value\")",
+    "E30": "=ODOO.LIST(1,15,\"planned_margin\")",
+    "F30": "=ODOO.LIST(1,15,\"margin\")",
+    "G30": "=IF(A30=\"\",\"\",F30-E30)"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A8": "3",
+    "A12": "2",
+    "A13": "3",
+    "A15": "4",
+    "B15": "4",
+    "C15": "4",
+    "D15": "5",
+    "E15": "5",
+    "F15": "5",
+    "G15": "5",
+    "A16": "7",
+    "B16": "6",
+    "C16": "6",
+    "D16": "6",
+    "E16": "6",
+    "F16": "6",
+    "G16": "6",
+    "A17": "7",
+    "B17": "6",
+    "C17": "6",
+    "D17": "6",
+    "E17": "6",
+    "F17": "6",
+    "G17": "6",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "G19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "G21": "6",
+    "A22": "7",
+    "B22": "6",
+    "C22": "6",
+    "D22": "6",
+    "E22": "6",
+    "F22": "6",
+    "G22": "6",
+    "A23": "7",
+    "B23": "6",
+    "C23": "6",
+    "D23": "6",
+    "E23": "6",
+    "F23": "6",
+    "G23": "6",
+    "A24": "7",
+    "B24": "6",
+    "C24": "6",
+    "D24": "6",
+    "E24": "6",
+    "F24": "6",
+    "G24": "6",
+    "A25": "7",
+    "B25": "6",
+    "C25": "6",
+    "D25": "6",
+    "E25": "6",
+    "F25": "6",
+    "G25": "6",
+    "A26": "7",
+    "B26": "6",
+    "C26": "6",
+    "D26": "6",
+    "E26": "6",
+    "F26": "6",
+    "G26": "6",
+    "A27": "7",
+    "B27": "6",
+    "C27": "6",
+    "D27": "6",
+    "E27": "6",
+    "F27": "6",
+    "G27": "6",
+    "A28": "7",
+    "B28": "6",
+    "C28": "6",
+    "D28": "6",
+    "E28": "6",
+    "F28": "6",
+    "G28": "6",
+    "A29": "7",
+    "B29": "6",
+    "C29": "6",
+    "D29": "6",
+    "E29": "6",
+    "F29": "6",
+    "G29": "6",
+    "A30": "7",
+    "B30": "6",
+    "C30": "6",
+    "D30": "6",
+    "E30": "6",
+    "F30": "6",
+    "G30": "6"
+   },
+   "formats": {
+    "D16": "1",
+    "E16": "1",
+    "F16": "1",
+    "G16": "1",
+    "D17": "1",
+    "E17": "1",
+    "F17": "1",
+    "G17": "1",
+    "D18": "1",
+    "E18": "1",
+    "F18": "1",
+    "G18": "1",
+    "D19": "1",
+    "E19": "1",
+    "F19": "1",
+    "G19": "1",
+    "D20": "1",
+    "E20": "1",
+    "F20": "1",
+    "G20": "1",
+    "D21": "1",
+    "E21": "1",
+    "F21": "1",
+    "G21": "1",
+    "D22": "1",
+    "E22": "1",
+    "F22": "1",
+    "G22": "1",
+    "D23": "1",
+    "E23": "1",
+    "F23": "1",
+    "G23": "1",
+    "D24": "1",
+    "E24": "1",
+    "F24": "1",
+    "G24": "1",
+    "D25": "1",
+    "E25": "1",
+    "F25": "1",
+    "G25": "1",
+    "D26": "1",
+    "E26": "1",
+    "F26": "1",
+    "G26": "1",
+    "D27": "1",
+    "E27": "1",
+    "F27": "1",
+    "G27": "1",
+    "D28": "1",
+    "E28": "1",
+    "F28": "1",
+    "G28": "1",
+    "D29": "1",
+    "E29": "1",
+    "F29": "1",
+    "G29": "1",
+    "D30": "1",
+    "E30": "1",
+    "F30": "1",
+    "G30": "1"
+   },
+   "borders": {
+    "A7:G7": "1",
+    "A12:G12": "1",
+    "A15:G15": "1",
+    "A16:G16": "2",
+    "A17:G17": "2",
+    "A18:G18": "2",
+    "A19:G19": "2",
+    "A20:G20": "2",
+    "A21:G21": "2",
+    "A22:G22": "2",
+    "A23:G23": "2",
+    "A24:G24": "2",
+    "A25:G25": "2",
+    "A26:G26": "2",
+    "A27:G27": "2",
+    "A28:G28": "2",
+    "A29:G29": "2",
+    "A30:G30": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "05ef0d65-bde4-5d80-a80f-11b005cf5076",
+     "ranges": [
+      "G16:G30"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "9005b80a-6b28-5a8d-a292-b204e3b3204e",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Șantiere închise",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#F8FAFC",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B7",
+      "chartId": "9005b80a-6b28-5a8d-a292-b204e3b3204e"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "74fd58e4-417a-5ed6-a0cf-779e5a3dade6",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost total",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B3",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "chartId": "74fd58e4-417a-5ed6-a0cf-779e5a3dade6"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "27914058-34ed-599a-ba32-087140ebd877",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Marjă finală",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B8",
+      "chartId": "27914058-34ed-599a-ba32-087140ebd877"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "17ecd7f8-f18b-5642-ad41-246fb4f44b11",
+     "width": 1100,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Pe șantier",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B10:B20",
+        "backgroundColor": "#94A3B8"
+       },
+       {
+        "dataRange": "Date!C10:C20",
+        "backgroundColor": "#16A34A"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A11:A20",
+      "axesDesign": {},
+      "chartId": "17ecd7f8-f18b-5642-ad41-246fb4f44b11"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 9
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "684e9566-ebd5-537b-8451-c2c82a3245c4",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "count",
+    "B1": "=PIVOT.VALUE(1,\"__count\")",
+    "A2": "earned_value",
+    "B2": "=PIVOT.VALUE(1,\"earned_value\")",
+    "A3": "cost",
+    "B3": "=PIVOT.VALUE(1,\"cost\")",
+    "A4": "margin",
+    "B4": "=PIVOT.VALUE(1,\"margin\")",
+    "A5": "planned_margin",
+    "B5": "=PIVOT.VALUE(1,\"planned_margin\")",
+    "A6": "contract_value",
+    "B6": "=PIVOT.VALUE(1,\"contract_value\")",
+    "A7": "count_txt",
+    "B7": "=\"valoare contracte: \"&TEXT(B6,\"#,##0\")",
+    "A8": "margin_txt",
+    "B8": "=\"marjă \"&TEXT(IFERROR(B4/B2,0),\"0.0%\")",
+    "A10": "Șantier",
+    "B10": "Marjă planificată",
+    "C10": "Marjă finală",
+    "A11": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",1),\"\")",
+    "B11": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",1),0)",
+    "C11": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",1),0)",
+    "A12": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",2),\"\")",
+    "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",2),0)",
+    "C12": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",2),0)",
+    "A13": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",3),\"\")",
+    "B13": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",3),0)",
+    "C13": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",3),0)",
+    "A14": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",4),\"\")",
+    "B14": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",4),0)",
+    "C14": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",4),0)",
+    "A15": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",5),\"\")",
+    "B15": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",5),0)",
+    "C15": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",5),0)",
+    "A16": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",6),\"\")",
+    "B16": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",6),0)",
+    "C16": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",6),0)",
+    "A17": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",7),\"\")",
+    "B17": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",7),0)",
+    "C17": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",7),0)",
+    "A18": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",8),\"\")",
+    "B18": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",8),0)",
+    "C18": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",8),0)",
+    "A19": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",9),\"\")",
+    "B19": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",9),0)",
+    "C19": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",9),0)",
+    "A20": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",10),\"\")",
+    "B20": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",10),0)",
+    "C20": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",10),0)"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B6": "1",
+    "B11": "1",
+    "C11": "1",
+    "B12": "1",
+    "C12": "1",
+    "B13": "1",
+    "C13": "1",
+    "B14": "1",
+    "C14": "1",
+    "B15": "1",
+    "C15": "1",
+    "B16": "1",
+    "C16": "1",
+    "B17": "1",
+    "C17": "1",
+    "B18": "1",
+    "C18": "1",
+    "B19": "1",
+    "C19": "1",
+    "B20": "1",
+    "C20": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.portfolio.report",
+   "domain": [
+    [
+     "site_state",
+     "=",
+     "closed"
+    ]
+   ],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    },
+    {
+     "id": "planned_margin",
+     "fieldName": "planned_margin"
+    },
+    {
+     "id": "contract_value",
+     "fieldName": "contract_value"
+    },
+    {
+     "id": "__count",
+     "fieldName": "__count"
+    }
+   ],
+   "fieldMatching": {
+    "7769432d-03c0-53eb-b6cf-04effddfd63f": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "819a5c31-6d5a-5a40-9a81-f7ff3cad1235": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "25547c47-9b2c-5610-9da7-a967a746452f": {
+     "chain": "partner_id",
+     "type": "many2one"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe șantier",
+   "model": "construction.site.portfolio.report",
+   "domain": [
+    [
+     "site_state",
+     "=",
+     "closed"
+    ]
+   ],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "project_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value"
+    },
+    {
+     "id": "planned_margin",
+     "fieldName": "planned_margin"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    }
+   ],
+   "fieldMatching": {
+    "7769432d-03c0-53eb-b6cf-04effddfd63f": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "819a5c31-6d5a-5a40-9a81-f7ff3cad1235": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "25547c47-9b2c-5610-9da7-a967a746452f": {
+     "chain": "partner_id",
+     "type": "many2one"
+    }
+   },
+   "sortedColumn": {
+    "measure": "earned_value",
+    "order": "desc",
+    "domain": []
+   }
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "7769432d-03c0-53eb-b6cf-04effddfd63f",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "819a5c31-6d5a-5a40-9a81-f7ff3cad1235",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "25547c47-9b2c-5610-9da7-a967a746452f",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  }
+ ],
+ "lists": {
+  "1": {
+   "id": "1",
+   "name": "Închise",
+   "model": "construction.site.portfolio.report",
+   "domain": [
+    [
+     "site_state",
+     "=",
+     "closed"
+    ]
+   ],
+   "context": {},
+   "columns": [
+    "project_id",
+    "partner_id",
+    "closing_date",
+    "earned_value",
+    "planned_margin",
+    "margin"
+   ],
+   "orderBy": [
+    {
+     "name": "earned_value",
+     "asc": false
+    }
+   ],
+   "fieldMatching": {
+    "7769432d-03c0-53eb-b6cf-04effddfd63f": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "819a5c31-6d5a-5a40-9a81-f7ff3cad1235": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "25547c47-9b2c-5610-9da7-a967a746452f": {
+     "chain": "partner_id",
+     "type": "many2one"
+    }
+   }
+  }
+ },
+ "listNextId": 2,
+ "chartOdooMenusReferences": {
+  "9005b80a-6b28-5a8d-a292-b204e3b3204e": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "74fd58e4-417a-5ed6-a0cf-779e5a3dade6": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "27914058-34ed-599a-ba32-087140ebd877": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "17ecd7f8-f18b-5642-ad41-246fb4f44b11": "construction_site_dashboard.construction_site_portfolio_report_menu"
+ }
+}

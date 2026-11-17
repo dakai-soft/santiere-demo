@@ -38,16 +38,17 @@
             <field name="arch" type="xml">
                 <list create="False">
                     <field name="currency_id" column_invisible="1"/>
+                    <field name="company_currency_id" column_invisible="1"/>
                     <field name="project_id"/>
                     <field name="task_id"/>
                     <field class="col_w" name="transport_id"/>
                      <field name='description' />
                     <field name="planned_kms"/>
                     <field name="planned_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
-                    <field name="planned_cost_company" optional="show" sum="Total" options="{'currency_field': 'currency_id'}"/>
+                    <field name="planned_cost_company" optional="show" sum="Total" options="{'currency_field': 'company_currency_id'}"/>
                     <field name="effective_kms"/>
                     <field name="effective_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
-                    <field name="effective_cost_company" optional="show" sum="Total" options="{'currency_field': 'currency_id'}"/>
+                    <field name="effective_cost_company" optional="show" sum="Total" options="{'currency_field': 'company_currency_id'}"/>
                 </list>
             </field>
         </record>

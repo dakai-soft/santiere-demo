@@ -1,0 +1,1035 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "2c86d3bf-f297-5ffd-8ab2-02cd163a85a5",
+   "name": "Materiale",
+   "colNumber": 8,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "8": {
+     "size": 300
+    },
+    "9": {
+     "size": 18
+    },
+    "10": {
+     "size": 40
+    },
+    "11": {
+     "size": 24
+    },
+    "12": {
+     "size": 10
+    },
+    "13": {
+     "size": 34
+    },
+    "14": {
+     "size": 30
+    },
+    "15": {
+     "size": 30
+    },
+    "16": {
+     "size": 30
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "24": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 200
+    },
+    "1": {
+     "size": 220
+    },
+    "2": {
+     "size": 110
+    },
+    "3": {
+     "size": 110
+    },
+    "4": {
+     "size": 110
+    },
+    "5": {
+     "size": 70
+    },
+    "6": {
+     "size": 140
+    },
+    "7": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Aprovizionare materiale](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
+    "A2": "Materialele planificate pe task-uri: ce e de comandat și de recepționat. Valori la costul unitar planificat.",
+    "A7": "[Stare aprovizionare](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
+    "A11": "[Materiale întârziate](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
+    "A12": "Data de necesar a trecut și cantitatea recepționată e sub cea planificată.",
+    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
+    "B14": "=ODOO.LIST.HEADER(1,\"product_id\",\"Material\")",
+    "C14": "=ODOO.LIST.HEADER(1,\"planned_date\",\"Necesar la\")",
+    "D14": "=ODOO.LIST.HEADER(1,\"planned_qty\",\"Planificat\")",
+    "E14": "=ODOO.LIST.HEADER(1,\"received_qty\",\"Recepționat\")",
+    "F14": "=ODOO.LIST.HEADER(1,\"uom_id\",\"UM\")",
+    "G14": "=ODOO.LIST.HEADER(1,\"to_receive_value\",\"De recepționat\")",
+    "H14": "=ODOO.LIST.HEADER(1,\"status\",\"Stare\")",
+    "A15": "=ODOO.LIST(1,1,\"project_id\")",
+    "B15": "=ODOO.LIST(1,1,\"product_id\")",
+    "C15": "=ODOO.LIST(1,1,\"planned_date\")",
+    "D15": "=ODOO.LIST(1,1,\"planned_qty\")",
+    "E15": "=ODOO.LIST(1,1,\"received_qty\")",
+    "F15": "=ODOO.LIST(1,1,\"uom_id\")",
+    "G15": "=ODOO.LIST(1,1,\"to_receive_value\")",
+    "H15": "=ODOO.LIST(1,1,\"status\")",
+    "A16": "=ODOO.LIST(1,2,\"project_id\")",
+    "B16": "=ODOO.LIST(1,2,\"product_id\")",
+    "C16": "=ODOO.LIST(1,2,\"planned_date\")",
+    "D16": "=ODOO.LIST(1,2,\"planned_qty\")",
+    "E16": "=ODOO.LIST(1,2,\"received_qty\")",
+    "F16": "=ODOO.LIST(1,2,\"uom_id\")",
+    "G16": "=ODOO.LIST(1,2,\"to_receive_value\")",
+    "H16": "=ODOO.LIST(1,2,\"status\")",
+    "A17": "=ODOO.LIST(1,3,\"project_id\")",
+    "B17": "=ODOO.LIST(1,3,\"product_id\")",
+    "C17": "=ODOO.LIST(1,3,\"planned_date\")",
+    "D17": "=ODOO.LIST(1,3,\"planned_qty\")",
+    "E17": "=ODOO.LIST(1,3,\"received_qty\")",
+    "F17": "=ODOO.LIST(1,3,\"uom_id\")",
+    "G17": "=ODOO.LIST(1,3,\"to_receive_value\")",
+    "H17": "=ODOO.LIST(1,3,\"status\")",
+    "A18": "=ODOO.LIST(1,4,\"project_id\")",
+    "B18": "=ODOO.LIST(1,4,\"product_id\")",
+    "C18": "=ODOO.LIST(1,4,\"planned_date\")",
+    "D18": "=ODOO.LIST(1,4,\"planned_qty\")",
+    "E18": "=ODOO.LIST(1,4,\"received_qty\")",
+    "F18": "=ODOO.LIST(1,4,\"uom_id\")",
+    "G18": "=ODOO.LIST(1,4,\"to_receive_value\")",
+    "H18": "=ODOO.LIST(1,4,\"status\")",
+    "A19": "=ODOO.LIST(1,5,\"project_id\")",
+    "B19": "=ODOO.LIST(1,5,\"product_id\")",
+    "C19": "=ODOO.LIST(1,5,\"planned_date\")",
+    "D19": "=ODOO.LIST(1,5,\"planned_qty\")",
+    "E19": "=ODOO.LIST(1,5,\"received_qty\")",
+    "F19": "=ODOO.LIST(1,5,\"uom_id\")",
+    "G19": "=ODOO.LIST(1,5,\"to_receive_value\")",
+    "H19": "=ODOO.LIST(1,5,\"status\")",
+    "A20": "=ODOO.LIST(1,6,\"project_id\")",
+    "B20": "=ODOO.LIST(1,6,\"product_id\")",
+    "C20": "=ODOO.LIST(1,6,\"planned_date\")",
+    "D20": "=ODOO.LIST(1,6,\"planned_qty\")",
+    "E20": "=ODOO.LIST(1,6,\"received_qty\")",
+    "F20": "=ODOO.LIST(1,6,\"uom_id\")",
+    "G20": "=ODOO.LIST(1,6,\"to_receive_value\")",
+    "H20": "=ODOO.LIST(1,6,\"status\")",
+    "A21": "=ODOO.LIST(1,7,\"project_id\")",
+    "B21": "=ODOO.LIST(1,7,\"product_id\")",
+    "C21": "=ODOO.LIST(1,7,\"planned_date\")",
+    "D21": "=ODOO.LIST(1,7,\"planned_qty\")",
+    "E21": "=ODOO.LIST(1,7,\"received_qty\")",
+    "F21": "=ODOO.LIST(1,7,\"uom_id\")",
+    "G21": "=ODOO.LIST(1,7,\"to_receive_value\")",
+    "H21": "=ODOO.LIST(1,7,\"status\")",
+    "A22": "=ODOO.LIST(1,8,\"project_id\")",
+    "B22": "=ODOO.LIST(1,8,\"product_id\")",
+    "C22": "=ODOO.LIST(1,8,\"planned_date\")",
+    "D22": "=ODOO.LIST(1,8,\"planned_qty\")",
+    "E22": "=ODOO.LIST(1,8,\"received_qty\")",
+    "F22": "=ODOO.LIST(1,8,\"uom_id\")",
+    "G22": "=ODOO.LIST(1,8,\"to_receive_value\")",
+    "H22": "=ODOO.LIST(1,8,\"status\")",
+    "A23": "=ODOO.LIST(1,9,\"project_id\")",
+    "B23": "=ODOO.LIST(1,9,\"product_id\")",
+    "C23": "=ODOO.LIST(1,9,\"planned_date\")",
+    "D23": "=ODOO.LIST(1,9,\"planned_qty\")",
+    "E23": "=ODOO.LIST(1,9,\"received_qty\")",
+    "F23": "=ODOO.LIST(1,9,\"uom_id\")",
+    "G23": "=ODOO.LIST(1,9,\"to_receive_value\")",
+    "H23": "=ODOO.LIST(1,9,\"status\")",
+    "A24": "=ODOO.LIST(1,10,\"project_id\")",
+    "B24": "=ODOO.LIST(1,10,\"product_id\")",
+    "C24": "=ODOO.LIST(1,10,\"planned_date\")",
+    "D24": "=ODOO.LIST(1,10,\"planned_qty\")",
+    "E24": "=ODOO.LIST(1,10,\"received_qty\")",
+    "F24": "=ODOO.LIST(1,10,\"uom_id\")",
+    "G24": "=ODOO.LIST(1,10,\"to_receive_value\")",
+    "H24": "=ODOO.LIST(1,10,\"status\")"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A11": "2",
+    "A12": "3",
+    "A14": "4",
+    "B14": "4",
+    "C14": "4",
+    "D14": "5",
+    "E14": "5",
+    "F14": "4",
+    "G14": "5",
+    "H14": "4",
+    "A15": "7",
+    "B15": "6",
+    "C15": "6",
+    "D15": "6",
+    "E15": "6",
+    "F15": "6",
+    "G15": "6",
+    "H15": "6",
+    "A16": "7",
+    "B16": "6",
+    "C16": "6",
+    "D16": "6",
+    "E16": "6",
+    "F16": "6",
+    "G16": "6",
+    "H16": "6",
+    "A17": "7",
+    "B17": "6",
+    "C17": "6",
+    "D17": "6",
+    "E17": "6",
+    "F17": "6",
+    "G17": "6",
+    "H17": "6",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "H18": "6",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "G19": "6",
+    "H19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "H20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "G21": "6",
+    "H21": "6",
+    "A22": "7",
+    "B22": "6",
+    "C22": "6",
+    "D22": "6",
+    "E22": "6",
+    "F22": "6",
+    "G22": "6",
+    "H22": "6",
+    "A23": "7",
+    "B23": "6",
+    "C23": "6",
+    "D23": "6",
+    "E23": "6",
+    "F23": "6",
+    "G23": "6",
+    "H23": "6",
+    "A24": "7",
+    "B24": "6",
+    "C24": "6",
+    "D24": "6",
+    "E24": "6",
+    "F24": "6",
+    "G24": "6",
+    "H24": "6"
+   },
+   "formats": {
+    "D15": "3",
+    "E15": "3",
+    "G15": "1",
+    "D16": "3",
+    "E16": "3",
+    "G16": "1",
+    "D17": "3",
+    "E17": "3",
+    "G17": "1",
+    "D18": "3",
+    "E18": "3",
+    "G18": "1",
+    "D19": "3",
+    "E19": "3",
+    "G19": "1",
+    "D20": "3",
+    "E20": "3",
+    "G20": "1",
+    "D21": "3",
+    "E21": "3",
+    "G21": "1",
+    "D22": "3",
+    "E22": "3",
+    "G22": "1",
+    "D23": "3",
+    "E23": "3",
+    "G23": "1",
+    "D24": "3",
+    "E24": "3",
+    "G24": "1"
+   },
+   "borders": {
+    "A7:H7": "1",
+    "A11:H11": "1",
+    "A14:H14": "1",
+    "A15:H15": "2",
+    "A16:H16": "2",
+    "A17:H17": "2",
+    "A18:H18": "2",
+    "A19:H19": "2",
+    "A20:H20": "2",
+    "A21:H21": "2",
+    "A22:H22": "2",
+    "A23:H23": "2",
+    "A24:H24": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "abd7802e-c49e-529a-bad1-65649524d1e6",
+     "ranges": [
+      "H15:H24"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "Necomandat"
+      ],
+      "style": {
+       "fillColor": "#FDE2E1",
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "91fcaeda-86e5-5ed5-ae99-df7c798eba98",
+     "ranges": [
+      "H15:H24"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "parțial"
+      ],
+      "style": {
+       "fillColor": "#FEF3C7",
+       "textColor": "#92400E",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "64e763e3-7dae-5d6e-9741-16ba7cedd0d0",
+     "ranges": [
+      "H15:H24"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "De recepționat"
+      ],
+      "style": {
+       "fillColor": "#DBEAFE",
+       "textColor": "#1E40AF",
+       "bold": true
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "8f5d00b7-feaf-5272-af0f-dd6f893bb7c8",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Valoare planificată",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#F8FAFC",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B6",
+      "chartId": "8f5d00b7-feaf-5272-af0f-dd6f893bb7c8"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "7c594c8a-9e68-5ba6-b548-977df22bbf69",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "De comandat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B3",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B9",
+      "chartId": "7c594c8a-9e68-5ba6-b548-977df22bbf69"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "9dbd5487-e635-5317-abd1-c6f93d50522e",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "De recepționat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#FFFBEB",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B7",
+      "chartId": "9dbd5487-e635-5317-abd1-c6f93d50522e"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "1d0f65a5-7131-53c6-9b58-0cbdbc096e58",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Valoare pe stare",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "bottom",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B11:B12",
+        "backgroundColor": "#DC2626"
+       },
+       {
+        "dataRange": "Date!C11:C12",
+        "backgroundColor": "#F59E0B"
+       },
+       {
+        "dataRange": "Date!D11:D12",
+        "backgroundColor": "#3B82F6"
+       },
+       {
+        "dataRange": "Date!E11:E12",
+        "backgroundColor": "#16A34A"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A12",
+      "axesDesign": {},
+      "chartId": "1d0f65a5-7131-53c6-9b58-0cbdbc096e58"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "6ae6f930-4f7a-5c3b-ae19-01259f8dae25",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "De recepționat pe șantier",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "project_id"
+       ],
+       "measure": "to_receive_value",
+       "order": "DESC",
+       "resModel": "construction.site.material.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "to_receive_value",
+         ">",
+         0
+        ]
+       ],
+       "groupBy": [
+        "project_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "8f787913-a067-5427-bd52-b363156011a0": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "410a15c3-6b34-57f1-a6fc-d44ea9484fe0": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "b673fac9-21dc-5a91-88ce-5de524362019": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "0237f296-0422-520a-9acd-c183a03a0837": {
+        "chain": "product_categ_id",
+        "type": "many2one"
+       },
+       "a8348649-5c17-54e1-8c32-04be2d7b9c8b": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "6ae6f930-4f7a-5c3b-ae19-01259f8dae25"
+     },
+     "offset": {
+      "x": 562,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "a42354dc-895f-5433-8505-7f820df0f5f0",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "planned_value",
+    "B1": "=PIVOT.VALUE(1,\"planned_value\")",
+    "A2": "ordered_value",
+    "B2": "=PIVOT.VALUE(1,\"ordered_value\")",
+    "A3": "to_order_value",
+    "B3": "=PIVOT.VALUE(1,\"to_order_value\")",
+    "A4": "to_receive_value",
+    "B4": "=PIVOT.VALUE(1,\"to_receive_value\")",
+    "A5": "received_value",
+    "B5": "=PIVOT.VALUE(1,\"received_value\")",
+    "A6": "ordered_txt",
+    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" comandat\"",
+    "A7": "received_txt",
+    "B7": "=TEXT(IFERROR(B5/B1,0),\"0%\")&\" recepționat\"",
+    "A8": "Întârziate",
+    "B8": "=IFERROR(PIVOT.VALUE(3,\"__count\",\"is_late\",\"true\"),0)",
+    "A9": "late_txt",
+    "B9": "=B8&\" materiale întârziate\"",
+    "A11": "Stare",
+    "B11": "Necomandat",
+    "C11": "Comandat parțial",
+    "D11": "De recepționat",
+    "E11": "Recepționat",
+    "A12": "Valoare planificată",
+    "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"0_not_ordered\"),0)",
+    "C12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"1_partial\"),0)",
+    "D12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"2_to_receive\"),0)",
+    "E12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"3_received\"),0)"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B8": "1",
+    "B12": "1",
+    "C12": "1",
+    "D12": "1",
+    "E12": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.material.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_value",
+     "fieldName": "planned_value"
+    },
+    {
+     "id": "ordered_value",
+     "fieldName": "ordered_value"
+    },
+    {
+     "id": "to_order_value",
+     "fieldName": "to_order_value"
+    },
+    {
+     "id": "to_receive_value",
+     "fieldName": "to_receive_value"
+    },
+    {
+     "id": "received_value",
+     "fieldName": "received_value"
+    }
+   ],
+   "fieldMatching": {
+    "8f787913-a067-5427-bd52-b363156011a0": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "410a15c3-6b34-57f1-a6fc-d44ea9484fe0": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "b673fac9-21dc-5a91-88ce-5de524362019": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "0237f296-0422-520a-9acd-c183a03a0837": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "a8348649-5c17-54e1-8c32-04be2d7b9c8b": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe stare",
+   "model": "construction.site.material.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "status"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_value",
+     "fieldName": "planned_value"
+    }
+   ],
+   "fieldMatching": {
+    "8f787913-a067-5427-bd52-b363156011a0": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "410a15c3-6b34-57f1-a6fc-d44ea9484fe0": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "b673fac9-21dc-5a91-88ce-5de524362019": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "0237f296-0422-520a-9acd-c183a03a0837": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "a8348649-5c17-54e1-8c32-04be2d7b9c8b": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "3": {
+   "type": "ODOO",
+   "id": "3",
+   "formulaId": "3",
+   "name": "Întârziate",
+   "model": "construction.site.material.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "is_late"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "__count",
+     "fieldName": "__count"
+    }
+   ],
+   "fieldMatching": {
+    "8f787913-a067-5427-bd52-b363156011a0": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "410a15c3-6b34-57f1-a6fc-d44ea9484fe0": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "b673fac9-21dc-5a91-88ce-5de524362019": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "0237f296-0422-520a-9acd-c183a03a0837": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "a8348649-5c17-54e1-8c32-04be2d7b9c8b": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  }
+ },
+ "pivotNextId": 4,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "8f787913-a067-5427-bd52-b363156011a0",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "410a15c3-6b34-57f1-a6fc-d44ea9484fe0",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "b673fac9-21dc-5a91-88ce-5de524362019",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "0237f296-0422-520a-9acd-c183a03a0837",
+   "type": "relation",
+   "label": "Categorie material",
+   "modelName": "product.category",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "a8348649-5c17-54e1-8c32-04be2d7b9c8b",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state",
+   "defaultValue": {
+    "operator": "in",
+    "selectionValues": [
+     "execution"
+    ]
+   }
+  }
+ ],
+ "lists": {
+  "1": {
+   "id": "1",
+   "name": "Întârziate",
+   "model": "construction.site.material.report",
+   "domain": [
+    [
+     "is_late",
+     "=",
+     true
+    ]
+   ],
+   "context": {},
+   "columns": [
+    "project_id",
+    "product_id",
+    "planned_date",
+    "planned_qty",
+    "received_qty",
+    "uom_id",
+    "to_receive_value",
+    "status"
+   ],
+   "orderBy": [
+    {
+     "name": "planned_date",
+     "asc": true
+    }
+   ],
+   "fieldMatching": {
+    "8f787913-a067-5427-bd52-b363156011a0": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "410a15c3-6b34-57f1-a6fc-d44ea9484fe0": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "b673fac9-21dc-5a91-88ce-5de524362019": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "0237f296-0422-520a-9acd-c183a03a0837": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "a8348649-5c17-54e1-8c32-04be2d7b9c8b": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   }
+  }
+ },
+ "listNextId": 2,
+ "chartOdooMenusReferences": {
+  "8f5d00b7-feaf-5272-af0f-dd6f893bb7c8": "construction_site_dashboard.construction_site_material_report_menu",
+  "7c594c8a-9e68-5ba6-b548-977df22bbf69": "construction_site_dashboard.construction_site_material_report_menu",
+  "9dbd5487-e635-5317-abd1-c6f93d50522e": "construction_site_dashboard.construction_site_material_report_menu",
+  "1d0f65a5-7131-53c6-9b58-0cbdbc096e58": "construction_site_dashboard.construction_site_material_report_menu",
+  "6ae6f930-4f7a-5c3b-ae19-01259f8dae25": "construction_site_dashboard.construction_site_material_report_menu"
+ }
+}

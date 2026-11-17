@@ -1,16 +1,21 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
+from odoo.addons.construction_site_product_import.models.outline_reader import (
+    is_outline,
+)
 from odoo.addons.construction_site_product_import.models.xls_reader import (
     DEFAULT_COLUMNS,
     as_text,
     cell,
+    read_rows,
     read_table,
     to_float,
 )
 
 class ProjectTaskProductImport(models.TransientModel):
     _name = "project.task.product.import"
+    _inherit = ["construction.site.import.mixin"]
     _description = _("Project Task Product Import Wizard")
 
     attachment_id = fields.Binary(string=_("XLS File"), required=True)
@@ -44,12 +49,12 @@ class ProjectTaskProductImport(models.TransientModel):
         if not product:
             return {}
 
-        product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
-        if not product_id:
-            raise ValidationError(
-                _("Row %(row)s: product '%(product)s' not found in Odoo!",
-                  row=row_number, product=product)
-            )
+        # _import_creates_products() is False here, so the resolver reports a
+        # name it cannot find instead of inventing an article -- but it still
+        # tries the internal reference and the learned mappings first.
+        product_id = self._import_resolve_product(
+            {"name": product, "row": row_number}
+        )
         return {
             "product": product_id.id,
             "task": as_text(cell(line, columns, "task")),
@@ -70,6 +75,22 @@ class ProjectTaskProductImport(models.TransientModel):
         return vals
 
     def execute(self):
+        """Import the chosen workbook, in whichever of the two shapes it has."""
+        self.ensure_one()
+        rows = read_rows(self.attachment_id)
+        if is_outline(rows):
+            counters = self._import_outline_rows(
+                rows, self.task_id.project_id, self.task_id
+            )
+            return self._import_notification(counters)
+        return self._execute_flat()
+
+    def _execute_flat(self):
+        """Import the flat, products-only template.
+
+        Extended by the manpower and equipment modules, which read their own
+        columns off the same rows.
+        """
         data = self.parse_xls_data()
         # Resolve each row's task to a real project.task record (creating
         # missing sub-tasks once) and aggregate planned qty per (task, product).
@@ -109,6 +130,7 @@ class ProjectTaskProductImport(models.TransientModel):
                 (0, 0, {'product_id': product, 'planned_qty': qty})
                 for product, qty in pd.items() if product
             ]
+            self._import_reveal(task_id, 'product')
         return data
             
             

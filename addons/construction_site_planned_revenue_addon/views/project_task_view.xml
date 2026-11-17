@@ -1,0 +1,20 @@
+<odoo>
+    <record model="ir.ui.view" id="view_task_form2_inherited_inherited">
+        <field name="name">project.task.form.inherited.inherited</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="construction_site.view_task_form2_inherited" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='planned_revenue']" position="replace">
+                <label for="planned_revenue"/>
+                <div class="o_row">
+                    <div class="o_td">
+                        <div class="d-flex align-items-center gap-1">
+                            <field name="planned_revenue" readonly="parent_id != False"/>
+                            <button name="action_reset_planned_revenue" type="object" icon="fa-refresh" class="btn btn-sm" title="Reset"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

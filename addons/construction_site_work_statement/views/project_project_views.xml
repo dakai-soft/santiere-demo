@@ -13,12 +13,14 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_deviz" type="object"
                         class="oe_stat_button" icon="fa-calculator"
-                        invisible="not is_construction_site">
+                        invisible="not is_construction_site"
+                        groups="construction_site.group_construction_employee">
                     <field name="deviz_count" widget="statinfo" string="Devize"/>
                 </button>
                 <button name="action_open_work_statements" type="object"
                         class="oe_stat_button" icon="fa-file-text-o"
-                        invisible="not is_construction_site">
+                        invisible="not is_construction_site"
+                        groups="construction_site.group_construction_employee">
                     <field name="work_statement_count" widget="statinfo"
                            string="Situații"/>
                 </button>

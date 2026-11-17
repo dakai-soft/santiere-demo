@@ -3,23 +3,73 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
 from odoo import api, fields, models, _
-from datetime import datetime
 
 class TaskEmployees(models.Model):
     _name = "project.task.employee"
+    _inherit = ["currency.mixin", "project.task.cashflow.mixin"]
     _description = "Employees linked to Site Work"
     _order = "sequence,id"
+
+    _price_fields = ["unit_cost_override","hourly_cost"]
+    _cashflow_category = "labor"
+    _cashflow_link_field = "employee_id"
+
+    def _effective_timesheets(self):
+        """Same employee/department/catch-all split used by
+        _compute_effective_cost, so the acquisition date below is rated
+        against the exact timesheets that fund the effective cost."""
+        self.ensure_one()
+        if self.employee_id:
+            return self.task_id.timesheet_ids.filtered(
+                lambda x: x.employee_id.id == self.employee_id.id
+            )
+        if self.hr_department_id:
+            return self.task_id.timesheet_ids.filtered(
+                lambda x: x.employee_id.department_id.id == self.hr_department_id.id
+            )
+        return self.task_id.timesheet_ids.filtered(
+            lambda x:
+                x.employee_id.id not in self.task_id.mapped('task_employee_ids.employee_id').ids and
+                x.employee_id.department_id.id not in self.task_id.mapped('task_employee_ids.hr_department_id').ids
+        )
+
+    @property
+    def _effective_conversion_date(self):
+        timesheets = self._effective_timesheets()
+        if timesheets:
+            return max(timesheets.mapped('date'))
+        return super()._effective_conversion_date
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
     task_id = fields.Many2one("project.task", string="Task", ondelete="cascade")
+    project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     employee_id = fields.Many2one("hr.employee", string="Employee", copy=False)
     hr_department_id = fields.Many2one("hr.department", string="Department", copy=False)
     currency_id = fields.Many2one(related="employee_id.currency_id")
     task_company_currency_id = fields.Many2one(related="task_id.currency_id")
-    hourly_cost = fields.Monetary(compute="_compute_hourly_cost", store=True)
-    hourly_cost_company = fields.Float(compute="_compute_hourly_cost", store=True)
+    # The employee's (or department's) hourly cost, an HR figure: restricted
+    # like hr.employee.hourly_cost. The stored computes read it as sudo.
+    hourly_cost = fields.Monetary(
+        compute="_compute_hourly_cost", store=True, groups="hr.group_hr_user"
+    )
+    hourly_cost_company = fields.Float(
+        compute="_compute_hourly_cost", store=True, groups="hr.group_hr_user"
+    )
+    # Each currency switch logs the from/to of every price field, hourly_cost
+    # included. Not copied: a non-HR user copying a task could not write it.
+    conversion_history = fields.Json(groups="hr.group_hr_user", copy=False)
+
+    unit_cost_override = fields.Float(
+        string="Planned Hourly Cost Given",
+        copy=False,
+        help="Hourly cost named by the plan this line came from, instead of "
+             "the one the employee or the department carries. Zero means no "
+             "cost was named.",
+        # hourly_cost is computed from the resource, so a value written into it
+        # is recomputed away. A named cost lives here and the compute reads it.
+    )
 
     planned_date = fields.Date(string="Planned Date", copy=False,)
     planned_hours = fields.Float(string="Planned Hours", copy=False,)
@@ -37,7 +87,6 @@ class TaskEmployees(models.Model):
     effective_cost_company = fields.Float(compute="_compute_effective_cost", store=True)
     manual_effective_hours = fields.Float(string="Over-time Hours")
     description = fields.Char(string="Description")
-    budget_line_id = fields.Many2one('project.cashflow.budget.line', copy=False, ondelete='cascade')
 
     @api.onchange('hr_department_id')
     def _change_departament(self):
@@ -94,6 +143,14 @@ class TaskEmployees(models.Model):
             )
         return price
 
+    @api.private
+    def convert_all_prices(self, date=None):
+        # hourly_cost is an HR field, but its conversion belongs to the
+        # project's currency switch, which a site manager runs: sudo only past
+        # the caller's own write access on the lines.
+        self.check_access('write')
+        return super(TaskEmployees, self.sudo()).convert_all_prices(date=date)
+
     def convert_company(self, price, from_currency, date=None):
         date = date or fields.Date.today()
         company = self.task_id.company_id or self.env.company
@@ -115,38 +172,40 @@ class TaskEmployees(models.Model):
         "hr_department_id.hourly_cost",
         "task_id",
         "task_id.hourly_cost",
-        "manual_effective_hours"
+        "manual_effective_hours",
+        "unit_cost_override",
     )
     def _compute_hourly_cost(self):
         for task_empl in self:
+            if task_empl.unit_cost_override:
+                # A price named by the plan, already in the task's currency
+                # (same as hourly_cost itself) -- NOT task_empl.currency_id,
+                # which is the employee's own resource currency and can
+                # differ from the task/project currency.
+                task_empl.hourly_cost = task_empl.unit_cost_override
+                task_empl.hourly_cost_company = task_empl.convert_company(
+                    task_empl.unit_cost_override,
+                    task_empl.task_id.currency_id,
+                    task_empl.task_id.create_date,
+                )
+                continue
             obj = task_empl.employee_id or task_empl.hr_department_id or task_empl.task_id
             hourly_cost = task_empl.convert_price(obj.hourly_cost, obj.company_id.currency_id, task_empl.task_id.create_date)
             task_empl.hourly_cost = hourly_cost
             task_empl.hourly_cost_company = task_empl.convert_company(obj.hourly_cost, obj.company_id.currency_id, task_empl.task_id.create_date)
 
-    @api.depends("hourly_cost", "hourly_cost_company", "task_id.timesheet_ids")
+    @api.depends("hourly_cost", "hourly_cost_company", "task_id.timesheet_ids", "planned_date")
     def _compute_effective_cost(self):
         for task_empl in self:
             timesheet_hours = 0.0
             effective_cost = 0.0
             effective_cost_company = 0.0
 
-            if task_empl.employee_id:
-                timesheets = task_empl.task_id.timesheet_ids.filtered(
-                    lambda x: x.employee_id.id == task_empl.employee_id.id
-                )
-            elif task_empl.hr_department_id:
-                timesheets = task_empl.task_id.timesheet_ids.filtered(
-                    lambda x: x.employee_id.department_id.id == task_empl.hr_department_id.id
-                )
-            else:
-                timesheets = task_empl.task_id.timesheet_ids.filtered(
-                    lambda x:
-                        x.employee_id.id not in task_empl.task_id.mapped('task_employee_ids.employee_id').ids and
-                        x.employee_id.department_id.id not in task_empl.task_id.mapped('task_employee_ids.hr_department_id').ids
-                )
-    
-            for timesheet in timesheets:
+            filtered_timesheets = task_empl._effective_timesheets().filtered(
+                lambda t: t.date == task_empl.planned_date
+            )
+
+            for timesheet in filtered_timesheets:
                 timesheet_hours += timesheet.unit_amount * timesheet.product_uom_id.relative_factor
                 effective_cost += task_empl.convert_price(timesheet.amount, timesheet.currency_id, timesheet.date)
                 effective_cost_company += task_empl.convert_company(timesheet.amount, timesheet.currency_id, timesheet.date)
@@ -171,71 +230,37 @@ class TaskEmployees(models.Model):
         else:
             self.mapped("task_id")._incrementCostTask()
             
+    def _cashflow_name(self):
+        return (self.employee_id.display_name or self.hr_department_id.display_name
+                or self.description or _('Labor'))
+
     @api.model_create_multi
     def create(self, values):
         records = super(TaskEmployees, self).create(values)
-        for res in records:
-            budget_line = self.env['project.cashflow.budget.line'].create({
-                'name': res.employee_id.name or res.hr_department_id.name
-                        or res.description or _('Labor'),
-                'task_id': res.task_id.id,
-                'project_id': res.task_id.project_id.id,
-                'date': datetime.today().strftime('%Y-%m-%d'),
-                'category': 'labor',
-                'amount': res.planned_cost,
-                'type': 'expense',
-                'employee_id': res.id
-            })
-            res.budget_line_id = budget_line.id
+        records._create_budget_lines()
         records._incrementParentTask()
         return records
     
     def write(self, values):
         res = super(TaskEmployees, self).write(values)
-        if res:
-            for rec in self:
-                if rec.budget_line_id:
-                    rec.budget_line_id.write({
-                        'name': rec.employee_id.display_name
-                                or rec.hr_department_id.display_name
-                                or rec.description or _('Labor'),
-                        'task_id': rec.task_id.id,
-                        'project_id': rec.task_id.project_id.id,
-                        'date': datetime.today().strftime('%Y-%m-%d'),
-                        'category': 'labor',
-                        'amount': rec.planned_cost,
-                        'type': 'expense',
-                        'employee_id': rec.id
-                    })
+        # Linia din pontaj își primește linia de cash flow când i se planifică ore.
+        self.filtered(lambda rec: not rec.budget_line_id)._create_budget_lines()
+        self._sync_budget_lines()
         self._incrementParentTask()
         return res
-    
+
+    def _create_budget_lines(self):
+        # Linia din pontaj, fără ore planificate, nu are linie de cash flow.
+        return super(TaskEmployees, self.filtered("planned_hours"))._create_budget_lines()
+
     def unlink(self):
         if not self.env.context.get('skip_timesheet_sync'):
             all_timesheets = self.env['account.analytic.line']
             for task_empl in self:
-                if task_empl.employee_id:
-                    timesheets = task_empl.task_id.timesheet_ids.filtered(
-                        lambda x, te=task_empl: x.employee_id.id == te.employee_id.id
-                    )
-                elif task_empl.hr_department_id:
-                    timesheets = task_empl.task_id.timesheet_ids.filtered(
-                        lambda x, te=task_empl: x.employee_id.department_id.id == te.hr_department_id.id
-                    )
-                else:
-                    assigned_emp_ids = task_empl.task_id.mapped('task_employee_ids.employee_id').ids
-                    assigned_dep_ids = task_empl.task_id.mapped('task_employee_ids.hr_department_id').ids
-                    timesheets = task_empl.task_id.timesheet_ids.filtered(
-                        lambda x, eids=assigned_emp_ids, dids=assigned_dep_ids:
-                            x.employee_id.id not in eids and
-                            x.employee_id.department_id.id not in dids
-                    )
-                all_timesheets |= timesheets
+                all_timesheets |= task_empl._effective_timesheets()
             all_timesheets.with_context(skip_timesheet_sync=True).unlink()
 
         tasks = self.mapped("task_id")
-        budget_line_ids = self.mapped('budget_line_id')
         res = super().unlink()
-        budget_line_ids.unlink()
         # self._incrementParentTask(tasks=tasks)
         return res

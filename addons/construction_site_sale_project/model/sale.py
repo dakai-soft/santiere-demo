@@ -4,7 +4,7 @@ from odoo import fields, models, _
 class SaleProjectConstruction(models.Model):
     _inherit = "sale.order"
 
-    obiectiv = fields.Char(_("Objective"))
+    obiectiv = fields.Char(_("Objective"), copy=False)
     
     def copy(self, default=None):
         default = dict(default or {})
@@ -70,7 +70,7 @@ class SaleLineProjectObjective(models.Model):
     def _timesheet_service_generation(self):
         super(SaleLineProjectObjective, self)._timesheet_service_generation()
         for line in self:
-            if line.product_id.is_storable:
+            if line.product_id.is_storable and line.product_id.type == 'consu':
                 project_id = self.mapped('project_id')
                 section = self.filtered(lambda x: x.sequence < line.sequence and x.display_type == 'line_section').sorted(lambda x: x.sequence, reverse=True)
                 task_name = section and section[0].name or 'Products Task'

@@ -1,14 +1,16 @@
 from odoo import models, fields, _
 from odoo.exceptions import ValidationError
 
-from .xls_reader import cell, read_table, to_float
+from .outline_reader import is_outline
+from .xls_reader import as_text, cell, read_rows, read_table, to_float
 
 
 class ProjectTask(models.Model):
-    _inherit = "project.task"
+    _name = "project.task"
+    _inherit = ["project.task", "construction.site.import.mixin"]
 
     reference = fields.Char(_("Internal Reference"))
-    upload_materials_excel = fields.Binary(string=_("Import Products XLS File"))
+    upload_materials_excel = fields.Binary(string="Import Plan from XLS File")
 
     def _importColumns(self):
         """Column layout to assume when the file carries no usable header."""
@@ -22,17 +24,12 @@ class ProjectTask(models.Model):
             raise ValidationError(
                 _("Row %s: the product column is empty.", row_number)
             )
-        product_id = self.env['product.product'].search(['|',('name', '=', product),('default_code', '=',  product)], limit=1)
-        if not product_id:
-            product_id = self.env['product.product'].create({
-                'name': product,
-                'type': 'consu',
-                'project_id': False,
-                'service_tracking': 'no',
-                #'seller_ids': [(0, 0, {
-                #    'partner_id': self.env.company.partner_id.id,
-                #})]
-            })
+        # The same lookup as the outline import: internal reference, name,
+        # learned mapping, then name regardless of case -- so the flat file
+        # stops creating a second copy of a product it simply failed to find.
+        product_id = self._import_resolve_product(
+            {"name": as_text(product), "row": row_number}
+        )
         return {
             "product": product_id.id,
             "task": cell(line, columns, "task"),
@@ -53,10 +50,28 @@ class ProjectTask(models.Model):
         return vals
 
     def import_xls(self):
+        """Import the uploaded workbook, in whichever of the two shapes it has.
+
+        The outline file plans sub-tasks and every kind of resource; the flat
+        one, still produced by older tooling, plans products only.  Which one it
+        is can be read off the sheet, so the same field takes both.
+        """
+        self.ensure_one()
         if not self.upload_materials_excel:
-            raise ValidationError(
-                _("Please choose a xml file to import!")
-            )
+            raise ValidationError(_("Please choose a file to import!"))
+        rows = read_rows(self.upload_materials_excel)
+        if is_outline(rows):
+            counters = self._import_outline_rows(rows, self.project_id, self)
+            self.upload_materials_excel = None
+            return self._import_notification(counters)
+        return self._import_flat_xls()
+
+    def _import_flat_xls(self):
+        """Import the flat, products-only template.
+
+        Extended by the manpower and equipment modules, which read their own
+        columns off the same rows.
+        """
         data = self.parse_xls_data()
         products_data = {}
         for d in data:
@@ -65,7 +80,7 @@ class ProjectTask(models.Model):
             qty = d.get('qty', False)
             if not products_data.get(task):
                 products_data[task] = {}
-                
+
             if not task:
                 task_id = self
             else:
@@ -82,20 +97,20 @@ class ProjectTask(models.Model):
             d.update({'task_id': task_id})
             if not products_data[task].get(product):
                 products_data[task][product] = {
-                    'planned_date': fields.Date.today(),
                     'qty': 0,
                     'task': task,
                     'task_id': task_id,
                 }
             products_data[task][product]['qty'] += qty
+        written = self.env['project.task']
         for task, pd in products_data.items():
             for product, product_data in pd.items():
                 task_id = product_data.get('task_id')
                 task_id.task_product_ids = [(0, 0, {
                     'product_id': product,
                     'planned_qty': product_data['qty'],
-                    'planned_date': product_data['planned_date']
                 })]
+                written |= task_id
+        self._import_reveal(written, 'product')
         self.upload_materials_excel = None
         return data
-

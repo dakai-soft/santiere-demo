@@ -10,6 +10,7 @@ from odoo.exceptions import UserError
 
 
 class Task(models.Model):
+    _name = 'project.task'
     _inherit = "project.task"
 
     task_subcontracting_ids = fields.One2many(
@@ -32,6 +33,11 @@ class Task(models.Model):
     )
     subcontracting_ok = fields.Boolean("Subcontracting")
     create_contract = fields.Boolean('Create contract')
+
+    def _convert_related_currency_lines(self):
+        super()._convert_related_currency_lines()
+        for subcontracting in self.task_subcontracting_ids:
+            subcontracting.convert_all_prices()
 
     def _compute_planned_subcontracting_cost(self):
         subcontracting_planned_cost = subcontracting_cost = 0
@@ -88,6 +94,10 @@ class Task(models.Model):
             'valoare_fixa': total_effective_cost,
         }
         self.contract_id = self.env['smart.contract'].create(values)
+        # Valoarea implicită a numelui din smart_contract nu se aplică la
+        # create; fără set_name() contractul (și PDF-ul) rămân fără nume.
+        if not self.contract_id.name:
+            self.contract_id.set_name()
         self.action_add_attachment()
 
     def action_open_smart_contract(self):
@@ -100,15 +110,13 @@ class Task(models.Model):
     def action_add_attachment(self):
         pdf = self.env['ir.actions.report']._render_qweb_pdf("smart_contract.smart_contract_pdf_report", self.contract_id.id)
         b64_pdf = base64.b64encode(pdf[0])
-        name = self.contract_id.name
         return self.env['ir.attachment'].create({
-            'name': f'{name}.pdf',
+            'name': f'{self.contract_id.display_name}.pdf',
             'type': 'binary',
             'datas': b64_pdf,
-            'store_fname': name,
             'res_model': self._name,
             'res_id': self.id,
-            'mimetype': 'application/x-pdf'
+            'mimetype': 'application/pdf',
         })
 
     def create_purchase_order(self):

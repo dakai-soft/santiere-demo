@@ -1,0 +1,10 @@
+# Dependințe Python externe ale modulelor custom (external_dependencies din __manifest__.py)
+
+# construction_site_dynamic_template_renderer
+python-docx>=1.1
+docxcompose>=1.4
+PyPDF2>=3.0
+
+# construction_site_product_import
+openpyxl>=3.1
+xlrd>=2.0

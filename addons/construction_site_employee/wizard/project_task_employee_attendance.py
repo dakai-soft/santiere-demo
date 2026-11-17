@@ -5,9 +5,14 @@ class ProjectTaskEmployeeAttendance(models.TransientModel):
     _description = "Project Task Employee Attendance Wizard"
 
     task_id = fields.Many2one('project.task', string="Task")
-    employee_id = fields.Many2one('hr.employee', string="Manager",
-        domain="[('child_ids', '!=', False)]")
-    employee_ids = fields.Many2many('hr.employee', string="Employees")
+    employee_id = fields.Many2one('hr.employee.public', string="Manager",
+            domain=lambda self: [
+            '&',
+            ('id', 'child_of', self.env.user.employee_id.id),
+            ('child_ids', '!=', False)
+        ]
+    )
+    employee_ids = fields.Many2many('hr.employee.public', string="Employees")
     consumed_hours = fields.Integer(string="Time Consumed")
     date_attendance = fields.Date(string="Date", required=True, default=fields.Date.context_today)
 

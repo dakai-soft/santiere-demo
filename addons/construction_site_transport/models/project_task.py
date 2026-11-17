@@ -25,6 +25,11 @@ class Task(models.Model):
     )
     transport_ok = fields.Boolean("Transport")
 
+    def _convert_related_currency_lines(self):
+        super()._convert_related_currency_lines()
+        for transport in self.task_transport_ids:
+            transport.convert_all_prices()
+
     @api.depends("task_transport_ids", "task_transport_ids.planned_cost", "task_transport_ids.effective_cost",
                  "task_transport_ids.planned_cost_company", "task_transport_ids.effective_cost_company")
     def _compute_transport_cost(self):

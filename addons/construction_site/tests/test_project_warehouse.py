@@ -12,6 +12,8 @@ class TestProjectWarehouse(TransactionCase):
             'project_sequence_id': cls.env['ir.sequence'].create({'name': 'Test Seq'}).id,
         })
         cls.partner = cls.env['res.partner'].create({'name': 'Test Partner'})
+        if not cls.env['stock.location'].search([('usage', '=', 'transit')], limit=1):
+            cls.env['stock.location'].create({'name': 'Inter-warehouse transit', 'usage': 'transit'})
         cls.supply_warehouse = cls.env['stock.warehouse'].create({'name': 'Supply WH', 'code': 'SWH'})
         cls.consume_loc = cls.env['stock.location'].create({'name': 'Consume Loc', 'usage': 'internal'})
         cls.consume_type = cls.env['stock.picking.type'].create({'name': 'Consume Type', 'sequence_code': 'SPT'})
@@ -30,6 +32,14 @@ class TestProjectWarehouse(TransactionCase):
         self.assertTrue(self.project.warehouse_id.is_construction_site)
         self.assertEqual(self.project.warehouse_id.project_id, self.project)
         self.assertIn('[%s]' % self.project.warehouse_id.code, self.project.name)
+
+    def test_create_logistic_keeps_client_locations(self):
+        customer = self.partner.property_stock_customer
+        supplier = self.partner.property_stock_supplier
+        self.project.createLogistic()
+        self.assertEqual(self.project.warehouse_id.partner_id, self.partner)
+        self.assertEqual(self.partner.property_stock_customer, customer)
+        self.assertEqual(self.partner.property_stock_supplier, supplier)
 
     def test_create_logistic_missing_category_raises(self):
         project = self.env['project.project'].create({

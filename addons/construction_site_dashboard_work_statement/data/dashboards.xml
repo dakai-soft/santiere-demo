@@ -1,34 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Progressive-billing dashboard, added to the existing
-         "Construction Site" dashboard group. -->
     <record id="dashboard_construction_billing" model="spreadsheet.dashboard">
-        <field name="name">Facturare Progresivă — Deviz / Executat / Facturat</field>
+        <field name="name">Facturare progresivă</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard_work_statement/data/files/billing_dashboard.json"/>
-        <field name="main_data_model_ids"
-               eval="[(4, ref('construction_site_dashboard_work_statement.model_construction_site_billing_report'))]"/>
+        <field name="main_data_model_ids" eval="[(4, ref('construction_site_dashboard_work_statement.model_construction_site_billing_report'))]"/>
         <field name="dashboard_group_id"
                ref="construction_site_dashboard.spreadsheet_dashboard_group_construction"/>
         <field name="group_ids"
-               eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
-        <field name="sequence">30</field>
-        <field name="is_published">True</field>
-    </record>
-
-    <!-- Operational dashboard: cost breakdown by category, work-statement
-         approval pipeline, and remaining-to-execute / to-invoice per site. -->
-    <record id="dashboard_construction_operational_billing" model="spreadsheet.dashboard">
-        <field name="name">Operațional — Progres &amp; Execuție</field>
-        <field name="spreadsheet_binary_data" type="base64"
-               file="construction_site_dashboard_work_statement/data/files/operational_billing_dashboard.json"/>
-        <field name="main_data_model_ids"
-               eval="[(4, ref('construction_site_dashboard_work_statement.model_construction_site_billing_report'))]"/>
-        <field name="dashboard_group_id"
-               ref="construction_site_dashboard.spreadsheet_dashboard_group_construction"/>
-        <field name="group_ids"
-               eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
-        <field name="sequence">35</field>
+               eval="[Command.link(ref('construction_site.group_construction_team_leader'))]"/>
+        <field name="sequence">60</field>
         <field name="is_published">True</field>
     </record>
 </odoo>

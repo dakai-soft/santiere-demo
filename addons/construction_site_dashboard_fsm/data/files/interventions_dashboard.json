@@ -1,0 +1,986 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "49a17680-7cd8-5aa7-a02e-a00a96db1378",
+   "name": "Intervenții",
+   "colNumber": 7,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "8": {
+     "size": 300
+    },
+    "9": {
+     "size": 18
+    },
+    "10": {
+     "size": 40
+    },
+    "11": {
+     "size": 10
+    },
+    "12": {
+     "size": 300
+    },
+    "13": {
+     "size": 18
+    },
+    "14": {
+     "size": 40
+    },
+    "15": {
+     "size": 10
+    },
+    "16": {
+     "size": 34
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "24": {
+     "size": 30
+    },
+    "25": {
+     "size": 30
+    },
+    "26": {
+     "size": 30
+    },
+    "27": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 130
+    },
+    "1": {
+     "size": 300
+    },
+    "2": {
+     "size": 230
+    },
+    "3": {
+     "size": 130
+    },
+    "4": {
+     "size": 70
+    },
+    "5": {
+     "size": 120
+    },
+    "6": {
+     "size": 120
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Intervenții după recepție](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A2": "Task-urile Field Service ale șantierelor recepționate. „În garanție” = bifa Under Warranty a intervenției.",
+    "A7": "[Intervenții pe lună](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A11": "[Cost pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A15": "[Ultimele intervenții](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A17": "=ODOO.LIST.HEADER(1,\"date\",\"Data\")",
+    "B17": "=ODOO.LIST.HEADER(1,\"task_id\",\"Intervenție\")",
+    "C17": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
+    "D17": "=ODOO.LIST.HEADER(1,\"billing\",\"Facturare\")",
+    "E17": "=ODOO.LIST.HEADER(1,\"hours\",\"Ore\")",
+    "F17": "=ODOO.LIST.HEADER(1,\"cost\",\"Cost\")",
+    "G17": "=ODOO.LIST.HEADER(1,\"revenue\",\"Facturat\")",
+    "A18": "=ODOO.LIST(1,1,\"date\")",
+    "B18": "=ODOO.LIST(1,1,\"task_id\")",
+    "C18": "=ODOO.LIST(1,1,\"project_id\")",
+    "D18": "=ODOO.LIST(1,1,\"billing\")",
+    "E18": "=ODOO.LIST(1,1,\"hours\")",
+    "F18": "=ODOO.LIST(1,1,\"cost\")",
+    "G18": "=ODOO.LIST(1,1,\"revenue\")",
+    "A19": "=ODOO.LIST(1,2,\"date\")",
+    "B19": "=ODOO.LIST(1,2,\"task_id\")",
+    "C19": "=ODOO.LIST(1,2,\"project_id\")",
+    "D19": "=ODOO.LIST(1,2,\"billing\")",
+    "E19": "=ODOO.LIST(1,2,\"hours\")",
+    "F19": "=ODOO.LIST(1,2,\"cost\")",
+    "G19": "=ODOO.LIST(1,2,\"revenue\")",
+    "A20": "=ODOO.LIST(1,3,\"date\")",
+    "B20": "=ODOO.LIST(1,3,\"task_id\")",
+    "C20": "=ODOO.LIST(1,3,\"project_id\")",
+    "D20": "=ODOO.LIST(1,3,\"billing\")",
+    "E20": "=ODOO.LIST(1,3,\"hours\")",
+    "F20": "=ODOO.LIST(1,3,\"cost\")",
+    "G20": "=ODOO.LIST(1,3,\"revenue\")",
+    "A21": "=ODOO.LIST(1,4,\"date\")",
+    "B21": "=ODOO.LIST(1,4,\"task_id\")",
+    "C21": "=ODOO.LIST(1,4,\"project_id\")",
+    "D21": "=ODOO.LIST(1,4,\"billing\")",
+    "E21": "=ODOO.LIST(1,4,\"hours\")",
+    "F21": "=ODOO.LIST(1,4,\"cost\")",
+    "G21": "=ODOO.LIST(1,4,\"revenue\")",
+    "A22": "=ODOO.LIST(1,5,\"date\")",
+    "B22": "=ODOO.LIST(1,5,\"task_id\")",
+    "C22": "=ODOO.LIST(1,5,\"project_id\")",
+    "D22": "=ODOO.LIST(1,5,\"billing\")",
+    "E22": "=ODOO.LIST(1,5,\"hours\")",
+    "F22": "=ODOO.LIST(1,5,\"cost\")",
+    "G22": "=ODOO.LIST(1,5,\"revenue\")",
+    "A23": "=ODOO.LIST(1,6,\"date\")",
+    "B23": "=ODOO.LIST(1,6,\"task_id\")",
+    "C23": "=ODOO.LIST(1,6,\"project_id\")",
+    "D23": "=ODOO.LIST(1,6,\"billing\")",
+    "E23": "=ODOO.LIST(1,6,\"hours\")",
+    "F23": "=ODOO.LIST(1,6,\"cost\")",
+    "G23": "=ODOO.LIST(1,6,\"revenue\")",
+    "A24": "=ODOO.LIST(1,7,\"date\")",
+    "B24": "=ODOO.LIST(1,7,\"task_id\")",
+    "C24": "=ODOO.LIST(1,7,\"project_id\")",
+    "D24": "=ODOO.LIST(1,7,\"billing\")",
+    "E24": "=ODOO.LIST(1,7,\"hours\")",
+    "F24": "=ODOO.LIST(1,7,\"cost\")",
+    "G24": "=ODOO.LIST(1,7,\"revenue\")",
+    "A25": "=ODOO.LIST(1,8,\"date\")",
+    "B25": "=ODOO.LIST(1,8,\"task_id\")",
+    "C25": "=ODOO.LIST(1,8,\"project_id\")",
+    "D25": "=ODOO.LIST(1,8,\"billing\")",
+    "E25": "=ODOO.LIST(1,8,\"hours\")",
+    "F25": "=ODOO.LIST(1,8,\"cost\")",
+    "G25": "=ODOO.LIST(1,8,\"revenue\")",
+    "A26": "=ODOO.LIST(1,9,\"date\")",
+    "B26": "=ODOO.LIST(1,9,\"task_id\")",
+    "C26": "=ODOO.LIST(1,9,\"project_id\")",
+    "D26": "=ODOO.LIST(1,9,\"billing\")",
+    "E26": "=ODOO.LIST(1,9,\"hours\")",
+    "F26": "=ODOO.LIST(1,9,\"cost\")",
+    "G26": "=ODOO.LIST(1,9,\"revenue\")",
+    "A27": "=ODOO.LIST(1,10,\"date\")",
+    "B27": "=ODOO.LIST(1,10,\"task_id\")",
+    "C27": "=ODOO.LIST(1,10,\"project_id\")",
+    "D27": "=ODOO.LIST(1,10,\"billing\")",
+    "E27": "=ODOO.LIST(1,10,\"hours\")",
+    "F27": "=ODOO.LIST(1,10,\"cost\")",
+    "G27": "=ODOO.LIST(1,10,\"revenue\")"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A11": "2",
+    "A15": "2",
+    "A17": "4",
+    "B17": "4",
+    "C17": "4",
+    "D17": "4",
+    "E17": "5",
+    "F17": "5",
+    "G17": "5",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "G19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "G21": "6",
+    "A22": "7",
+    "B22": "6",
+    "C22": "6",
+    "D22": "6",
+    "E22": "6",
+    "F22": "6",
+    "G22": "6",
+    "A23": "7",
+    "B23": "6",
+    "C23": "6",
+    "D23": "6",
+    "E23": "6",
+    "F23": "6",
+    "G23": "6",
+    "A24": "7",
+    "B24": "6",
+    "C24": "6",
+    "D24": "6",
+    "E24": "6",
+    "F24": "6",
+    "G24": "6",
+    "A25": "7",
+    "B25": "6",
+    "C25": "6",
+    "D25": "6",
+    "E25": "6",
+    "F25": "6",
+    "G25": "6",
+    "A26": "7",
+    "B26": "6",
+    "C26": "6",
+    "D26": "6",
+    "E26": "6",
+    "F26": "6",
+    "G26": "6",
+    "A27": "7",
+    "B27": "6",
+    "C27": "6",
+    "D27": "6",
+    "E27": "6",
+    "F27": "6",
+    "G27": "6"
+   },
+   "formats": {
+    "E18": "3",
+    "F18": "1",
+    "G18": "1",
+    "E19": "3",
+    "F19": "1",
+    "G19": "1",
+    "E20": "3",
+    "F20": "1",
+    "G20": "1",
+    "E21": "3",
+    "F21": "1",
+    "G21": "1",
+    "E22": "3",
+    "F22": "1",
+    "G22": "1",
+    "E23": "3",
+    "F23": "1",
+    "G23": "1",
+    "E24": "3",
+    "F24": "1",
+    "G24": "1",
+    "E25": "3",
+    "F25": "1",
+    "G25": "1",
+    "E26": "3",
+    "F26": "1",
+    "G26": "1",
+    "E27": "3",
+    "F27": "1",
+    "G27": "1"
+   },
+   "borders": {
+    "A7:G7": "1",
+    "A11:G11": "1",
+    "A15:G15": "1",
+    "A17:G17": "1",
+    "A18:G18": "2",
+    "A19:G19": "2",
+    "A20:G20": "2",
+    "A21:G21": "2",
+    "A22:G22": "2",
+    "A23:G23": "2",
+    "A24:G24": "2",
+    "A25:G25": "2",
+    "A26:G26": "2",
+    "A27:G27": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "dbdd73fd-4f9c-5aaf-ab0b-a049b4a9a9e3",
+     "ranges": [
+      "D18:D27"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "garanție"
+      ],
+      "style": {
+       "fillColor": "#FEF3C7",
+       "textColor": "#92400E",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "699a6f62-a22b-5d58-bd42-0a6f144bae31",
+     "ranges": [
+      "D18:D27"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "Facturabilă"
+      ],
+      "style": {
+       "fillColor": "#DCFCE7",
+       "textColor": "#166534",
+       "bold": true
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "761c44e3-c48c-5340-bfdd-87e1ed4d1ad5",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Intervenții",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B7",
+      "chartId": "761c44e3-c48c-5340-bfdd-87e1ed4d1ad5"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "2b97b96b-af95-5539-a571-2723fe28b822",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost în garanție",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B8",
+      "chartId": "2b97b96b-af95-5539-a571-2723fe28b822"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "d35a07ee-bbdf-50e6-be89-caddd813a41b",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Facturat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B5",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B9",
+      "chartId": "d35a07ee-bbdf-50e6-be89-caddd813a41b"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "cb7f14f2-fa85-56be-ad8e-cac9db0a5ef4",
+     "width": 1100,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Număr de intervenții",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "groupBy": [
+        "date:month",
+        "billing"
+       ],
+       "measure": "__count",
+       "order": null,
+       "resModel": "construction.site.intervention.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [],
+       "groupBy": [
+        "date:month",
+        "billing"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": true,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "6acc8805-52b5-5afd-b34a-219771054d97": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "2e9ae13b-4549-5070-ba7d-2b0c261c1efe": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "5e3977a9-3473-5001-8d53-4dedc0a7fae2": {
+        "chain": "billing",
+        "type": "selection"
+       },
+       "89edff2a-f2e6-56f3-9b44-a64421a7e3c8": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "cb7f14f2-fa85-56be-ad8e-cac9db0a5ef4"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "811baa15-12df-5845-a2de-36fc04a62c4a",
+     "width": 1100,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Cost intervenții",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "groupBy": [
+        "project_id",
+        "billing"
+       ],
+       "measure": "cost",
+       "order": null,
+       "resModel": "construction.site.intervention.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [],
+       "groupBy": [
+        "project_id",
+        "billing"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": true,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "6acc8805-52b5-5afd-b34a-219771054d97": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "2e9ae13b-4549-5070-ba7d-2b0c261c1efe": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "5e3977a9-3473-5001-8d53-4dedc0a7fae2": {
+        "chain": "billing",
+        "type": "selection"
+       },
+       "89edff2a-f2e6-56f3-9b44-a64421a7e3c8": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "811baa15-12df-5845-a2de-36fc04a62c4a"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 12
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "cf29dbb0-d9b5-5e2a-90b8-6b476794fcdb",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "count",
+    "B1": "=PIVOT.VALUE(1,\"__count\")",
+    "A2": "hours",
+    "B2": "=PIVOT.VALUE(1,\"hours\")",
+    "A3": "cost",
+    "B3": "=PIVOT.VALUE(1,\"cost\")",
+    "A4": "warranty_cost",
+    "B4": "=IFERROR(PIVOT.VALUE(2,\"cost\",\"billing\",\"warranty\"),0)",
+    "A5": "revenue",
+    "B5": "=PIVOT.VALUE(1,\"revenue\")",
+    "A6": "billable_cost",
+    "B6": "=B3-B4",
+    "A7": "hours_txt",
+    "B7": "=TEXT(B2,\"#,##0\")&\" ore lucrate\"",
+    "A8": "warranty_txt",
+    "B8": "=TEXT(IFERROR(B4/B3,0),\"0%\")&\" din costul intervențiilor\"",
+    "A9": "revenue_txt",
+    "B9": "=\"marjă \"&TEXT(B5-B6,\"#,##0\")"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "3",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B6": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.intervention.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "__count",
+     "fieldName": "__count"
+    },
+    {
+     "id": "hours",
+     "fieldName": "hours"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    }
+   ],
+   "fieldMatching": {
+    "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "6acc8805-52b5-5afd-b34a-219771054d97": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "2e9ae13b-4549-5070-ba7d-2b0c261c1efe": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "5e3977a9-3473-5001-8d53-4dedc0a7fae2": {
+     "chain": "billing",
+     "type": "selection"
+    },
+    "89edff2a-f2e6-56f3-9b44-a64421a7e3c8": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe facturare",
+   "model": "construction.site.intervention.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "billing"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    }
+   ],
+   "fieldMatching": {
+    "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "6acc8805-52b5-5afd-b34a-219771054d97": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "2e9ae13b-4549-5070-ba7d-2b0c261c1efe": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "5e3977a9-3473-5001-8d53-4dedc0a7fae2": {
+     "chain": "billing",
+     "type": "selection"
+    },
+    "89edff2a-f2e6-56f3-9b44-a64421a7e3c8": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "2e9ae13b-4549-5070-ba7d-2b0c261c1efe",
+   "type": "date",
+   "label": "Perioadă",
+   "defaultValue": "this_year"
+  },
+  {
+   "id": "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "6acc8805-52b5-5afd-b34a-219771054d97",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "5e3977a9-3473-5001-8d53-4dedc0a7fae2",
+   "type": "selection",
+   "label": "Facturare",
+   "resModel": "construction.site.intervention.report",
+   "selectionField": "billing"
+  },
+  {
+   "id": "89edff2a-f2e6-56f3-9b44-a64421a7e3c8",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state"
+  }
+ ],
+ "lists": {
+  "1": {
+   "id": "1",
+   "name": "Intervenții",
+   "model": "construction.site.intervention.report",
+   "domain": [],
+   "context": {},
+   "columns": [
+    "date",
+    "task_id",
+    "project_id",
+    "billing",
+    "hours",
+    "cost",
+    "revenue"
+   ],
+   "orderBy": [
+    {
+     "name": "date",
+     "asc": false
+    }
+   ],
+   "fieldMatching": {
+    "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "6acc8805-52b5-5afd-b34a-219771054d97": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "2e9ae13b-4549-5070-ba7d-2b0c261c1efe": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "5e3977a9-3473-5001-8d53-4dedc0a7fae2": {
+     "chain": "billing",
+     "type": "selection"
+    },
+    "89edff2a-f2e6-56f3-9b44-a64421a7e3c8": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   }
+  }
+ },
+ "listNextId": 2,
+ "chartOdooMenusReferences": {
+  "761c44e3-c48c-5340-bfdd-87e1ed4d1ad5": "construction_site_dashboard_fsm.construction_site_intervention_report_menu",
+  "2b97b96b-af95-5539-a571-2723fe28b822": "construction_site_dashboard_fsm.construction_site_intervention_report_menu",
+  "d35a07ee-bbdf-50e6-be89-caddd813a41b": "construction_site_dashboard_fsm.construction_site_intervention_report_menu",
+  "cb7f14f2-fa85-56be-ad8e-cac9db0a5ef4": "construction_site_dashboard_fsm.construction_site_intervention_report_menu",
+  "811baa15-12df-5845-a2de-36fc04a62c4a": "construction_site_dashboard_fsm.construction_site_intervention_report_menu"
+ }
+}

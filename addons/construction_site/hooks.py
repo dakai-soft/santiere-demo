@@ -1,4 +1,5 @@
 from odoo import api, SUPERUSER_ID
+from datetime import datetime
 
 _STAGE_ACTION_XMLIDS = (
     'project.open_view_project_all_group_stage',

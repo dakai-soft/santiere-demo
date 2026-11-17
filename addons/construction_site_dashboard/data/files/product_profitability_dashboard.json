@@ -1,0 +1,1307 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "601d94d1-1979-523b-be71-96885bf94984",
+   "name": "Produse",
+   "colNumber": 7,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 24
+    },
+    "8": {
+     "size": 10
+    },
+    "9": {
+     "size": 34
+    },
+    "10": {
+     "size": 30
+    },
+    "11": {
+     "size": 30
+    },
+    "12": {
+     "size": 30
+    },
+    "13": {
+     "size": 30
+    },
+    "14": {
+     "size": 30
+    },
+    "15": {
+     "size": 30
+    },
+    "16": {
+     "size": 30
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 24
+    },
+    "21": {
+     "size": 320
+    },
+    "22": {
+     "size": 18
+    },
+    "23": {
+     "size": 40
+    },
+    "24": {
+     "size": 10
+    },
+    "25": {
+     "size": 300
+    },
+    "26": {
+     "size": 18
+    },
+    "27": {
+     "size": 40
+    },
+    "28": {
+     "size": 24
+    },
+    "29": {
+     "size": 10
+    },
+    "57": {
+     "size": 18
+    },
+    "58": {
+     "size": 40
+    },
+    "59": {
+     "size": 10
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 330
+    },
+    "1": {
+     "size": 120
+    },
+    "2": {
+     "size": 120
+    },
+    "3": {
+     "size": 120
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 90
+    },
+    "6": {
+     "size": 180
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Profitabilitate pe produse și categorii](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
+    "A2": "Produsul = linia din contract (task-ul principal, cu sub-task-urile lui). Sume în moneda companiei.",
+    "A7": "[Profitabilitate pe categorii de produse](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
+    "A8": "Categoriile cu cea mai mare valoare realizată întâi. Marja negativă e marcată cu roșu.",
+    "A10": "Categorie",
+    "B10": "Contract",
+    "C10": "Realizat",
+    "D10": "Cost",
+    "E10": "Marjă realizată",
+    "F10": "Marjă %",
+    "G10": "Marjă estimată",
+    "A11": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",1),\"None\",\"Fără categorie\"),\"\")",
+    "B11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",1)),\"\")",
+    "C11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",1)),\"\")",
+    "D11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",1)),\"\")",
+    "E11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)),\"\")",
+    "F11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",1),0)),\"\")",
+    "G11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",1)),\"\")",
+    "A12": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",2),\"None\",\"Fără categorie\"),\"\")",
+    "B12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",2)),\"\")",
+    "C12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",2)),\"\")",
+    "D12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",2)),\"\")",
+    "E12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)),\"\")",
+    "F12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",2),0)),\"\")",
+    "G12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",2)),\"\")",
+    "A13": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",3),\"None\",\"Fără categorie\"),\"\")",
+    "B13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",3)),\"\")",
+    "C13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",3)),\"\")",
+    "D13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",3)),\"\")",
+    "E13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)),\"\")",
+    "F13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",3),0)),\"\")",
+    "G13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",3)),\"\")",
+    "A14": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",4),\"None\",\"Fără categorie\"),\"\")",
+    "B14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",4)),\"\")",
+    "C14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",4)),\"\")",
+    "D14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",4)),\"\")",
+    "E14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)),\"\")",
+    "F14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",4),0)),\"\")",
+    "G14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",4)),\"\")",
+    "A15": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",5),\"None\",\"Fără categorie\"),\"\")",
+    "B15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",5)),\"\")",
+    "C15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",5)),\"\")",
+    "D15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",5)),\"\")",
+    "E15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)),\"\")",
+    "F15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",5),0)),\"\")",
+    "G15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",5)),\"\")",
+    "A16": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",6),\"None\",\"Fără categorie\"),\"\")",
+    "B16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",6)),\"\")",
+    "C16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",6)),\"\")",
+    "D16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",6)),\"\")",
+    "E16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)),\"\")",
+    "F16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",6),0)),\"\")",
+    "G16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",6)),\"\")",
+    "A17": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",7),\"None\",\"Fără categorie\"),\"\")",
+    "B17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",7)),\"\")",
+    "C17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",7)),\"\")",
+    "D17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",7)),\"\")",
+    "E17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)),\"\")",
+    "F17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",7),0)),\"\")",
+    "G17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",7)),\"\")",
+    "A18": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",8),\"None\",\"Fără categorie\"),\"\")",
+    "B18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",8)),\"\")",
+    "C18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",8)),\"\")",
+    "D18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",8)),\"\")",
+    "E18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)),\"\")",
+    "F18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",8),0)),\"\")",
+    "G18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",8)),\"\")",
+    "A19": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",9),\"None\",\"Fără categorie\"),\"\")",
+    "B19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",9)),\"\")",
+    "C19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",9)),\"\")",
+    "D19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",9)),\"\")",
+    "E19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)),\"\")",
+    "F19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",9),0)),\"\")",
+    "G19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",9)),\"\")",
+    "A20": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",10),\"None\",\"Fără categorie\"),\"\")",
+    "B20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",10)),\"\")",
+    "C20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",10)),\"\")",
+    "D20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",10)),\"\")",
+    "E20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)),\"\")",
+    "F20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",10),0)),\"\")",
+    "G20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",10)),\"\")",
+    "A24": "[Produsele cu cea mai mare marjă](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
+    "A28": "[Drill-down: categorie → produs](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
+    "A29": "Produsele fiecărei categorii. Click pe o valoare deschide task-urile din spate.",
+    "A31": "=PIVOT(1,24)",
+    "A59": "[Șantier → categorie](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
+    "A61": "=PIVOT(2,30)"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A8": "3",
+    "A10": "4",
+    "B10": "5",
+    "C10": "5",
+    "D10": "5",
+    "E10": "5",
+    "F10": "5",
+    "G10": "5",
+    "A11": "7",
+    "B11": "6",
+    "C11": "6",
+    "D11": "6",
+    "E11": "6",
+    "F11": "6",
+    "G11": "6",
+    "A12": "7",
+    "B12": "6",
+    "C12": "6",
+    "D12": "6",
+    "E12": "6",
+    "F12": "6",
+    "G12": "6",
+    "A13": "7",
+    "B13": "6",
+    "C13": "6",
+    "D13": "6",
+    "E13": "6",
+    "F13": "6",
+    "G13": "6",
+    "A14": "7",
+    "B14": "6",
+    "C14": "6",
+    "D14": "6",
+    "E14": "6",
+    "F14": "6",
+    "G14": "6",
+    "A15": "7",
+    "B15": "6",
+    "C15": "6",
+    "D15": "6",
+    "E15": "6",
+    "F15": "6",
+    "G15": "6",
+    "A16": "7",
+    "B16": "6",
+    "C16": "6",
+    "D16": "6",
+    "E16": "6",
+    "F16": "6",
+    "G16": "6",
+    "A17": "7",
+    "B17": "6",
+    "C17": "6",
+    "D17": "6",
+    "E17": "6",
+    "F17": "6",
+    "G17": "6",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "G19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "A24": "2",
+    "A28": "2",
+    "A29": "3",
+    "A59": "2"
+   },
+   "formats": {
+    "B11": "1",
+    "C11": "1",
+    "D11": "1",
+    "E11": "1",
+    "F11": "2",
+    "G11": "1",
+    "B12": "1",
+    "C12": "1",
+    "D12": "1",
+    "E12": "1",
+    "F12": "2",
+    "G12": "1",
+    "B13": "1",
+    "C13": "1",
+    "D13": "1",
+    "E13": "1",
+    "F13": "2",
+    "G13": "1",
+    "B14": "1",
+    "C14": "1",
+    "D14": "1",
+    "E14": "1",
+    "F14": "2",
+    "G14": "1",
+    "B15": "1",
+    "C15": "1",
+    "D15": "1",
+    "E15": "1",
+    "F15": "2",
+    "G15": "1",
+    "B16": "1",
+    "C16": "1",
+    "D16": "1",
+    "E16": "1",
+    "F16": "2",
+    "G16": "1",
+    "B17": "1",
+    "C17": "1",
+    "D17": "1",
+    "E17": "1",
+    "F17": "2",
+    "G17": "1",
+    "B18": "1",
+    "C18": "1",
+    "D18": "1",
+    "E18": "1",
+    "F18": "2",
+    "G18": "1",
+    "B19": "1",
+    "C19": "1",
+    "D19": "1",
+    "E19": "1",
+    "F19": "2",
+    "G19": "1",
+    "B20": "1",
+    "C20": "1",
+    "D20": "1",
+    "E20": "1",
+    "F20": "2",
+    "G20": "1"
+   },
+   "borders": {
+    "A7:G7": "1",
+    "A10:G10": "1",
+    "A11:G11": "2",
+    "A12:G12": "2",
+    "A13:G13": "2",
+    "A14:G14": "2",
+    "A15:G15": "2",
+    "A16:G16": "2",
+    "A17:G17": "2",
+    "A18:G18": "2",
+    "A19:G19": "2",
+    "A20:G20": "2",
+    "A24:G24": "1",
+    "A28:G28": "1",
+    "A59:G59": "1"
+   },
+   "conditionalFormats": [
+    {
+     "id": "1454da22-82b2-519b-9150-f47753a10a74",
+     "ranges": [
+      "E11:E20"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "ba3afd2f-8f8f-5e96-a8e9-fff2f58984b5",
+     "ranges": [
+      "F11:F20"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "fe24556a-76f7-55f1-a667-db789637e0c2",
+     "ranges": [
+      "G11:G20"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "f672fb46-e121-5c52-9243-1f85d0bd07bc",
+     "ranges": [
+      "C11:C20"
+     ],
+     "rule": {
+      "type": "DataBarRule",
+      "color": 13299967,
+      "rangeValues": "C11:C20"
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "3f116ab5-283c-5b22-b3ec-f3197d77ab61",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Valoare contract",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B8",
+      "chartId": "3f116ab5-283c-5b22-b3ec-f3197d77ab61"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "606ff782-335c-521c-92e7-24cb90026264",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Marjă realizată",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B6",
+      "chartId": "606ff782-335c-521c-92e7-24cb90026264"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "ea7aed51-6af8-510b-b735-e5ffe691c05f",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Marjă estimată la final",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B5",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B7",
+      "chartId": "ea7aed51-6af8-510b-b735-e5ffe691c05f"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "82629712-e160-52bd-9bd9-071015eab43b",
+     "width": 1100,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Marjă realizată și estimată pe categorii",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B10:B20",
+        "backgroundColor": "#16A34A"
+       },
+       {
+        "dataRange": "Date!C10:C20",
+        "backgroundColor": "#94A3B8"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A11:A20",
+      "axesDesign": {},
+      "chartId": "82629712-e160-52bd-9bd9-071015eab43b"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 21
+    },
+    {
+     "id": "558a5609-67d6-5db1-9f8f-18e62bfd52f0",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Marjă realizată pe produs",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "product_id"
+       ],
+       "measure": "margin",
+       "order": "DESC",
+       "resModel": "construction.site.product.profitability.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "product_id",
+         "!=",
+         false
+        ]
+       ],
+       "groupBy": [
+        "product_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "303acd94-2288-51c0-8629-c32343463e12": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "product_categ_id",
+        "type": "many2one"
+       },
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_id",
+        "type": "many2one"
+       },
+       "8d88957c-f842-5904-ace7-495db5a61de2": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "558a5609-67d6-5db1-9f8f-18e62bfd52f0"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 25
+    },
+    {
+     "id": "9ba46f51-eadc-5dc0-b909-e747f5c32d6a",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Marjă estimată la final pe produs",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "product_id"
+       ],
+       "measure": "forecast_margin",
+       "order": "DESC",
+       "resModel": "construction.site.product.profitability.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "product_id",
+         "!=",
+         false
+        ]
+       ],
+       "groupBy": [
+        "product_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "303acd94-2288-51c0-8629-c32343463e12": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "product_categ_id",
+        "type": "many2one"
+       },
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_id",
+        "type": "many2one"
+       },
+       "8d88957c-f842-5904-ace7-495db5a61de2": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "9ba46f51-eadc-5dc0-b909-e747f5c32d6a"
+     },
+     "offset": {
+      "x": 562,
+      "y": 0
+     },
+     "col": 0,
+     "row": 25
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "c789fdaa-93da-56fe-aa67-706d34449e14",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "contract_value",
+    "B1": "=PIVOT.VALUE(3,\"contract_value\")",
+    "A2": "earned_value",
+    "B2": "=PIVOT.VALUE(3,\"earned_value\")",
+    "A3": "cost",
+    "B3": "=PIVOT.VALUE(3,\"cost\")",
+    "A4": "margin",
+    "B4": "=PIVOT.VALUE(3,\"margin\")",
+    "A5": "forecast_margin",
+    "B5": "=PIVOT.VALUE(3,\"forecast_margin\")",
+    "A6": "margin_txt",
+    "B6": "=\"marjă \"&TEXT(IFERROR(B4/B2,0),\"0.0%\")",
+    "A7": "forecast_txt",
+    "B7": "=\"marjă \"&TEXT(IFERROR(B5/B1,0),\"0.0%\")",
+    "A8": "progress_txt",
+    "B8": "=\"progres \"&TEXT(IFERROR(B2/B1,0),\"0%\")",
+    "A10": "Categorie",
+    "B10": "Marjă realizată",
+    "C10": "Marjă estimată la final",
+    "A11": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",1),\"None\",\"Fără categorie\"),\"\")",
+    "B11": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1),0)",
+    "C11": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",1),0)",
+    "A12": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",2),\"None\",\"Fără categorie\"),\"\")",
+    "B12": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2),0)",
+    "C12": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",2),0)",
+    "A13": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",3),\"None\",\"Fără categorie\"),\"\")",
+    "B13": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3),0)",
+    "C13": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",3),0)",
+    "A14": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",4),\"None\",\"Fără categorie\"),\"\")",
+    "B14": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4),0)",
+    "C14": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",4),0)",
+    "A15": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",5),\"None\",\"Fără categorie\"),\"\")",
+    "B15": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5),0)",
+    "C15": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",5),0)",
+    "A16": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",6),\"None\",\"Fără categorie\"),\"\")",
+    "B16": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6),0)",
+    "C16": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",6),0)",
+    "A17": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",7),\"None\",\"Fără categorie\"),\"\")",
+    "B17": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7),0)",
+    "C17": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",7),0)",
+    "A18": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",8),\"None\",\"Fără categorie\"),\"\")",
+    "B18": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8),0)",
+    "C18": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",8),0)",
+    "A19": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",9),\"None\",\"Fără categorie\"),\"\")",
+    "B19": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9),0)",
+    "C19": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",9),0)",
+    "A20": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",10),\"None\",\"Fără categorie\"),\"\")",
+    "B20": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10),0)",
+    "C20": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",10),0)"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B11": "1",
+    "C11": "1",
+    "B12": "1",
+    "C12": "1",
+    "B13": "1",
+    "C13": "1",
+    "B14": "1",
+    "C14": "1",
+    "B15": "1",
+    "C15": "1",
+    "B16": "1",
+    "C16": "1",
+    "B17": "1",
+    "C17": "1",
+    "B18": "1",
+    "C18": "1",
+    "B19": "1",
+    "C19": "1",
+    "B20": "1",
+    "C20": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Categorie → produs",
+   "model": "construction.site.product.profitability.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "product_categ_id"
+    },
+    {
+     "fieldName": "product_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "contract_value",
+     "fieldName": "contract_value",
+     "userDefinedName": "Contract"
+    },
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value",
+     "userDefinedName": "Realizat"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost",
+     "userDefinedName": "Cost"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin",
+     "userDefinedName": "Marjă realizată"
+    },
+    {
+     "id": "forecast_margin",
+     "fieldName": "forecast_margin",
+     "userDefinedName": "Marjă estimată"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "8d88957c-f842-5904-ace7-495db5a61de2": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "earned_value",
+    "order": "desc",
+    "domain": []
+   }
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Șantier → categorie",
+   "model": "construction.site.product.profitability.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "project_id"
+    },
+    {
+     "fieldName": "product_categ_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value",
+     "userDefinedName": "Realizat"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin",
+     "userDefinedName": "Marjă realizată"
+    },
+    {
+     "id": "forecast_margin",
+     "fieldName": "forecast_margin",
+     "userDefinedName": "Marjă estimată"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "8d88957c-f842-5904-ace7-495db5a61de2": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "earned_value",
+    "order": "desc",
+    "domain": []
+   }
+  },
+  "3": {
+   "type": "ODOO",
+   "id": "3",
+   "formulaId": "3",
+   "name": "Totaluri",
+   "model": "construction.site.product.profitability.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "contract_value",
+     "fieldName": "contract_value"
+    },
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    },
+    {
+     "id": "forecast_margin",
+     "fieldName": "forecast_margin"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "8d88957c-f842-5904-ace7-495db5a61de2": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "4": {
+   "type": "ODOO",
+   "id": "4",
+   "formulaId": "4",
+   "name": "Pe categorie",
+   "model": "construction.site.product.profitability.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "product_categ_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "contract_value",
+     "fieldName": "contract_value"
+    },
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    },
+    {
+     "id": "forecast_margin",
+     "fieldName": "forecast_margin"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "8d88957c-f842-5904-ace7-495db5a61de2": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "earned_value",
+    "order": "desc",
+    "domain": []
+   }
+  }
+ },
+ "pivotNextId": 5,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "98951bdd-ea9a-5936-8ddc-0563ef592297",
+   "type": "date",
+   "label": "Perioadă"
+  },
+  {
+   "id": "303acd94-2288-51c0-8629-c32343463e12",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "1bcea4a2-6ba7-510c-b4d6-1cf53043e325",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "dc1c9199-c9c7-5b9a-8251-fff61670d4a6",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "f55fdbb4-db2f-5a40-990e-5ae654598992",
+   "type": "relation",
+   "label": "Categorie produs",
+   "modelName": "product.category",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "c902b283-32ef-5d94-9e93-2d40f37257c6",
+   "type": "relation",
+   "label": "Produs",
+   "modelName": "product.product",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "8d88957c-f842-5904-ace7-495db5a61de2",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state"
+  }
+ ],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {
+  "3f116ab5-283c-5b22-b3ec-f3197d77ab61": "construction_site_dashboard.construction_site_product_profitability_report_menu",
+  "606ff782-335c-521c-92e7-24cb90026264": "construction_site_dashboard.construction_site_product_profitability_report_menu",
+  "ea7aed51-6af8-510b-b735-e5ffe691c05f": "construction_site_dashboard.construction_site_product_profitability_report_menu",
+  "82629712-e160-52bd-9bd9-071015eab43b": "construction_site_dashboard.construction_site_product_profitability_report_menu",
+  "558a5609-67d6-5db1-9f8f-18e62bfd52f0": "construction_site_dashboard.construction_site_product_profitability_report_menu",
+  "9ba46f51-eadc-5dc0-b909-e747f5c32d6a": "construction_site_dashboard.construction_site_product_profitability_report_menu"
+ }
+}

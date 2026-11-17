@@ -1,0 +1,1019 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 07:20+0000\n"
+"PO-Revision-Date: 2026-10-23 07:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "%(count)s consumption(s) without a posted journal entry."
+msgstr "%(count)s consum(uri) fără notă contabilă postată."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "%(count)s customer invoice(s) in draft."
+msgstr "%(count)s factură(i) client în ciornă."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "%(count)s product(s) still in the site warehouse."
+msgstr "%(count)s produs(e) încă în depozitul șantierului."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "%(count)s purchase line(s) not fully received, value %(value)s."
+msgstr ""
+"%(count)s linie(i) de achiziție nerecepționate integral, valoare %(value)s."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"%(count)s task(s) with received materials neither consumed nor returned."
+msgstr ""
+"%(count)s sarcină(i) cu materiale recepționate, nici consumate, nici "
+"returnate."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "%(count)s vendor bill(s) in draft."
+msgstr "%(count)s factură(i) furnizor în ciornă."
+
+#. module: construction_site_closing
+#: model:ir.model.constraint,message:construction_site_closing.constraint_construction_site_closing_check_code_uniq
+msgid "A check appears once per site closing."
+msgstr "O verificare apare o singură dată pe închiderea unui șantier."
+
+#. module: construction_site_closing
+#: model:ir.model.constraint,message:construction_site_closing.constraint_construction_site_closing_project_uniq
+msgid "A construction site has a single closing."
+msgstr "Un șantier are o singură închidere."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__action
+msgid "Action"
+msgstr "Acțiune"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_needaction
+msgid "Action Needed"
+msgstr "Intervenție necesară"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_ids
+msgid "Activities"
+msgstr "Activități"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activitate Excepție Decorare"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_state
+msgid "Activity State"
+msgstr "Stare activitate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictograma tipului de activitate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__analytic_archived
+msgid "Analytic Archived"
+msgstr "Cont analitic arhivat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__result__anomaly
+msgid "Anomaly"
+msgstr "Anomalie"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__archive_analytic
+msgid "Archive Analytic Account"
+msgstr "Arhivează contul analitic"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Archive Warehouse"
+msgstr "Arhivează depozitul"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr atașamente"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Back to the automatic result"
+msgstr "Înapoi la rezultatul automat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__check_ids
+msgid "Checks"
+msgstr "Verificări"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing_check.py:0
+msgid "Checks can only be changed while the closing is not validated."
+msgstr ""
+"Verificările se pot modifica doar cât timp închiderea nu este validată."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing_check__refresh_result
+msgid ""
+"Cleared when a user sets the result by hand: the refresh no longer changes "
+"it."
+msgstr ""
+"Se debifează când un utilizator stabilește rezultatul manual: "
+"reîmprospătarea nu îl mai schimbă."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Close Definitively"
+msgstr "Închide definitiv"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.project_project_form_site_closing
+msgid "Close Site"
+msgstr "Închide șantierul"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing__state__closed
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__project_project__site_closing_state__closed
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
+msgid "Closed"
+msgstr "Închis"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__closed_by_id
+msgid "Closed By"
+msgstr "Închis de"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__closed_date
+msgid "Closed Date"
+msgstr "Data închiderii"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
+msgid "Closed, Site Kept"
+msgstr "Închis, șantier păstrat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__closing_id
+msgid "Closing"
+msgstr "Închidere"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Closing %s"
+msgstr "Închidere %s"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__closing_type
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
+msgid "Closing Type"
+msgstr "Tipul închiderii"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__code
+msgid "Code"
+msgstr "Cod"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_construction_site_closing
+msgid "Construction Site Closing"
+msgstr "Închidere șantier"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_construction_site_closing_check
+msgid "Construction Site Closing Check"
+msgstr "Verificare închidere șantier"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Construction site closed definitively."
+msgstr "Șantier închis definitiv."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Construction site closed: %s."
+msgstr "Șantier închis: %s."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Construction site reopened."
+msgstr "Șantier redeschis."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Consume Remaining Materials"
+msgstr "Consumă materialele rămase"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Consumed Materials"
+msgstr "Materiale consumate"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Consumed value %(value)s, posted in accounting."
+msgstr "Valoare consumată %(value)s, înregistrată în contabilitate."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"Consumed value %(value)s. Periodic valuation: consumptions have no journal "
+"entry, check them at the inventory closing."
+msgstr ""
+"Valoare consumată %(value)s. Evaluare periodică: consumurile nu au note "
+"contabile, verificați-le la închiderea de inventar."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid ""
+"Consumption transfers will be created for all received and not consumed "
+"materials. Continue?"
+msgstr ""
+"Se vor crea transferuri de consum pentru toate materialele recepționate și "
+"neconsumate. Continuați?"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Consumptions posted in accounting"
+msgstr "Consumuri înregistrate în contabilitate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__create_uid
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__create_date
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing__closing_type__definitive
+msgid "Definitive"
+msgstr "Definitivă"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__display_name
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__display_name
+#: model:ir.model.fields,field_description:construction_site_closing.field_project_project__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Every purchased good is received."
+msgstr "Toate bunurile achiziționate sunt recepționate."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Every received material is consumed or returned."
+msgstr "Toate materialele recepționate sunt consumate sau returnate."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Every transfer of the site is done or cancelled."
+msgstr "Toate transferurile șantierului sunt finalizate sau anulate."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_follower_ids
+msgid "Followers"
+msgstr "Persoane interesate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (Parteneri)"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Pictogramă minunată pentru font, de ex. fa-sarcini"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__has_action
+msgid "Has Action"
+msgstr "Are acțiune"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__id
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__id
+#: model:ir.model.fields,field_description:construction_site_closing.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictograma pentru a indica o activitate de excepție."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este selectat, mesajele noi necesită atenția dumneavoastră."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_error
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă este bifată, unele mesaje au o eroare de livrare."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
+msgid "In Progress"
+msgstr "În curs"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__section__invoicing
+msgid "Invoicing"
+msgstr "Facturare"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__unresolved_check_count
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Issues"
+msgstr "Probleme"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__write_uid
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__write_date
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Mark as Reviewed"
+msgstr "Marchează verificat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare livrare mesaj"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Data limită a activității mele"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__name
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing__state__new
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__project_project__site_closing_state__new
+msgid "New"
+msgstr "Nou"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Data limită pentru următoarea activitate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sumarul următoarei activități"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tip de activitate urmatoare"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No confirmed purchase on the site."
+msgstr "Nicio achiziție confirmată pe șantier."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No confirmed sales order on the site."
+msgstr "Nicio comandă de vânzare confirmată pe șantier."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No consumption on site."
+msgstr "Niciun consum pe șantier."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No customer invoice in draft."
+msgstr "Nicio factură client în ciornă."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No draft customer invoice"
+msgstr "Fără facturi client ciornă"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No draft vendor bill"
+msgstr "Fără facturi furnizor ciornă"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No ongoing operation"
+msgstr "Fără operațiuni în curs"
+
+#. module: construction_site_closing
+#: model_terms:ir.actions.act_window,help:construction_site_closing.action_construction_site_closing
+msgid "No site closing yet"
+msgstr "Nicio închidere de șantier încă"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No stock left on site"
+msgstr "Fără stoc rămas pe șantier"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No stock value left on site"
+msgstr "Fără valoare de stoc rămasă pe șantier"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "No vendor bill in draft."
+msgstr "Nicio factură furnizor în ciornă."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numărul de erori"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită acțiune"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numărul de mesaje cu eroare de livrare"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__archive_analytic
+msgid ""
+"On closing, archive the project analytic account if no other active project "
+"uses it."
+msgstr ""
+"La închidere, arhivează contul analitic al proiectului dacă niciun alt "
+"proiect activ nu îl folosește."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Ongoing Operations"
+msgstr "Operațiuni în curs"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Open the documents"
+msgstr "Deschide documentele"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Ordered %(ordered)s, invoiced %(invoiced)s, left to invoice %(left)s."
+msgstr ""
+"Comandat %(ordered)s, facturat %(invoiced)s, rămas de facturat %(left)s."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"Ordered %(ordered)s; %(count)s purchase line(s) left to bill, value "
+"%(value)s."
+msgstr ""
+"Comandat %(ordered)s; %(count)s linie(i) de achiziție de primit în factură, "
+"valoare %(value)s."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__resolved_check_count
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Passed"
+msgstr "În regulă"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__previous_stage_id
+msgid "Previous Stage"
+msgstr "Etapa anterioară"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_project_project
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__project_id
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Purchase Lines to Bill"
+msgstr "Linii de achiziție de facturat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Purchase Lines to Receive"
+msgstr "Linii de achiziție de recepționat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Purchases billed"
+msgstr "Achiziții facturate"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Purchases received"
+msgstr "Achiziții recepționate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__rating_ids
+msgid "Ratings"
+msgstr "Evaluări"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Received materials consumed or returned"
+msgstr "Materiale recepționate consumate sau returnate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__records_count
+msgid "Records Count"
+msgstr "Număr documente"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__refresh_result
+msgid "Refresh Result"
+msgstr "Rezultat automat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Remaining Stock"
+msgstr "Stoc rămas"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Reopen"
+msgstr "Redeschide"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Reset"
+msgstr "Resetează"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_user_id
+msgid "Responsible User"
+msgstr "Utilizator responsabil"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__result
+msgid "Result"
+msgstr "Rezultat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing__state__reviewed
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__result__reviewed
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__project_project__site_closing_state__reviewed
+msgid "Reviewed"
+msgstr "Verificat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__reviewed_by_id
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__approver_ids
+msgid "Reviewed By"
+msgstr "Verificat de"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__reviewed_date
+msgid "Reviewed Date"
+msgstr "Data verificării"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Eroare livrare SMS"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Sales Orders to Invoice"
+msgstr "Comenzi de vânzare de facturat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Sales orders invoiced"
+msgstr "Comenzi de vânzare facturate"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__section
+msgid "Section"
+msgstr "Secțiune"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Settlement invoiced"
+msgstr "Decont facturat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Show Ongoing Operations"
+msgstr "Afișează operațiunile în curs"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__site_archived
+msgid "Site Archived"
+msgstr "Șantier arhivat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_project_project__site_closing_state
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.project_project_form_site_closing
+msgid "Site Closing"
+msgstr "Închidere șantier"
+
+#. module: construction_site_closing
+#: model:ir.actions.act_window,name:construction_site_closing.action_construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_project_project__site_closing_ids
+#: model:ir.ui.menu,name:construction_site_closing.menu_construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_list
+msgid "Site Closings"
+msgstr "Închideri șantier"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__section__stock
+msgid "Site Stock"
+msgstr "Stoc șantier"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Site warehouse %s archived."
+msgstr "Depozitul șantierului %s a fost arhivat."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"Some checks are not passed, solve them or mark them as reviewed:\n"
+"%s"
+msgstr ""
+"Unele verificări nu sunt trecute; rezolvați-le sau marcați-le verificate:\n"
+"%s"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__previous_stage_id
+msgid "Stage of the project before the closing, restored on reopening."
+msgstr "Etapa proiectului înainte de închidere, refăcută la redeschidere."
+
+#. module: construction_site_closing
+#: model_terms:ir.actions.act_window,help:construction_site_closing.action_construction_site_closing
+msgid ""
+"Start the closing of a site with the <b>Close Site</b> button of its "
+"project."
+msgstr ""
+"Începeți închiderea unui șantier cu butonul <b>Închide șantierul</b> din "
+"proiectul lui."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__state
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__closing_state
+msgid "State"
+msgstr "Stare"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
+msgid "Status"
+msgstr "Stare"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: data scadentă este deja trecută\n"
+"Astăzi: activității pentru astăzi\n"
+"Planificate: activități viitoare."
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__section__accounting
+msgid "Stock Accounting"
+msgstr "Contabilitate stoc"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__warehouse_id
+msgid "Stock Warehouse"
+msgstr "Depozit"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Stock value left on site: %(value)s."
+msgstr "Valoare de stoc rămasă pe șantier: %(value)s."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Task value %(planned)s, invoiced %(invoiced)s."
+msgstr "Valoare sarcini %(planned)s, facturat %(invoiced)s."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Tasks to Invoice"
+msgstr "Sarcini de facturat"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Tasks with Materials to Consume"
+msgstr "Sarcini cu materiale de consumat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__warehouse_id
+msgid ""
+"The project warehouse. Materials consumed during project interventions are "
+"deducted from this warehouse's stock."
+msgstr ""
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"The site has ongoing operations:\n"
+"%(operations)s\n"
+"Validate or cancel them before creating new consumptions or returns."
+msgstr ""
+"Șantierul are operațiuni în curs:\n"
+"%(operations)s\n"
+"Validați-le sau anulați-le înainte de a crea noi consumuri sau retururi."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "The site is already closed definitively."
+msgstr "Șantierul este deja închis definitiv."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "The site warehouse holds no stock."
+msgstr "Depozitul șantierului nu mai are stoc."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"The site warehouse still has stock or ongoing operations.\n"
+"Consume or return the remaining materials and validate the transfers first."
+msgstr ""
+"Depozitul șantierului are încă stoc sau operațiuni în curs.\n"
+"Consumați sau returnați materialele rămase și validați întâi transferurile."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid ""
+"The site will be as before the closing: project, tasks, warehouse, analytic "
+"account and project stage. Continue?"
+msgstr ""
+"Șantierul va reveni la starea dinaintea închiderii: proiect, sarcini, "
+"depozit, cont analitic și etapa proiectului. Continuați?"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__site_archived
+msgid ""
+"The warehouse and the project are archived: the definitive closing is done."
+msgstr "Depozitul și proiectul sunt arhivate: închiderea definitivă e făcută."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid ""
+"The warehouse, its locations, operation types, routes and rules will be "
+"archived. Continue?"
+msgstr ""
+"Se vor arhiva depozitul, locațiile, tipurile de operațiuni, rutele și "
+"regulile lui. Continuați?"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid ""
+"The warehouse, the project with all its tasks and, if ticked, the analytic "
+"account will be archived. Continue?"
+msgstr ""
+"Se vor arhiva depozitul, proiectul cu toate sarcinile și, dacă este bifat, "
+"contul analitic. Continuați?"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "There are no received materials left to consume."
+msgstr "Nu mai există materiale recepționate de consumat."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "There are no remaining materials to return."
+msgstr "Nu există materiale rămase de returnat."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "This action is not available in the current state of the closing."
+msgstr "Această acțiune nu este disponibilă în starea curentă a închiderii."
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__result__todo
+msgid "To Review"
+msgstr "De verificat"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Transfer Remaining Materials"
+msgstr "Transferă materialele rămase"
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid ""
+"Transfers to or from the site are not validated: validate or cancel them."
+msgstr ""
+"Există transferuri spre sau dinspre șantier nevalidate: validați-le sau "
+"anulați-le."
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid ""
+"Transfers to the supply warehouse will be created for the remaining "
+"materials. Continue?"
+msgstr ""
+"Se vor crea transferuri spre depozitul de aprovizionare pentru materialele "
+"rămase. Continuați?"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipul activității de excepție din înregistrare."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/construction_site_closing.py:0
+msgid "Unposted Consumptions"
+msgstr "Consumuri neînregistrate"
+
+#. module: construction_site_closing
+#: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
+msgid "Validate"
+msgstr "Validează"
+
+#. module: construction_site_closing
+#: model:project.project.stage,name:construction_site_closing.project_stage_warranty
+msgid "Warranty"
+msgstr "Garanție"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__website_message_ids
+msgid "Website Messages"
+msgstr "Mesaje Website"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__website_message_ids
+msgid "Website communication history"
+msgstr "Istoric comunicare website"
+
+#. module: construction_site_closing
+#: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing__closing_type__warranty
+msgid "With Warranty"
+msgstr "Cu garanție"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__closing_type
+msgid ""
+"With Warranty: the project moves to the Warranty stage, the project and the warehouse stay active until the definitive closing.\n"
+"Definitive: the warehouse, the project with its tasks and the analytic account are archived."
+msgstr ""
+"Cu garanție: proiectul trece în etapa Garanție, proiectul și depozitul rămân active până la închiderea definitivă.\n"
+"Definitivă: depozitul, proiectul cu sarcinile și contul analitic se arhivează."

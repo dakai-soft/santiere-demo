@@ -26,6 +26,11 @@ class Task(models.Model):
     hourly_cost = fields.Float()
     employee_ok = fields.Boolean("Employees")
 
+    def _convert_related_currency_lines(self):
+        super()._convert_related_currency_lines()
+        for employee in self.task_employee_ids:
+            employee.convert_all_prices()
+
     def _compute_planned_employee_cost(self):
         employee_planned_cost = employee_cost = 0
         employee_planned_cost_company = employee_cost_company = 0

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="project_stage_warranty" model="project.project.stage">
+        <field name="name">Warranty</field>
+        <field name="sequence">18</field>
+    </record>
+
+</odoo>

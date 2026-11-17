@@ -40,6 +40,16 @@ class ContractContractSendWizard(models.TransientModel):
         for wizard in self:
             wizard.template_id = self.env.ref('smart_contract.mail_template_smart_contract')
     
+    # `@api.depends` OBLIGATORIU: campul e `store=True`, iar un calcul stocat
+    # fara dependente nu se declanseaza NICIODATA. Coloana rămânea la valoarea
+    # din baza, iar un `fields.Json` necompletat se citeste `False` - deci
+    # `mail_attachments_widget` era `False`, nu o lista:
+    #   TypeError: object of type 'bool' has no len()
+    # Efectul nu era doar in teste: fara widget, expeditorul nu vedea nici
+    # PDF-ul existent, nici placeholder-ul, iar `action_send_and_print` itera
+    # peste `self.mail_attachments_widget or []`, adica peste nimic - deci nu
+    # se atasa niciun document la mesaj.
+    @api.depends('contract_id')
     def _compute_mail_attachments_widget(self):
         for w in self:
             contract = w.contract_id

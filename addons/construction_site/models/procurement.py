@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 from odoo.tools.translate import _
-from odoo.exceptions import ValidationError, UserError
+from odoo.exceptions import AccessError, ValidationError, UserError
 from datetime import datetime
 import logging
 from odoo.tools import get_lang
@@ -90,9 +90,9 @@ class MakeProcurement(models.Model):
 
     def _compute_documents(self):
         for s in self:
-            s.purchase_count = len(s.purchase_line_ids.mapped("order_id"))
-            s.picking_count = len(s.stock_move_ids.mapped("picking_id"))
-
+            s.purchase_count = len(s.sudo().purchase_line_ids.mapped("order_id"))
+            s.picking_count = len(s.sudo().stock_move_ids.mapped("picking_id"))
+            
     def _getRoutes(self, project):
         routes = project.warehouse_id.resupply_route_ids.ids
         if project.warehouse_id.buy_to_resupply:
@@ -258,6 +258,33 @@ class MakeProcurement(models.Model):
             seq_id = seq_ids[0]
         return seq_id
 
+    def _match_task_products(self):
+        """Link every procurement line to the plan line it buys.
+
+        A line loaded from the plan already names its plan line: the same
+        product may be planned several times on one task and date, told apart
+        by its description, and the first of them is not necessarily this one.
+        Any other line is matched on product and date, preferring the plan
+        line with the same description, and a new plan line is created when
+        none fits.
+        """
+        for t in self.task_product_ids:
+            if t.task_product_id.task_id == t.task_id and t.task_product_id.product_id == t.product_id:
+                continue
+            task_product = t.task_id.task_product_ids.filtered(lambda x: x.product_id.id == t.product_id.id and x.planned_date == t.planned_date)
+            task_product = task_product.filtered(lambda x: x.name == t.name) or task_product
+            if task_product:
+                t.task_product_id = task_product[0].id
+            else:
+                task_product = self.env['project.task.product'].create({
+                    'product_id': t.product_id.id,
+                    'name': t.name,
+                    'planned_qty': 0,
+                    'task_id': t.task_id.id,
+                    'planned_date': t.planned_date
+                })
+                t.task_product_id = task_product.id
+
     def executeProcurement(self):
         if self.state == 'done':
             raise ValidationError(_("Execution on done procurement is not permited"))
@@ -285,21 +312,8 @@ class MakeProcurement(models.Model):
             raise ValidationError("All product for procurement need at last one supplier:\n" +
                                   "\n".join([f"{p.product_id.display_name} -> [--]" for p in self.task_product_ids.filtered(lambda x: not x.supplier_id)]))
 
-        # Match Products from procurement with product task.
-        for t in self.task_product_ids:
-            task_product = t.task_id.task_product_ids.filtered(lambda x: x.product_id.id == t.product_id.id and x.planned_date == t.planned_date)
-            if task_product:
-                t.task_product_id = task_product[0].id
-            else:
-                task_product = self.env['project.task.product'].create({
-                    'product_id': t.product_id.id,
-                    'name': t.name,
-                    'planned_qty': 0,
-                    'task_id': t.task_id.id,
-                    'planned_date': t.planned_date
-                })
-                t.task_product_id = task_product.id
-                
+        self._match_task_products()
+
         task_ids = self.task_product_ids.mapped("task_id")
         project_id = task_ids.mapped("project_id")
         need_procurement_tasks = task_ids and task_ids.filtered(lambda x: x.need_procurement) or project_id.mapped('task_ids').filtered(lambda x: x.need_procurement)
@@ -497,8 +511,13 @@ class MakeProcurementProduct(models.Model):
                 'partner_id': partner_id,
                 })
         value = self._createSupplierValues(**kw)
-        prod_supplier = self.env['product.supplierinfo']
-        return prod_supplier.create(value)
+        # achizitorul alege furnizorul, fara drept pe lista de preturi a produsului
+        prod_supplier = self.env['product.supplierinfo'].sudo()
+        existing = prod_supplier.search([
+            ('product_id', '=', value.get('product_id')),
+            ('partner_id', '=', value.get('partner_id')),
+        ], limit=1)
+        return (existing or prod_supplier.create(value)).sudo(False)
 
     def _SaveForm(self):
         return True
@@ -595,6 +614,9 @@ class MakeProcurementProduct(models.Model):
                     values  # Values
                 )
         except UserError as error:
+            # fara drept, aprovizionarea ar trece in Done fara comanda
+            if isinstance(error, AccessError):
+                raise
             _logger.info(error)
         else:
             return procurement
@@ -624,4 +646,8 @@ class MakeProcurementProduct(models.Model):
                 )
             if proc:
                 procurements.append(proc)
-        self.env['stock.rule'].with_context(clean_context(self.env.context)).run(procurements)
+        company = project.company_id or self.env.company
+        self.env['stock.rule'].with_context(
+            clean_context(self.env.context),
+            procure_services=company.procure_services,
+        ).run(procurements)

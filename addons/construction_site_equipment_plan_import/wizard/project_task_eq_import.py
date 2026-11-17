@@ -36,8 +36,8 @@ class ProjectTaskProductImport(models.TransientModel):
             })
         return vals
     
-    def execute(self):
-        data = super(ProjectTaskProductImport, self).execute()
+    def _execute_flat(self):
+        data = super(ProjectTaskProductImport, self)._execute_flat()
         colect = {}
         for d in data:
             if d.get('ehours_qty', 0) == 0:
@@ -55,4 +55,5 @@ class ProjectTaskProductImport(models.TransientModel):
                     })
                 for cost, hours in hours_dict.items()
                 ]
+            self._import_reveal(task_id, 'equipment')
         return data

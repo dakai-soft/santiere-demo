@@ -3,7 +3,7 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
     "name": "Construction Site - Ocupare Manoperă Dashboard",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.2",
     "category": "Productivity/Dashboard",
     "summary": "Grafice de ocupare (Ocupare Manoperă) pe șantiere: ore/km planificat vs efectiv.",
     "author": "Dakai SOFT SRL",

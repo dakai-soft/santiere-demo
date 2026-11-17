@@ -102,3 +102,19 @@ msgstr ""
 #: model:ir.model,name:construction_site_employee_plan_import.model_project_site_procurement_product
 msgid "project.site.procurement.product"
 msgstr "Aprovizionare produse"
+
+#. module: construction_site_employee_plan_import
+#: code:addons/construction_site_employee_plan_import/models/construction_import_mixin.py:0
+msgid "Manpower"
+msgstr "Manoperă"
+
+#. module: construction_site_employee_plan_import
+#: code:addons/construction_site_employee_plan_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: '%(name)s' is neither an employee nor a department.\n"
+"\n"
+"Plan the trade by writing the name of its department, or the person by their exact name, badge or PIN. The import never creates employees."
+msgstr ""
+"Rândul %(row)s: '%(name)s' nu este nici angajat, nici departament.\n"
+"\n"
+"Planifică meseria scriind numele departamentului, sau persoana cu numele exact, codul de bare ori PIN-ul. Importul nu creează niciodată angajați."

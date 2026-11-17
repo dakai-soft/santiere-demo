@@ -8,15 +8,40 @@ from odoo.tools.misc import clean_context
 import logging
 
 class Task(models.Model):
-    _inherit = "project.task"
+    _name = "project.task"
+    _inherit = ["project.task","currency.mixin"]
     _order = "priority desc, sequence, id desc"
+
+    _price_fields = ["revenue", "planned_revenue", "planned_extra_cost"]
+    # revenue is realized (already invoiced), planned_revenue/planned_extra_cost
+    # are estimates -- see currency.mixin._effective_price_fields.
+    _effective_price_fields = ["revenue"]
+
+    @property
+    def _effective_conversion_date(self):
+        """revenue is realized: rate it at the date of the invoice income
+        line(s) it is actually made of (mirrors __getRealRevenu), not at
+        the date the currency was switched."""
+        income_lines = self.account_move_line_ids.filtered(
+            lambda l: l.account_id.account_type == 'income' and l.move_id.state == 'posted'
+        )
+        if income_lines:
+            return max(income_lines.mapped('date'))
+        return super()._effective_conversion_date
+
+    def _convert_related_currency_lines(self):
+        # Extension point: optional modules should override this to also convert their own currency.mixin lines on the task.
+        for product in self.task_product_ids:
+            product.convert_all_prices()
 
     is_construction_site = fields.Boolean(
         related="project_id.is_construction_site", store=True
     )
-    need_procurement = fields.Boolean(compute="_compute_procurement_need")
-    need_consume = fields.Boolean(compute="_compute_consume_need")
-    need_invoice = fields.Boolean(compute="_compute_consume_need")
+    # indicatori pentru butoane: cu sudo, ca sarcina sa se deschida si fara
+    # drepturi de stoc, achizitii sau vanzari
+    need_procurement = fields.Boolean(compute="_compute_procurement_need", compute_sudo=True)
+    need_consume = fields.Boolean(compute="_compute_consume_need", compute_sudo=True)
+    need_invoice = fields.Boolean(compute="_compute_consume_need", compute_sudo=True)
 
     task_product_ids = fields.One2many(
         "project.task.product", "task_id", string="Products", copy=False,
@@ -30,7 +55,7 @@ class Task(models.Model):
         "account.move.line", "task_id", string="Move Lines"
     )
 
-    currency_id = fields.Many2one("res.currency", related="project_id.pricelist_id.currency_id", store=True)
+    currency_id = fields.Many2one("res.currency", related="project_id.currency_id", store=True)
     company_currency_id = fields.Many2one("res.currency", related="company_id.currency_id", store=True)
 
     cost_increment = fields.Float(default=0.0)
@@ -79,10 +104,10 @@ class Task(models.Model):
     profit_company = fields.Monetary(compute="_compute_profit", currency_field="company_currency_id", store=True)
 
     #Procurement
-    procurement_count = fields.Integer(compute="_compute_count_docs")
-    delivery_count = fields.Integer(compute="_compute_count_docs")
-    purchase_count = fields.Integer(compute="_purchase_count")
-    invoice_count = fields.Integer(compute="_invoice_count")
+    procurement_count = fields.Integer(compute="_compute_count_docs", compute_sudo=True)
+    delivery_count = fields.Integer(compute="_compute_count_docs", compute_sudo=True)
+    purchase_count = fields.Integer(compute="_purchase_count", compute_sudo=True)
+    invoice_count = fields.Integer(compute="_invoice_count", compute_sudo=True)
 
     warehouse_id = fields.Many2one("stock.warehouse", _("Warehouse"), related="project_id.warehouse_id")
     location_id = fields.Many2one('stock.location', string=_("Task Location"))
@@ -194,6 +219,13 @@ class Task(models.Model):
             # company-currency revenue as well.
             s.revenue_company = cost_factor and s.__getRealRevenuCompany() * cost_factor or 0
             s.planned_revenue_company = planned_cost_factor and s.__getPlannedRevenuCompany() * planned_cost_factor or 0
+
+            # Price conversion 
+            # from_currency = self.env['res.currency'].browse(s.project_id.currency_history[1]['currency_id'])
+            # s.revenue = s.convert_price(s.revenue, from_currency ,s.project_id.sale_order_id.date_order)
+            # s.planned_revenue = s.convert_price(s.planned_revenue, from_currency ,s.project_id.sale_order_id.date_order)
+            # s.revenue_company = s.convert_price(s.revenue_company, from_currency ,s.project_id.sale_order_id.date_order)
+            # s.planned_revenue_company = s.convert_price(s.planned_revenue_company, from_currency ,s.project_id.sale_order_id.date_order)
             
     # @api.depends('child_ids', 'extra_cost','material_cost','extra_cost') #add planned & current cost on task + child_task
     # def _compute_unify_cost(self):
@@ -235,7 +267,7 @@ class Task(models.Model):
 
     @api.depends("account_move_line_ids", "account_move_line_ids.debit",
                  "account_move_line_ids.move_id.state", "child_ids.extra_cost",
-                 "child_ids.extra_cost_company")
+                 "child_ids.extra_cost_company","currency_id")
     def _compute_extra_cost(self):
         for task in self:
             extra_cost = 0
@@ -270,7 +302,8 @@ class Task(models.Model):
         return planned_cost + self.convert_company(self.planned_extra_cost, self.currency_id, self.create_date)
 
     def _incrementCostTask(self):
-        for s in self:
+        # internal recompute trigger, not a change of the task: no task write rights needed
+        for s in self.sudo():
             s.cost_increment += 0.0001
             if s.parent_id:
                 s.parent_id._incrementCostTask()
@@ -283,16 +316,17 @@ class Task(models.Model):
 
     @api.depends('material_planned_cost', 'material_planned_cost_company',
                  'child_ids', 'child_ids.cost', 'child_ids.planned_cost',
-                 'child_ids.cost_company', 'child_ids.planned_cost_company', 'cost_increment')
+                 'child_ids.cost_company', 'child_ids.planned_cost_company', 'cost_increment',
+                 'planned_extra_cost')
     def _compute_total_cost(self):
         for task in self:
 
-            task_planend_cost = task._sumPlannedCost()
-            task.task_planned_cost = task_planend_cost
+            task_planned_cost = task._sumPlannedCost()
+            task.task_planned_cost = task_planned_cost
 
             task_cost = task._sumCost()
             task.task_cost = task_cost
-            planned_cost = task_planend_cost
+            planned_cost = task_planned_cost
             cost = task_cost
 
             # TODO: De verificat daca trebuie sa vina si costurile dupa copii
@@ -309,6 +343,15 @@ class Task(models.Model):
             task.task_planned_cost_company = task_planned_cost_company
             task.cost_company = task_cost_company + sum(task.child_ids.mapped("cost_company"))
             task.planned_cost_company = task_planned_cost_company + sum(task.child_ids.mapped("planned_cost_company"))
+
+            # Currency conversion
+            # from_currency = self.env['res.currency'].browse(task.project_id.currency_history[1]['currency_id'])
+            # task.cost = task.convert_price(task.cost, from_currency ,task.project_id.sale_order_id.date_order)
+            # task.planned_cost = task.convert_price(task.planned_cost, from_currency ,task.project_id.sale_order_id.date_order)
+            # task.task_cost_company = task.convert_price(task.task_cost_company, from_currency ,task.project_id.sale_order_id.date_order)
+            # task.task_planned_cost_company = task.convert_price(task.task_planned_cost_company, from_currency ,task.project_id.sale_order_id.date_order)
+            # task.cost_company = task.convert_price(task.cost_company, from_currency ,task.project_id.sale_order_id.date_order)
+            # task.planned_cost_company = task.convert_price(task.planned_cost_company, from_currency ,task.project_id.sale_order_id.date_order)
 
     def _sumSalePrices(self, dType=None):
         if dType=='planned':
@@ -470,6 +513,13 @@ class Task(models.Model):
             "context": ctx,
         }
         
+
+    def _planned_day(self):
+        """Ziua în care se planifică resursele fără dată proprie: începutul
+        planificat, altfel termenul. Data UTC, ca la mutarea materialelor
+        (``write`` → ``_move_planned_date``), deci aceeași pentru orice
+        utilizator; ``None`` fără nicio dată."""
+        return fields.Date.to_date(self.planned_date_begin or self.date_deadline)
 
     def write(self, vals):
         memo_task_dates = {s.id: s.planned_date_begin.strftime('%Y-%m-%d') for s in self if s.planned_date_begin}

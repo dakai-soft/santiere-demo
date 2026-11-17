@@ -11,3 +11,9 @@ from . import test_project_task
 from . import test_project_warehouse
 from . import test_project_project
 
+from . import test_site_invoice_tasks
+from . import test_site_stock_flow
+from . import test_access_rights
+from . import test_cash_flow_category
+from . import test_profitability_report
+from . import test_cash_flow_date

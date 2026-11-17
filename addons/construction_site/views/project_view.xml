@@ -1,24 +1,17 @@
 <odoo>
     <!--
         Project Views (in project app)
-    -->
-    <record id="project_view_form_type_inherit" model="ir.ui.view">
-        <field name="name">project.view.form.inherit.type</field>
-        <field name="model">project.project</field>
-        <field
-            name="inherit_id"
-            ref="project_type.project_form"
-        />
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='category_id']" position="before">
-                <field name="is_construction_site" invisible="1"/>
-            </xpath>
-            <xpath expr="//field[@name='category_id']" position="attributes">
-                <attribute name="required">is_construction_site == True</attribute>
-            </xpath>
-        </field>
-    </record>
 
+        project_view_form_inherit is kept BEFORE project_view_form_type_inherit
+        on purpose: Odoo revalidates the whole combined view tree for the
+        model every time one record in this list is written, including
+        sibling records further down this same file that haven't been
+        reprocessed yet. Whenever this record's arch drops a field/button the
+        model no longer has (as happens whenever currency_id's UI changes),
+        writing the OTHER record first would see this one's still-stale,
+        not-yet-rewritten content and fail validation. Keeping the record
+        most likely to change first avoids that ordering trap.
+    -->
     <record id="project_view_form_inherit" model="ir.ui.view">
         <field name="name">project.view.form.inherit</field>
         <field name="model">project.project</field>
@@ -32,18 +25,8 @@
                 <field name="to_consume" invisible="1"/>
                 <field name="to_invoice" invisible="1"/>
                 <field name="id" invisible="1"/>
-                <button name="action_open_procurement" type="object" string="Launch Procurement" invisible="is_construction_site == False or need_procurement == False" class="oe_highlight" context="{'create_procurement':True,'default_project_id':id}"/>
+                <!-- <button name="action_open_procurement" type="object" string="Launch Procurement" invisible="is_construction_site == False or need_procurement == False" class="oe_highlight" context="{'create_procurement':True,'default_project_id':id}"/> -->
                 <button name="%(project_site_invoice_action)d" type="action" string="Make Invoice" invisible="is_construction_site == False or to_invoice == False" class="oe_highlight" context="{'default_project_id':id}"/>
-            </xpath>
-            <xpath expr="//button[@name='action_view_tasks']" position="replace">
-                    <button type="object"
-                        name="action_view_tasks"
-                        class="oe_stat_button"
-                        icon="fa-tasks"
-                        invisible="is_construction_site == False or task_count == 0"
-                        groups="stock.group_stock_user">
-                        <field name="task_count" widget="statinfo" string="Tasks"/>
-                    </button>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                     <button type="object"
@@ -95,10 +78,10 @@
                 <field name="supply_warehouse_id" invisible="is_construction_site == False" readonly="warehouse_id != False" required="is_construction_site == True" domain="[('is_construction_site','=',False), ('id','!=',warehouse_id)]" />
                 <field name="consume_loc_id" invisible="is_construction_site == False" required="is_construction_site == True"/>
                 <field name="consume_type_id" domain="[('default_location_dest_id', '=', consume_loc_id)]" invisible="is_construction_site == False" required="is_construction_site == True"/>
-                <div>
+                <!-- One full-width row for both buttons: a loose cell would
+                     shift every field after it into the wrong column. -->
+                <div colspan="2" invisible="is_construction_site == False">
                     <button name="createLogistic" class="oe_highlight" type="object" string="Generate Warehouse" invisible="is_construction_site == False or warehouse_id != False" groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system" />
-                </div>
-                <div>
                     <button name="runReverseMaterials" class="oe_highlight" type="object" string="Return of materials" invisible="is_construction_site == False or warehouse_id == False" groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system" />
                 </div>
                 <field name="invoice_method" invisible="is_construction_site == False" required="is_construction_site == True" groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system"/>
@@ -111,9 +94,35 @@
                     <field name="task_edit_price" string="Edit product price"/>
                 </setting>
             </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <!-- Label and row: the currency and its button share a line. -->
+                <label for="currency_id" invisible="user_id != uid"/>
+                <div class="o_row" invisible="user_id != uid">
+                    <field name="currency_id" readonly="1"/>
+                    <button name="action_open_change_currency_wizard" class="oe_highlight" type="object" string="Change Currency" invisible="is_construction_site == False" groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system"/>
+                    <!-- <button name="reset_history" class="oe_highlight" type="object" string="Reset History"  invisible="is_construction_site == False" groups="construction_site.group_construction_manager,account.group_account_manager,base.group_system"/> -->
+                </div>
+                <!-- <field name="currency_history_show"/> -->
+            </xpath>
         </field>
     </record>
-    
+
+    <record id="project_view_form_type_inherit" model="ir.ui.view">
+        <field name="name">project.view.form.inherit.type</field>
+        <field name="model">project.project</field>
+        <field
+            name="inherit_id"
+            ref="project_type.project_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="is_construction_site" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="required">is_construction_site == True</attribute>
+            </xpath>
+        </field>
+    </record>
 
 <record id="view_project_project_filter_inherit" model="ir.ui.view">
     <field name="name">project.project.search.inherit</field>

@@ -2,21 +2,26 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
 from odoo import api, fields, models, _
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import clean_context
 from datetime import datetime
 import json
 import logging
 
+_logger = logging.getLogger(__name__)
+
 class Project(models.Model):
     _inherit = "project.project"
     
-    currency_id = fields.Many2one('res.currency', default=lambda self: self.env.company.currency_id, string="Currency", readonly=True, store=True)
+    currency_id = fields.Many2one('res.currency', default=lambda self: self.env.company.currency_id, string="Currency", store=True, readonly=False)
+    currency_history = fields.Json(string="Currency History", default=list)
+
+    currency_history_show = fields.Text(store=False,compute = "_compute_history")
 
     pricelist_id = fields.Many2one("product.pricelist", compute="_setPriceList", store=True)
     is_construction_site = fields.Boolean(_("Is Construction Site"))
-    need_procurement = fields.Boolean(compute="_compute_procurement_need")
-    need_consume = fields.Boolean(compute="_compute_consume_need")
+    need_procurement = fields.Boolean(compute="_compute_procurement_need", compute_sudo=True)
+    need_consume = fields.Boolean(compute="_compute_consume_need", compute_sudo=True)
     invoice_method = fields.Selection([
         ('consume', _("Consummed QTY")),
         ('received', _("Received QTY")),
@@ -26,13 +31,67 @@ class Project(models.Model):
     stock_inform_user_ids = fields.Many2many("res.users", relation="stock_project_inform")
     purchase_inform_user_ids = fields.Many2many("res.users", relation="purchase_project_inform")
     
-    procurement_count = fields.Integer(compute="_compute_count_docs")
+    procurement_count = fields.Integer(compute="_compute_count_docs", compute_sudo=True)
     analytic_account_id = fields.Many2one(
         "account.analytic.account", related="account_id", store=True,
         string="Analytic Account",
     )
     task_edit_price = fields.Boolean()
 
+    def reset_history(self):
+        for s in self:
+           s.currency_history = [{
+                'currency_id': s.currency_id.id,
+                'currency_name': s.currency_id.name,
+                'changed_at': datetime.now().isoformat()
+            }]
+
+    @api.depends('currency_history')
+    def _compute_history(self):
+        for s in self:
+            s.currency_history_show = json.dumps(s.currency_history, indent=4, sort_keys=True)
+
+    def action_open_change_currency_wizard(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("Change Project Currency"),
+            'res_model': 'project.change.currency.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_project_id': self.id,
+                'default_new_currency_id': self.currency_id.id,
+            },
+        }
+
+    def update_currency(self, new_currency_id=None):
+        for s in self:
+            s = s.with_context(allow_currency_update=True)
+            if new_currency_id and s.currency_id.id != new_currency_id:
+                s.currency_id = new_currency_id
+
+    def _apply_currency_change(self, old_currency):
+        self.ensure_one()
+        current_history = self.currency_history or []
+        if not current_history:
+            current_history = [{
+                'currency_id': old_currency.id,
+                'currency_name': old_currency.name,
+                'changed_at': self.create_date.isoformat() if self.create_date else datetime.now().isoformat(),
+            }]
+        current_history.insert(0, {
+            'currency_id': self.currency_id.id,
+            'currency_name': self.currency_id.name,
+            'changed_at': datetime.now().isoformat(),
+        })
+        self.currency_history = current_history
+        for task in self.task_ids:
+            # Each call resolves its own rate date via currency.mixin's
+            # _conversion_date: the task's own sale order, else the
+            # project's, else today.
+            task.convert_all_prices()
+            task._convert_related_currency_lines()
 
     def _compute_count_docs(self):
         procurement_obj = self.env['project.site.procurement']
@@ -82,6 +141,7 @@ class Project(models.Model):
             raise UserError(_("No route for internal transfer\n project_project/runReverseMaterials"))
         procurements = []
         replenishment = self.env['stock.reference'].create({
+            'name': self.name,
             'partner_id': self.user_id.partner_id.id,
         })
         for product_line, qty, location in self._prepareRemainingMaterialsTransfer(task_ids=task_ids):
@@ -109,9 +169,13 @@ class Project(models.Model):
         for loc in location_ids:
             if loc==consu:
                 continue
+            # owner_id=False: only the company's own stock, not goods held for the owner;
+            # one line per product, not per task line of that product
+            lines = task_products.with_context({'location': loc.id, 'owner_id': False})
             products += [
-                (pline, pline.product_id.qty_available, loc)
-                for pline in task_products.with_context({'location':loc.id}).filtered(lambda x: x.product_id.qty_available>0)
+                (pline[:1], pline[:1].product_id.qty_available, loc)
+                for pline in lines.grouped('product_id').values()
+                if pline[:1].product_id.qty_available > 0
                 ]
         return products
 
@@ -455,17 +519,46 @@ class Project(models.Model):
             sale_line = self.env['sale.order.line'].browse(val.get('sale_line_id'))
             currency = sale_line.order_id.pricelist_id.currency_id
             if currency:
-                project.currency_id = currency.id
+                # Correcting the just-created default before the project has
+                # any tasks or history yet -- not a real currency switch, so
+                # skip logging/conversion (create()'s own history seed right
+                # below replaces whatever this would log anyway), and allow
+                # it past the write() guard below.
+                project.with_context(
+                    allow_currency_update=True, skip_currency_conversion=True
+                ).currency_id = currency.id
 
         for s in res.filtered(lambda x: x.is_construction_site):
             s._create_site_management_task()
+
+        for s in res:
+           s.currency_history = [{
+                'currency_id': s.currency_id.id,
+                'currency_name': s.currency_id.name,
+                'changed_at': datetime.now().isoformat()
+            }]
         return res
     
     def write(self, value):
+        if 'currency_id' in value and not self.env.context.get('allow_currency_update'):
+            raise UserError(_(
+                "The project currency can only be changed through the "
+                "'Change Currency' action, not by editing the field directly."
+            ))
+
+        track_currency = 'currency_id' in value and not self.env.context.get('skip_currency_conversion')
+        old_currency_by_id = {s.id: s.currency_id for s in self} if track_currency else {}
+
         res = super(Project, self).write(value)
+
         if value.get('is_construction_site'):
             for s in self.filtered(lambda x: x.is_construction_site):
                 s._create_site_management_task()
         if value.get('is_construction_site', None) == False:
             self._destroy_any_managing_task()
+
+        for s in self:
+            old_currency = old_currency_by_id.get(s.id)
+            if old_currency and s.currency_id != old_currency:
+                s._apply_currency_change(old_currency)
         return res

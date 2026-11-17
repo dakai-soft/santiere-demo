@@ -18,10 +18,8 @@
         <field
             name="implied_ids"
             eval="
-            [(4, ref('purchase.group_purchase_manager')),
-             (4, ref('stock.group_stock_manager')),
+            [
              (4, ref('analytic.group_analytic_accounting')),
-             (4, ref('account.group_account_manager')),
              (4, ref('construction_site.group_construction_employee'))]"
         />
         <field

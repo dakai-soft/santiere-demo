@@ -3,7 +3,7 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
     "name": "Construction Site - Deviz & Situații de Lucrări",
-    "version": "19.0.3.0.1",
+    "version": "19.0.3.0.2",
     "summary": "Deviz de lucrări și situații de lucrări periodice pe proiecte "
                "de construcții (HG 907/2016, Legea 10/1995).",
     "description": """

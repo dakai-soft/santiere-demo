@@ -10,7 +10,7 @@
                         <header>
                             <button name="executeProcurement" string="Execute" class="oe_highlight"
                                     type="object" invisible="state =='done'" />
-                            <button name="load_materials_planned" string="Load Planned Materials" type="object" class="oe_highlight" confirm="Action will replace materials list. Proceed?" invisible="state =='done'"/>
+                            <button name="load_materials_planned" string="Load Planned Materials" type="object" class="oe_highlight" confirm="Action will replace materials list. Proceed?" invisible="state in ['done','cancel']"/>
                             <button name="cancelProcurement" string="Cancel" type="object" class="oe_highlight" confirm="Action will cancel procurement. Proceed?"/>
                             <field name="state" widget="statusbar"/>
                         </header>

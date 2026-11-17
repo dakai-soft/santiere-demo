@@ -1,0 +1,1025 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "e127405b-0403-520e-b2a4-16525fca8232",
+   "name": "Portofoliu",
+   "colNumber": 7,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "8": {
+     "size": 320
+    },
+    "9": {
+     "size": 18
+    },
+    "10": {
+     "size": 40
+    },
+    "11": {
+     "size": 24
+    },
+    "12": {
+     "size": 10
+    },
+    "13": {
+     "size": 34
+    },
+    "14": {
+     "size": 30
+    },
+    "15": {
+     "size": 30
+    },
+    "16": {
+     "size": 30
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "24": {
+     "size": 30
+    },
+    "25": {
+     "size": 30
+    },
+    "26": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 230
+    },
+    "1": {
+     "size": 150
+    },
+    "2": {
+     "size": 130
+    },
+    "3": {
+     "size": 90
+    },
+    "4": {
+     "size": 130
+    },
+    "5": {
+     "size": 110
+    },
+    "6": {
+     "size": 260
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Portofoliu șantiere](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A2": "Sume în moneda companiei. Progres = executat / contractat (sau facturat / venit planificat fără devize).",
+    "A7": "[Unde sunt problemele](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A11": "[Șantiere — clasificate după risc](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A12": "Primele 12 șantiere, cele cu risc mai întâi. Motivul explică clasificarea.",
+    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
+    "B14": "=ODOO.LIST.HEADER(1,\"user_id\",\"Manager\")",
+    "C14": "=ODOO.LIST.HEADER(1,\"contract_value\",\"Contract\")",
+    "D14": "=ODOO.LIST.HEADER(1,\"progress\",\"Progres\")",
+    "E14": "=ODOO.LIST.HEADER(1,\"forecast_margin\",\"Marjă estimată\")",
+    "F14": "=ODOO.LIST.HEADER(1,\"risk_level\",\"Risc\")",
+    "G14": "=ODOO.LIST.HEADER(1,\"risk_reason\",\"Motiv\")",
+    "A15": "=ODOO.LIST(1,1,\"project_id\")",
+    "B15": "=ODOO.LIST(1,1,\"user_id\")",
+    "C15": "=ODOO.LIST(1,1,\"contract_value\")",
+    "D15": "=ODOO.LIST(1,1,\"progress\")",
+    "E15": "=ODOO.LIST(1,1,\"forecast_margin\")",
+    "F15": "=ODOO.LIST(1,1,\"risk_level\")",
+    "G15": "=ODOO.LIST(1,1,\"risk_reason\")",
+    "A16": "=ODOO.LIST(1,2,\"project_id\")",
+    "B16": "=ODOO.LIST(1,2,\"user_id\")",
+    "C16": "=ODOO.LIST(1,2,\"contract_value\")",
+    "D16": "=ODOO.LIST(1,2,\"progress\")",
+    "E16": "=ODOO.LIST(1,2,\"forecast_margin\")",
+    "F16": "=ODOO.LIST(1,2,\"risk_level\")",
+    "G16": "=ODOO.LIST(1,2,\"risk_reason\")",
+    "A17": "=ODOO.LIST(1,3,\"project_id\")",
+    "B17": "=ODOO.LIST(1,3,\"user_id\")",
+    "C17": "=ODOO.LIST(1,3,\"contract_value\")",
+    "D17": "=ODOO.LIST(1,3,\"progress\")",
+    "E17": "=ODOO.LIST(1,3,\"forecast_margin\")",
+    "F17": "=ODOO.LIST(1,3,\"risk_level\")",
+    "G17": "=ODOO.LIST(1,3,\"risk_reason\")",
+    "A18": "=ODOO.LIST(1,4,\"project_id\")",
+    "B18": "=ODOO.LIST(1,4,\"user_id\")",
+    "C18": "=ODOO.LIST(1,4,\"contract_value\")",
+    "D18": "=ODOO.LIST(1,4,\"progress\")",
+    "E18": "=ODOO.LIST(1,4,\"forecast_margin\")",
+    "F18": "=ODOO.LIST(1,4,\"risk_level\")",
+    "G18": "=ODOO.LIST(1,4,\"risk_reason\")",
+    "A19": "=ODOO.LIST(1,5,\"project_id\")",
+    "B19": "=ODOO.LIST(1,5,\"user_id\")",
+    "C19": "=ODOO.LIST(1,5,\"contract_value\")",
+    "D19": "=ODOO.LIST(1,5,\"progress\")",
+    "E19": "=ODOO.LIST(1,5,\"forecast_margin\")",
+    "F19": "=ODOO.LIST(1,5,\"risk_level\")",
+    "G19": "=ODOO.LIST(1,5,\"risk_reason\")",
+    "A20": "=ODOO.LIST(1,6,\"project_id\")",
+    "B20": "=ODOO.LIST(1,6,\"user_id\")",
+    "C20": "=ODOO.LIST(1,6,\"contract_value\")",
+    "D20": "=ODOO.LIST(1,6,\"progress\")",
+    "E20": "=ODOO.LIST(1,6,\"forecast_margin\")",
+    "F20": "=ODOO.LIST(1,6,\"risk_level\")",
+    "G20": "=ODOO.LIST(1,6,\"risk_reason\")",
+    "A21": "=ODOO.LIST(1,7,\"project_id\")",
+    "B21": "=ODOO.LIST(1,7,\"user_id\")",
+    "C21": "=ODOO.LIST(1,7,\"contract_value\")",
+    "D21": "=ODOO.LIST(1,7,\"progress\")",
+    "E21": "=ODOO.LIST(1,7,\"forecast_margin\")",
+    "F21": "=ODOO.LIST(1,7,\"risk_level\")",
+    "G21": "=ODOO.LIST(1,7,\"risk_reason\")",
+    "A22": "=ODOO.LIST(1,8,\"project_id\")",
+    "B22": "=ODOO.LIST(1,8,\"user_id\")",
+    "C22": "=ODOO.LIST(1,8,\"contract_value\")",
+    "D22": "=ODOO.LIST(1,8,\"progress\")",
+    "E22": "=ODOO.LIST(1,8,\"forecast_margin\")",
+    "F22": "=ODOO.LIST(1,8,\"risk_level\")",
+    "G22": "=ODOO.LIST(1,8,\"risk_reason\")",
+    "A23": "=ODOO.LIST(1,9,\"project_id\")",
+    "B23": "=ODOO.LIST(1,9,\"user_id\")",
+    "C23": "=ODOO.LIST(1,9,\"contract_value\")",
+    "D23": "=ODOO.LIST(1,9,\"progress\")",
+    "E23": "=ODOO.LIST(1,9,\"forecast_margin\")",
+    "F23": "=ODOO.LIST(1,9,\"risk_level\")",
+    "G23": "=ODOO.LIST(1,9,\"risk_reason\")",
+    "A24": "=ODOO.LIST(1,10,\"project_id\")",
+    "B24": "=ODOO.LIST(1,10,\"user_id\")",
+    "C24": "=ODOO.LIST(1,10,\"contract_value\")",
+    "D24": "=ODOO.LIST(1,10,\"progress\")",
+    "E24": "=ODOO.LIST(1,10,\"forecast_margin\")",
+    "F24": "=ODOO.LIST(1,10,\"risk_level\")",
+    "G24": "=ODOO.LIST(1,10,\"risk_reason\")",
+    "A25": "=ODOO.LIST(1,11,\"project_id\")",
+    "B25": "=ODOO.LIST(1,11,\"user_id\")",
+    "C25": "=ODOO.LIST(1,11,\"contract_value\")",
+    "D25": "=ODOO.LIST(1,11,\"progress\")",
+    "E25": "=ODOO.LIST(1,11,\"forecast_margin\")",
+    "F25": "=ODOO.LIST(1,11,\"risk_level\")",
+    "G25": "=ODOO.LIST(1,11,\"risk_reason\")",
+    "A26": "=ODOO.LIST(1,12,\"project_id\")",
+    "B26": "=ODOO.LIST(1,12,\"user_id\")",
+    "C26": "=ODOO.LIST(1,12,\"contract_value\")",
+    "D26": "=ODOO.LIST(1,12,\"progress\")",
+    "E26": "=ODOO.LIST(1,12,\"forecast_margin\")",
+    "F26": "=ODOO.LIST(1,12,\"risk_level\")",
+    "G26": "=ODOO.LIST(1,12,\"risk_reason\")"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A11": "2",
+    "A12": "3",
+    "A14": "4",
+    "B14": "4",
+    "C14": "5",
+    "D14": "5",
+    "E14": "5",
+    "F14": "4",
+    "G14": "4",
+    "A15": "7",
+    "B15": "6",
+    "C15": "6",
+    "D15": "6",
+    "E15": "6",
+    "F15": "6",
+    "G15": "6",
+    "A16": "7",
+    "B16": "6",
+    "C16": "6",
+    "D16": "6",
+    "E16": "6",
+    "F16": "6",
+    "G16": "6",
+    "A17": "7",
+    "B17": "6",
+    "C17": "6",
+    "D17": "6",
+    "E17": "6",
+    "F17": "6",
+    "G17": "6",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "G19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "G21": "6",
+    "A22": "7",
+    "B22": "6",
+    "C22": "6",
+    "D22": "6",
+    "E22": "6",
+    "F22": "6",
+    "G22": "6",
+    "A23": "7",
+    "B23": "6",
+    "C23": "6",
+    "D23": "6",
+    "E23": "6",
+    "F23": "6",
+    "G23": "6",
+    "A24": "7",
+    "B24": "6",
+    "C24": "6",
+    "D24": "6",
+    "E24": "6",
+    "F24": "6",
+    "G24": "6",
+    "A25": "7",
+    "B25": "6",
+    "C25": "6",
+    "D25": "6",
+    "E25": "6",
+    "F25": "6",
+    "G25": "6",
+    "A26": "7",
+    "B26": "6",
+    "C26": "6",
+    "D26": "6",
+    "E26": "6",
+    "F26": "6",
+    "G26": "6"
+   },
+   "formats": {
+    "C15": "1",
+    "D15": "2",
+    "E15": "1",
+    "C16": "1",
+    "D16": "2",
+    "E16": "1",
+    "C17": "1",
+    "D17": "2",
+    "E17": "1",
+    "C18": "1",
+    "D18": "2",
+    "E18": "1",
+    "C19": "1",
+    "D19": "2",
+    "E19": "1",
+    "C20": "1",
+    "D20": "2",
+    "E20": "1",
+    "C21": "1",
+    "D21": "2",
+    "E21": "1",
+    "C22": "1",
+    "D22": "2",
+    "E22": "1",
+    "C23": "1",
+    "D23": "2",
+    "E23": "1",
+    "C24": "1",
+    "D24": "2",
+    "E24": "1",
+    "C25": "1",
+    "D25": "2",
+    "E25": "1",
+    "C26": "1",
+    "D26": "2",
+    "E26": "1"
+   },
+   "borders": {
+    "A7:G7": "1",
+    "A11:G11": "1",
+    "A14:G14": "1",
+    "A15:G15": "2",
+    "A16:G16": "2",
+    "A17:G17": "2",
+    "A18:G18": "2",
+    "A19:G19": "2",
+    "A20:G20": "2",
+    "A21:G21": "2",
+    "A22:G22": "2",
+    "A23:G23": "2",
+    "A24:G24": "2",
+    "A25:G25": "2",
+    "A26:G26": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "e1b85ba8-a64e-5ef0-b070-4396c3517201",
+     "ranges": [
+      "F15:F26"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "Risc"
+      ],
+      "style": {
+       "fillColor": "#FDE2E1",
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "4d32e71c-7fee-5c7b-ab5c-ff74d394450d",
+     "ranges": [
+      "F15:F26"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "Atenție"
+      ],
+      "style": {
+       "fillColor": "#FEF3C7",
+       "textColor": "#92400E",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "1ce043ce-7eed-54c8-a83c-b1908fb67e55",
+     "ranges": [
+      "F15:F26"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "containsText",
+      "values": [
+       "În grafic"
+      ],
+      "style": {
+       "fillColor": "#DCFCE7",
+       "textColor": "#166534",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "34a88b09-c27f-58c0-b780-432025a2d445",
+     "ranges": [
+      "E15:E26"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "5c200e0d-29b7-55c5-a32a-b61137ac328a",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Valoare contract",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B9",
+      "chartId": "5c200e0d-29b7-55c5-a32a-b61137ac328a"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "2a698559-c52b-5baa-bc66-29fed952b956",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost realizat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B3",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B10",
+      "chartId": "2a698559-c52b-5baa-bc66-29fed952b956"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "cf4126b8-fe5c-5535-a80c-cbe9af1ec929",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Marjă estimată la final",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B5",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de plan"
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B6",
+      "chartId": "cf4126b8-fe5c-5535-a80c-cbe9af1ec929"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "3db3b3d1-950f-596f-b6cf-9c16c34e220f",
+     "width": 538,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Șantiere pe nivel de risc",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "bottom",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B12:B13",
+        "backgroundColor": "#DC2626"
+       },
+       {
+        "dataRange": "Date!C12:C13",
+        "backgroundColor": "#F59E0B"
+       },
+       {
+        "dataRange": "Date!D12:D13",
+        "backgroundColor": "#16A34A"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A13",
+      "axesDesign": {},
+      "chartId": "3db3b3d1-950f-596f-b6cf-9c16c34e220f"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "dad8f5fe-da79-593d-b8f9-2842f983e092",
+     "width": 538,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Marjă estimată la final pe șantier",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "project_id"
+       ],
+       "measure": "forecast_margin",
+       "order": "ASC",
+       "resModel": "construction.site.portfolio.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [],
+       "groupBy": [
+        "project_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "23a0c44b-eb04-5748-acce-fd5bf5b15b1b": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "80a076d7-78f2-5a17-918c-abdd61e11398": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "fc3f9cf3-a687-54a2-b6de-9ee521f0127f": {
+        "chain": "stage_id",
+        "type": "many2one"
+       },
+       "8199bb17-d8aa-5eb4-89f9-345006cb1953": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "dad8f5fe-da79-593d-b8f9-2842f983e092"
+     },
+     "offset": {
+      "x": 562,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "94ed51e4-f4b6-5355-a96b-4c2700120300",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "contract_value",
+    "B1": "=PIVOT.VALUE(1,\"contract_value\")",
+    "A2": "earned_value",
+    "B2": "=PIVOT.VALUE(1,\"earned_value\")",
+    "A3": "cost",
+    "B3": "=PIVOT.VALUE(1,\"cost\")",
+    "A4": "budget_at_progress",
+    "B4": "=PIVOT.VALUE(1,\"budget_at_progress\")",
+    "A5": "forecast_margin",
+    "B5": "=PIVOT.VALUE(1,\"forecast_margin\")",
+    "A6": "planned_margin",
+    "B6": "=PIVOT.VALUE(1,\"planned_margin\")",
+    "A7": "invoiced",
+    "B7": "=PIVOT.VALUE(1,\"invoiced\")",
+    "A8": "paid",
+    "B8": "=PIVOT.VALUE(1,\"paid\")",
+    "A9": "progress_txt",
+    "B9": "=\"progres \"&TEXT(IFERROR(B2/B1,0),\"0%\")",
+    "A10": "budget_txt",
+    "B10": "=TEXT(IFERROR(B3/B4,0),\"0%\")&\" din bugetul pentru progres\"",
+    "A12": "Nivel",
+    "B12": "Risc",
+    "C12": "Atenție",
+    "D12": "În grafic",
+    "A13": "Șantiere",
+    "B13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"2_risk\"),0)",
+    "C13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"1_warning\"),0)",
+    "D13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"0_ok\"),0)"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B6": "1",
+    "B7": "1",
+    "B8": "1",
+    "B13": "1",
+    "C13": "1",
+    "D13": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.portfolio.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "contract_value",
+     "fieldName": "contract_value"
+    },
+    {
+     "id": "earned_value",
+     "fieldName": "earned_value"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "budget_at_progress",
+     "fieldName": "budget_at_progress"
+    },
+    {
+     "id": "forecast_margin",
+     "fieldName": "forecast_margin"
+    },
+    {
+     "id": "planned_margin",
+     "fieldName": "planned_margin"
+    },
+    {
+     "id": "invoiced",
+     "fieldName": "invoiced"
+    },
+    {
+     "id": "paid",
+     "fieldName": "paid"
+    }
+   ],
+   "fieldMatching": {
+    "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "23a0c44b-eb04-5748-acce-fd5bf5b15b1b": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "80a076d7-78f2-5a17-918c-abdd61e11398": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "fc3f9cf3-a687-54a2-b6de-9ee521f0127f": {
+     "chain": "stage_id",
+     "type": "many2one"
+    },
+    "8199bb17-d8aa-5eb4-89f9-345006cb1953": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Risc",
+   "model": "construction.site.portfolio.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "risk_level"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "__count",
+     "fieldName": "__count"
+    }
+   ],
+   "fieldMatching": {
+    "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "23a0c44b-eb04-5748-acce-fd5bf5b15b1b": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "80a076d7-78f2-5a17-918c-abdd61e11398": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "fc3f9cf3-a687-54a2-b6de-9ee521f0127f": {
+     "chain": "stage_id",
+     "type": "many2one"
+    },
+    "8199bb17-d8aa-5eb4-89f9-345006cb1953": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "23a0c44b-eb04-5748-acce-fd5bf5b15b1b",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "80a076d7-78f2-5a17-918c-abdd61e11398",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "fc3f9cf3-a687-54a2-b6de-9ee521f0127f",
+   "type": "relation",
+   "label": "Etapă proiect",
+   "modelName": "project.project.stage",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "8199bb17-d8aa-5eb4-89f9-345006cb1953",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state",
+   "defaultValue": {
+    "operator": "in",
+    "selectionValues": [
+     "execution"
+    ]
+   }
+  }
+ ],
+ "lists": {
+  "1": {
+   "id": "1",
+   "name": "Șantiere",
+   "model": "construction.site.portfolio.report",
+   "domain": [],
+   "context": {},
+   "columns": [
+    "project_id",
+    "user_id",
+    "contract_value",
+    "progress",
+    "forecast_margin",
+    "risk_level",
+    "risk_reason"
+   ],
+   "orderBy": [
+    {
+     "name": "risk_level",
+     "asc": false
+    },
+    {
+     "name": "cost_overrun",
+     "asc": false
+    }
+   ],
+   "fieldMatching": {
+    "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "23a0c44b-eb04-5748-acce-fd5bf5b15b1b": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "80a076d7-78f2-5a17-918c-abdd61e11398": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "fc3f9cf3-a687-54a2-b6de-9ee521f0127f": {
+     "chain": "stage_id",
+     "type": "many2one"
+    },
+    "8199bb17-d8aa-5eb4-89f9-345006cb1953": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   }
+  }
+ },
+ "listNextId": 2,
+ "chartOdooMenusReferences": {
+  "5c200e0d-29b7-55c5-a32a-b61137ac328a": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "2a698559-c52b-5baa-bc66-29fed952b956": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "cf4126b8-fe5c-5535-a80c-cbe9af1ec929": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "3db3b3d1-950f-596f-b6cf-9c16c34e220f": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "dad8f5fe-da79-593d-b8f9-2842f983e092": "construction_site_dashboard.construction_site_portfolio_report_menu"
+ }
+}

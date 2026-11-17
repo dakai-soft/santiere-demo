@@ -56,6 +56,7 @@ class ReportMoveMaterials(models.Model):
         sp.state as state,
         sm.location_dest_id as location_id,
 
+        sm.id as move_id,
         sp.id as picking_id,
         DATE(sp.scheduled_date) as picking_date,
         DATE(sp.date_done) as effective_date,

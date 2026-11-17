@@ -11,7 +11,7 @@
                         <tr>
                             <th>Departament</th>
                             <th>Angajat</th>
-                            <th>Cost angajat/ora</th>
+                            <th groups="hr.group_hr_user">Cost angajat/ora</th>
                             <th>Ore planificate</th>
                             <th>Cost planificat</th>
                             <th>Durata efectiva</th>
@@ -23,7 +23,7 @@
                             <tr>
                                 <td><span t-esc="employee.hr_department_id.name"/></td>
                                 <td><span t-esc="employee.employee_id.name"/></td>
-                                <td><span t-esc="employee.hourly_cost"/> <span t-field="employee.task_id.currency_id"/></td>
+                                <td groups="hr.group_hr_user"><span t-esc="employee.hourly_cost"/> <span t-field="employee.task_id.currency_id"/></td>
                                 <td t-esc="employee.planned_hours"/>
                                 <td><span t-esc="employee.planned_cost"/> <span t-field="employee.task_id.currency_id"/></td>
                                 <td t-esc="employee.effective_hours"/>

@@ -19,14 +19,23 @@
         <field name="model">project.task</field>
         <field name="inherit_id" ref="construction_site.view_task_form2_inherited" />
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='task_product_ids']" position="before">
-                <group>
-                    <field name="is_construction_site" invisible="1"/>
-                    <field name="parent_id" invisible="1"/>
-                    <field name="procurement_count" invisible="1"/>
-                    <field name="upload_materials_excel" invisible="is_construction_site == False or parent_id != False or procurement_count > 0"/>
-                    <button name="import_xls" invisible="is_construction_site == False or parent_id != False or upload_materials_excel == False or procurement_count > 0" class="oe_highlight" string="Import" type="object"/>
-                </group>
+            <!-- In the Construction group rather than on the Products tab: that
+                 tab is hidden until "Products" is ticked, and the import is
+                 what ticks it, so an import living there could not be reached
+                 on a task that has none yet.  Once it has run the tab appears
+                 with the lines on it.
+
+                 The outline file plans sub-tasks of its own, so a sub-task is
+                 as valid a place to import on as a task.  Label and row, not
+                 loose widgets: a button on its own takes a cell of the group
+                 and shifts what follows. -->
+            <xpath expr="//group[@name='construction_data']" position="inside">
+                <field name="procurement_count" invisible="1"/>
+                <label for="upload_materials_excel" invisible="procurement_count > 0"/>
+                <div class="o_row" invisible="procurement_count > 0">
+                    <field name="upload_materials_excel"/>
+                    <button name="import_xls" invisible="upload_materials_excel == False" class="oe_highlight" string="Import" type="object"/>
+                </div>
             </xpath>
         </field>
     </record>

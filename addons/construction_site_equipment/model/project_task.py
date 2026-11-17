@@ -25,6 +25,11 @@ class Task(models.Model):
     )
     equipment_ok = fields.Boolean("Equipment")
 
+    def _convert_related_currency_lines(self):
+        super()._convert_related_currency_lines()
+        for equipment in self.task_equipment_ids:
+            equipment.convert_all_prices()
+
     def _compute_planned_cost_equipment(self):
         equipment_planned_cost = equipment_cost = 0
         equipment_planned_cost_company = equipment_cost_company = 0

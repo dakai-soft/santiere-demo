@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_intervention_report_leader,construction.site.intervention.report.leader,model_construction_site_intervention_report,construction_site.group_construction_team_leader,1,0,0,0
+access_intervention_report_fsm,construction.site.intervention.report.fsm,model_construction_site_intervention_report,industry_fsm.group_fsm_manager,1,0,0,0

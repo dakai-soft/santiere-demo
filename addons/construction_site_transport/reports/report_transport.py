@@ -31,7 +31,7 @@ class ReportTransports(models.Model):
     company_id = fields.Many2one("res.company")
     description = fields.Char(string='Description')
     currency_id = fields.Many2one("res.currency")
-    company_currency_id = fields.Many2one("res.currency", string="Company Currency")
+    company_currency_id = fields.Many2one("res.currency", related="company_id.currency_id", string="Company Currency")
  
     planned_cost_company = fields.Monetary(currency_field="company_currency_id", string="Planned Cost (Company)")
     effective_cost_company = fields.Monetary(currency_field="company_currency_id", string="Effective Cost (Company)")

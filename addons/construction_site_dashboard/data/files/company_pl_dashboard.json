@@ -1,0 +1,765 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "ef44e6f7-811b-55fc-ab66-07d3b29e043f",
+   "name": "P&L",
+   "colNumber": 8,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "5": {
+     "size": 24
+    },
+    "6": {
+     "size": 18
+    },
+    "7": {
+     "size": 40
+    },
+    "8": {
+     "size": 10
+    },
+    "10": {
+     "size": 18
+    },
+    "11": {
+     "size": 40
+    },
+    "12": {
+     "size": 10
+    },
+    "13": {
+     "size": 34
+    },
+    "14": {
+     "size": 30
+    },
+    "15": {
+     "size": 30
+    },
+    "16": {
+     "size": 30
+    },
+    "17": {
+     "size": 30
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "9": {
+     "size": 300
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 105
+    },
+    "2": {
+     "size": 105
+    },
+    "3": {
+     "size": 105
+    },
+    "4": {
+     "size": 105
+    },
+    "5": {
+     "size": 140
+    },
+    "6": {
+     "size": 140
+    },
+    "7": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "Profit și pierdere — companie",
+    "A2": "Solduri contabile pe tipuri de cont, din planul de conturi al companiei. Anul se alege din filtrul „Perioadă”.",
+    "A8": "Evoluție lunară",
+    "A12": "Contul de profit și pierdere",
+    "A14": "Indicator",
+    "B14": "T1",
+    "C14": "T2",
+    "D14": "T3",
+    "E14": "T4",
+    "F14": "Total an",
+    "G14": "An anterior",
+    "H14": "Variație",
+    "A15": "Venituri din exploatare",
+    "B15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),\"Q1/\"&Date!$B1,0)",
+    "C15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),\"Q2/\"&Date!$B1,0)",
+    "D15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),\"Q3/\"&Date!$B1,0)",
+    "E15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),\"Q4/\"&Date!$B1,0)",
+    "F15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),Date!$B1,0)",
+    "G15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),Date!$B1,-1)",
+    "H15": "=IFERROR((F15-G15)/ABS(G15),0)",
+    "A16": "Alte venituri",
+    "B16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),\"Q1/\"&Date!$B1,0)",
+    "C16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),\"Q2/\"&Date!$B1,0)",
+    "D16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),\"Q3/\"&Date!$B1,0)",
+    "E16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),\"Q4/\"&Date!$B1,0)",
+    "F16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),Date!$B1,0)",
+    "G16": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),Date!$B1,-1)",
+    "H16": "=IFERROR((F16-G16)/ABS(G16),0)",
+    "A17": "Total venituri",
+    "B17": "=B15+B16",
+    "C17": "=C15+C16",
+    "D17": "=D15+D16",
+    "E17": "=E15+E16",
+    "F17": "=F15+F16",
+    "G17": "=G15+G16",
+    "H17": "=IFERROR((F17-G17)/ABS(G17),0)",
+    "A18": "Costul vânzărilor",
+    "B18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),\"Q1/\"&Date!$B1,0)",
+    "C18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),\"Q2/\"&Date!$B1,0)",
+    "D18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),\"Q3/\"&Date!$B1,0)",
+    "E18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),\"Q4/\"&Date!$B1,0)",
+    "F18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),Date!$B1,0)",
+    "G18": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),Date!$B1,-1)",
+    "H18": "=IFERROR((F18-G18)/ABS(G18),0)",
+    "A19": "Marjă brută",
+    "B19": "=B17-B18",
+    "C19": "=C17-C18",
+    "D19": "=D17-D18",
+    "E19": "=E17-E18",
+    "F19": "=F17-F18",
+    "G19": "=G17-G18",
+    "H19": "=IFERROR((F19-G19)/ABS(G19),0)",
+    "A20": "Cheltuieli de exploatare",
+    "B20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),\"Q1/\"&Date!$B1,0)",
+    "C20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),\"Q2/\"&Date!$B1,0)",
+    "D20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),\"Q3/\"&Date!$B1,0)",
+    "E20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),\"Q4/\"&Date!$B1,0)",
+    "F20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),Date!$B1,0)",
+    "G20": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),Date!$B1,-1)",
+    "H20": "=IFERROR((F20-G20)/ABS(G20),0)",
+    "A21": "Amortizare",
+    "B21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),\"Q1/\"&Date!$B1,0)",
+    "C21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),\"Q2/\"&Date!$B1,0)",
+    "D21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),\"Q3/\"&Date!$B1,0)",
+    "E21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),\"Q4/\"&Date!$B1,0)",
+    "F21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),Date!$B1,0)",
+    "G21": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),Date!$B1,-1)",
+    "H21": "=IFERROR((F21-G21)/ABS(G21),0)",
+    "A22": "Total cheltuieli",
+    "B22": "=B18+B20+B21",
+    "C22": "=C18+C20+C21",
+    "D22": "=D18+D20+D21",
+    "E22": "=E18+E20+E21",
+    "F22": "=F18+F20+F21",
+    "G22": "=G18+G20+G21",
+    "H22": "=IFERROR((F22-G22)/ABS(G22),0)",
+    "A23": "Profit net",
+    "B23": "=B17-B22",
+    "C23": "=C17-C22",
+    "D23": "=D17-D22",
+    "E23": "=E17-E22",
+    "F23": "=F17-F22",
+    "G23": "=G17-G22",
+    "H23": "=IFERROR((F23-G23)/ABS(G23),0)"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A8": "2",
+    "A12": "2",
+    "A14": "4",
+    "B14": "5",
+    "C14": "5",
+    "D14": "5",
+    "E14": "5",
+    "F14": "5",
+    "G14": "5",
+    "H14": "5",
+    "A15": "7",
+    "B15": "6",
+    "C15": "6",
+    "D15": "6",
+    "E15": "6",
+    "F15": "6",
+    "G15": "6",
+    "H15": "6",
+    "A16": "7",
+    "B16": "6",
+    "C16": "6",
+    "D16": "6",
+    "E16": "6",
+    "F16": "6",
+    "G16": "6",
+    "H16": "6",
+    "A17": "7",
+    "B17": "7",
+    "C17": "7",
+    "D17": "7",
+    "E17": "7",
+    "F17": "7",
+    "G17": "7",
+    "H17": "7",
+    "A18": "7",
+    "B18": "6",
+    "C18": "6",
+    "D18": "6",
+    "E18": "6",
+    "F18": "6",
+    "G18": "6",
+    "H18": "6",
+    "A19": "7",
+    "B19": "7",
+    "C19": "7",
+    "D19": "7",
+    "E19": "7",
+    "F19": "7",
+    "G19": "7",
+    "H19": "7",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "G20": "6",
+    "H20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "G21": "6",
+    "H21": "6",
+    "A22": "7",
+    "B22": "7",
+    "C22": "7",
+    "D22": "7",
+    "E22": "7",
+    "F22": "7",
+    "G22": "7",
+    "H22": "7",
+    "A23": "7",
+    "B23": "7",
+    "C23": "7",
+    "D23": "7",
+    "E23": "7",
+    "F23": "7",
+    "G23": "7",
+    "H23": "7"
+   },
+   "formats": {
+    "B15": "1",
+    "C15": "1",
+    "D15": "1",
+    "E15": "1",
+    "F15": "1",
+    "G15": "1",
+    "H15": "2",
+    "B16": "1",
+    "C16": "1",
+    "D16": "1",
+    "E16": "1",
+    "F16": "1",
+    "G16": "1",
+    "H16": "2",
+    "B17": "1",
+    "C17": "1",
+    "D17": "1",
+    "E17": "1",
+    "F17": "1",
+    "G17": "1",
+    "H17": "2",
+    "B18": "1",
+    "C18": "1",
+    "D18": "1",
+    "E18": "1",
+    "F18": "1",
+    "G18": "1",
+    "H18": "2",
+    "B19": "1",
+    "C19": "1",
+    "D19": "1",
+    "E19": "1",
+    "F19": "1",
+    "G19": "1",
+    "H19": "2",
+    "B20": "1",
+    "C20": "1",
+    "D20": "1",
+    "E20": "1",
+    "F20": "1",
+    "G20": "1",
+    "H20": "2",
+    "B21": "1",
+    "C21": "1",
+    "D21": "1",
+    "E21": "1",
+    "F21": "1",
+    "G21": "1",
+    "H21": "2",
+    "B22": "1",
+    "C22": "1",
+    "D22": "1",
+    "E22": "1",
+    "F22": "1",
+    "G22": "1",
+    "H22": "2",
+    "B23": "1",
+    "C23": "1",
+    "D23": "1",
+    "E23": "1",
+    "F23": "1",
+    "G23": "1",
+    "H23": "2"
+   },
+   "borders": {
+    "A8:H8": "1",
+    "A12:H12": "1",
+    "A14:H14": "1",
+    "A15:H15": "2",
+    "A16:H16": "2",
+    "A17:H17": "2",
+    "A18:H18": "2",
+    "A19:H19": "2",
+    "A20:H20": "2",
+    "A21:H21": "2",
+    "A22:H22": "2",
+    "A23:H23": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "8c4e60e8-9625-5756-b5d9-411f9be119eb",
+     "ranges": [
+      "B23:G23"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "fillColor": "#FDE2E1"
+      }
+     }
+    },
+    {
+     "id": "f19cca3d-d467-5146-81a5-22ed15c8e61a",
+     "ranges": [
+      "H15:H23"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318"
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "5bb2c864-16e6-5e86-bc74-c5ecce9161ea",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Venituri în an",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "'P&L'!F17",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de anul anterior"
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "'P&L'!G17",
+      "chartId": "5bb2c864-16e6-5e86-bc74-c5ecce9161ea"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "43ab891a-8f85-5c48-af36-dd287ee2ffdc",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cheltuieli în an",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "'P&L'!F22",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de anul anterior"
+      },
+      "baselineColorUp": "#DC6965",
+      "baselineColorDown": "#00A04A",
+      "baseline": "'P&L'!G22",
+      "chartId": "43ab891a-8f85-5c48-af36-dd287ee2ffdc"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "5fc16bcd-c971-57bd-92fb-8ca4948a4d25",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Profit net",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "'P&L'!F23",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B16",
+      "chartId": "5fc16bcd-c971-57bd-92fb-8ca4948a4d25"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "191901c6-bb0c-5294-b180-26ac8041ecd6",
+     "width": 1100,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "line",
+      "title": {
+       "text": "Venituri, cheltuieli și profit net pe lună",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "labelsAsText": true,
+      "fillArea": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B3:B15",
+        "backgroundColor": "#3B82F6"
+       },
+       {
+        "dataRange": "Date!C3:C15",
+        "backgroundColor": "#DC2626"
+       },
+       {
+        "dataRange": "Date!D3:D15",
+        "backgroundColor": "#16A34A"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A4:A15",
+      "axesDesign": {},
+      "chartId": "191901c6-bb0c-5294-b180-26ac8041ecd6"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 9
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "c8cdb3af-bb2e-5b58-a2a4-2a1596708066",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "An",
+    "B1": "=IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE(\"Perioadă\"),1,1)),YEAR(TODAY()))",
+    "A3": "Lună",
+    "B3": "Total venituri",
+    "C3": "Total cheltuieli",
+    "D3": "Profit net",
+    "A4": "Ian",
+    "B4": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),1&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),1&\"/\"&$B$1,0)",
+    "C4": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),1&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),1&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),1&\"/\"&$B$1,0)",
+    "D4": "=B4-C4",
+    "A5": "Feb",
+    "B5": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),2&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),2&\"/\"&$B$1,0)",
+    "C5": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),2&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),2&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),2&\"/\"&$B$1,0)",
+    "D5": "=B5-C5",
+    "A6": "Mar",
+    "B6": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),3&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),3&\"/\"&$B$1,0)",
+    "C6": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),3&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),3&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),3&\"/\"&$B$1,0)",
+    "D6": "=B6-C6",
+    "A7": "Apr",
+    "B7": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),4&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),4&\"/\"&$B$1,0)",
+    "C7": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),4&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),4&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),4&\"/\"&$B$1,0)",
+    "D7": "=B7-C7",
+    "A8": "Mai",
+    "B8": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),5&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),5&\"/\"&$B$1,0)",
+    "C8": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),5&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),5&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),5&\"/\"&$B$1,0)",
+    "D8": "=B8-C8",
+    "A9": "Iun",
+    "B9": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),6&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),6&\"/\"&$B$1,0)",
+    "C9": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),6&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),6&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),6&\"/\"&$B$1,0)",
+    "D9": "=B9-C9",
+    "A10": "Iul",
+    "B10": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),7&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),7&\"/\"&$B$1,0)",
+    "C10": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),7&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),7&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),7&\"/\"&$B$1,0)",
+    "D10": "=B10-C10",
+    "A11": "Aug",
+    "B11": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),8&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),8&\"/\"&$B$1,0)",
+    "C11": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),8&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),8&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),8&\"/\"&$B$1,0)",
+    "D11": "=B11-C11",
+    "A12": "Sep",
+    "B12": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),9&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),9&\"/\"&$B$1,0)",
+    "C12": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),9&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),9&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),9&\"/\"&$B$1,0)",
+    "D12": "=B12-C12",
+    "A13": "Oct",
+    "B13": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),10&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),10&\"/\"&$B$1,0)",
+    "C13": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),10&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),10&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),10&\"/\"&$B$1,0)",
+    "D13": "=B13-C13",
+    "A14": "Noi",
+    "B14": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),11&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),11&\"/\"&$B$1,0)",
+    "C14": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),11&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),11&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),11&\"/\"&$B$1,0)",
+    "D14": "=B14-C14",
+    "A15": "Dec",
+    "B15": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),12&\"/\"&$B$1,0)+-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income_other\"),12&\"/\"&$B$1,0)",
+    "C15": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_direct_cost\"),12&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),12&\"/\"&$B$1,0)+ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense_depreciation\"),12&\"/\"&$B$1,0)",
+    "D15": "=B15-C15",
+    "A16": "Marjă netă",
+    "B16": "=\"marjă netă \"&TEXT(IFERROR('P&L'!F23/'P&L'!F17,0),\"0.0%\")"
+   },
+   "styles": {},
+   "formats": {
+    "B4": "1",
+    "C4": "1",
+    "D4": "1",
+    "B5": "1",
+    "C5": "1",
+    "D5": "1",
+    "B6": "1",
+    "C6": "1",
+    "D6": "1",
+    "B7": "1",
+    "C7": "1",
+    "D7": "1",
+    "B8": "1",
+    "C8": "1",
+    "D8": "1",
+    "B9": "1",
+    "C9": "1",
+    "D9": "1",
+    "B10": "1",
+    "C10": "1",
+    "D10": "1",
+    "B11": "1",
+    "C11": "1",
+    "D11": "1",
+    "B12": "1",
+    "C12": "1",
+    "D12": "1",
+    "B13": "1",
+    "C13": "1",
+    "D13": "1",
+    "B14": "1",
+    "C14": "1",
+    "D14": "1",
+    "B15": "1",
+    "C15": "1",
+    "D15": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {},
+ "pivotNextId": 1,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "91eed84f-c71e-5a99-824f-edd992d76b30",
+   "type": "date",
+   "label": "Perioadă",
+   "defaultValue": "this_year"
+  }
+ ],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {
+  "5bb2c864-16e6-5e86-bc74-c5ecce9161ea": "account.menu_action_move_out_invoice_type",
+  "43ab891a-8f85-5c48-af36-dd287ee2ffdc": "account.menu_action_move_out_invoice_type",
+  "5fc16bcd-c971-57bd-92fb-8ca4948a4d25": "account.menu_action_move_out_invoice_type",
+  "191901c6-bb0c-5294-b180-26ac8041ecd6": "account.menu_action_move_out_invoice_type"
+ }
+}

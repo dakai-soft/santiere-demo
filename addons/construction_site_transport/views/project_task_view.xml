@@ -12,11 +12,12 @@
                 <field name="task_id" column_invisible="1" />
                 <field name="currency_id" column_invisible="1"/>
                 <field name="transport_id" />
+                <field name="description"/>
                 <field name="planned_kms" />
-                <field name="effective_kms" />
-                <field name="km_cost" />
+                <!-- <field name="effective_kms" /> -->
+                <field name="km_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                 <field name="planned_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
-                <field name="effective_cost" />
+                <!-- <field name="effective_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/> -->
             </list>
         </field>
     </record>

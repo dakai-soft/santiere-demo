@@ -42,21 +42,24 @@ class MakeInvoice(models.Model):
             res['task_ids'] = self._colect_tasks(task_id=task, project_id=project)
         return res
         
+    def _is_task_invoiced(self, task):
+        """Sarcina are deja o factură client (în ciornă sau validată).
+        Facturile anulate nu contează: sarcina se poate factura din nou."""
+        return any(
+            move.move_type in self.env['account.move'].get_sale_types() and move.state != 'cancel'
+            for move in task.account_move_line_ids.move_id
+        )
+
     def _colect_project_subtask(self, task):
-        taskObj = self.env['project.task']
-        if not task.account_move_line_ids.mapped('move_id').filtered(lambda x:x.move_type in self.env['account.move'].get_sale_types()) and not task.child_ids:
-            taskObj |= task
-        for t in task.child_ids:
-            if t.child_ids:
-                taskObj |= self._colect_project_subtask(t)
-            elif not t.account_move_line_ids.mapped('move_id').filtered(lambda x:x.move_type in self.env['account.move'].get_sale_types()):
-                taskObj |= t
-        return taskObj
+        """Sarcinile-frunză nefacturate din arborele lui `task`."""
+        if not task.child_ids:
+            return task if not self._is_task_invoiced(task) else self.env['project.task']
+        return self.env['project.task'].union(*map(self._colect_project_subtask, task.child_ids))
 
     def _colect_tasks(self, task_id=None, project_id=None):
         task_ids = []
         if task_id:
-            task_ids = self._colect_project_subtask(self.task_id).ids
+            task_ids = self._colect_project_subtask(task_id).ids
         elif project_id:
             task_ids = project_id.task_ids.ids
         return [(6, 0, task_ids)]

@@ -15,7 +15,7 @@ class MakeInvoice(models.Model):
                     res += [
                     (0, 0, {
                         'name': " ".join([str(p.effective_hours), _("hours"), "-", task.name]),
-                        'price_unit': abs(p.hourly_cost),
+                        'price_unit': abs(p.sudo().hourly_cost),
                         'quantity': p.effective_hours,
                         'product_id': ptime_id and ptime_id.id or None,
                         'product_uom_id': ptime_id and ptime_id.uom_id.id or None,

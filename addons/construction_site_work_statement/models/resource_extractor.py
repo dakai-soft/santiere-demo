@@ -81,7 +81,9 @@ class ConstructionResourceExtractor(models.AbstractModel):
                 "uom": lambda l: "ore",
                 "qty_planned": lambda l: l.planned_hours,
                 "qty_executed": lambda l: l.effective_hours,
-                "price_unit": lambda l: abs(l.hourly_cost),
+                # hourly_cost is an HR field; the document values the labor
+                # for whoever draws it up.
+                "price_unit": lambda l: abs(l.sudo().hourly_cost),
             },
             "project.task.equipment": {
                 "name": lambda l: (

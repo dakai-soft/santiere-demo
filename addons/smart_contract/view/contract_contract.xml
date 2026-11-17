@@ -245,10 +245,19 @@
                                         invisible="document_type == 'act' or child_ids == False"/>
                                 </group>
                             </page>
-                            <page name="order_page" string="Sale Orders" invisible="not sale_ids">
+                            <!-- `groups` pe pagini, nu doar `invisible`: clientul
+                                 web CITEȘTE câmpurile din formular, iar
+                                 `sale.order` / `purchase.order` cer grupurile
+                                 lor. Fără asta un achizitor nu putea deschide
+                                 niciun contract cu comenzi de vânzare, și
+                                 invers. `invisible` nu ajută — câmpul e citit
+                                 oricum, ca să poată fi evaluat. -->
+                            <page name="order_page" string="Sale Orders" invisible="not sale_ids"
+                                  groups="sales_team.group_sale_salesman,stock.group_stock_user,account.group_account_invoice">
                                 <field name="sale_ids" widget="many2many"/>
                             </page>
-                            <page name="purchase_order_page" string="Purchase Orders" invisible="not purchase_ids">
+                            <page name="purchase_order_page" string="Purchase Orders" invisible="not purchase_ids"
+                                  groups="purchase.group_purchase_user,stock.group_stock_user,account.group_account_invoice">
                                 <field name="purchase_ids" widget="many2many"/>
                             </page>
                             <page name="execution_page" string="Execution Destination">

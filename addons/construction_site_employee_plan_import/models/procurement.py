@@ -70,7 +70,6 @@ class MakeProcurementProduct(models.Model):
             s.task_id.task_employee_ids = [
                 (0, 0, {
                     'planned_hours': s.planned_hours,
-                    'hourly_cost': s.hourly_cost,
                     'procurement_line_id': s.id,
                     })
                 ]

@@ -2,7 +2,7 @@
 {
   'name':'Construction site equipment plan import',
   'description': "",
-  'version':'19.0.0.0.1',
+  'version':'19.0.2.2.1',
   'website': 'https://dakai.ro',
   'author': 'Dakai SOFT SRL',
   'maintainers': ["adrian-dks"],

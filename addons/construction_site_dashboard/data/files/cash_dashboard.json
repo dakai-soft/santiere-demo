@@ -1,0 +1,900 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "982ef503-77a8-542d-a2a0-5450957caf26",
+   "name": "Cash",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 24
+    },
+    "8": {
+     "size": 10
+    },
+    "9": {
+     "size": 340
+    },
+    "10": {
+     "size": 18
+    },
+    "11": {
+     "size": 40
+    },
+    "12": {
+     "size": 10
+    },
+    "13": {
+     "size": 280
+    },
+    "14": {
+     "size": 18
+    },
+    "15": {
+     "size": 40
+    },
+    "16": {
+     "size": 10
+    },
+    "17": {
+     "size": 280
+    },
+    "18": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 250
+    },
+    "1": {
+     "size": 170
+    },
+    "2": {
+     "size": 170
+    },
+    "3": {
+     "size": 170
+    },
+    "4": {
+     "size": 170
+    },
+    "5": {
+     "size": 170
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Cash flow șantiere](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
+    "A2": "Facturat și încasat (fără TVA) față de costuri, în moneda companiei. Anul se alege din filtrul „Perioadă”.",
+    "A7": "[Curba S — cumulat de la începutul anului](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
+    "A8": "Când încasatul rămâne sub costul realizat, șantierele se finanțează din banii firmei.",
+    "A12": "[Încasări și costuri pe lună](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
+    "A16": "[Facturat neîncasat pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A8": "3",
+    "A12": "2",
+    "A16": "2"
+   },
+   "formats": {},
+   "borders": {
+    "A7:F7": "1",
+    "A12:F12": "1",
+    "A16:F16": "1"
+   },
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "e9bf051f-8e44-5494-a4be-b3e1b630c8f9",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Facturat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B2",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "chartId": "e9bf051f-8e44-5494-a4be-b3e1b630c8f9"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "2723db8a-7a14-5667-b570-dc79c7c95e8f",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Încasat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B3",
+      "background": "#F0FDF4",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B6",
+      "chartId": "2723db8a-7a14-5667-b570-dc79c7c95e8f"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "a1e90cd7-ee3f-5164-87cf-403a994bd847",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost realizat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de planificat"
+      },
+      "baselineColorUp": "#DC6965",
+      "baselineColorDown": "#00A04A",
+      "baseline": "Date!B5",
+      "chartId": "a1e90cd7-ee3f-5164-87cf-403a994bd847"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "a978a30d-4ddd-503f-8e53-20b5c5091855",
+     "width": 1100,
+     "height": 340,
+     "tag": "chart",
+     "data": {
+      "type": "line",
+      "title": {
+       "text": "Cumulat pe luni",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "labelsAsText": true,
+      "fillArea": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B9:B21",
+        "backgroundColor": "#94A3B8"
+       },
+       {
+        "dataRange": "Date!C9:C21",
+        "backgroundColor": "#DC2626"
+       },
+       {
+        "dataRange": "Date!D9:D21",
+        "backgroundColor": "#F59E0B"
+       },
+       {
+        "dataRange": "Date!E9:E21",
+        "backgroundColor": "#16A34A"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A10:A21",
+      "axesDesign": {},
+      "chartId": "a978a30d-4ddd-503f-8e53-20b5c5091855"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 9
+    },
+    {
+     "id": "396fe3ed-c5e8-5ae6-ac16-0e0dffc3f1eb",
+     "width": 538,
+     "height": 280,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Încasat pe lună",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "date:month"
+       ],
+       "measure": "paid_in",
+       "order": null,
+       "resModel": "construction.site.cash.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "paid_in",
+         ">",
+         0
+        ]
+       ],
+       "groupBy": [
+        "date:month"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "916ec3ed-5296-502f-bfc0-7c83e1e72fca": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "ee10fc0c-628a-5838-a59a-2917fee487c3": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "03ff8478-3d14-5b93-b818-b9d377945d58": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "e715344d-1e02-5d9e-9ddd-711fed263612": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "396fe3ed-c5e8-5ae6-ac16-0e0dffc3f1eb"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 13
+    },
+    {
+     "id": "23893322-070f-598e-b034-15a34dbfcf51",
+     "width": 538,
+     "height": 280,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Cost realizat pe lună",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "date:month"
+       ],
+       "measure": "actual_out",
+       "order": null,
+       "resModel": "construction.site.cash.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "actual_out",
+         ">",
+         0
+        ]
+       ],
+       "groupBy": [
+        "date:month"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "916ec3ed-5296-502f-bfc0-7c83e1e72fca": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "ee10fc0c-628a-5838-a59a-2917fee487c3": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "03ff8478-3d14-5b93-b818-b9d377945d58": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "e715344d-1e02-5d9e-9ddd-711fed263612": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "23893322-070f-598e-b034-15a34dbfcf51"
+     },
+     "offset": {
+      "x": 562,
+      "y": 0
+     },
+     "col": 0,
+     "row": 13
+    },
+    {
+     "id": "3a15748f-88ed-54d5-972e-b630c1872816",
+     "width": 1100,
+     "height": 280,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Facturat neîncasat",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "project_id"
+       ],
+       "measure": "unpaid",
+       "order": "DESC",
+       "resModel": "construction.site.portfolio.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "unpaid",
+         ">",
+         0
+        ]
+       ],
+       "groupBy": [
+        "project_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "916ec3ed-5296-502f-bfc0-7c83e1e72fca": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "ee10fc0c-628a-5838-a59a-2917fee487c3": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "e715344d-1e02-5d9e-9ddd-711fed263612": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "3a15748f-88ed-54d5-972e-b630c1872816"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 17
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "e241591f-013c-50d1-bbe8-8c01093d27e0",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "An",
+    "B1": "=IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE(\"Perioadă\"),1,1)),YEAR(TODAY()))",
+    "A2": "invoiced_in",
+    "B2": "=PIVOT.VALUE(1,\"invoiced_in\")",
+    "A3": "paid_in",
+    "B3": "=PIVOT.VALUE(1,\"paid_in\")",
+    "A4": "actual_out",
+    "B4": "=PIVOT.VALUE(1,\"actual_out\")",
+    "A5": "planned_out",
+    "B5": "=PIVOT.VALUE(1,\"planned_out\")",
+    "A6": "paid_txt",
+    "B6": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" din facturat\"",
+    "A7": "net",
+    "B7": "=B3-B4",
+    "A9": "Lună",
+    "B9": "Cost planificat",
+    "C9": "Cost realizat",
+    "D9": "Facturat",
+    "E9": "Încasat",
+    "A10": "Ian",
+    "B10": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,1,1)),0)",
+    "C10": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,1,1)),0)",
+    "D10": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,1,1)),0)",
+    "E10": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,1,1)),0)",
+    "A11": "Feb",
+    "B11": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,2,1)),0)+B10",
+    "C11": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,2,1)),0)+C10",
+    "D11": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,2,1)),0)+D10",
+    "E11": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,2,1)),0)+E10",
+    "A12": "Mar",
+    "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,3,1)),0)+B11",
+    "C12": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,3,1)),0)+C11",
+    "D12": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,3,1)),0)+D11",
+    "E12": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,3,1)),0)+E11",
+    "A13": "Apr",
+    "B13": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,4,1)),0)+B12",
+    "C13": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,4,1)),0)+C12",
+    "D13": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,4,1)),0)+D12",
+    "E13": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,4,1)),0)+E12",
+    "A14": "Mai",
+    "B14": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,5,1)),0)+B13",
+    "C14": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,5,1)),0)+C13",
+    "D14": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,5,1)),0)+D13",
+    "E14": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,5,1)),0)+E13",
+    "A15": "Iun",
+    "B15": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,6,1)),0)+B14",
+    "C15": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,6,1)),0)+C14",
+    "D15": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,6,1)),0)+D14",
+    "E15": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,6,1)),0)+E14",
+    "A16": "Iul",
+    "B16": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,7,1)),0)+B15",
+    "C16": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,7,1)),0)+C15",
+    "D16": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,7,1)),0)+D15",
+    "E16": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,7,1)),0)+E15",
+    "A17": "Aug",
+    "B17": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,8,1)),0)+B16",
+    "C17": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,8,1)),0)+C16",
+    "D17": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,8,1)),0)+D16",
+    "E17": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,8,1)),0)+E16",
+    "A18": "Sep",
+    "B18": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,9,1)),0)+B17",
+    "C18": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,9,1)),0)+C17",
+    "D18": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,9,1)),0)+D17",
+    "E18": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,9,1)),0)+E17",
+    "A19": "Oct",
+    "B19": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,10,1)),0)+B18",
+    "C19": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,10,1)),0)+C18",
+    "D19": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,10,1)),0)+D18",
+    "E19": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,10,1)),0)+E18",
+    "A20": "Noi",
+    "B20": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,11,1)),0)+B19",
+    "C20": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,11,1)),0)+C19",
+    "D20": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,11,1)),0)+D19",
+    "E20": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,11,1)),0)+E19",
+    "A21": "Dec",
+    "B21": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,12,1)),0)+B20",
+    "C21": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,12,1)),0)+C20",
+    "D21": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,12,1)),0)+D20",
+    "E21": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,12,1)),0)+E20"
+   },
+   "styles": {},
+   "formats": {
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "1",
+    "B7": "1",
+    "B10": "1",
+    "C10": "1",
+    "D10": "1",
+    "E10": "1",
+    "B11": "1",
+    "C11": "1",
+    "D11": "1",
+    "E11": "1",
+    "B12": "1",
+    "C12": "1",
+    "D12": "1",
+    "E12": "1",
+    "B13": "1",
+    "C13": "1",
+    "D13": "1",
+    "E13": "1",
+    "B14": "1",
+    "C14": "1",
+    "D14": "1",
+    "E14": "1",
+    "B15": "1",
+    "C15": "1",
+    "D15": "1",
+    "E15": "1",
+    "B16": "1",
+    "C16": "1",
+    "D16": "1",
+    "E16": "1",
+    "B17": "1",
+    "C17": "1",
+    "D17": "1",
+    "E17": "1",
+    "B18": "1",
+    "C18": "1",
+    "D18": "1",
+    "E18": "1",
+    "B19": "1",
+    "C19": "1",
+    "D19": "1",
+    "E19": "1",
+    "B20": "1",
+    "C20": "1",
+    "D20": "1",
+    "E20": "1",
+    "B21": "1",
+    "C21": "1",
+    "D21": "1",
+    "E21": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.cash.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "invoiced_in",
+     "fieldName": "invoiced_in"
+    },
+    {
+     "id": "paid_in",
+     "fieldName": "paid_in"
+    },
+    {
+     "id": "actual_out",
+     "fieldName": "actual_out"
+    },
+    {
+     "id": "planned_out",
+     "fieldName": "planned_out"
+    }
+   ],
+   "fieldMatching": {
+    "916ec3ed-5296-502f-bfc0-7c83e1e72fca": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "ee10fc0c-628a-5838-a59a-2917fee487c3": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "03ff8478-3d14-5b93-b818-b9d377945d58": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "e715344d-1e02-5d9e-9ddd-711fed263612": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe lună",
+   "model": "construction.site.cash.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "date",
+     "order": "asc",
+     "granularity": "month"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_out",
+     "fieldName": "planned_out"
+    },
+    {
+     "id": "actual_out",
+     "fieldName": "actual_out"
+    },
+    {
+     "id": "invoiced_in",
+     "fieldName": "invoiced_in"
+    },
+    {
+     "id": "paid_in",
+     "fieldName": "paid_in"
+    }
+   ],
+   "fieldMatching": {
+    "916ec3ed-5296-502f-bfc0-7c83e1e72fca": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "ee10fc0c-628a-5838-a59a-2917fee487c3": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "03ff8478-3d14-5b93-b818-b9d377945d58": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "e715344d-1e02-5d9e-9ddd-711fed263612": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "03ff8478-3d14-5b93-b818-b9d377945d58",
+   "type": "date",
+   "label": "Perioadă",
+   "defaultValue": "this_year"
+  },
+  {
+   "id": "916ec3ed-5296-502f-bfc0-7c83e1e72fca",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "ee10fc0c-628a-5838-a59a-2917fee487c3",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "e715344d-1e02-5d9e-9ddd-711fed263612",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state"
+  }
+ ],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {
+  "e9bf051f-8e44-5494-a4be-b3e1b630c8f9": "construction_site_dashboard.construction_site_cash_report_menu",
+  "2723db8a-7a14-5667-b570-dc79c7c95e8f": "construction_site_dashboard.construction_site_cash_report_menu",
+  "a1e90cd7-ee3f-5164-87cf-403a994bd847": "construction_site_dashboard.construction_site_cash_report_menu",
+  "a978a30d-4ddd-503f-8e53-20b5c5091855": "construction_site_dashboard.construction_site_cash_report_menu",
+  "396fe3ed-c5e8-5ae6-ac16-0e0dffc3f1eb": "construction_site_dashboard.construction_site_cash_report_menu",
+  "23893322-070f-598e-b034-15a34dbfcf51": "construction_site_dashboard.construction_site_cash_report_menu",
+  "3a15748f-88ed-54d5-972e-b630c1872816": "construction_site_dashboard.construction_site_portfolio_report_menu"
+ }
+}

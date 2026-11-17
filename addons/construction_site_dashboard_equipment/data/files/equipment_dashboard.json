@@ -1,0 +1,901 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "dfe0cdda-487d-5235-a6ba-6b1da9c69091",
+   "name": "Utilaje",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "8": {
+     "size": 320
+    },
+    "9": {
+     "size": 18
+    },
+    "10": {
+     "size": 40
+    },
+    "11": {
+     "size": 10
+    },
+    "12": {
+     "size": 300
+    },
+    "13": {
+     "size": 18
+    },
+    "14": {
+     "size": 40
+    },
+    "15": {
+     "size": 24
+    },
+    "16": {
+     "size": 10
+    },
+    "17": {
+     "size": 34
+    },
+    "18": {
+     "size": 30
+    },
+    "19": {
+     "size": 30
+    },
+    "20": {
+     "size": 30
+    },
+    "21": {
+     "size": 30
+    },
+    "22": {
+     "size": 30
+    },
+    "23": {
+     "size": 30
+    },
+    "24": {
+     "size": 30
+    },
+    "25": {
+     "size": 30
+    },
+    "26": {
+     "size": 30
+    },
+    "27": {
+     "size": 30
+    },
+    "28": {
+     "size": 30
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 370
+    },
+    "1": {
+     "size": 150
+    },
+    "2": {
+     "size": 150
+    },
+    "3": {
+     "size": 130
+    },
+    "4": {
+     "size": 150
+    },
+    "5": {
+     "size": 150
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Utilaje](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A2": "Ore și cost, planificat față de efectiv, pe utilaj și șantier. Costuri în moneda companiei.",
+    "A7": "[Top 10: ore planificate față de efective](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A11": "[Unde s-a lucrat](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A15": "[Detaliu pe utilaj](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A16": "Diferența pozitivă înseamnă depășire față de planificat.",
+    "A18": "Utilaje",
+    "B18": "Planificat (ore)",
+    "C18": "Efectiv (ore)",
+    "D18": "Diferență",
+    "E18": "Cost planificat",
+    "F18": "Cost efectiv",
+    "A19": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",1),\"\")",
+    "B19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",1)),\"\")",
+    "C19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",1)),\"\")",
+    "D19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",1)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",1)),\"\")",
+    "E19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",1))),\"\")",
+    "F19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",1))),\"\")",
+    "A20": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",2),\"\")",
+    "B20": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",2)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",2)),\"\")",
+    "C20": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",2)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",2)),\"\")",
+    "D20": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",2)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",2)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",2)),\"\")",
+    "E20": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",2)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",2))),\"\")",
+    "F20": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",2)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",2))),\"\")",
+    "A21": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",3),\"\")",
+    "B21": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",3)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",3)),\"\")",
+    "C21": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",3)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",3)),\"\")",
+    "D21": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",3)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",3)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",3)),\"\")",
+    "E21": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",3)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",3))),\"\")",
+    "F21": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",3)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",3))),\"\")",
+    "A22": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",4),\"\")",
+    "B22": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",4)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",4)),\"\")",
+    "C22": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",4)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",4)),\"\")",
+    "D22": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",4)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",4)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",4)),\"\")",
+    "E22": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",4)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",4))),\"\")",
+    "F22": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",4)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",4))),\"\")",
+    "A23": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",5),\"\")",
+    "B23": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",5)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",5)),\"\")",
+    "C23": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",5)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",5)),\"\")",
+    "D23": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",5)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",5)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",5)),\"\")",
+    "E23": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",5)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",5))),\"\")",
+    "F23": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",5)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",5))),\"\")",
+    "A24": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",6),\"\")",
+    "B24": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",6)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",6)),\"\")",
+    "C24": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",6)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",6)),\"\")",
+    "D24": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",6)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",6)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",6)),\"\")",
+    "E24": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",6)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",6))),\"\")",
+    "F24": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",6)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",6))),\"\")",
+    "A25": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",7),\"\")",
+    "B25": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",7)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",7)),\"\")",
+    "C25": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",7)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",7)),\"\")",
+    "D25": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",7)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",7)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",7)),\"\")",
+    "E25": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",7)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",7))),\"\")",
+    "F25": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",7)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",7))),\"\")",
+    "A26": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",8),\"\")",
+    "B26": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",8)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",8)),\"\")",
+    "C26": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",8)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",8)),\"\")",
+    "D26": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",8)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",8)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",8)),\"\")",
+    "E26": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",8)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",8))),\"\")",
+    "F26": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",8)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",8))),\"\")",
+    "A27": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",9),\"\")",
+    "B27": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",9)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",9)),\"\")",
+    "C27": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",9)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",9)),\"\")",
+    "D27": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",9)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",9)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",9)),\"\")",
+    "E27": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",9)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",9))),\"\")",
+    "F27": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",9)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",9))),\"\")",
+    "A28": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",10),\"\")",
+    "B28": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",10)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",10)),\"\")",
+    "C28": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",10)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",10)),\"\")",
+    "D28": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",10)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",10)-PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",10)),\"\")",
+    "E28": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",10)=\"\",\"\",ABS(PIVOT.VALUE(2,\"planned_cost_company\",\"#equipment_id\",10))),\"\")",
+    "F28": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",10)=\"\",\"\",ABS(PIVOT.VALUE(2,\"effective_cost_company\",\"#equipment_id\",10))),\"\")"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A11": "2",
+    "A15": "2",
+    "A16": "3",
+    "A18": "4",
+    "B18": "5",
+    "C18": "5",
+    "D18": "5",
+    "E18": "5",
+    "F18": "5",
+    "A19": "7",
+    "B19": "6",
+    "C19": "6",
+    "D19": "6",
+    "E19": "6",
+    "F19": "6",
+    "A20": "7",
+    "B20": "6",
+    "C20": "6",
+    "D20": "6",
+    "E20": "6",
+    "F20": "6",
+    "A21": "7",
+    "B21": "6",
+    "C21": "6",
+    "D21": "6",
+    "E21": "6",
+    "F21": "6",
+    "A22": "7",
+    "B22": "6",
+    "C22": "6",
+    "D22": "6",
+    "E22": "6",
+    "F22": "6",
+    "A23": "7",
+    "B23": "6",
+    "C23": "6",
+    "D23": "6",
+    "E23": "6",
+    "F23": "6",
+    "A24": "7",
+    "B24": "6",
+    "C24": "6",
+    "D24": "6",
+    "E24": "6",
+    "F24": "6",
+    "A25": "7",
+    "B25": "6",
+    "C25": "6",
+    "D25": "6",
+    "E25": "6",
+    "F25": "6",
+    "A26": "7",
+    "B26": "6",
+    "C26": "6",
+    "D26": "6",
+    "E26": "6",
+    "F26": "6",
+    "A27": "7",
+    "B27": "6",
+    "C27": "6",
+    "D27": "6",
+    "E27": "6",
+    "F27": "6",
+    "A28": "7",
+    "B28": "6",
+    "C28": "6",
+    "D28": "6",
+    "E28": "6",
+    "F28": "6"
+   },
+   "formats": {
+    "B19": "1",
+    "C19": "1",
+    "D19": "1",
+    "E19": "1",
+    "F19": "1",
+    "B20": "1",
+    "C20": "1",
+    "D20": "1",
+    "E20": "1",
+    "F20": "1",
+    "B21": "1",
+    "C21": "1",
+    "D21": "1",
+    "E21": "1",
+    "F21": "1",
+    "B22": "1",
+    "C22": "1",
+    "D22": "1",
+    "E22": "1",
+    "F22": "1",
+    "B23": "1",
+    "C23": "1",
+    "D23": "1",
+    "E23": "1",
+    "F23": "1",
+    "B24": "1",
+    "C24": "1",
+    "D24": "1",
+    "E24": "1",
+    "F24": "1",
+    "B25": "1",
+    "C25": "1",
+    "D25": "1",
+    "E25": "1",
+    "F25": "1",
+    "B26": "1",
+    "C26": "1",
+    "D26": "1",
+    "E26": "1",
+    "F26": "1",
+    "B27": "1",
+    "C27": "1",
+    "D27": "1",
+    "E27": "1",
+    "F27": "1",
+    "B28": "1",
+    "C28": "1",
+    "D28": "1",
+    "E28": "1",
+    "F28": "1"
+   },
+   "borders": {
+    "A7:F7": "1",
+    "A11:F11": "1",
+    "A15:F15": "1",
+    "A18:F18": "1",
+    "A19:F19": "2",
+    "A20:F20": "2",
+    "A21:F21": "2",
+    "A22:F22": "2",
+    "A23:F23": "2",
+    "A24:F24": "2",
+    "A25:F25": "2",
+    "A26:F26": "2",
+    "A27:F27": "2",
+    "A28:F28": "2"
+   },
+   "conditionalFormats": [
+    {
+     "id": "033da15b-ed6a-5361-a6f9-22ae7b219ee7",
+     "ranges": [
+      "D19:D28"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isGreaterThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    }
+   ],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "0ca0dafe-936a-5d91-83b9-33d1eac20173",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Ore efective",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B2",
+      "background": "#EFF6FF",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B7",
+      "chartId": "0ca0dafe-936a-5d91-83b9-33d1eac20173"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "90142d40-a80d-531a-a137-40f9e6ca8750",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Grad de utilizare",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B5",
+      "background": "#F8FAFC",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B6",
+      "chartId": "90142d40-a80d-531a-a137-40f9e6ca8750"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "9b8d3d86-46a7-5366-9d37-b87e9a117044",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost efectiv",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B4",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de planificat"
+      },
+      "baselineColorUp": "#DC6965",
+      "baselineColorDown": "#00A04A",
+      "baseline": "Date!B3",
+      "chartId": "9b8d3d86-46a7-5366-9d37-b87e9a117044"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "6861bad1-3fda-579d-b7a9-bb15243b276d",
+     "width": 1100,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Pe utilaj",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B9:B19",
+        "backgroundColor": "#94A3B8"
+       },
+       {
+        "dataRange": "Date!C9:C19",
+        "backgroundColor": "#3B82F6"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A10:A19",
+      "axesDesign": {},
+      "chartId": "6861bad1-3fda-579d-b7a9-bb15243b276d"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "db89d081-81e1-515f-a131-e87585dfb3af",
+     "width": 1100,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Ore efective pe șantier",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "project_id"
+       ],
+       "measure": "effective_hours",
+       "order": "DESC",
+       "resModel": "project.task.equipment",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [],
+       "groupBy": [
+        "project_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "c7f52387-560d-5c7c-80ae-f2b3a1552036": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "abf56f7d-5a42-56fd-925a-2b686719daf8": {
+        "chain": "project_id.user_id",
+        "type": "many2one"
+       },
+       "eb42e81a-4ba9-5729-b8d2-4a9a1346ce9a": {
+        "chain": "project_id.partner_id",
+        "type": "many2one"
+       },
+       "e7201217-e428-5f84-957a-bbae114615bf": {
+        "chain": "project_id.site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "db89d081-81e1-515f-a131-e87585dfb3af"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 12
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "385d2505-9cd7-5760-8f29-8e0b363e5161",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "planned",
+    "B1": "=PIVOT.VALUE(1,\"planned_hours\")",
+    "A2": "effective",
+    "B2": "=PIVOT.VALUE(1,\"effective_hours\")",
+    "A3": "planned_cost",
+    "B3": "=ABS(PIVOT.VALUE(1,\"planned_cost_company\"))",
+    "A4": "effective_cost",
+    "B4": "=ABS(PIVOT.VALUE(1,\"effective_cost_company\"))",
+    "A5": "use",
+    "B5": "=IFERROR(B2/B1,0)",
+    "A6": "use_txt",
+    "B6": "=\"efectiv față de planificat\"",
+    "A7": "planned_txt",
+    "B7": "=\"planificat: \"&TEXT(B1,\"#,##0\")&\" ore\"",
+    "A9": "Utilaje",
+    "B9": "Planificat (ore)",
+    "C9": "Efectiv (ore)",
+    "A10": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",1),\"\")",
+    "B10": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",1),0)",
+    "C10": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",1),0)",
+    "A11": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",2),\"\")",
+    "B11": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",2),0)",
+    "C11": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",2),0)",
+    "A12": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",3),\"\")",
+    "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",3),0)",
+    "C12": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",3),0)",
+    "A13": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",4),\"\")",
+    "B13": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",4),0)",
+    "C13": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",4),0)",
+    "A14": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",5),\"\")",
+    "B14": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",5),0)",
+    "C14": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",5),0)",
+    "A15": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",6),\"\")",
+    "B15": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",6),0)",
+    "C15": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",6),0)",
+    "A16": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",7),\"\")",
+    "B16": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",7),0)",
+    "C16": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",7),0)",
+    "A17": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",8),\"\")",
+    "B17": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",8),0)",
+    "C17": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",8),0)",
+    "A18": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",9),\"\")",
+    "B18": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",9),0)",
+    "C18": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",9),0)",
+    "A19": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",10),\"\")",
+    "B19": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",10),0)",
+    "C19": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",10),0)"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B5": "2",
+    "B10": "1",
+    "C10": "1",
+    "B11": "1",
+    "C11": "1",
+    "B12": "1",
+    "C12": "1",
+    "B13": "1",
+    "C13": "1",
+    "B14": "1",
+    "C14": "1",
+    "B15": "1",
+    "C15": "1",
+    "B16": "1",
+    "C16": "1",
+    "B17": "1",
+    "C17": "1",
+    "B18": "1",
+    "C18": "1",
+    "B19": "1",
+    "C19": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "project.task.equipment",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_hours",
+     "fieldName": "planned_hours"
+    },
+    {
+     "id": "effective_hours",
+     "fieldName": "effective_hours"
+    },
+    {
+     "id": "planned_cost_company",
+     "fieldName": "planned_cost_company"
+    },
+    {
+     "id": "effective_cost_company",
+     "fieldName": "effective_cost_company"
+    }
+   ],
+   "fieldMatching": {
+    "c7f52387-560d-5c7c-80ae-f2b3a1552036": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "abf56f7d-5a42-56fd-925a-2b686719daf8": {
+     "chain": "project_id.user_id",
+     "type": "many2one"
+    },
+    "eb42e81a-4ba9-5729-b8d2-4a9a1346ce9a": {
+     "chain": "project_id.partner_id",
+     "type": "many2one"
+    },
+    "e7201217-e428-5f84-957a-bbae114615bf": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe utilaj",
+   "model": "project.task.equipment",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "equipment_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_hours",
+     "fieldName": "planned_hours"
+    },
+    {
+     "id": "effective_hours",
+     "fieldName": "effective_hours"
+    },
+    {
+     "id": "planned_cost_company",
+     "fieldName": "planned_cost_company"
+    },
+    {
+     "id": "effective_cost_company",
+     "fieldName": "effective_cost_company"
+    }
+   ],
+   "fieldMatching": {
+    "c7f52387-560d-5c7c-80ae-f2b3a1552036": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "abf56f7d-5a42-56fd-925a-2b686719daf8": {
+     "chain": "project_id.user_id",
+     "type": "many2one"
+    },
+    "eb42e81a-4ba9-5729-b8d2-4a9a1346ce9a": {
+     "chain": "project_id.partner_id",
+     "type": "many2one"
+    },
+    "e7201217-e428-5f84-957a-bbae114615bf": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "effective_hours",
+    "order": "desc",
+    "domain": []
+   }
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "c7f52387-560d-5c7c-80ae-f2b3a1552036",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "abf56f7d-5a42-56fd-925a-2b686719daf8",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "eb42e81a-4ba9-5729-b8d2-4a9a1346ce9a",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "e7201217-e428-5f84-957a-bbae114615bf",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state",
+   "defaultValue": {
+    "operator": "in",
+    "selectionValues": [
+     "execution",
+     "warranty"
+    ]
+   }
+  }
+ ],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {
+  "0ca0dafe-936a-5d91-83b9-33d1eac20173": "construction_site_equipment.project_task_equipment_report_menu",
+  "90142d40-a80d-531a-a137-40f9e6ca8750": "construction_site_equipment.project_task_equipment_report_menu",
+  "9b8d3d86-46a7-5366-9d37-b87e9a117044": "construction_site_equipment.project_task_equipment_report_menu",
+  "6861bad1-3fda-579d-b7a9-bb15243b276d": "construction_site_equipment.project_task_equipment_report_menu",
+  "db89d081-81e1-515f-a131-e87585dfb3af": "construction_site_equipment.project_task_equipment_report_menu"
+ }
+}

@@ -3,7 +3,7 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
     "name": "Construction Site - Resource Planning Dashboard",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.2",
     "category": "Productivity/Dashboard",
     "summary": "Ocupare/planificare resurse în timp (Gantt) pe șantiere: ore "
                "planificate pe tip resursă, în timp și pe șantier.",

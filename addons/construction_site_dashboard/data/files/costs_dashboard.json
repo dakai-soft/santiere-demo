@@ -1,0 +1,704 @@
+{
+ "version": "18.5.10",
+ "sheets": [
+  {
+   "id": "a7d30e2f-6f46-526d-8cc9-e08028a399b4",
+   "name": "Costuri",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {
+    "0": {
+     "size": 44
+    },
+    "1": {
+     "size": 26
+    },
+    "2": {
+     "size": 10
+    },
+    "3": {
+     "size": 112
+    },
+    "4": {
+     "size": 24
+    },
+    "5": {
+     "size": 18
+    },
+    "6": {
+     "size": 40
+    },
+    "7": {
+     "size": 10
+    },
+    "8": {
+     "size": 300
+    },
+    "9": {
+     "size": 18
+    },
+    "10": {
+     "size": 40
+    },
+    "11": {
+     "size": 24
+    },
+    "12": {
+     "size": 10
+    },
+    "13": {
+     "size": 320
+    },
+    "14": {
+     "size": 18
+    },
+    "15": {
+     "size": 40
+    },
+    "16": {
+     "size": 10
+    }
+   },
+   "cols": {
+    "0": {
+     "size": 250
+    },
+    "1": {
+     "size": 170
+    },
+    "2": {
+     "size": 170
+    },
+    "3": {
+     "size": 170
+    },
+    "4": {
+     "size": 170
+    },
+    "5": {
+     "size": 170
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "[Costuri pe categorii](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A2": "Manoperă, utilaje, transport, subcontractare și materiale: planificat față de realizat. Sume în moneda companiei.",
+    "A7": "Planificat față de realizat",
+    "A11": "[Cost realizat pe lună](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
+    "A12": "Din înregistrările contabile ale proiectelor (pontaje, utilaje, facturi furnizori).",
+    "A16": "[Cost realizat pe șantier și categorie](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A18": "=PIVOT(2,20)"
+   },
+   "styles": {
+    "A1": "1",
+    "A2": "3",
+    "A7": "2",
+    "A11": "2",
+    "A12": "3",
+    "A16": "2"
+   },
+   "formats": {},
+   "borders": {
+    "A7:F7": "1",
+    "A11:F11": "1",
+    "A16:F16": "1"
+   },
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "cb2caa65-8496-5b91-9a2c-ec7603e519a8",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost planificat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B1",
+      "background": "#F8FAFC",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "chartId": "cb2caa65-8496-5b91-9a2c-ec7603e519a8"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "47069466-724b-5a91-9077-9e032b96d88f",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost realizat",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B2",
+      "background": "#FEF2F2",
+      "humanize": false,
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#00A04A",
+      "baselineColorDown": "#DC6965",
+      "baseline": "Date!B5",
+      "chartId": "47069466-724b-5a91-9077-9e032b96d88f"
+     },
+     "offset": {
+      "x": 374,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "debd1968-495b-5651-8bf0-af57ddc7580b",
+     "width": 350,
+     "height": 112,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "title": {
+       "text": "Cost estimat la final",
+       "bold": true,
+       "color": "#434343"
+      },
+      "keyValue": "Date!B3",
+      "background": "#FFFBEB",
+      "humanize": false,
+      "baselineMode": "difference",
+      "baselineDescr": {
+       "text": "față de planificat"
+      },
+      "baselineColorUp": "#DC6965",
+      "baselineColorDown": "#00A04A",
+      "baseline": "Date!B1",
+      "chartId": "debd1968-495b-5651-8bf0-af57ddc7580b"
+     },
+     "offset": {
+      "x": 748,
+      "y": 0
+     },
+     "col": 0,
+     "row": 3
+    },
+    {
+     "id": "1c614c68-1d90-5fb9-ab0d-cb3f4358d5b9",
+     "width": 1100,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "bar",
+      "title": {
+       "text": "Pe categorii",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "stacked": false,
+      "aggregated": false,
+      "horizontal": false,
+      "dataSets": [
+       {
+        "dataRange": "Date!B7:B12",
+        "backgroundColor": "#94A3B8"
+       },
+       {
+        "dataRange": "Date!C7:C12",
+        "backgroundColor": "#DC2626"
+       }
+      ],
+      "dataSetsHaveTitle": true,
+      "labelRange": "Date!A8:A12",
+      "axesDesign": {},
+      "chartId": "1c614c68-1d90-5fb9-ab0d-cb3f4358d5b9"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "a95aa01c-ef1c-5de1-92f2-41e79bba1622",
+     "width": 1100,
+     "height": 320,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Cost realizat pe lună și categorie",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "top",
+      "metaData": {
+       "groupBy": [
+        "date:month",
+        "category"
+       ],
+       "measure": "actual_out",
+       "order": null,
+       "resModel": "construction.site.cash.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "actual_out",
+         ">",
+         0
+        ]
+       ],
+       "groupBy": [
+        "date:month",
+        "category"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": true,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "05e6d5be-d990-51c1-ae9c-9aa3995c5bdd": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "bd44df19-b159-59a6-8b7c-6d40499a425f": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "6effe0c2-0634-5603-afce-70b817f162d2": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "fdc48fd7-c3ff-5981-9c97-f8d688286dce": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "64d96198-f689-5ddb-a0b8-41298e903844": {
+        "chain": "project_id.stage_id",
+        "type": "many2one"
+       },
+       "81bc1c0a-0ac9-5f0d-aa60-f60db6af2cba": {
+        "chain": "site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "a95aa01c-ef1c-5de1-92f2-41e79bba1622"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 13
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "e226e949-61c4-5e70-99b3-0d928268989f",
+   "name": "Date",
+   "colNumber": 6,
+   "rowNumber": 200,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 260
+    },
+    "1": {
+     "size": 140
+    },
+    "2": {
+     "size": 140
+    },
+    "3": {
+     "size": 140
+    },
+    "4": {
+     "size": 140
+    },
+    "5": {
+     "size": 140
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "planned_cost",
+    "B1": "=PIVOT.VALUE(1,\"planned_cost\")",
+    "A2": "cost",
+    "B2": "=PIVOT.VALUE(1,\"cost\")",
+    "A3": "estimated_cost",
+    "B3": "=PIVOT.VALUE(1,\"estimated_cost\")",
+    "A4": "budget_at_progress",
+    "B4": "=PIVOT.VALUE(1,\"budget_at_progress\")",
+    "A5": "used_txt",
+    "B5": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" din bugetul total\"",
+    "A7": "Categorie",
+    "B7": "Planificat",
+    "C7": "Realizat",
+    "A8": "Manoperă",
+    "B8": "=PIVOT.VALUE(1,\"employee_planned_cost\")",
+    "C8": "=PIVOT.VALUE(1,\"employee_cost\")",
+    "A9": "Utilaje",
+    "B9": "=PIVOT.VALUE(1,\"equipment_planned_cost\")",
+    "C9": "=PIVOT.VALUE(1,\"equipment_cost\")",
+    "A10": "Transport",
+    "B10": "=PIVOT.VALUE(1,\"transport_planned_cost\")",
+    "C10": "=PIVOT.VALUE(1,\"transport_cost\")",
+    "A11": "Subcontractare",
+    "B11": "=PIVOT.VALUE(1,\"subcontracting_planned_cost\")",
+    "C11": "=PIVOT.VALUE(1,\"subcontracting_cost\")",
+    "A12": "Materiale",
+    "B12": "=PIVOT.VALUE(1,\"material_planned_cost\")",
+    "C12": "=PIVOT.VALUE(1,\"material_cost\")"
+   },
+   "styles": {},
+   "formats": {
+    "B1": "1",
+    "B2": "1",
+    "B3": "1",
+    "B4": "1",
+    "B8": "1",
+    "C8": "1",
+    "B9": "1",
+    "C9": "1",
+    "B10": "1",
+    "C10": "1",
+    "B11": "1",
+    "C11": "1",
+    "B12": "1",
+    "C12": "1"
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": false,
+   "isVisible": false,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 18,
+   "verticalAlign": "middle"
+  },
+  "2": {
+   "textColor": "#01666B",
+   "bold": true,
+   "fontSize": 14,
+   "verticalAlign": "bottom"
+  },
+  "3": {
+   "textColor": "#64748B",
+   "fontSize": 9,
+   "italic": true,
+   "verticalAlign": "top"
+  },
+  "4": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "5": {
+   "bold": true,
+   "fontSize": 11,
+   "textColor": "#434343",
+   "verticalAlign": "middle",
+   "align": "right"
+  },
+  "6": {
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  },
+  "7": {
+   "bold": true,
+   "textColor": "#434343",
+   "verticalAlign": "middle"
+  }
+ },
+ "formats": {
+  "1": "#,##0",
+  "2": "0%",
+  "3": "#,##0.0"
+ },
+ "borders": {
+  "1": {
+   "bottom": {
+    "style": "thin",
+    "color": "#CCCCCC"
+   }
+  },
+  "2": {
+   "bottom": {
+    "style": "thin",
+    "color": "#E5E7EB"
+   }
+  }
+ },
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {},
+ "pivots": {
+  "1": {
+   "type": "ODOO",
+   "id": "1",
+   "formulaId": "1",
+   "name": "Totaluri",
+   "model": "construction.site.portfolio.report",
+   "domain": [],
+   "context": {},
+   "rows": [],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_cost",
+     "fieldName": "planned_cost"
+    },
+    {
+     "id": "cost",
+     "fieldName": "cost"
+    },
+    {
+     "id": "estimated_cost",
+     "fieldName": "estimated_cost"
+    },
+    {
+     "id": "budget_at_progress",
+     "fieldName": "budget_at_progress"
+    },
+    {
+     "id": "employee_cost",
+     "fieldName": "employee_cost"
+    },
+    {
+     "id": "equipment_cost",
+     "fieldName": "equipment_cost"
+    },
+    {
+     "id": "transport_cost",
+     "fieldName": "transport_cost"
+    },
+    {
+     "id": "subcontracting_cost",
+     "fieldName": "subcontracting_cost"
+    },
+    {
+     "id": "material_cost",
+     "fieldName": "material_cost"
+    },
+    {
+     "id": "employee_planned_cost",
+     "fieldName": "employee_planned_cost"
+    },
+    {
+     "id": "equipment_planned_cost",
+     "fieldName": "equipment_planned_cost"
+    },
+    {
+     "id": "transport_planned_cost",
+     "fieldName": "transport_planned_cost"
+    },
+    {
+     "id": "subcontracting_planned_cost",
+     "fieldName": "subcontracting_planned_cost"
+    },
+    {
+     "id": "material_planned_cost",
+     "fieldName": "material_planned_cost"
+    }
+   ],
+   "fieldMatching": {
+    "05e6d5be-d990-51c1-ae9c-9aa3995c5bdd": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "bd44df19-b159-59a6-8b7c-6d40499a425f": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "6effe0c2-0634-5603-afce-70b817f162d2": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "64d96198-f689-5ddb-a0b8-41298e903844": {
+     "chain": "stage_id",
+     "type": "many2one"
+    },
+    "81bc1c0a-0ac9-5f0d-aa60-f60db6af2cba": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": null
+  },
+  "2": {
+   "type": "ODOO",
+   "id": "2",
+   "formulaId": "2",
+   "name": "Pe șantier",
+   "model": "construction.site.portfolio.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "project_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "employee_cost",
+     "fieldName": "employee_cost"
+    },
+    {
+     "id": "equipment_cost",
+     "fieldName": "equipment_cost"
+    },
+    {
+     "id": "transport_cost",
+     "fieldName": "transport_cost"
+    },
+    {
+     "id": "subcontracting_cost",
+     "fieldName": "subcontracting_cost"
+    },
+    {
+     "id": "material_cost",
+     "fieldName": "material_cost"
+    }
+   ],
+   "fieldMatching": {
+    "05e6d5be-d990-51c1-ae9c-9aa3995c5bdd": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "bd44df19-b159-59a6-8b7c-6d40499a425f": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "6effe0c2-0634-5603-afce-70b817f162d2": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "64d96198-f689-5ddb-a0b8-41298e903844": {
+     "chain": "stage_id",
+     "type": "many2one"
+    },
+    "81bc1c0a-0ac9-5f0d-aa60-f60db6af2cba": {
+     "chain": "site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "employee_cost",
+    "order": "desc",
+    "domain": []
+   }
+  }
+ },
+ "pivotNextId": 3,
+ "customTableStyles": {},
+ "globalFilters": [
+  {
+   "id": "fdc48fd7-c3ff-5981-9c97-f8d688286dce",
+   "type": "date",
+   "label": "Perioadă"
+  },
+  {
+   "id": "05e6d5be-d990-51c1-ae9c-9aa3995c5bdd",
+   "type": "relation",
+   "label": "Șantier",
+   "modelName": "project.project",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "bd44df19-b159-59a6-8b7c-6d40499a425f",
+   "type": "relation",
+   "label": "Manager proiect",
+   "modelName": "res.users",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "6effe0c2-0634-5603-afce-70b817f162d2",
+   "type": "relation",
+   "label": "Client",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "64d96198-f689-5ddb-a0b8-41298e903844",
+   "type": "relation",
+   "label": "Etapă proiect",
+   "modelName": "project.project.stage",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "81bc1c0a-0ac9-5f0d-aa60-f60db6af2cba",
+   "type": "selection",
+   "label": "Stare șantier",
+   "resModel": "construction.site.portfolio.report",
+   "selectionField": "site_state",
+   "defaultValue": {
+    "operator": "in",
+    "selectionValues": [
+     "execution",
+     "warranty"
+    ]
+   }
+  }
+ ],
+ "lists": {},
+ "listNextId": 1,
+ "chartOdooMenusReferences": {
+  "cb2caa65-8496-5b91-9a2c-ec7603e519a8": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "47069466-724b-5a91-9077-9e032b96d88f": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "debd1968-495b-5651-8bf0-af57ddc7580b": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "1c614c68-1d90-5fb9-ab0d-cb3f4358d5b9": "construction_site_dashboard.construction_site_portfolio_report_menu",
+  "a95aa01c-ef1c-5de1-92f2-41e79bba1622": "construction_site_dashboard.construction_site_cash_report_menu"
+ }
+}

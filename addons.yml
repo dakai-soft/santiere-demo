@@ -29,9 +29,19 @@ construction_site:
   - project_category_sale
   - project_import_timesheets
   - project_type
+  - construction_site_closing
+  - construction_site_dashboard_closing
+  - construction_site_dashboard_guarantee
+  - construction_site_dashboard_fsm
+  - construction_site_fsm
+  - construction_site_planned_revenue_addon
+  - construction_site_transport_plan_import
+  - construction_site_subcontracting_plan_import
+  - construction_site_planned_revenue_addon
 
 project-management:
   - project_cash_flow
+  - account_guarantee_mgmt
 
 product-pack:
   - product_pack

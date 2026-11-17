@@ -361,9 +361,39 @@ class Contract(models.Model):
                 else:
                     s.name = _("Draft Contract Addendum from %s") % date
                 
+    def _check_sign_rights(self):
+        """Cine are voie să semneze contractul.
+
+        Semnarea nu e o editare oarecare. Pe un contract de ACHIZIȚIE ea
+        execută acțiuni de achiziție: `purchase_contract` creează contractele
+        de facturare și confirmă comanda
+        (`purchase_contract/models/smart_contract.py`). Fără poarta asta,
+        `set_signed` era o cale prin care oricine cu drept de scriere pe
+        `smart.contract` ajungea să confirme comenzi de achiziție - fără să
+        aibă niciun drept de achiziție. Escaladare de privilegii, nu doar
+        semnătură nelegitimă.
+
+        Deocamdată e gardată doar achiziția: pe vânzare semnătura urmează alt
+        flux, iar restrângerea ei fără să știm cine semnează acolo ar rupe
+        procesul existent. Când se decide, se adaugă aici ramura, în același
+        loc.
+        """
+        semnatar = 'smart_contract.group_smart_contract_signer'
+        for contract in self:
+            if contract.contract_type != 'purchase':
+                continue
+            if not self.env.user.has_group(semnatar):
+                raise UserError(_(
+                    "Nu aveți dreptul să semnați contractul de achiziție "
+                    "„%(contract)s”. Semnarea creează contractele de facturare "
+                    "și confirmă comanda, deci o face un manager de achiziții "
+                    "(grupul „Semnatar Contracte”).",
+                    contract=contract.display_name))
+
     def set_signed(self):
         if not self.signed_date:
             raise UserError("Signed date is not set!")
+        self._check_sign_rights()
         self.status = 'semnat'
         if not self.nr_document:
             self.setNumber()
@@ -393,6 +423,13 @@ class Contract(models.Model):
 
         for s in self:
             company = s.company_id or self.env.company
+            # Agregatele de valoare se calculeaza din documentele legate INDIFERENT de
+            # drepturile cititorului: un achizitor care semneaza un contract de
+            # achizitie nu are de ce sa aiba drept pe sale.order, si invers. Fara sudo,
+            # simpla recalculare ridica AccessError, fiindca ORM-ul interogheaza
+            # sale.order chiar si cand relatia e goala. Vizibilitatea documentelor in
+            # interfata rimine tratata separat, prin taburi.
+            s = s.sudo()
             if s.sale_ids and s.valoare_fixa==0:
                 am = [(
                         computeCurrency(i.currency_id, s.currency_id, i.amount_total, i, company=company, date=i.date_order),
@@ -433,12 +470,17 @@ class Contract(models.Model):
             self.nr_document = self.regulation_id.getNext()
         elif self.document_type == 'act':
             if not self.parent_id.regulation_adition_id:
-                self.nr_document = len(self.parent_id.child_ids.filtered(lambda x:x.status not in ['draft','anulat']))
+                # Toate actele contractului, și cele pe care semnatarul nu le vede.
+                self.nr_document = len(self.parent_id.sudo().child_ids.filtered(lambda x:x.status not in ['draft','anulat']))
             else:
                 self.nr_document = self.parent_id.regulation_adition_id.getNext()
         self.set_name()
 
-        if self.sale_ids:
+        # Confirmarea ofertelor la numerotare priveste doar contractele care AU
+        # oferte de vanzare. Pe un contract de achizitie citirea `sale_ids` ar cere
+        # semnatarului drept pe sale.order degeaba — ORM-ul interogheaza sale.order
+        # chiar si cand relatia e goala, deci simpla citire ridica AccessError.
+        if self.contract_type != 'purchase' and self.sale_ids:
             for s in self.sale_ids.filtered(lambda x: x.state in ['draft','sent']):
                 s.action_confirm()
         return True
@@ -1023,7 +1065,7 @@ class ContractElement(models.Model):
             return
         DataSet = self.env['smart.contract.related.data']
         kv_type_map = {'text': 'text', 'integer': 'float', 'float': 'float',
-                       'monetary': 'currency', 'datetime': 'datetime', 'date': 'datetime'}
+                       'monetary': 'currency', 'currency': 'currency' ,'datetime': 'datetime', 'date': 'datetime'}
         for span in tree.iter('span'):
             if not self._is_sc_var_span(span):
                 continue
@@ -1037,18 +1079,30 @@ class ContractElement(models.Model):
                 continue
             scope, key = parts[0], parts[1]
             kv_type = kv_type_map.get(vtype, 'text')
+
+            if kv_type == 'float':
+                    val_field = 'number_float'
+            elif kv_type == 'currency':
+                    val_field = 'currency_id'
+            elif kv_type == 'datetime':
+                    val_field = 'data'
+            else:
+                    val_field = 'text'
+
             if scope == 'attrelation':
                 existing = self.contract_id.related_data_ids.filtered(lambda r: r.name == key)
                 if existing:
-                    existing.write({'text': value, 'type': kv_type})
+                    existing.write({val_field: value, 'type': kv_type})
+                                                                   
                 else:
                     DataSet.create({
                         'name': key,
                         'type': kv_type,
                         'contract_id': self.contract_id.id,
-                        'text': value,
+                         val_field: value,
                         'element_id': self.id,
                     })
+
             elif scope == 'localrelation':
                 existing = self.attribute_ids.filtered(lambda r: r.name == key)
                 if existing:

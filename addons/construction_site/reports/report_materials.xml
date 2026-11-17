@@ -79,12 +79,16 @@
 	            	decoration-success="requested_state in ['hipo_request','fix_request']"  
 	            	decoration-info="requested_state in ['hiper_request']"  
 	            	decoration-warning="requested_state in ['no_plan']">
-                    <field name="requested_state" invisible="1"/>
+                    <field name="requested_state" column_invisible="1"/>
+                    <field name="project_currency_id" column_invisible="1"/>
+                    <field name="company_currency_id" column_invisible="1"/>
                     <field name="project_id" optional="show"/>
                     <field name="task_id" optional="show"/>
                     <field class="col_w" name="product_id" optional="show"/>
-                    <field name="unit_price" sum="unit_price" optional="show"/>
-                    <field name="price_subtotal" sum="price_subtotal" optional="show"/>
+                    <field name="converted_unit_price" sum="converted_unit_price" optional="show" widget="monetary" options="{'currency_field': 'project_currency_id'}"/>
+                    <field name="converted_unit_price_company" sum="converted_unit_price_company" optional="show" options="{'currency_field': 'company_currency_id'}"/>
+                    <field name="converted_price_subtotal" sum="converted_price_subtotal" optional="show" widget="monetary" options="{'currency_field': 'project_currency_id'}"/>
+                    <field name="converted_price_subtotal_company" sum="converted_price_subtotal_company" optional="show" options="{'currency_field': 'company_currency_id'}"/>
                     <field name="required_qty" sum="required_qty" optional="show"/>
                     <field name="planned_qty" sum="planned_qty" optional="show"/>
                     <field name="purchase_qty" sum="purchase_qty" optional="show"/>

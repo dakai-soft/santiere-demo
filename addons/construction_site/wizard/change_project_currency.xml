@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_change_currency_wizard_form" model="ir.ui.view">
+        <field name="name">project.change.currency.wizard Form</field>
+        <field name="model">project.change.currency.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Change Project Currency">
+                <group>
+                    <field name="project_id" readonly="1" invisible="1"/>
+                    <field name="current_currency_id"/>
+                    <field name="new_currency_id"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Change Currency" class="oe_highlight" type="object"
+                            confirm="Are you sure you want to change the project currency? Every cost and price on its tasks will be converted."/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

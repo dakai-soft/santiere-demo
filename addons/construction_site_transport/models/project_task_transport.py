@@ -1,21 +1,41 @@
 from odoo import api, fields, models, _
-from datetime import datetime
+from odoo.tools.misc import clean_context
 
 
 class TaskTransport(models.Model):
     _name = "project.task.transport"
+    _inherit = ["currency.mixin", "project.task.cashflow.mixin"]
     _description = "Transports linked to Site Work"
     _order = "sequence,id"
+
+    _price_fields = ["unit_cost_override","km_cost"]
+    _effective_price_fields = ["km_cost"]
+    _cashflow_category = "transport"
+    _cashflow_link_field = "transport_id"
+
+    @property
+    def _effective_conversion_date(self):
+        return self.planned_date or super()._effective_conversion_date
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
     task_id = fields.Many2one("project.task", string=_("Task"), ondelete="cascade")
+    project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     transport_id = fields.Many2one(
         "fleet.vehicle", string=_("Transport"), copy=True, required=True
     )
     km_cost = fields.Float(compute="_compute_km_cost", store=True)
     km_cost_company = fields.Float(compute="_compute_km_cost", store=True)
+
+    unit_cost_override = fields.Float(
+        string=_("Planned KM Cost Given"),
+        copy=True,
+        help="Cost per kilometre named by the plan this line came from, "
+             "instead of the vehicle's own price. Zero means none was named.",
+        # km_cost is computed from the vehicle, so a value written into it is
+        # recomputed away. A named cost lives here and the compute reads it.
+    )
 
     planned_date = fields.Date(string=_("Planned Date"), copy=True, )
     planned_kms = fields.Float(string=_("Planned KM"), copy=True, )
@@ -37,7 +57,6 @@ class TaskTransport(models.Model):
     analytic_account_line_id = fields.Many2one('account.analytic.line', ondelete="cascade")
     description = fields.Char(string='Description')
     remarks = fields.Text(string='Remarks', readonly=False)
-    budget_line_id = fields.Many2one('project.cashflow.budget.line', copy=False, ondelete='cascade')
 
     def _genOrd(self):
         def Convert(tup, di):
@@ -99,22 +118,23 @@ class TaskTransport(models.Model):
                     -1 * task_transp.effective_kms * task_transp.km_cost_company
             )
 
-    @api.depends("transport_id", "transport_id.sale_km_price")
+    @api.depends("transport_id", "transport_id.sale_km_price", "unit_cost_override")
     def _compute_km_cost(self):
         for s in self:
+            if s.unit_cost_override:
+                # A price named by the plan, already in the line's currency.
+                s.km_cost = s.unit_cost_override
+                s.km_cost_company = s.convert_company(
+                    s.unit_cost_override, s.currency_id, s.task_id.create_date
+                )
+                continue
             s.km_cost = s.convert_price(s.transport_id.sale_km_price, s.transport_id.currency_id, s.task_id.create_date)
             s.km_cost_company = s.convert_company(s.transport_id.sale_km_price, s.transport_id.currency_id, s.task_id.create_date)
 
-    @api.depends(
-        'transport_id.sale_km_price',
-        'km_cost',
-        'effective_kms',
-        'planned_kms'
-    )
+    @api.depends('km_cost', 'effective_kms', 'planned_kms')
     def _compute_prices(self):
         for s in self:
-            punit = s.convert_price(s.transport_id.sale_km_price or s.km_cost, s.transport_id.currency_id,
-                                    s.task_id.create_date)
+            punit = s.km_cost
             s.price_unit = punit
             s.price_total_planned = punit * s.planned_kms
             s.price_total_received = punit * s.effective_kms
@@ -129,7 +149,11 @@ class TaskTransport(models.Model):
         for transport in self:
             analytic_account_line_id = transport.analytic_account_line_id
             if not analytic_account_line_id:
-                transport.analytic_account_line_id = analytic_account_line_id.create({
+                # Fără valorile implicite din context: `default_project_id`
+                # de pe task ar face din linie un pontaj, iar `hr_timesheet`
+                # i-ar recalcula suma din costul orar al angajatului.
+                transport.analytic_account_line_id = analytic_account_line_id.with_context(
+                    clean_context(self.env.context)).create({
                     'name': _('Transport %s') % transport.transport_id.name,
                     'unit_amount': transport.effective_kms,
                     'product_uom_id': uom_km_id,
@@ -149,53 +173,30 @@ class TaskTransport(models.Model):
         else:
             self.mapped("task_id")._incrementCostTask()
 
+    def _cashflow_name(self):
+        return self.transport_id.display_name
+
     @api.model_create_multi
     def create(self, values):
         records = super(TaskTransport, self).create(values)
-        for res in records:
-            budget_line = self.env['project.cashflow.budget.line'].create({
-                'name': res.transport_id.display_name,
-                'task_id': res.task_id.id,
-                'project_id': res.task_id.project_id.id,
-                'date': datetime.today().strftime('%Y-%m-%d'),
-                'category': 'transport',
-                'amount': res.planned_cost,
-                'type': 'expense',
-                'transport_id': res.id
-            })
-            res.budget_line_id = budget_line.id
+        records._create_budget_lines()
         records.syncAnalyticLines()
         records._incrementParentTask()
         return records
 
     def write(self, values):
         res = super(TaskTransport, self).write(values)
-        if res:
-            for rec in self:
-                if rec.budget_line_id:
-                    rec.budget_line_id.write({
-                        'name': rec.transport_id.display_name,
-                        'task_id': rec.task_id.id,
-                        'project_id': rec.task_id.project_id.id,
-                        'date': datetime.today().strftime('%Y-%m-%d'),
-                        'category': 'transport',
-                        'amount': rec.planned_cost,
-                        'type': 'expense',
-                        'transport_id': rec.id
-                    })
+        self._sync_budget_lines()
         self.syncAnalyticLines()
         self._incrementParentTask()
         return res
 
     def unlink(self):
         tasks = self.mapped("task_id")
-        budget_line_ids = self.mapped('budget_line_id').ids
         analytic_line_ids = self.mapped('analytic_account_line_id').ids
 
         result = super(TaskTransport, self).unlink()
 
-        if budget_line_ids:
-            self.env['project.cashflow.budget.line'].sudo().browse(budget_line_ids).unlink()
         if analytic_line_ids:
             self.env['account.analytic.line'].sudo().browse(analytic_line_ids).unlink()
 

@@ -36,8 +36,8 @@ class ProjectTaskProductImport(models.TransientModel):
             })
         return vals
     
-    def execute(self):
-        data = super(ProjectTaskProductImport, self).execute()
+    def _execute_flat(self):
+        data = super(ProjectTaskProductImport, self)._execute_flat()
         colect = {}
         for d in data:
             if d.get('hours_qty', 0) == 0:
@@ -49,11 +49,12 @@ class ProjectTaskProductImport(models.TransientModel):
             colect[d.get('task_id')][d.get('hours_cost')] += d.get('hours_qty')
         
         for task_id, hours_dict in colect.items():
+            # hourly_cost is computed (an HR field), the file's cost is not written
             task_id.task_employee_ids = [
                 (0, 0, {
                     'planned_hours': hours,
-                    'hourly_cost': cost,
                     })
-                for cost, hours in hours_dict.items()
+                for hours in hours_dict.values()
                 ]
+            self._import_reveal(task_id, 'employee')
         return data

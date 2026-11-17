@@ -9,6 +9,10 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     purchase_force_qty = fields.Boolean(string=_("Construction - Purchase Force Qty"), help=_("Generate purchase from procurment regardless supply warehouse stock."))
+    procure_services = fields.Boolean(
+        string=_("Construction - RFQ for Services"),
+        help=_("Generate RFQ from procurement for service products."),
+    )
 
     def _generate_construction_demo_data(self):
         """

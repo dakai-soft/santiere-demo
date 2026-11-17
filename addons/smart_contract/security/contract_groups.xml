@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Dakai Soft SRL -->
+<odoo>
+
+    <!--
+        Grupul de SEMNARE, separat de cel de creare.
+
+        Semnarea nu e o editare oarecare: pe un contract de achiziție ea
+        EXECUTĂ acțiuni de achiziție - creează contracte de facturare
+        (`contract.contract`) și confirmă comanda
+        (`purchase_contract/models/smart_contract.py`). Fără o poartă,
+        `smart.contract.set_signed` era o cale prin care oricine cu drept de
+        scriere ajungea să confirme comenzi de achiziție, fără să aibă niciun
+        drept de achiziție.
+
+        Crearea și pregătirea contractului rămân largi - le poate face cine
+        cumpără sau cine vinde. Doar semnătura e restrânsă.
+
+        Fișier FĂRĂ `noupdate`: apartenența grupului (`implied_ids`) e o decizie
+        de configurare care trebuie să se poată ajusta la upgrade.
+    -->
+    <record id="group_smart_contract_signer" model="res.groups">
+        <field name="name">Semnatar Contracte</field>
+    </record>
+
+    <!-- Managerul de achiziții semnează contractele de achiziție: primește
+         grupul de semnare din start, ca fluxul să funcționeze fără
+         configurare manuală. -->
+    <record id="purchase.group_purchase_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('smart_contract.group_smart_contract_signer'))]"/>
+    </record>
+
+</odoo>

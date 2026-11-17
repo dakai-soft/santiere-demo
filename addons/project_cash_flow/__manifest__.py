@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Project Cash Flow Expert',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.7',
     'summary': """
         Project cash flow tracking: Planned vs Invoiced vs Paid.
     """,

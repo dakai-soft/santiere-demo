@@ -3,3 +3,4 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
 from . import test_norm_coupling
+from . import test_access_rights
