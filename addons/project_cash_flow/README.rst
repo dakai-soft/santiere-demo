@@ -10,7 +10,7 @@ Project cash flow tracking: Planned vs Invoiced vs Paid.
 
 |badge_licenta|
 
-Versiune 19.0.1.0.6 · Odoo 19.0 · Dakai Soft SRL
+Versiune 19.0.1.0.7 · Odoo 19.0 · Dakai Soft SRL
 
 Documentație
 ------------

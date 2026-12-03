@@ -2,7 +2,7 @@ from odoo import api, models, fields
 
 class ProjectCashflowBudgetLine(models.Model):
     _inherit = 'project.cashflow.budget.line'
-    _description = 'Linii de Buget Detaliate'
+    _description = 'Detailed Budget Lines'
 
     transport_id = fields.Many2one('project.task.transport', copy=False, ondelete='cascade', index='btree_not_null')
     category = fields.Selection(selection_add=[('transport', 'Transport')], ondelete={'transport': 'cascade'})

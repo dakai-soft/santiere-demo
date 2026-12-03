@@ -35,6 +35,10 @@ class TestAccessRights(TransactionCase):
             'is_construction_site': True,
             'category_id': cls.category.id,
             'supply_warehouse_id': cls.supply_warehouse.id,
+            'consume_loc_id': cls.env['stock.location'].create({'name': 'Rights Consume', 'usage': 'production'}).id,
+            'consume_type_id': cls.env['stock.picking.type'].create({
+                'name': 'Rights Consume', 'sequence_code': 'RCONS', 'code': 'internal',
+            }).id,
         })
         cls.task = cls.env['project.task'].create({'name': 'Rights Task', 'project_id': cls.project.id})
         # angajat de santier: proiecte, fara vanzari, stoc, achizitii sau contabilitate

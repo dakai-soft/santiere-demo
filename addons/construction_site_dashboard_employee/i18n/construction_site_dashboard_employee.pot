@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_dashboard_employee
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:20+0000\n"
+"PO-Revision-Date: 2026-11-28 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "A positive difference means an overrun vs. planned."
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "By Employee"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Construction Site"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Customer"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Department"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Detail by Employee"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Difference"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Effective (hours)"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Effective Cost"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Effective Hours"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Effective Hours by Construction Site"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Effective Hours by Department"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid ""
+"Hours and cost, planned vs. effective, by employee and construction site. "
+"Costs in company currency."
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_employee.dashboard_employee_occupancy
+msgid "Labour"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Planned (hours)"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Planned Cost"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Site Status"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Top 10: Planned vs. Effective Hours"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Utilisation Rate"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "Where the Work Was Done"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "effective vs. planned"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "hours"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "planned:"
+msgstr ""
+
+#. module: construction_site_dashboard_employee
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_employee/data/files/employee_dashboard.json:0
+msgid "vs. planned"
+msgstr ""

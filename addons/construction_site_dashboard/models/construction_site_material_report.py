@@ -3,19 +3,19 @@
 from odoo import fields, models
 
 STATUS_SELECTION = [
-    ("0_not_ordered", "Necomandat"),
-    ("1_partial", "Comandat parțial"),
-    ("2_to_receive", "De recepționat"),
-    ("3_received", "Recepționat"),
+    ("0_not_ordered", "Not Ordered"),
+    ("1_partial", "Partially Ordered"),
+    ("2_to_receive", "To Receive"),
+    ("3_received", "Received"),
 ]
 
 
 class ConstructionSiteMaterialReport(models.Model):
-    """Starea aprovizionării cu materiale: un rând pe material planificat pe task.
+    """Material supply status: one row per material planned on a task.
 
-    Valorile sunt în moneda companiei, la costul unitar planificat
-    (cost planificat / cantitate planificată), ca să poată fi adunate între
-    materiale cu unități de măsură diferite.
+    Values are in company currency, at the planned unit cost
+    (planned cost / planned quantity), so that they can be summed across
+    materials with different units of measure.
     """
 
     _name = "construction.site.material.report"
@@ -28,39 +28,37 @@ class ConstructionSiteMaterialReport(models.Model):
         "project.task.product": [
             "task_id", "product_id", "uom_id", "planned_date", "planned_qty", "purchase_qty",
             "received_qty", "consumed_qty", "material_planned_cost_company",
-            "material_cost_company", "company_id",
+            "material_cost_company", "company_id", "product_categ_id",
         ],
         "project.task": ["project_id", "company_id", "company_currency_id", "is_construction_site"],
         "project.project": ["partner_id", "user_id", "company_id", "active"],
-        "product.product": ["product_tmpl_id"],
-        "product.template": ["categ_id"],
     }
 
-    project_id = fields.Many2one("project.project", string="Șantier", readonly=True)
+    project_id = fields.Many2one("project.project", string="Construction Site", readonly=True)
     task_id = fields.Many2one("project.task", string="Task", readonly=True)
     product_id = fields.Many2one("product.product", string="Material", readonly=True)
-    product_categ_id = fields.Many2one("product.category", string="Categorie", readonly=True)
-    uom_id = fields.Many2one("uom.uom", string="UM", readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Client", readonly=True)
-    user_id = fields.Many2one("res.users", string="Manager proiect", readonly=True)
-    company_id = fields.Many2one("res.company", string="Companie", readonly=True)
-    currency_id = fields.Many2one("res.currency", string="Monedă", readonly=True)
-    planned_date = fields.Date(string="Necesar la", readonly=True)
+    product_categ_id = fields.Many2one("product.category", string="Category", readonly=True)
+    uom_id = fields.Many2one("uom.uom", string="UoM", readonly=True)
+    partner_id = fields.Many2one("res.partner", string="Customer", readonly=True)
+    user_id = fields.Many2one("res.users", string="Project Manager", readonly=True)
+    company_id = fields.Many2one("res.company", string="Company", readonly=True)
+    currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
+    planned_date = fields.Date(string="Needed By", readonly=True)
 
-    planned_qty = fields.Float(string="Cant. planificată", readonly=True)
-    purchase_qty = fields.Float(string="Cant. comandată", readonly=True)
-    received_qty = fields.Float(string="Cant. recepționată", readonly=True)
-    consumed_qty = fields.Float(string="Cant. consumată", readonly=True)
+    planned_qty = fields.Float(string="Planned Qty", readonly=True)
+    purchase_qty = fields.Float(string="Ordered Qty", readonly=True)
+    received_qty = fields.Float(string="Received Qty", readonly=True)
+    consumed_qty = fields.Float(string="Consumed Qty", readonly=True)
 
-    planned_value = fields.Monetary(string="Valoare planificată", readonly=True)
-    ordered_value = fields.Monetary(string="Valoare comandată", readonly=True)
-    received_value = fields.Monetary(string="Valoare recepționată", readonly=True)
-    consumed_value = fields.Monetary(string="Cost consumat", readonly=True)
-    to_order_value = fields.Monetary(string="De comandat", readonly=True)
-    to_receive_value = fields.Monetary(string="De recepționat", readonly=True)
+    planned_value = fields.Monetary(string="Planned Value", readonly=True)
+    ordered_value = fields.Monetary(string="Ordered Value", readonly=True)
+    received_value = fields.Monetary(string="Received Value", readonly=True)
+    consumed_value = fields.Monetary(string="Consumed Cost", readonly=True)
+    to_order_value = fields.Monetary(string="To Order", readonly=True)
+    to_receive_value = fields.Monetary(string="To Receive", readonly=True)
 
-    status = fields.Selection(STATUS_SELECTION, string="Stare", readonly=True)
-    is_late = fields.Boolean(string="Întârziat", readonly=True)
+    status = fields.Selection(STATUS_SELECTION, string="Status", readonly=True)
+    is_late = fields.Boolean(string="Is Late", readonly=True)
 
     @property
     def _table_query(self):
@@ -82,7 +80,7 @@ class ConstructionSiteMaterialReport(models.Model):
                        t.project_id,
                        tp.task_id,
                        tp.product_id,
-                       pt.categ_id AS product_categ_id,
+                       tp.product_categ_id,
                        tp.uom_id,
                        p.partner_id,
                        p.user_id,
@@ -102,8 +100,6 @@ class ConstructionSiteMaterialReport(models.Model):
                 FROM project_task_product tp
                 JOIN project_task t ON t.id = tp.task_id
                 JOIN project_project p ON p.id = t.project_id
-                LEFT JOIN product_product pp ON pp.id = tp.product_id
-                LEFT JOIN product_template pt ON pt.id = pp.product_tmpl_id
                 {self._site_closing_join()}
                 WHERE t.is_construction_site
             ) m

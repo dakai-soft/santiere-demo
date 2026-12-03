@@ -3,18 +3,18 @@
     <template id="construction_cost_structure_equipment" inherit_id="construction_site.construction_cost_structure">
         <xpath expr="//div[@class='cost_materiale']" position="after">
             <div class="cost_echipamente">
-                <p style="background: #e7e7e7;padding: 0px 5px;margin-bottom: 4px;"><b>COST ECHIPAMENTE:</b></p>
-                <p class="mb-0" style="padding-left: 5px;"><b>Cost planificat:</b> <span t-esc="task.equipment_planned_cost"/> <span t-field="task.currency_id"/></p>
-                <p class="mb-0" style="padding-left: 5px;"><b>Cost efectiv:</b> <span t-esc="task.equipment_cost"/> <span t-field="task.currency_id"/></p>
+                <p style="background: #e7e7e7;padding: 0px 5px;margin-bottom: 4px;"><b>EQUIPMENT COST:</b></p>
+                <p class="mb-0" style="padding-left: 5px;"><b>Planned Cost:</b> <span t-esc="task.equipment_planned_cost"/> <span t-field="task.currency_id"/></p>
+                <p class="mb-0" style="padding-left: 5px;"><b>Actual Cost:</b> <span t-esc="task.equipment_cost"/> <span t-field="task.currency_id"/></p>
                 <table class="table" t-if="task.task_equipment_ids">
                     <thead>
                         <tr>
-                            <th>Echipament</th>
-                            <th>Cost echipament/ora</th>
-                            <th>Ore planificate</th>
-                            <th>Cost planificat</th>
-                            <th>Durata efectiva</th>
-                            <th>Cost efectiv</th>
+                            <th>Equipment</th>
+                            <th>Equipment Cost/Hour</th>
+                            <th>Planned Hours</th>
+                            <th>Planned Cost</th>
+                            <th>Actual Duration</th>
+                            <th>Actual Cost</th>
                         </tr>
                     </thead>
                     <tbody>

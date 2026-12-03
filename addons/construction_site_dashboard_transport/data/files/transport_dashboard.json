@@ -118,17 +118,17 @@
    "merges": [],
    "cells": {
     "A1": "[Transport](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
-    "A2": "Km și cost, planificat față de efectiv, pe vehicul și șantier. Costuri în moneda companiei.",
-    "A7": "[Top 10: km planificate față de efective](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
-    "A11": "[Unde s-a lucrat](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
-    "A15": "[Detaliu pe vehicul](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
-    "A16": "Diferența pozitivă înseamnă depășire față de planificat.",
-    "A18": "Transport",
-    "B18": "Planificat (km)",
-    "C18": "Efectiv (km)",
-    "D18": "Diferență",
-    "E18": "Cost planificat",
-    "F18": "Cost efectiv",
+    "A2": "=_t(\"Km and cost, planned vs. effective, by vehicle and construction site. Costs in company currency.\")",
+    "A7": "[Top 10: Planned vs. Effective Km](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
+    "A11": "[Where the Work Was Done](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
+    "A15": "[Detail by Vehicle](odoo://ir_menu_xml_id/construction_site_transport.project_task_transport_report_menu)",
+    "A16": "=_t(\"A positive difference means an overrun vs. planned.\")",
+    "A18": "=_t(\"Transport\")",
+    "B18": "=_t(\"Planned (km)\")",
+    "C18": "=_t(\"Effective (km)\")",
+    "D18": "=_t(\"Difference\")",
+    "E18": "=_t(\"Planned Cost\")",
+    "F18": "=_t(\"Effective Cost\")",
     "A19": "=IFERROR(PIVOT.HEADER(2,\"#transport_id\",1),\"\")",
     "B19": "=IFERROR(IF(PIVOT.HEADER(2,\"#transport_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"planned_kms\",\"#transport_id\",1)),\"\")",
     "C19": "=IFERROR(IF(PIVOT.HEADER(2,\"#transport_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"effective_kms\",\"#transport_id\",1)),\"\")",
@@ -361,11 +361,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Km efective",
+       "text": "Effective Km",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -374,7 +374,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "b28e8e68-17eb-5e20-a8cf-0350ee13e1b1"
      },
      "offset": {
@@ -392,11 +392,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Grad de utilizare",
+       "text": "Utilisation Rate",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B5",
+      "keyValue": "Data!B5",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -405,7 +405,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "c6030c5a-47a3-538d-8877-706630ee9363"
      },
      "offset": {
@@ -423,20 +423,20 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost efectiv",
+       "text": "Effective Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "difference",
       "baselineDescr": {
-       "text": "față de planificat"
+       "text": "vs. planned"
       },
       "baselineColorUp": "#DC6965",
       "baselineColorDown": "#00A04A",
-      "baseline": "Date!B3",
+      "baseline": "Data!B3",
       "chartId": "c77d7842-9570-5407-a09b-c019e2da52be"
      },
      "offset": {
@@ -454,7 +454,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Pe vehicul",
+       "text": "By Vehicle",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -464,16 +464,16 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B9:B19",
+        "dataRange": "Data!B9:B19",
         "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C9:C19",
+        "dataRange": "Data!C9:C19",
         "backgroundColor": "#3B82F6"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A10:A19",
+      "labelRange": "Data!A10:A19",
       "axesDesign": {},
       "chartId": "47124e95-c159-50c1-949d-515ceb52ffee"
      },
@@ -492,7 +492,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Km efective pe șantier",
+       "text": "Effective Km by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -564,7 +564,7 @@
   },
   {
    "id": "10da5f8d-ebf4-5662-93be-d9ae1d4e571c",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -601,12 +601,12 @@
     "A5": "use",
     "B5": "=IFERROR(B2/B1,0)",
     "A6": "use_txt",
-    "B6": "=\"efectiv față de planificat\"",
+    "B6": "=_t(\"effective vs. planned\")",
     "A7": "planned_txt",
-    "B7": "=\"planificat: \"&TEXT(B1,\"#,##0\")&\" km\"",
-    "A9": "Transport",
-    "B9": "Planificat (km)",
-    "C9": "Efectiv (km)",
+    "B7": "=_t(\"planned:\")&\" \"&TEXT(B1,\"#,##0\")&\" \"&_t(\"km\")",
+    "A9": "=_t(\"Transport\")",
+    "B9": "=_t(\"Planned (km)\")",
+    "C9": "=_t(\"Effective (km)\")",
     "A10": "=IFERROR(PIVOT.HEADER(2,\"#transport_id\",1),\"\")",
     "B10": "=IFERROR(PIVOT.VALUE(2,\"planned_kms\",\"#transport_id\",1),0)",
     "C10": "=IFERROR(PIVOT.VALUE(2,\"effective_kms\",\"#transport_id\",1),0)",
@@ -749,7 +749,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "project.task.transport",
    "domain": [],
    "context": {},
@@ -797,7 +797,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe vehicul",
+   "name": "By Vehicle",
    "model": "project.task.transport",
    "domain": [],
    "context": {},
@@ -856,28 +856,28 @@
   {
    "id": "f322e8c5-69f2-51e6-b092-43a19e8a04ef",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "8311ac46-0a13-5fd0-b202-5f442c9065b2",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "4f6b7289-fbf6-5d14-9350-77dbdfbb17d2",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "5c0478dd-24d2-5f8a-b407-833957ec6469",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {

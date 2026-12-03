@@ -1,8 +1,8 @@
 # Copyright 2026 Dakai Soft SRL
 # License OPL-1 (Odoo Proprietary License v1.0).
-"""O singură secțiune în Dashboards: dashboard-urile din secțiunile vechi
-(Execuție, Financiar, Resurse, Garanție) trec în „Construction Site” înainte ca
-Odoo să șteargă secțiunile vechi (grupul e obligatoriu pe dashboard)."""
+"""A single section in Dashboards: the dashboards of the old sections
+(Execution, Finance, Resources, Warranty) move to "Construction Site" before
+Odoo deletes the old sections (the group is required on a dashboard)."""
 
 
 def migrate(cr, version):

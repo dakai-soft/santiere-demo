@@ -50,6 +50,13 @@
         <field name="res_model">project.category</field>
         <field name="view_mode">list,form</field>
     </record>
+
+    <record id="action_construction_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'construction_site'}</field>
+    </record>
     
     <menuitem
         name="Project Categories"
@@ -62,7 +69,7 @@
     <menuitem
         id="construction_site_menu_settings"
         name="Settings"
-        action="project.project_config_settings_action"
+        action="action_construction_settings"
         parent="construction_site_menu_config"
         groups="base.group_system"
         sequence="0"/>

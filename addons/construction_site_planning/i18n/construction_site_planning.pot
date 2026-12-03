@@ -1,0 +1,178 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:21+0000\n"
+"PO-Revision-Date: 2026-11-28 16:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model,name:construction_site_planning.model_construction_planning_mixin
+msgid "Construction Resource Planning Mixin"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model,name:construction_site_planning.model_construction_resource_planning
+msgid "Construction Resource Planning Overview"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_planning_mixin__display_name
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__employee
+msgid "Employee"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Employees"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,help:construction_site_planning.field_construction_planning_mixin__planned_date_end
+msgid ""
+"End of the planned consumption: the allocated hours spread over the working "
+"schedule (skipping nights, weekends and leaves). Resizing the pill in the "
+"Gantt updates the allocated hours, counted as working hours."
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Equipment"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_planning_mixin__id
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.actions.act_window,help:construction_site_planning.action_construction_resource_planning
+msgid "Nothing planned yet"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_form
+msgid "Open Resource Line"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.ui.menu,name:construction_site_planning.construction_site_menu_planning_overview
+msgid "Overview"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Planned"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_planning_mixin__planned_date_end
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__date_stop
+msgid "Planned End"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__planned_hours
+msgid "Planned Hours"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_planning_mixin__planned_date_start
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__date_start
+msgid "Planned Start"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.ui.menu,name:construction_site_planning.construction_site_menu_planning
+msgid "Planning"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Project"
+msgstr ""
+
+#. module: construction_site_planning
+#. odoo-python
+#: code:addons/construction_site_planning/models/construction_resource_planning.py:0
+msgid "Resource"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_gantt
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_list
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Resource Planning"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.actions.act_window,name:construction_site_planning.action_construction_resource_planning
+msgid "Resource Planning Overview"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__resource_type
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Resource Type"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,help:construction_site_planning.field_construction_planning_mixin__planned_date_start
+msgid ""
+"Start of the planned consumption: the first working moment of the planned "
+"date, according to the working schedule of the resource."
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Subcontracting"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields,field_description:construction_site_planning.field_construction_resource_planning__task_id
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Task"
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.actions.act_window,help:construction_site_planning.action_construction_resource_planning
+msgid ""
+"This overview gathers the planned resources of all\n"
+"                construction tasks in a single Gantt. Plan the resources on\n"
+"                the task tabs or in the dedicated planning Gantt views."
+msgstr ""
+
+#. module: construction_site_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_list
+msgid "Total Hours"
+msgstr ""
+
+#. module: construction_site_planning
+#: model:ir.model.fields.selection,name:construction_site_planning.selection__construction_resource_planning__resource_type__transport
+#: model_terms:ir.ui.view,arch_db:construction_site_planning.construction_resource_planning_view_search
+msgid "Transport"
+msgstr ""

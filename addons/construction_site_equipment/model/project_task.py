@@ -2,7 +2,7 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 
 
 class Task(models.Model):
@@ -29,6 +29,15 @@ class Task(models.Model):
         super()._convert_related_currency_lines()
         for equipment in self.task_equipment_ids:
             equipment.convert_all_prices()
+
+    def _get_currency_preview_categories(self):
+        categories = super()._get_currency_preview_categories()
+        categories.append({
+            'category': 'equipment',
+            'label': _("Equipment"),
+            'line_field': 'task_equipment_ids',
+        })
+        return categories
 
     def _compute_planned_cost_equipment(self):
         equipment_planned_cost = equipment_cost = 0

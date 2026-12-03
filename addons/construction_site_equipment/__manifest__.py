@@ -2,7 +2,7 @@
 {
     'name': 'Construction Site Equipment',
     'description': "Construction Site Equipment",
-    'version': "19.0.0.2.5",
+    'version': "19.0.0.2.7",
     'category': "Construction",
     'website': "https://dakai.ro",
     'author': "Dakai SOFT SRL",

@@ -1,49 +1,65 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site_transport
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-28 11:34+0000\n"
-"PO-Revision-Date: 2026-05-28 11:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "<b>COST TRANSPORT:</b>"
-msgstr ""
+msgid "<b>Actual Cost:</b>"
+msgstr "<b>Cost efectiv:</b>"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "<b>Cost efectiv:</b>"
-msgstr ""
+msgid "<b>Planned Cost:</b>"
+msgstr "<b>Cost planificat:</b>"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "<b>Cost planificat:</b>"
-msgstr ""
+msgid "<b>TRANSPORT COST:</b>"
+msgstr "<b>COST TRANSPORT:</b>"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.view_task_form2_inherited
 msgid "<span>Transport Report</span>"
-msgstr ""
+msgstr "<span>Raport transport</span>"
+
+#. module: construction_site_transport
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
+msgid "Actual Cost"
+msgstr "Cost efectiv"
+
+#. module: construction_site_transport
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
+msgid "Actual Duration"
+msgstr "Durată efectivă"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__analytic_account_line_id
 msgid "Analytic Account Line"
-msgstr ""
+msgstr "Linie cont analitic"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__user_ids
 msgid "Assignees"
-msgstr ""
+msgstr "Alocați"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__budget_line_id
+msgid "Budget Line"
+msgstr "Linie de buget"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cashflow_budget_line__category
+msgid "Category"
+msgstr "Categorie"
 
 #. module: construction_site_transport
 #: model:ir.model,name:construction_site_transport.model_res_company
@@ -51,62 +67,82 @@ msgid "Companies"
 msgstr "Companii"
 
 #. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__company_id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__company_id
 msgid "Company"
-msgstr ""
+msgstr "Companie"
 
 #. module: construction_site_transport
-#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "Cost efectiv"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
 
 #. module: construction_site_transport
-#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "Cost planificat"
-msgstr ""
+#: model:ir.model,name:construction_site_transport.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr "Profitabilitate șantier"
 
 #. module: construction_site_transport
-#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "Cost transport/km"
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__conversion_history
+msgid "Conversion History"
+msgstr "Istoric conversii"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,help:construction_site_transport.field_project_task_transport__unit_cost_override
+msgid ""
+"Cost per kilometre named by the plan this line came from, instead of the "
+"vehicle's own price. Zero means none was named."
 msgstr ""
+"Costul pe kilometru indicat de planul din care provine această linie, în "
+"locul prețului propriu al vehiculului. Zero înseamnă că nu s-a indicat "
+"niciunul."
 
 #. module: construction_site_transport
 #: model:ir.model,website_form_label:construction_site_transport.model_project_task
 msgid "Create a Task"
-msgstr "Creați o sarcină"
+msgstr "Creați un obiectiv"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__currency_id
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__currency_id
 msgid "Currency"
-msgstr ""
+msgstr "Monedă"
 
 #. module: construction_site_transport
 #. odoo-python
 #: code:addons/construction_site_transport/models/project_project.py:0
 msgid "Delivery from Supply WH"
-msgstr ""
+msgstr "Livrare din depozitul de aprovizionare"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__description
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__description
 msgid "Description"
-msgstr ""
+msgstr "Descriere"
+
+#. module: construction_site_transport
+#: model:ir.model,name:construction_site_transport.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr "Linii de buget detaliate"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_fleet_vehicle__display_name
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cash_flow_report__display_name
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cashflow_budget_line__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_project__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_site_invoice__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_cost_product_report__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__display_name
 #: model:ir.model.fields,field_description:construction_site_transport.field_res_company__display_name
@@ -114,266 +150,298 @@ msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: construction_site_transport
-#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "Durata efectiva"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_view_form
+msgid "Effective"
+msgstr "Efectiv"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__effective_cost
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__effective_cost
 msgid "Effective Cost"
-msgstr ""
+msgstr "Cost efectiv"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr "Cost efectiv (companie)"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__effective_cost_company
+msgid "Effective Cost Company"
+msgstr "Cost efectiv companie"
+
+#. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__effective_kms
 msgid "Effective KM"
-msgstr ""
+msgstr "Km efectivi"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__effective_kms
 msgid "Effective km"
-msgstr ""
+msgstr "Km efectivi"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_fleet_vehicle__id
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cash_flow_report__id
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cashflow_budget_line__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_project__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_site_invoice__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_cost_product_report__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__id
 #: model:ir.model.fields,field_description:construction_site_transport.field_res_company__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__invoiced_hours
 msgid "Invoiced Hours"
-msgstr ""
+msgstr "Ore facturate"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__km_cost
 msgid "Km Cost"
-msgstr ""
+msgstr "Cost pe km"
 
 #. module: construction_site_transport
-#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
-msgid "Km planificați"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__km_cost_company
+msgid "Km Cost Company"
+msgstr "Cost pe km companie"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare la"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__ord
 msgid "Ord"
-msgstr ""
+msgstr "Nr. crt."
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__parent_id
 msgid "Parent Task"
-msgstr ""
+msgstr "Obiectiv principal"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__planned_cost
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
 msgid "Planned Cost"
-msgstr ""
+msgstr "Cost planificat"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr "Cost planificat (companie)"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__planned_cost_company
+msgid "Planned Cost Company"
+msgstr "Cost planificat companie"
+
+#. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__planned_date
 msgid "Planned Date"
-msgstr ""
+msgstr "Dată planificată"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__planned_kms
 msgid "Planned KM"
-msgstr ""
+msgstr "Km planificați"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__unit_cost_override
+msgid "Planned KM Cost Given"
+msgstr "Cost pe km planificat indicat"
+
+#. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__planned_kms
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
 msgid "Planned km"
-msgstr ""
+msgstr "Km planificați"
+
+#. module: construction_site_transport
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_view_form
+msgid "Planning"
+msgstr "Planificare"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__price_total_planned
 msgid "Price Total Planned"
-msgstr ""
+msgstr "Preț total planificat"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__price_total_received
 msgid "Price Total Received"
-msgstr ""
+msgstr "Preț total recepționat"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__price_unit
 msgid "Price Unit"
-msgstr ""
+msgstr "Preț unitar"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_fleet_vehicle__sale_km_price
 msgid "Price per km"
-msgstr ""
+msgstr "Preț pe km"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model,name:construction_site_transport.model_project_project
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__project_id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__project_id
 msgid "Project"
 msgstr "Proiect"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
-#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__manager_id
-msgid "Project Manager"
-msgstr ""
+#: model:ir.model,name:construction_site_transport.model_project_cash_flow_report
+msgid "Project Cash Flow Report (Daily)"
+msgstr "Raport cash flow proiect (zilnic)"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__manager_id
+msgid "Project Manager"
+msgstr "Manager proiect"
+
+#. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__project_status_id
 msgid "Project State"
-msgstr ""
+msgstr "Stare proiect"
 
 #. module: construction_site_transport
 #: model:ir.model,name:construction_site_transport.model_project_task_transport_report
 msgid "Project Transport"
-msgstr ""
+msgstr "Transport proiect"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_report_graph
 msgid "Project Transport Graph"
-msgstr ""
+msgstr "Grafic transport proiect"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_report_pivot
 msgid "Project Transport Pivot"
-msgstr ""
+msgstr "Pivot transport proiect"
 
 #. module: construction_site_transport
 #: model:ir.actions.act_window,name:construction_site_transport.project_task_transport_report_action
 msgid "Project Transport Report"
-msgstr ""
+msgstr "Raport transport proiect"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__remarks
+msgid "Remarks"
+msgstr "Observații"
 
 #. module: construction_site_transport
 #: model:ir.ui.menu,name:construction_site_transport.project_task_transport_report_menu
 msgid "Report Transport"
-msgstr ""
-
-#. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
-msgid "Responsible"
-msgstr ""
+msgstr "Raport transport"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Secvență"
 
 #. module: construction_site_transport
 #: model:ir.model,name:construction_site_transport.model_project_site_invoice
 msgid "Settlement/invoicing"
-msgstr "Wizard Facturare"
+msgstr "Decont/facturare"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model,name:construction_site_transport.model_project_task
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__task_id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__task_id
 msgid "Task"
-msgstr "Sarcină"
+msgstr "Obiectiv"
 
 #. module: construction_site_transport
-#. odoo-python
-#: code:addons/construction_site_transport/reports/report_transport.py:0
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__stage_id
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapă obiectiv"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_view_form
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_view_list
 msgid "Task Transport"
-msgstr ""
+msgstr "Transport pe obiectiv"
+
+#. module: construction_site_transport
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.project_task_transport_report_list
+msgid "Total"
+msgstr "Total"
 
 #. module: construction_site_transport
 #. odoo-python
-#: code:addons/construction_site_transport/models/project_task_transport.py:0
-#: code:addons/construction_site_transport/reports/report_transport.py:0
+#: code:addons/construction_site_transport/models/project_task.py:0
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_cashflow_budget_line__transport_id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__transport_ok
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport__transport_id
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task_transport_report__transport_id
+#: model:ir.model.fields.selection,name:construction_site_transport.selection__project_cashflow_budget_line__category__transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
 msgid "Transport"
-msgstr ""
+msgstr "Transport"
 
 #. module: construction_site_transport
 #. odoo-python
 #: code:addons/construction_site_transport/models/create_invoice.py:0
 #: code:addons/construction_site_transport/models/project_task_transport.py:0
 msgid "Transport %s"
-msgstr ""
+msgstr "Transport %s"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__transport_cost
 msgid "Transport Cost"
-msgstr ""
+msgstr "Cost transport"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task__transport_cost_company
+msgid "Transport Cost Company"
+msgstr "Cost transport companie"
+
+#. module: construction_site_transport
+#: model_terms:ir.ui.view,arch_db:construction_site_transport.construction_cost_structure_transport
+msgid "Transport Cost/km"
+msgstr "Cost transport/km"
 
 #. module: construction_site_transport
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.view_task_form2_inherited
 msgid "Transport Costs"
-msgstr ""
+msgstr "Costuri transport"
 
 #. module: construction_site_transport
 #. odoo-python
 #: code:addons/construction_site_transport/models/project_project.py:0
 msgid "Transport Items"
-msgstr ""
+msgstr "Transporturi"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__transport_planned_cost
 msgid "Transport Planned Cost"
-msgstr ""
+msgstr "Cost planificat transport"
+
+#. module: construction_site_transport
+#: model:ir.model.fields,field_description:construction_site_transport.field_project_task__transport_planned_cost_company
+msgid "Transport Planned Cost Company"
+msgstr "Cost planificat transport companie"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,field_description:construction_site_transport.field_project_task__task_transport_ids
 #: model_terms:ir.ui.view,arch_db:construction_site_transport.view_task_form2_inherited
 msgid "Transports"
-msgstr ""
+msgstr "Transporturi"
 
 #. module: construction_site_transport
 #: model:ir.model,name:construction_site_transport.model_project_task_transport
 msgid "Transports linked to Site Work"
-msgstr ""
+msgstr "Transporturi asociate lucrării de șantier"
 
 #. module: construction_site_transport
 #: model:ir.model.fields,help:construction_site_transport.field_project_task__display_name
@@ -389,22 +457,22 @@ msgid ""
 "\n"
 "        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
 msgstr ""
-"Utilizați aceste cuvinte cheie în titlu pentru a seta sarcini noi:\n"
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
 "\n"
-"        30h Alocați 30 de ore sarcinii\n"
-"        #tags Setează etichete pe sarcină\n"
-"        @user Atribuie sarcina unui utilizator\n"
-"        ! Setează sarcina o prioritate medie\n"
-"        !! Setează sarcina o prioritate mare\n"
-"        !!! Setează sarcina o prioritate urgentă\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
 "\n"
-"Asigurați-vă că utilizați formatul și ordinea corectă, de exemplu Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
 
 #. module: construction_site_transport
 #. odoo-python
 #: code:addons/construction_site_transport/models/project_project.py:0
 msgid "Used Transports"
-msgstr ""
+msgstr "Transporturi folosite"
 
 #. module: construction_site_transport
 #: model:ir.model,name:construction_site_transport.model_fleet_vehicle
@@ -415,4 +483,4 @@ msgstr "Vehicul"
 #. odoo-python
 #: code:addons/construction_site_transport/models/create_invoice.py:0
 msgid "kms"
-msgstr ""
+msgstr "km"

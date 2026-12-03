@@ -8,7 +8,7 @@ from .xls_reader import as_text, cell, read_table, to_float
 class MakeProcurement(models.Model):
     _inherit = "project.site.procurement"
 
-    attachment_id = fields.Binary(string=_("Import XLS File"))
+    attachment_id = fields.Binary(string="Import XLS File")
     merge_to_planned = fields.Boolean()
 
     def _importColumns(self):
@@ -55,13 +55,16 @@ class MakeProcurement(models.Model):
         #     })
         task = as_text(cell(line, columns, "task"))
         qty = to_float(cell(line, columns, "qty"), "qty", row_number, columns)
+        description = as_text(cell(line, columns, "description"))
         out = {
             "product_id": product_id,
             "product_name": product,
             "product_uom": product_uom,
             "task": task,
             "qty": qty,
+            "name": description,
             "is_product_match": is_product_match,
+
         }
         return out
 
@@ -77,7 +80,7 @@ class MakeProcurement(models.Model):
         return vals
 
     def _setItemLineKey(self, d):
-        return f"{d.get('task_id').id}-{d.get('product_id') and d.get('product_id').id or d.get('product_name')}"
+        return f"{d.get('task_id').id}-{d.get('product_id') and d.get('product_id').id or d.get('product_name')}-{d.get('name')}"
 
     def _updateProductItem(self, old, new):
         return {
@@ -87,6 +90,7 @@ class MakeProcurement(models.Model):
                 'product_id': new.get('product_id'),
                 'product_name': new.get('product_name'),
                 'product_uom': new.get('product_uom'),
+                'name': new.get('name'),
             }
 
     def _generateProcurementItemValue(self, itemline):
@@ -101,6 +105,7 @@ class MakeProcurement(models.Model):
                     'to_procure_qty': itemline.get('qty'),
                     'planned_date': itemline.get('planned_date'),
                     'is_product_match': itemline.get('is_product_match'),
+                    'name': itemline.get('name') or False,
                 }
 
     def import_xls(self):

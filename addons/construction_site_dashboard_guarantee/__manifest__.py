@@ -4,8 +4,8 @@
     "name": "Construction Site - Retention Guarantees in Dashboards",
     "version": "19.0.1.0.0",
     "category": "Productivity/Dashboard",
-    "summary": "Reținerile de garanție (account_guarantee_mgmt) pe șantier, în portofoliu "
-               "și în dashboard-ul Șantiere în garanție.",
+    "summary": "Retention guarantees (account_guarantee_mgmt) per construction site, in the "
+               "portfolio and in the Construction Sites under Warranty dashboard.",
     "author": "Dakai Soft SRL",
     "website": "https://dakai.ro",
     "maintainers": ["adrian-dks"],

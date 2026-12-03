@@ -2,10 +2,10 @@
 # License OPL-1 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
-    "name": "Construction Site - Ocupare Transport Dashboard",
+    "name": "Construction Site - Transport Occupancy Dashboard",
     "version": "19.0.1.1.2",
     "category": "Productivity/Dashboard",
-    "summary": "Grafice de ocupare (Ocupare Transport) pe șantiere: ore/km planificat vs efectiv.",
+    "summary": "Transport occupancy charts per construction site: planned vs. effective km.",
     "author": "Dakai SOFT SRL",
     "license": "OPL-1",
     "depends": ["construction_site_dashboard", "construction_site_transport"],

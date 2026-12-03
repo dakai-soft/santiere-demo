@@ -1,10 +1,10 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ProjectTaskProduct(models.Model):
     _inherit = "project.task.product"
 
-    order_line_id = fields.Many2one("sale.order.line", string=_("Sale Line"))
+    order_line_id = fields.Many2one("sale.order.line", string="Sale Line")
 
     @api.depends(
         'pricelist_id',

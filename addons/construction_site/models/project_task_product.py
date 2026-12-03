@@ -28,26 +28,31 @@ class ProjectTaskProduct(models.Model):
     _cashflow_link_field = "task_product_id"
     _cashflow_amount_field = "material_planned_cost"
 
+    # Currency-change preview metadata (see currency.mixin)
+    _preview_qty_field = "planned_qty"
+    _preview_unit_cost_field = "planned_cost_unit"
+    _preview_total_cost_field = "material_planned_cost"
+
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company.id, index=True)
-    task_id = fields.Many2one("project.task", _("Task"), required=True, ondelete="cascade")
+    task_id = fields.Many2one("project.task", "Task", required=True, ondelete="cascade")
     currency_id = fields.Many2one("res.currency", related="project_id.currency_id")
     project_id = fields.Many2one("project.project", "Project", related="task_id.project_id")
-    partner_id = fields.Many2one("res.partner", string=_("Customer"), related="project_id.partner_id")
+    partner_id = fields.Many2one("res.partner", string="Customer", related="project_id.partner_id")
     commercial_partner_id = fields.Many2one(related="task_id.partner_id")
-    product_id = fields.Many2one("product.product", string=_("Product"), copy=False, required=True)
+    product_id = fields.Many2one("product.product", string="Product", copy=False, required=True)
     
     category_id = fields.Many2one("product.category", "Product Category", related="product_id.categ_id")
     change_planned_cost = fields.Boolean(related="category_id.change_planned_cost")
     
     uom_id = fields.Many2one("uom.uom", string="Uom", related="product_id.uom_id", store=True)
-    purchase_line_ids = fields.One2many("project.task.product.purchase", "task_product_id", string=_("Purchase Order line"))
+    purchase_line_ids = fields.One2many("project.task.product.purchase", "task_product_id", string="Purchase Order line")
     stock_move_ids = fields.Many2many(comodel_name="stock.move",
                                         relation="stock_move_task_product_rel",
                                         column1="task_product_id",
                                         column2="move_id",
-                                        string=_("Stock Move"))
+                                        string="Stock Move")
 
     stock_receive_ids = fields.Many2many(
         comodel_name="stock.move", compute="_compute_moves",
@@ -79,8 +84,8 @@ class ProjectTaskProduct(models.Model):
         column2="account_move_line_id",
         )
 
-    planned_qty = fields.Float(string=_("Planned Qty"), copy=False,)
-    planned_date = fields.Date(string=_("Planned Receive Date"))
+    planned_qty = fields.Float(string="Planned Qty", copy=False,)
+    planned_date = fields.Date(string="Planned Receive Date")
 
     procurment_product_line_ids = fields.One2many('project.site.procurement.product', "task_product_id")
 
@@ -89,34 +94,34 @@ class ProjectTaskProduct(models.Model):
         ('fix_request', 'Fit plan'),
         ('hiper_request', 'Above plan'),
         ('no_plan', 'Non planned'),
-        ], string=_("Requested State"), compute="_compute_requested_state")
-    requested_qty = fields.Float(string=_("Requested Qty"), compute="_compute_requested_qty", store=True)
+        ], string="Requested State", compute="_compute_requested_state")
+    requested_qty = fields.Float(string="Requested Qty", compute="_compute_requested_qty", store=True)
 
     purchase_qty = fields.Float(
-        string=_("Ordered Quantity"), compute="_compute_in_quantities", store=True
+        string="Ordered Quantity", compute="_compute_in_quantities", store=True
     )
     billed_qty = fields.Float(
-        string=_("Billed Quantity"), compute="_compute_in_quantities", store=True
+        string="Billed Quantity", compute="_compute_in_quantities", store=True
     )
     received_qty = fields.Float(
-        string=_("Received Quantity"), compute="_compute_in_quantities", store=True
+        string="Received Quantity", compute="_compute_in_quantities", store=True
     )
     purchase_qty_in_progress = fields.Float(string=("Purchase Qty"), compute="_get_quantity_in_progress")
     product_qty_in_progress = fields.Float(string=("Progress Qty"), compute="_get_quantity_in_progress")
 
     consumed_qty = fields.Float(
-        string=_("Consumed Quantity"), compute="_compute_out_quantities", store=True
+        string="Consumed Quantity", compute="_compute_out_quantities", store=True
     )
     tmp_consume = fields.Float()
-    to_invoice_qty = fields.Float(string=_("To Invoice Quantity"), compute="_compute_inv_quantities")
+    to_invoice_qty = fields.Float(string="To Invoice Quantity", compute="_compute_inv_quantities")
     invoiced_qty = fields.Float(
-        string=_("Invoiced Quantity"), compute="_compute_inv_quantities"
+        string="Invoiced Quantity", compute="_compute_inv_quantities"
     )
 
     pricelist_id = fields.Many2one("product.pricelist", related="task_id.project_id.pricelist_id")
 
     material_planned_cost = fields.Float(
-        compute="_compute_material_planned_cost", string=_("Planned Cost"), store=True,
+        compute="_compute_material_planned_cost", string="Planned Cost", store=True,
         # The form already offers this for editing when the project plans prices
         # per task (readonly="not task_edit_price"), and the compute below
         # deliberately assigns nothing in that case so a typed value survives.
@@ -128,7 +133,7 @@ class ProjectTaskProduct(models.Model):
         readonly=False,
     )
     material_cost = fields.Float(
-        compute="_compute_material_cost", string=_("Material Cost"), store=True
+        compute="_compute_material_cost", string="Material Cost", store=True
     )
     material_planned_cost_company = fields.Float(
         compute="_compute_material_planned_cost", string="Planned Cost (Company)", store=True
@@ -137,10 +142,10 @@ class ProjectTaskProduct(models.Model):
         compute="_compute_material_cost", string="Material Cost (Company)", store=True
     )
     material_purchase_cost = fields.Float(
-        compute="_compute_account_cost", string=_("Purchase Cost"), store=True
+        compute="_compute_account_cost", string="Purchase Cost", store=True
     )
     material_billed = fields.Float(
-        compute="_compute_account_cost", string=_("Billed Cost"), store=True
+        compute="_compute_account_cost", string="Billed Cost", store=True
     )
     price_total_consummed = fields.Monetary(compute="_compute_prices", store=True)
     price_total_invoiced = fields.Monetary(compute="_compute_prices", store=True)
@@ -182,9 +187,8 @@ class ProjectTaskProduct(models.Model):
     remarks = fields.Text(string='Remarks', readonly=False)
 
 
-    # Conversie explicita
-    @api.depends('product_id', 'product_id.standard_price', 'task_edit_price',
-                 'unit_cost_override')
+    @api.depends('product_id', 'product_id.standard_price', 'product_id.cost_currency_id',
+                 'task_edit_price', 'unit_cost_override')
     def _compute_planned_cost_unit(self):
         for line in self:
             # With task_edit_price the unit cost is typed by the user, so the
@@ -192,20 +196,14 @@ class ProjectTaskProduct(models.Model):
             # left unassigned keeps its stored value. Assigning 0 here was what
             # wiped the manual price on every recompute.
             if not line.task_edit_price:
-                line.planned_cost_unit = float(
-                    line.unit_cost_override
-                    or line.product_id.standard_price
-                    or 0.0
-                )
-            # from_currency = self.env['res.currency'].browse(line.project_id.currency_history[1]['currency_id'])
-            # line.planned_cost_unit = line.convert_price(
-            #     line.planned_cost_unit, 
-            #     from_currency ,
-            #     line.project_id.sale_order_id.date_order
-            # )
-            # _logger.warning(
-            #     "From currency: %s, %s", from_currency, line.planned_cost_unit
-            # )
+                if line.unit_cost_override:
+                    line.planned_cost_unit = line.unit_cost_override
+                else:
+                    line.planned_cost_unit = line.convert_price(
+                        line.product_id.standard_price,
+                        line.product_id.cost_currency_id,
+                        line.task_id.create_date,
+                    )
 
     @api.depends('product_id')
     def _compute_name(self):
@@ -259,16 +257,6 @@ class ProjectTaskProduct(models.Model):
             else:
                 s.ord = 0
 
-    def convert_price(self, price, from_currency, date=None):
-        date = date or fields.Date.today()
-        if self.currency_id != from_currency:
-            return from_currency._convert(
-                price,
-                self.currency_id,
-                self.company_id or self.env.company,
-                date,
-            )
-        return price
 
     def convert_company(self, price, from_currency, date=None):
         """Convert ``price`` (expressed in ``from_currency`` at ``date``) to the

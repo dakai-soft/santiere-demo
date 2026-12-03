@@ -2,7 +2,7 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -30,11 +30,11 @@ class ProjectSiteInvoice(models.Model):
     statement_id = fields.Many2one(
         "construction.work.statement", string="Work Statement",
         ondelete="set null", copy=False,
-        help="Situația de lucrări din care se generează decontul.",
+        help="Work statement the settlement is generated from.",
     )
     deviz_id = fields.Many2one(
         "construction.deviz", related="statement_id.deviz_id", store=True,
-        string="Deviz",
+        string="Estimate",
     )
     # Slot for the Romanian e-Factura / SPV pull flow used by cost deconts.
     # Unused by the client direction, declared now so the supplier extension
@@ -51,22 +51,22 @@ class ProjectSiteInvoice(models.Model):
     # Editable per-task settled value, prefilled from the statement but freely
     # overridable (rounding / manual settled amount / partial settlement).
     decont_line_ids = fields.One2many(
-        "construction.decont.line", "decont_id", string="Linii Decont",
+        "construction.decont.line", "decont_id", string="Settlement Lines",
         copy=False,
     )
     amount_decont = fields.Monetary(
-        string="Total Decontat", compute="_compute_amount_decont",
+        string="Total Settled", compute="_compute_amount_decont",
         currency_field="currency_id",
     )
     amount_statement = fields.Monetary(
-        string="Total Situație", compute="_compute_amount_decont",
+        string="Statement Total", compute="_compute_amount_decont",
         currency_field="currency_id",
     )
     amount_decont_diff = fields.Monetary(
-        string="Diferență Decont vs Situație", compute="_compute_amount_decont",
-        currency_field="currency_id",
-        help="Diferența (tolerată) dintre valoarea decontată și valoarea "
-             "situației de lucrări.",
+        string="Settlement vs Statement Difference",
+        compute="_compute_amount_decont", currency_field="currency_id",
+        help="(Tolerated) difference between the settled amount and the work "
+             "statement amount.",
     )
     currency_id = fields.Many2one(
         "res.currency", related="statement_id.currency_id", readonly=True,
@@ -89,8 +89,8 @@ class ProjectSiteInvoice(models.Model):
     @api.model
     def _selection_settlement_type(self):
         """Extensible direction list. A supplier bridge appends
-        ``('furnizor', 'Furnizor (Cost)')`` here."""
-        return [("client", _("Client (Venit)"))]
+        ``('furnizor', 'Supplier (Cost)')`` here."""
+        return [("client", self.env._("Customer (Income)"))]
 
     def _income_types(self):
         return ("client",)
@@ -139,7 +139,7 @@ class ProjectSiteInvoice(models.Model):
     # Line building from a work statement
     # ------------------------------------------------------------------
     invoicing_type = fields.Selection(
-        selection_add=[("statement", _("Work Statement"))],
+        selection_add=[("statement", "Work Statement")],
         ondelete={"statement": "set default"},
     )
 
@@ -197,7 +197,7 @@ class ProjectSiteInvoice(models.Model):
             task = data["task"]
             product = data["product"]
             seq += 10
-            label = _("Situație %s - %s") % (stmt.name, task.name)
+            label = self.env._("Statement %s - %s", stmt.name, task.name)
             if product:
                 label = "%s (%s)" % (label, product.display_name)
             vals.append((0, 0, {
@@ -214,9 +214,8 @@ class ProjectSiteInvoice(models.Model):
         """Discard manual edits and re-pull the values from the statement."""
         for rec in self:
             if rec.state != "draft":
-                raise UserError(_(
-                    "Liniile pot fi re-preluate doar înainte de facturare "
-                    "(stare Draft)."
+                raise UserError(self.env._(
+                    "Lines can only be reloaded before invoicing (Draft state)."
                 ))
             rec._populate_decont_lines_from_statement()
         return True
@@ -255,7 +254,7 @@ class ProjectSiteInvoice(models.Model):
             )
             values.append((0, 0, {
                 "name": dline.name or (
-                    _("Situație %s - %s") % (self.statement_id.name, task.name)
+                    self.env._("Statement %s - %s", self.statement_id.name, task.name)
                 ),
                 "price_unit": abs(dline.amount),
                 "quantity": 1.0,

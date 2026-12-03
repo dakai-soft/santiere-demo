@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "dfe0cdda-487d-5235-a6ba-6b1da9c69091",
-   "name": "Utilaje",
+   "name": "Equipment",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {
@@ -117,18 +117,18 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Utilaje](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
-    "A2": "Ore și cost, planificat față de efectiv, pe utilaj și șantier. Costuri în moneda companiei.",
-    "A7": "[Top 10: ore planificate față de efective](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
-    "A11": "[Unde s-a lucrat](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
-    "A15": "[Detaliu pe utilaj](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
-    "A16": "Diferența pozitivă înseamnă depășire față de planificat.",
-    "A18": "Utilaje",
-    "B18": "Planificat (ore)",
-    "C18": "Efectiv (ore)",
-    "D18": "Diferență",
-    "E18": "Cost planificat",
-    "F18": "Cost efectiv",
+    "A1": "[Equipment](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A2": "=_t(\"Hours and cost, planned vs. effective, by equipment and construction site. Costs in company currency.\")",
+    "A7": "[Top 10: Planned vs. Effective Hours](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A11": "[Where the Work Was Done](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A15": "[Detail by Equipment](odoo://ir_menu_xml_id/construction_site_equipment.project_task_equipment_report_menu)",
+    "A16": "=_t(\"A positive difference means an overrun vs. planned.\")",
+    "A18": "=_t(\"Equipment\")",
+    "B18": "=_t(\"Planned (hours)\")",
+    "C18": "=_t(\"Effective (hours)\")",
+    "D18": "=_t(\"Difference\")",
+    "E18": "=_t(\"Planned Cost\")",
+    "F18": "=_t(\"Effective Cost\")",
     "A19": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",1),\"\")",
     "B19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",1)),\"\")",
     "C19": "=IFERROR(IF(PIVOT.HEADER(2,\"#equipment_id\",1)=\"\",\"\",PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",1)),\"\")",
@@ -361,11 +361,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Ore efective",
+       "text": "Effective Hours",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -374,7 +374,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "0ca0dafe-936a-5d91-83b9-33d1eac20173"
      },
      "offset": {
@@ -392,11 +392,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Grad de utilizare",
+       "text": "Utilisation Rate",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B5",
+      "keyValue": "Data!B5",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -405,7 +405,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "90142d40-a80d-531a-a137-40f9e6ca8750"
      },
      "offset": {
@@ -423,20 +423,20 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost efectiv",
+       "text": "Effective Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "difference",
       "baselineDescr": {
-       "text": "față de planificat"
+       "text": "vs. planned"
       },
       "baselineColorUp": "#DC6965",
       "baselineColorDown": "#00A04A",
-      "baseline": "Date!B3",
+      "baseline": "Data!B3",
       "chartId": "9b8d3d86-46a7-5366-9d37-b87e9a117044"
      },
      "offset": {
@@ -454,7 +454,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Pe utilaj",
+       "text": "By Equipment",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -464,16 +464,16 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B9:B19",
+        "dataRange": "Data!B9:B19",
         "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C9:C19",
+        "dataRange": "Data!C9:C19",
         "backgroundColor": "#3B82F6"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A10:A19",
+      "labelRange": "Data!A10:A19",
       "axesDesign": {},
       "chartId": "6861bad1-3fda-579d-b7a9-bb15243b276d"
      },
@@ -492,7 +492,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Ore efective pe șantier",
+       "text": "Effective Hours by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -564,7 +564,7 @@
   },
   {
    "id": "385d2505-9cd7-5760-8f29-8e0b363e5161",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -601,12 +601,12 @@
     "A5": "use",
     "B5": "=IFERROR(B2/B1,0)",
     "A6": "use_txt",
-    "B6": "=\"efectiv față de planificat\"",
+    "B6": "=_t(\"effective vs. planned\")",
     "A7": "planned_txt",
-    "B7": "=\"planificat: \"&TEXT(B1,\"#,##0\")&\" ore\"",
-    "A9": "Utilaje",
-    "B9": "Planificat (ore)",
-    "C9": "Efectiv (ore)",
+    "B7": "=_t(\"planned:\")&\" \"&TEXT(B1,\"#,##0\")&\" \"&_t(\"hours\")",
+    "A9": "=_t(\"Equipment\")",
+    "B9": "=_t(\"Planned (hours)\")",
+    "C9": "=_t(\"Effective (hours)\")",
     "A10": "=IFERROR(PIVOT.HEADER(2,\"#equipment_id\",1),\"\")",
     "B10": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"#equipment_id\",1),0)",
     "C10": "=IFERROR(PIVOT.VALUE(2,\"effective_hours\",\"#equipment_id\",1),0)",
@@ -749,7 +749,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "project.task.equipment",
    "domain": [],
    "context": {},
@@ -797,7 +797,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe utilaj",
+   "name": "By Equipment",
    "model": "project.task.equipment",
    "domain": [],
    "context": {},
@@ -856,28 +856,28 @@
   {
    "id": "c7f52387-560d-5c7c-80ae-f2b3a1552036",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "abf56f7d-5a42-56fd-925a-2b686719daf8",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "eb42e81a-4ba9-5729-b8d2-4a9a1346ce9a",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "e7201217-e428-5f84-957a-bbae114615bf",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {

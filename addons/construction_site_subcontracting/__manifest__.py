@@ -2,7 +2,7 @@
 {
   'name':'Construction site subcontracting',
   'description': "",
-  'version':'19.0.0.2.8',
+  'version':'19.0.0.2.13',
   'author':'Dakai SOFT',
   'website': 'https://dakai.ro',
   'maintainers': ["adrian-dks"],

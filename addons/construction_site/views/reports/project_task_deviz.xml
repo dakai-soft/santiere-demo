@@ -8,7 +8,7 @@
                 <t t-foreach="docs" t-as="o">
                     <t t-set="lang" t-value="o.partner_id.lang"/>
                     <div class="page">
-                        <h2 style="text-aling:center;">Deviz Lucrari</h2>
+                        <h2 style="text-aling:center;">Bill of Quantities</h2>
                         <h4 style="text-aling:center;" t-field="o.project_id"/>
                         <hr/>
                         <t
@@ -21,7 +21,7 @@
         </t>
     </template>
     <record id="project_task_deviz_report" model="ir.actions.report">
-        <field name="name">Task Deviz</field>
+        <field name="name">Task BOQ</field>
         <field name="model">project.task</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">construction_site.project_task_deviz</field>

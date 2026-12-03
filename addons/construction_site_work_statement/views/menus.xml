@@ -2,27 +2,27 @@
 <odoo>
     <menuitem
         id="menu_construction_documents"
-        name="Devize"
+        name="Estimates"
         parent="construction_site.construction_site_menu_root"
         sequence="15"/>
 
     <menuitem
         id="menu_construction_deviz"
-        name="Devize"
+        name="Estimates"
         parent="menu_construction_documents"
         action="action_construction_deviz"
         sequence="10"/>
 
     <menuitem
         id="menu_construction_work_statement"
-        name="Situații de Lucrări"
+        name="Work Statements"
         parent="menu_construction_documents"
         action="action_construction_work_statement"
         sequence="20"/>
 
     <menuitem
         id="menu_construction_deviz_generate"
-        name="Generează Deviz"
+        name="Generate Estimate"
         parent="menu_construction_documents"
         action="action_deviz_generate_wizard"
         sequence="30"/>

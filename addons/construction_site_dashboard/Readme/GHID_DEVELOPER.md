@@ -7,7 +7,7 @@
 | `construction.site.state.mixin` | `models/construction_site_state_mixin.py` | Mixin abstract moștenit de toate rapoartele SQL: câmpul `site_state` și expresiile SQL ale stării. |
 | `construction.site.portfolio.report` | `models/construction_site_portfolio_report.py` | Raport SQL (`_auto = False`, `_table_query`), un rând pe proiect (inclusiv arhivate). |
 | `project.project` (extensie) | `models/project_project.py` | `site_state` calculat și căutabil, prin portofoliu. |
-| `construction.site.product.profitability.report` | `models/construction_site_product_profitability_report.py` | Raport SQL, un rând pe task principal (produs părinte). |
+| `construction.site.product.profitability.report` | `models/construction_site_product_profitability_report.py` | Raport SQL, un rând pe task principal (produsul liniei de contract): marja pe linie de contract. |
 | `construction.site.cash.report` | `models/construction_site_cash_report.py` | Raport SQL pe zile: buget planificat (venit/cost), facturat, încasat (la data reconcilierii, fără TVA), cost realizat din linii analitice. |
 | `construction.site.material.report` | `models/construction_site_material_report.py` | Raport SQL, un rând pe material planificat (`project.task.product`): cantități, valori la cost unitar planificat, stare, întârziere. |
 | Dashboard-uri | `data/files/*.json`, `data/dashboards.xml` (+ modulele `construction_site_dashboard_*`) | Fișiere o-spreadsheet generate de `tools/gen_dashboards.py`; un singur grup în bara laterală (`spreadsheet_dashboard_group_construction`), ordinea din `sequence`. |
@@ -113,8 +113,13 @@ Reguli de layout (stil Odoo):
   `construction_site_dashboard.spreadsheet_dashboard_group_construction`; ordinea în meniu e dată
   de `sequence` (10 Portofoliu … 150 Șantiere închise). Migrarea `19.0.0.5.0` mută dashboard-urile
   din grupurile vechi înainte ca acestea să fie șterse;
-- dashboard-ul de produs: tabelul pe categorii citește pivotul 4 (`product_categ_id`), drill-down-ul
-  e pivotul 1 (`product_categ_id` → `product_id`), iar pivotul 2 e `project_id` → `product_categ_id`.
+- dashboard-ul *Profitabilitate pe produse și categorii* citește `project.task.cost.product.report`
+  (din `construction_site`): pivotul 4 pe `product_parent_categ_id` (tabelul și graficul), pivotul 1
+  categorie părinte → categorie → produs, pivotul 2 șantier → categorie părinte, pivotul 3 totalurile.
+  Venitul: `planned_revenue_company` / `revenue_company` ale task-ului principal (arbore recursiv
+  `tree`), împărțite după `planned_cost / SUM(planned_cost) OVER (PARTITION BY root)`; rândul
+  `cost_type = 'none'` păstrează venitul task-urilor principale fără cost planificat; *Stare șantier* prin `project_id.site_state`. Fiecare modul de resurse își adaugă
+  liniile în raport prin `_cost_parts()`; manopera ia produsul din `_employee_product_sql()`.
 
 - Versiune o-spreadsheet `18.5.10`; formulele se scriu cu separator `,`.
 - Odoo 19 afișează doar **prima foaie** a unui dashboard; foile de date sunt ascunse (`isVisible: false`).

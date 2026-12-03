@@ -2,7 +2,7 @@
 <odoo>
     <data noupdate="1">
         <record id="seq_construction_deviz" model="ir.sequence">
-            <field name="name">Deviz de Lucrări</field>
+            <field name="name">Work Estimate</field>
             <field name="code">construction.deviz</field>
             <field name="prefix">DEV/%(year)s/</field>
             <field name="padding">4</field>
@@ -10,7 +10,7 @@
         </record>
 
         <record id="seq_construction_work_statement" model="ir.sequence">
-            <field name="name">Situație de Lucrări</field>
+            <field name="name">Work Statement</field>
             <field name="code">construction.work.statement</field>
             <field name="prefix">SIT/%(year)s/</field>
             <field name="padding">4</field>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="dashboard_construction_billing" model="spreadsheet.dashboard">
-        <field name="name">Facturare progresivă</field>
+        <field name="name">Progressive Billing</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard_work_statement/data/files/billing_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('construction_site_dashboard_work_statement.model_construction_site_billing_report'))]"/>

@@ -33,7 +33,7 @@
         <field name="name">construction.site.material.report.pivot</field>
         <field name="model">construction.site.material.report</field>
         <field name="arch" type="xml">
-            <pivot string="Aprovizionare materiale" sample="1">
+            <pivot class="o_construction_report_pivot" string="Material Supply" sample="1">
                 <field name="project_id" type="row"/>
                 <field name="status" type="col"/>
                 <field name="planned_value" type="measure"/>
@@ -46,36 +46,31 @@
         <field name="model">construction.site.material.report</field>
         <field name="arch" type="xml">
             <search>
-                <filter name="execution" string="În execuție" domain="[('site_state', '=', 'execution')]"/>
-                <filter name="warranty" string="În garanție" domain="[('site_state', '=', 'warranty')]"/>
-                <filter name="closed" string="Închise" domain="[('site_state', '=', 'closed')]"/>
+                <filter name="execution" string="In Execution" domain="[('site_state', '=', 'execution')]"/>
+                <filter name="warranty" string="Under Warranty" domain="[('site_state', '=', 'warranty')]"/>
+                <filter name="closed" string="Closed Sites" domain="[('site_state', '=', 'closed')]"/>
                 <separator/>
                 <field name="project_id"/>
                 <field name="product_id"/>
                 <field name="product_categ_id"/>
-                <filter name="late" string="Întârziate" domain="[('is_late', '=', True)]"/>
-                <filter name="not_ordered" string="Necomandate" domain="[('status', '=', '0_not_ordered')]"/>
-                <filter name="to_receive" string="De recepționat" domain="[('status', 'in', ('1_partial', '2_to_receive'))]"/>
+                <filter name="late" string="Late" domain="[('is_late', '=', True)]"/>
+                <filter name="not_ordered" string="Unordered" domain="[('status', '=', '0_not_ordered')]"/>
+                <filter name="to_receive" string="To Receive" domain="[('status', 'in', ('1_partial', '2_to_receive'))]"/>
                 <group>
-                    <filter name="group_state" string="Stare șantier" context="{'group_by': 'site_state'}"/>
-                    <filter name="group_project" string="Șantier" context="{'group_by': 'project_id'}"/>
-                    <filter name="group_status" string="Stare" context="{'group_by': 'status'}"/>
-                    <filter name="group_categ" string="Categorie" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_state" string="Site Status" context="{'group_by': 'site_state'}"/>
+                    <filter name="group_project" string="Construction Site" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_categ" string="Category" context="{'group_by': 'product_categ_id'}"/>
                 </group>
             </search>
         </field>
     </record>
 
     <record id="construction_site_material_report_action" model="ir.actions.act_window">
-        <field name="name">Aprovizionare materiale</field>
+        <field name="name">Material Supply</field>
         <field name="res_model">construction.site.material.report</field>
-        <field name="view_mode">list,pivot</field>
+        <field name="view_mode">pivot,list</field>
         <field name="search_view_id" ref="construction_site_material_report_search"/>
     </record>
-
-    <menuitem id="construction_site_material_report_menu"
-              name="Aprovizionare materiale"
-              parent="construction_site.construction_site_menu_reports"
-              action="construction_site_material_report_action"
-              sequence="7"/>
+    <!-- no menu: duplicate of an original report; the dashboards open the pivot directly -->
 </odoo>

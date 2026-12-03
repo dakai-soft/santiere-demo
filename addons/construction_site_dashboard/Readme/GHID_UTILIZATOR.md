@@ -10,7 +10,7 @@ filtre în bara de sus.
 |-------|----------------|
 | Portofoliu șantiere | Care șantiere au probleme și de ce (semafor de risc). |
 | Fișă șantier | Tot ce contează pentru un singur șantier. |
-| Profitabilitate pe produse și categorii | Ce categorii de lucrări și ce produse din contract aduc bani și care pierd (drill-down categorie → produs). |
+| Profitabilitate pe produse și categorii | Venit, cost și marjă pe produsele folosite în task-uri (materiale, manoperă, subcontractare), pe categorie părinte → categorie → produs și pe tip de cost. |
 | Costuri pe categorii | Manoperă, utilaje, transport, subcontractare, materiale: planificat vs realizat. |
 | Cash flow șantiere | Facturat și încasat față de costuri, lună de lună (curba S). |
 | Facturare progresivă | Deviz → executat → facturat; situațiile de lucrări. *(cu modulul de devize)* |
@@ -23,9 +23,10 @@ filtre în bara de sus.
 | Șantiere închise | Marja finală a șantierelor terminate, față de cea planificată. |
 
 Toate sumele sunt în **moneda companiei**. Click pe un grafic sau pe un titlu de secțiune
-deschide lista din Odoo cu datele respective. Aceleași date se găsesc ca rapoarte (listă, pivot)
-în **Construction Site → Reports**: *Portofoliu șantiere, Cash flow șantiere, Aprovizionare
-materiale, Profitabilitate pe produs*.
+deschide datele respective în Odoo. Rapoartele din spatele dashboard-urilor *Portofoliu
+șantiere*, *Cash flow șantiere*, *Aprovizionare materiale* și *Profitabilitate pe linie de
+contract* nu mai sunt în meniu (dubluri ale rapoartelor inițiale); se deschid din dashboard.
+În **Construction Site → Reports** rămân *Project Profitability* și rapoartele inițiale.
 
 Fiecare șantier are o **Stare șantier**: *În execuție*, *În garanție* sau *Închis*. Starea apare
 în toate rapoartele și ca filtru în toate dashboard-urile. Șantierele închise sau arhivate
@@ -38,7 +39,7 @@ Modulul nu cere configurare. Dashboard-urile apar după instalare, în funcție 
 | Cine | Vede |
 |------|------|
 | *Construction Site Employee* | Aprovizionare materiale |
-| *Construction Site Executor* (șef de echipă) | tot, mai puțin Profitabilitate pe produs, P&L și Șantiere închise |
+| *Construction Site Executor* (șef de echipă) | tot, mai puțin Profitabilitate pe produse, P&L și Șantiere închise |
 | *Construction Site Administrator* | toate dashboard-urile |
 
 | Element | Ce face |
@@ -46,8 +47,8 @@ Modulul nu cere configurare. Dashboard-urile apar după instalare, în funcție 
 | Filtrul **Șantier** | Restrânge tot dashboard-ul la un șantier. Pe *Fișă șantier* e filtrul principal. |
 | Filtrele **Manager proiect, Client, Etapă** | Restrâng la șantierele unui manager, client sau etape. |
 | Filtrul **Stare șantier** | Prezent în toate dashboard-urile. Alege șantierele *În execuție*, *În garanție* sau *Închise*. Fiecare dashboard pornește cu o valoare implicită (vezi 3.9); o puteți schimba oricând. |
-| Filtrul **Perioadă** | Pe Cash flow și P&L alege anul (implicit anul curent); pe Profitabilitate pe produs filtrează după data contractului; pe Costuri și Planificare după dată. |
-| Filtrele **Categorie produs / Produs / Categorie material / Departament** | Specifice dashboard-ului. |
+| Filtrul **Perioadă** | Pe Cash flow și P&L alege anul (implicit anul curent); pe Profitabilitate pe produse filtrează după data planificată a liniei de cost; pe Costuri și Planificare după dată. |
+| Filtrele **Tip cost / Categorie părinte / Categorie produs / Produs / Categorie material / Departament** | Specifice dashboard-ului. |
 | P&L | Utilizatorul are nevoie și de drept de citire în contabilitate. |
 
 **Starea șantierului.** Fără modulul de închidere: șantierul activ e *În execuție*, cel arhivat
@@ -105,17 +106,49 @@ Ore (km) efective față de planificate, gradul de utilizare, costul efectiv fa�
 top 10 resurse și detaliul pe resursă (diferența pozitivă = depășire).
 
 ### 3.8. Profitabilitate pe produse și categorii, P&L companie
-- Produsul este cel din linia de contract (comanda de vânzare) a task-ului principal; categoria
-  este categoria produsului.
-- Sus: valoarea contractului, marja realizată și marja estimată la final.
-- *Profitabilitate pe categorii de produse*: tabel cu contract, realizat, cost, marjă și marjă %
-  pe fiecare categorie (marja negativă în roșu) și graficul marjelor pe categorii.
-- *Produsele cu cea mai mare marjă*: marja realizată și cea estimată, pe produs.
-- *Drill-down: categorie → produs*: fiecare categorie cu produsele ei; filtrele *Categorie produs*
-  și *Produs* restrâng tot dashboard-ul.
-- *Șantier → categorie*: pe fiecare șantier, ce categorii de lucrări aduc marja.
-- Aceeași grupare există în **Construction Site → Reports → Project Report**: *Group By →
-  Product Category* și apoi *Product* (sub-task-urile primesc produsul task-ului părinte).
+- Produsele sunt cele **folosite în task-uri**, nu produsul liniei de contract:
+
+  | Tip cost | Produsul |
+  |---|---|
+  | Materiale | produsul din fila *Products* a task-ului |
+  | Subcontractare | produsul liniei de subcontractare |
+  | Manoperă | produsul liniei de manoperă, dacă există (de exemplu, produsul intern din pontaje la Naiad); altfel *Fără produs* |
+  | Utilaje, Transport | nu au produs: apar ca *Fără produs*, pe tipul lor de cost |
+  | Alte costuri | facturile de furnizor pe task pentru produse care nu sunt linii de resurse, plus costul suplimentar planificat al task-ului |
+
+- **Categoria e cea de la momentul liniei.** Fiecare linie de cost păstrează categoria și
+  categoria părinte pe care le avea produsul când a fost pus pe linie. Dacă mutați produsul
+  în altă categorie, rapoartele vechi rămân neschimbate; doar liniile noi iau categoria nouă.
+
+- **Venitul pe produs.** Venitul se facturează pe task-ul principal, nu pe produs. De aceea
+  valoarea de contract și facturatul task-ului principal se împart pe toate liniile de cost din
+  arborele lui (task și sub-task-uri), **proporțional cu costul planificat**. Exemplu: contract
+  1.000, beton planificat 300 și oțel 100 → betonul primește 750, oțelul 250. Un task principal
+  cu venit, dar fără cost planificat, păstrează venitul pe un rând *Without Cost Lines*.
+- Marja planificată = contract − cost planificat; marja realizată = facturat − cost realizat.
+- Sus: valoarea de contract (cu marja planificată %), costul realizat (cât din planificat) și
+  marja realizată (% din facturat).
+- *Pe categorii părinte*: contract, cost planificat, cost realizat, facturat, marjă realizată și
+  marjă % (marja negativă în roșu), plus graficul marjei planificate și realizate.
+- *Pe tip de cost și pe produs*: marja realizată pe tip de cost și produsele cu cea mai mare
+  marjă planificată.
+- *Drill-down: categorie părinte → categorie → produs*; filtrele *Tip cost*, *Categorie părinte*,
+  *Categorie produs* și *Produs* restrâng tot dashboard-ul.
+- *Șantier → categorie părinte*: pe fiecare șantier, unde s-au dus costurile.
+- *Pe tip de cost*: rapoartele de resurse adunate (materiale, manoperă, utilaje, transport,
+  subcontractare, alte costuri), cu contract, cost, facturat și marjă.
+- Tabelele și pivoturile pe categorii folosesc **categoria produsului** și arată doar liniile
+  cu categorie; utilajele, transportul și liniile fără produs sunt în *Pe tip de cost*.
+- Grupări: *Proiect → categorie produse*, *Proiect → task → categorie produse*,
+  *Categorie produse → produs*.
+- Aceleași date, ca listă și pivot: **Construction Site → Reports → Project Profitability**
+  (raportul principal; totalurile se potrivesc cu task-urile principale), cu rapoartele
+  predefinite (*Favorite*) *Proiect → Categorie produse* (implicit), *Proiect → Task →
+  Categorie produse* și *Categorie produse → Produs*. Aceleași favorite există pe rapoartele
+  de aprovizionare, mișcări, subcontractare și manoperă.
+- Raportul vechi, pe task, e *Profitability per Task*.
+- Marja pe linia de contract (venit − cost pe task-ul principal) rămâne în raportul
+  *Profitabilitate pe linie de contract*.
 - P&L: carduri pe an, evoluția lunară și contul de profit și pierdere pe trimestre.
 - P&L: carduri pe an, evoluția lunară și contul de profit și pierdere pe trimestre.
 
@@ -170,4 +203,5 @@ documentația modulelor *construction_site_dashboard_closing* și *construction_
 | Curba S goală | Nu sunt date în anul ales. | Schimbați anul din *Perioadă*. |
 | Cost realizat pe lună gol | Costurile nu au linii analitice pe contul proiectului. | Verificați contul analitic al proiectului pe pontaje și facturi de furnizor. |
 | Materiale cu valoare 0 | Materialul nu are cost planificat. | Completați costul unitar planificat pe linia de material. |
-| Produs / categorie **None** sau *Fără categorie* | Task-ul nu provine dintr-o linie de comandă de vânzare. | Legați task-ul de linia contractului. |
+| Costuri **Fără produs** / **None** | Linia de cost nu are produs: utilaje, transport sau manoperă fără produs. | Normal pentru utilaje și transport; la manoperă, alegeți produsul pe linia de manoperă (dacă modulul îl are). |
+| Produs fără categorie părinte | Categoria produsului nu are părinte: ea însăși e categoria părinte. | Puneți categoria sub o categorie părinte în *Inventory → Configuration → Product Categories*. |

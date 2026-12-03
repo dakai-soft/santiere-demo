@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# * construction_site_employee_norms
 #
 msgid ""
 msgstr ""
@@ -12,39 +9,42 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
-
-#. module: construction_site_employee_norms
-#: model:ir.model,name:construction_site_employee_norms.model_project_task_norm_labor_wizard
-#: model:ir.actions.act_window,name:construction_site_employee_norms.action_task_norm_labor_wizard
-#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.view_task_form2_norm_labor_inherited
-msgid "Plan Labor from Norms"
-msgstr "Planifică manopera din norme"
-
-#. module: construction_site_employee_norms
-#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__worker_count
-msgid "Number of Workers"
-msgstr "Număr de muncitori"
-
-#. module: construction_site_employee_norms
-#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__normed_hours
-msgid "Normed Hours"
-msgstr "Ore normate"
-
-#. module: construction_site_employee_norms
-#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__planned_date
-msgid "Planned Date"
-msgstr "Dată planificată"
-
-#. module: construction_site_employee_norms
-#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
-msgid "Generate Labor Lines"
-msgstr "Generează linii de manoperă"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_employee_norms
 #: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
 msgid "Cancel"
 msgstr "Anulează"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__hr_department_id
+msgid "Department"
+msgstr "Departament"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__employee_id
+msgid "Employee"
+msgstr "Angajat"
+
+#. module: construction_site_employee_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
+msgid "Generate Labor Lines"
+msgstr "Generează linii de manoperă"
 
 #. module: construction_site_employee_norms
 #. odoo-python
@@ -53,17 +53,87 @@ msgid "Generated from installation norms"
 msgstr "Generat din normele de montaj"
 
 #. module: construction_site_employee_norms
-#. odoo-python
-#: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__normed_hours
+msgid "Normed Hours"
+msgstr "Ore normate"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__worker_count
+msgid "Number of Workers"
+msgstr "Număr de muncitori"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__employee_id
+msgid "Optional. Only used when planning a single worker."
+msgstr "Opțional. Se folosește doar la planificarea unui singur muncitor."
+
+#. module: construction_site_employee_norms
+#: model:ir.model,name:construction_site_employee_norms.model_project_task_norm_labor_wizard
+msgid "Plan Labor from Installation Norms"
+msgstr "Planifică manopera din normele de montaj"
+
+#. module: construction_site_employee_norms
+#: model:ir.actions.act_window,name:construction_site_employee_norms.action_task_norm_labor_wizard
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.view_task_form2_norm_labor_inherited
+msgid "Plan Labor from Norms"
+msgstr "Planifică manopera din norme"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__planned_date
+msgid "Planned Date"
+msgstr "Dată planificată"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__task_id
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__worker_count
 msgid ""
-"The task has no normed hours: none of its planned materials carries an "
-"installation norm."
+"The normed hours are man-hours: they are split equally over the workers, one"
+" employee planning line per worker."
 msgstr ""
-"Sarcina nu are ore normate: niciunul dintre materialele planificate nu "
-"poartă o normă de montaj."
+"Orele normate sunt ore-om: se împart în mod egal între muncitori, câte o "
+"linie de planificare angajat pentru fiecare muncitor."
 
 #. module: construction_site_employee_norms
 #. odoo-python
 #: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
 msgid "The number of workers must be at least 1."
 msgstr "Numărul de muncitori trebuie să fie cel puțin 1."
+
+#. module: construction_site_employee_norms
+#. odoo-python
+#: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
+msgid ""
+"The task has no normed hours: none of its planned materials carries an "
+"installation norm."
+msgstr ""
+"Obiectivul nu are ore normate: niciunul dintre materialele planificate nu "
+"poartă o normă de montaj."
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__normed_hours
+msgid ""
+"Total planned installation time of the materials, according to the norms "
+"(planned qty x norm)."
+msgstr ""
+"Timpul total de montaj planificat pentru materiale, conform normelor "
+"(cantitate planificată x normă)."

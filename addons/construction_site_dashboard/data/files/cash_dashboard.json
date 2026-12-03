@@ -87,12 +87,12 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Cash flow șantiere](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
-    "A2": "Facturat și încasat (fără TVA) față de costuri, în moneda companiei. Anul se alege din filtrul „Perioadă”.",
-    "A7": "[Curba S — cumulat de la începutul anului](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
-    "A8": "Când încasatul rămâne sub costul realizat, șantierele se finanțează din banii firmei.",
-    "A12": "[Încasări și costuri pe lună](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
-    "A16": "[Facturat neîncasat pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)"
+    "A1": "[Construction Site Cash Flow](odoo://view/{\"name\": \"Construction Site Cash Flow\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.cash.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Invoiced and collected (without VAT) vs. costs, in company currency. The year is chosen in the “Period” filter.\")",
+    "A7": "[S-Curve — Cumulated since the Start of the Year](odoo://view/{\"name\": \"Construction Site Cash Flow\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.cash.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A8": "=_t(\"When collections stay below the actual cost, the construction sites are financed with company money.\")",
+    "A12": "[Collections and Costs by Month](odoo://view/{\"name\": \"Construction Site Cash Flow\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.cash.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A16": "[Invoiced Not Collected by Construction Site](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})"
    },
    "styles": {
     "A1": "1",
@@ -119,11 +119,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Facturat",
+       "text": "Invoiced",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -149,11 +149,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Încasat",
+       "text": "Collected",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "text",
@@ -162,7 +162,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "2723db8a-7a14-5667-b570-dc79c7c95e8f"
      },
      "offset": {
@@ -180,20 +180,20 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost realizat",
+       "text": "Actual Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "difference",
       "baselineDescr": {
-       "text": "față de planificat"
+       "text": "vs. planned"
       },
       "baselineColorUp": "#DC6965",
       "baselineColorDown": "#00A04A",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "a1e90cd7-ee3f-5164-87cf-403a994bd847"
      },
      "offset": {
@@ -211,7 +211,7 @@
      "data": {
       "type": "line",
       "title": {
-       "text": "Cumulat pe luni",
+       "text": "Cumulated by Month",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -222,24 +222,24 @@
       "fillArea": false,
       "dataSets": [
        {
-        "dataRange": "Date!B9:B21",
+        "dataRange": "Data!B9:B21",
         "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C9:C21",
+        "dataRange": "Data!C9:C21",
         "backgroundColor": "#DC2626"
        },
        {
-        "dataRange": "Date!D9:D21",
+        "dataRange": "Data!D9:D21",
         "backgroundColor": "#F59E0B"
        },
        {
-        "dataRange": "Date!E9:E21",
+        "dataRange": "Data!E9:E21",
         "backgroundColor": "#16A34A"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A10:A21",
+      "labelRange": "Data!A10:A21",
       "axesDesign": {},
       "chartId": "a978a30d-4ddd-503f-8e53-20b5c5091855"
      },
@@ -258,7 +258,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Încasat pe lună",
+       "text": "Collected by Month",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -337,7 +337,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Cost realizat pe lună",
+       "text": "Actual Cost by Month",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -416,7 +416,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Facturat neîncasat",
+       "text": "Invoiced Not Collected",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -494,7 +494,7 @@
   },
   {
    "id": "e241591f-013c-50d1-bbe8-8c01093d27e0",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -520,8 +520,8 @@
    },
    "merges": [],
    "cells": {
-    "A1": "An",
-    "B1": "=IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE(\"Perioadă\"),1,1)),YEAR(TODAY()))",
+    "A1": "Year",
+    "B1": "=IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE(\"Period\"),1,1)),YEAR(TODAY()))",
     "A2": "invoiced_in",
     "B2": "=PIVOT.VALUE(1,\"invoiced_in\")",
     "A3": "paid_in",
@@ -531,70 +531,70 @@
     "A5": "planned_out",
     "B5": "=PIVOT.VALUE(1,\"planned_out\")",
     "A6": "paid_txt",
-    "B6": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" din facturat\"",
+    "B6": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" \"&_t(\"of invoiced\")",
     "A7": "net",
     "B7": "=B3-B4",
-    "A9": "Lună",
-    "B9": "Cost planificat",
-    "C9": "Cost realizat",
-    "D9": "Facturat",
-    "E9": "Încasat",
-    "A10": "Ian",
+    "A9": "=_t(\"Month\")",
+    "B9": "=_t(\"Planned Cost\")",
+    "C9": "=_t(\"Actual Cost\")",
+    "D9": "=_t(\"Invoiced\")",
+    "E9": "=_t(\"Collected\")",
+    "A10": "=_t(\"Jan\")",
     "B10": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,1,1)),0)",
     "C10": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,1,1)),0)",
     "D10": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,1,1)),0)",
     "E10": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,1,1)),0)",
-    "A11": "Feb",
+    "A11": "=_t(\"Feb\")",
     "B11": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,2,1)),0)+B10",
     "C11": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,2,1)),0)+C10",
     "D11": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,2,1)),0)+D10",
     "E11": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,2,1)),0)+E10",
-    "A12": "Mar",
+    "A12": "=_t(\"Mar\")",
     "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,3,1)),0)+B11",
     "C12": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,3,1)),0)+C11",
     "D12": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,3,1)),0)+D11",
     "E12": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,3,1)),0)+E11",
-    "A13": "Apr",
+    "A13": "=_t(\"Apr\")",
     "B13": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,4,1)),0)+B12",
     "C13": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,4,1)),0)+C12",
     "D13": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,4,1)),0)+D12",
     "E13": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,4,1)),0)+E12",
-    "A14": "Mai",
+    "A14": "=_t(\"May\")",
     "B14": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,5,1)),0)+B13",
     "C14": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,5,1)),0)+C13",
     "D14": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,5,1)),0)+D13",
     "E14": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,5,1)),0)+E13",
-    "A15": "Iun",
+    "A15": "=_t(\"Jun\")",
     "B15": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,6,1)),0)+B14",
     "C15": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,6,1)),0)+C14",
     "D15": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,6,1)),0)+D14",
     "E15": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,6,1)),0)+E14",
-    "A16": "Iul",
+    "A16": "=_t(\"Jul\")",
     "B16": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,7,1)),0)+B15",
     "C16": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,7,1)),0)+C15",
     "D16": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,7,1)),0)+D15",
     "E16": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,7,1)),0)+E15",
-    "A17": "Aug",
+    "A17": "=_t(\"Aug\")",
     "B17": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,8,1)),0)+B16",
     "C17": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,8,1)),0)+C16",
     "D17": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,8,1)),0)+D16",
     "E17": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,8,1)),0)+E16",
-    "A18": "Sep",
+    "A18": "=_t(\"Sep\")",
     "B18": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,9,1)),0)+B17",
     "C18": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,9,1)),0)+C17",
     "D18": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,9,1)),0)+D17",
     "E18": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,9,1)),0)+E17",
-    "A19": "Oct",
+    "A19": "=_t(\"Oct\")",
     "B19": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,10,1)),0)+B18",
     "C19": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,10,1)),0)+C18",
     "D19": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,10,1)),0)+D18",
     "E19": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,10,1)),0)+E18",
-    "A20": "Noi",
+    "A20": "=_t(\"Nov\")",
     "B20": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,11,1)),0)+B19",
     "C20": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,11,1)),0)+C19",
     "D20": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,11,1)),0)+D19",
     "E20": "=IFERROR(PIVOT.VALUE(2,\"paid_in\",\"date:month\",DATE($B$1,11,1)),0)+E19",
-    "A21": "Dec",
+    "A21": "=_t(\"Dec\")",
     "B21": "=IFERROR(PIVOT.VALUE(2,\"planned_out\",\"date:month\",DATE($B$1,12,1)),0)+B20",
     "C21": "=IFERROR(PIVOT.VALUE(2,\"actual_out\",\"date:month\",DATE($B$1,12,1)),0)+C20",
     "D21": "=IFERROR(PIVOT.VALUE(2,\"invoiced_in\",\"date:month\",DATE($B$1,12,1)),0)+D20",
@@ -739,7 +739,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.cash.report",
    "domain": [],
    "context": {},
@@ -792,7 +792,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe lună",
+   "name": "By Month",
    "model": "construction.site.cash.report",
    "domain": [],
    "context": {},
@@ -854,47 +854,39 @@
   {
    "id": "03ff8478-3d14-5b93-b818-b9d377945d58",
    "type": "date",
-   "label": "Perioadă",
+   "label": "Period",
    "defaultValue": "this_year"
   },
   {
    "id": "916ec3ed-5296-502f-bfc0-7c83e1e72fca",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "ee10fc0c-628a-5838-a59a-2917fee487c3",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "7cbf360e-9e75-5fa0-ad2d-14b1ef3fde3e",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "e715344d-1e02-5d9e-9ddd-711fed263612",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state"
   }
  ],
  "lists": {},
  "listNextId": 1,
- "chartOdooMenusReferences": {
-  "e9bf051f-8e44-5494-a4be-b3e1b630c8f9": "construction_site_dashboard.construction_site_cash_report_menu",
-  "2723db8a-7a14-5667-b570-dc79c7c95e8f": "construction_site_dashboard.construction_site_cash_report_menu",
-  "a1e90cd7-ee3f-5164-87cf-403a994bd847": "construction_site_dashboard.construction_site_cash_report_menu",
-  "a978a30d-4ddd-503f-8e53-20b5c5091855": "construction_site_dashboard.construction_site_cash_report_menu",
-  "396fe3ed-c5e8-5ae6-ac16-0e0dffc3f1eb": "construction_site_dashboard.construction_site_cash_report_menu",
-  "23893322-070f-598e-b034-15a34dbfcf51": "construction_site_dashboard.construction_site_cash_report_menu",
-  "3a15748f-88ed-54d5-972e-b630c1872816": "construction_site_dashboard.construction_site_portfolio_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

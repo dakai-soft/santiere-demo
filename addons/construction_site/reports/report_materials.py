@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ReportMaterials(models.Model):
@@ -15,51 +15,51 @@ class ReportMaterials(models.Model):
     def _task_product_requested_state(self):
         return self.env['project.task.product']._fields['requested_state'].selection
 
-    create_date = fields.Datetime(_("Create date"))
-    product_id = fields.Many2one("product.product", _("Product"))
-    task_id = fields.Many2one("project.task", _("Task"))
-    parent_id = fields.Many2one("project.task", _("Parent Task"))
-    user_ids = fields.Many2many("res.users", _("Responsible"), related="task_id.user_ids")
-    stage_id = fields.Many2one("project.task.type", _("Task Stage"))
+    create_date = fields.Datetime("Create date")
+    product_id = fields.Many2one("product.product", "Product")
+    task_id = fields.Many2one("project.task", "Task")
+    parent_id = fields.Many2one("project.task", "Parent Task")
+    user_ids = fields.Many2many("res.users", "Responsible", related="task_id.user_ids")
+    stage_id = fields.Many2one("project.task.type", "Task Stage")
 
-    project_id = fields.Many2one("project.project", _("Project"))
-    project_status_id = fields.Many2one("project.project.stage", _("Project State"))
-    manager_id = fields.Many2one("res.users", _("Project Manager"))
+    project_id = fields.Many2one("project.project", "Project")
+    project_status_id = fields.Many2one("project.project.stage", "Project State")
+    manager_id = fields.Many2one("res.users", "Project Manager")
 
-    required_qty = fields.Float(_("Required Product Quantity"))
-    planned_qty = fields.Float(_("Planned Product Quantity"))
-    purchase_qty = fields.Float(_("Purchase Product Quantity"))
-    received_qty = fields.Float(_("Received Product Quantity"))
-    billed_qty = fields.Float(_("Billed Product Quantity"))
+    required_qty = fields.Float("Required Product Quantity")
+    planned_qty = fields.Float("Planned Product Quantity")
+    purchase_qty = fields.Float("Purchase Product Quantity")
+    received_qty = fields.Float("Received Product Quantity")
+    billed_qty = fields.Float("Billed Product Quantity")
     
-    task_product_id = fields.Many2one("project.task.product", string=_("Task Product"))
-    requested_state = fields.Selection(selection=_task_product_requested_state, related="task_product_id.requested_state", string=_("Requested State"))
-    state = fields.Selection(selection=_purchase_selection_state, string=_("State"))
+    task_product_id = fields.Many2one("project.task.product", string="Task Product")
+    requested_state = fields.Selection(selection=_task_product_requested_state, related="task_product_id.requested_state", string="Requested State")
+    state = fields.Selection(selection=_purchase_selection_state, string="State")
 
     warehouse_id = fields.Many2one("stock.warehouse")
 
-    purchase_user_id = fields.Many2one("res.users", _("Purchase User"))
-    purchase_id = fields.Many2one("purchase.order", _("Purchase Order"))
-    purchase_date = fields.Date(_("Purchase Date"))
+    purchase_user_id = fields.Many2one("res.users", "Purchase User")
+    purchase_id = fields.Many2one("purchase.order", "Purchase Order")
+    purchase_date = fields.Date("Purchase Date")
     company_id = fields.Many2one("res.company")
-    unit_price = fields.Float(_("Product Unit Price"))
-    price_subtotal = fields.Float(_("Product Subtotal Price (No Taxes)"))
+    unit_price = fields.Float("Product Unit Price")
+    price_subtotal = fields.Float("Product Subtotal Price (No Taxes)")
 
     project_currency_id = fields.Many2one(related="project_id.pricelist_id.currency_id")
     order_currency_id = fields.Many2one(related="purchase_id.currency_id")
-    company_currency_id = fields.Many2one(related="company_id.currency_id", string=_("Company Currency"))
+    company_currency_id = fields.Many2one(related="company_id.currency_id", string="Company Currency")
 
-    converted_unit_price = fields.Float(string=_("Product Unit Price"),compute="_compute_currency_values")
-    converted_price_subtotal = fields.Float(string=_("Product Subtotal Price (No Taxes)"),compute="_compute_currency_values")
+    converted_unit_price = fields.Float(string="Product Unit Price",compute="_compute_currency_values")
+    converted_price_subtotal = fields.Float(string="Product Subtotal Price (No Taxes)",compute="_compute_currency_values")
 
     converted_unit_price_company = fields.Monetary(
         currency_field="company_currency_id",
-        string=_("Product Unit Price (Company)"),
+        string="Product Unit Price (Company)",
         compute="_compute_currency_values",
     )
     converted_price_subtotal_company = fields.Monetary(
         currency_field="company_currency_id",
-        string=_("Product Subtotal Price (Company) (No Taxes)"),
+        string="Product Subtotal Price (Company) (No Taxes)",
         compute="_compute_currency_values",
     )
 
@@ -144,7 +144,9 @@ class ReportMaterials(models.Model):
         po.user_id as purchase_user_id,
         DATE(po.date_order) as purchase_date,
 
-        tpp.company_id as company_id
+        tpp.company_id as company_id,
+        tp.product_categ_id as product_categ_id,
+        tp.product_parent_categ_id as product_parent_categ_id
     """
 
     def _from(self):
@@ -156,6 +158,13 @@ class ReportMaterials(models.Model):
             LEFT JOIN project_task pt ON (pt.id=tpp.task_id)
             LEFT JOIN project_project pp ON (pp.id = tpp.project_id)
         """
+
+    def _subcontracting_categ_sql(self):
+        """The category columns of the subcontracting lines, if their module keeps them."""
+        if "project.task.subcontracting" in self.env \
+                and "product_categ_id" in self.env["project.task.subcontracting"]._fields:
+            return "ts.product_categ_id AS product_categ_id, ts.product_parent_categ_id AS product_parent_categ_id"
+        return "NULL::integer AS product_categ_id, NULL::integer AS product_parent_categ_id"
 
     def _union(self):
         return """
@@ -190,7 +199,8 @@ class ReportMaterials(models.Model):
         po.user_id as purchase_user_id,
         DATE(po.date_order) as purchase_date,
 
-        ts.company_id AS company_id
+        ts.company_id AS company_id,
+        %(subcontracting_categ)s
 
         FROM project_task_subcontracting ts
         LEFT JOIN project_task pt
@@ -202,7 +212,7 @@ class ReportMaterials(models.Model):
             ON (ts.purchase_order_line_id = pol.id)
         LEFT JOIN purchase_order po 
             ON (po.id=pol.order_id)
-    """
+    """ % {"subcontracting_categ": self._subcontracting_categ_sql()}
 
 
     @api.model

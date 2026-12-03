@@ -2,26 +2,28 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
-    "name": "Construction Site - Deviz & Situații de Lucrări",
+    "name": "Construction Site - Estimates & Work Statements",
     "version": "19.0.3.0.2",
-    "summary": "Deviz de lucrări și situații de lucrări periodice pe proiecte "
-               "de construcții (HG 907/2016, Legea 10/1995).",
+    "summary": "Work estimates (deviz) and periodic work statements (situații "
+               "de lucrări) on construction projects (HG 907/2016, "
+               "Legea 10/1995).",
     "description": """
-Deviz de lucrări & Situații de lucrări
-======================================
+Work Estimates & Work Statements
+================================
 
-Adaugă două documente de deviz specifice construcțiilor din România, generate
-din planificarea de resurse existentă pe task-uri (materiale, manoperă, utilaj,
-transport, subcontractare):
+Adds two estimate documents specific to Romanian construction, generated from
+the existing resource planning of the tasks (materials, labor, equipment,
+transport, subcontracting):
 
-* **Deviz de lucrări** – ofertă/antemăsurătoare valorică, generabilă pe întreg
-  proiectul sau pe o selecție de task-uri, cu aceeași structură ca task-urile.
-* **Situație de lucrări** – decont periodic (cumulativ) al cantităților
-  executate, cu flux de aprobare pe trei niveluri
-  (constructor → diriginte de șantier → beneficiar), conform Legii 10/1995.
+* **Work estimate** (deviz de lucrări) – valued offer/bill of quantities, which
+  can be generated for the whole project or for a selection of tasks, with the
+  same structure as the tasks.
+* **Work statement** (situație de lucrări) – periodic (cumulative) settlement of
+  the executed quantities, with a three-level approval flow
+  (contractor → site supervisor → beneficiary), according to Legea 10/1995.
 
-Ambele documente sunt modele persistente, completate/extrase prin wizard și
-tipăribile ca PDF QWeb.
+Both documents are persistent models, filled/extracted through a wizard and
+printable as QWeb PDF.
 """,
     "author": "Dakai SOFT SRL",
     "website": "https://dakai.ro",

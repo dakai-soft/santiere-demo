@@ -3,37 +3,37 @@
 from odoo import fields, models
 
 RISK_SELECTION = [
-    ("0_ok", "În grafic"),
-    ("1_warning", "Atenție"),
-    ("2_risk", "Risc"),
+    ("0_ok", "On Track"),
+    ("1_warning", "Warning"),
+    ("2_risk", "Risk"),
 ]
 
 
 class ConstructionSitePortfolioReport(models.Model):
-    """Portofoliul de șantiere: un rând pe proiect, în moneda companiei.
+    """Construction site portfolio: one row per project, in company currency.
 
-    Reguli de calcul (evită dublarea sumelor):
+    Computation rules (avoid counting amounts twice):
 
-    * venitul și costul planificat/realizat vin doar din task-urile principale
-      (`parent_id IS NULL`), pentru că acestea includ deja sub-task-urile;
-    * costurile pe categorii vin din toate task-urile, fiecare având doar
-      liniile proprii;
-    * facturatul și încasatul vin din facturile de client postate, legate de
-      task-urile proiectului; încasatul e partea plătită a fiecărei facturi;
-    * toate costurile sunt pozitive (în modelul de bază sunt negative).
+    * planned/actual revenue and cost come only from the main tasks
+      (`parent_id IS NULL`), because they already include their sub-tasks;
+    * the costs per category come from all tasks, each one having only
+      its own lines;
+    * invoiced and collected come from the posted customer invoices linked to
+      the project tasks; collected is the paid part of each invoice;
+    * all costs are positive (they are negative in the base model).
 
-    Indicatori de tip earned value, ca problema să se vadă din timp, nu doar
-    când s-a consumat tot bugetul:
+    Earned value indicators, so that a problem shows early, not only once the
+    whole budget is spent:
 
-    * valoare contract = contractat (devize) sau, fără devize, venit planificat;
-    * progres = executat / contractat sau, fără devize, facturat / venit planificat;
-    * buget pentru progres = cost planificat × progres;
-    * depășire cost = cost realizat − buget pentru progres (dacă e pozitivă);
-    * cost estimat la final = cost realizat / progres;
-    * marjă estimată = valoare contract − cost estimat la final.
+    * contract value = contracted (estimates) or, without estimates, planned revenue;
+    * progress = executed / contracted or, without estimates, invoiced / planned revenue;
+    * budget at progress = planned cost × progress;
+    * cost overrun = actual cost − budget at progress (when positive);
+    * estimated cost at completion = actual cost / progress;
+    * forecast margin = contract value − estimated cost at completion.
 
-    Contractatul și executatul (devize, situații de lucrări) sunt 0 aici și
-    sunt completate de `construction_site_dashboard_work_statement` prin
+    Contracted and executed (estimates, work statements) are 0 here and are
+    filled in by `construction_site_dashboard_work_statement` through
     `_progress_join()`.
     """
 
@@ -58,73 +58,73 @@ class ConstructionSitePortfolioReport(models.Model):
         "account.account": ["account_type"],
     }
 
-    # Praguri pentru nivelul de risc, ca fracții.
-    _risk_cost_ratio = 1.10      # cost > 110% din bugetul pentru progres
-    _warning_margin_gap = 0.05   # marja estimată sub cea planificată cu 5 pp
-    _warning_wip_ratio = 0.10    # executat nefacturat > 10% din contract
-    _warning_unpaid_ratio = 0.30  # neîncasat > 30% din facturat
+    # Risk level thresholds, as fractions.
+    _risk_cost_ratio = 1.10      # cost > 110% of the budget at progress
+    _warning_margin_gap = 0.05   # forecast margin 5 pp below the planned one
+    _warning_wip_ratio = 0.10    # executed not invoiced > 10% of the contract
+    _warning_unpaid_ratio = 0.30  # not collected > 30% of invoiced
 
-    project_id = fields.Many2one("project.project", string="Șantier", readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Client", readonly=True)
-    user_id = fields.Many2one("res.users", string="Manager proiect", readonly=True)
-    company_id = fields.Many2one("res.company", string="Companie", readonly=True)
-    currency_id = fields.Many2one("res.currency", string="Monedă", readonly=True)
-    stage_id = fields.Many2one("project.project.stage", string="Etapă", readonly=True)
-    category_id = fields.Many2one("project.category", string="Categorie proiect", readonly=True)
-    date_start = fields.Date(string="Data început", readonly=True)
-    date_end = fields.Date(string="Data sfârșit", readonly=True)
+    project_id = fields.Many2one("project.project", string="Construction Site", readonly=True)
+    partner_id = fields.Many2one("res.partner", string="Customer", readonly=True)
+    user_id = fields.Many2one("res.users", string="Project Manager", readonly=True)
+    company_id = fields.Many2one("res.company", string="Company", readonly=True)
+    currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
+    stage_id = fields.Many2one("project.project.stage", string="Stage", readonly=True)
+    category_id = fields.Many2one("project.category", string="Project Category", readonly=True)
+    date_start = fields.Date(string="Start Date", readonly=True)
+    date_end = fields.Date(string="End Date", readonly=True)
 
-    contracted = fields.Monetary(string="Contractat (deviz)", readonly=True)
-    executed = fields.Monetary(string="Executat", readonly=True)
-    planned_revenue = fields.Monetary(string="Venit planificat", readonly=True)
-    invoiced = fields.Monetary(string="Facturat", readonly=True)
-    paid = fields.Monetary(string="Încasat", readonly=True)
-    unpaid = fields.Monetary(string="Facturat neîncasat", readonly=True)
-    executed_not_invoiced = fields.Monetary(string="Executat nefacturat", readonly=True)
+    contracted = fields.Monetary(string="Contracted (Estimate)", readonly=True)
+    executed = fields.Monetary(string="Executed", readonly=True)
+    planned_revenue = fields.Monetary(string="Planned Revenue", readonly=True)
+    invoiced = fields.Monetary(string="Invoiced", readonly=True)
+    paid = fields.Monetary(string="Collected", readonly=True)
+    unpaid = fields.Monetary(string="Invoiced Not Collected", readonly=True)
+    executed_not_invoiced = fields.Monetary(string="Executed Not Invoiced", readonly=True)
 
-    contract_value = fields.Monetary(string="Valoare contract", readonly=True)
-    progress = fields.Float(string="Progres", readonly=True, aggregator=None)
-    earned_value = fields.Monetary(string="Valoare realizată", readonly=True)
+    contract_value = fields.Monetary(string="Contract Value", readonly=True)
+    progress = fields.Float(string="Progress", readonly=True, aggregator=None)
+    earned_value = fields.Monetary(string="Earned Value", readonly=True)
 
-    planned_cost = fields.Monetary(string="Cost planificat", readonly=True)
-    budget_at_progress = fields.Monetary(string="Buget pentru progres", readonly=True)
-    cost = fields.Monetary(string="Cost realizat", readonly=True)
-    cost_overrun = fields.Monetary(string="Depășire cost", readonly=True)
-    remaining_budget = fields.Monetary(string="Buget rămas", readonly=True)
-    estimated_cost = fields.Monetary(string="Cost estimat la final", readonly=True)
-    planned_margin = fields.Monetary(string="Marjă planificată", readonly=True)
-    margin = fields.Monetary(string="Marjă realizată", readonly=True)
-    forecast_margin = fields.Monetary(string="Marjă estimată la final", readonly=True)
+    planned_cost = fields.Monetary(string="Planned Cost", readonly=True)
+    budget_at_progress = fields.Monetary(string="Budget at Progress", readonly=True)
+    cost = fields.Monetary(string="Actual Cost", readonly=True)
+    cost_overrun = fields.Monetary(string="Cost Overrun", readonly=True)
+    remaining_budget = fields.Monetary(string="Remaining Budget", readonly=True)
+    estimated_cost = fields.Monetary(string="Estimated Cost at Completion", readonly=True)
+    planned_margin = fields.Monetary(string="Planned Margin", readonly=True)
+    margin = fields.Monetary(string="Actual Margin", readonly=True)
+    forecast_margin = fields.Monetary(string="Forecast Margin at Completion", readonly=True)
 
-    employee_cost = fields.Monetary(string="Cost manoperă", readonly=True)
-    equipment_cost = fields.Monetary(string="Cost utilaje", readonly=True)
-    transport_cost = fields.Monetary(string="Cost transport", readonly=True)
-    subcontracting_cost = fields.Monetary(string="Cost subcontractare", readonly=True)
-    material_cost = fields.Monetary(string="Cost materiale", readonly=True)
-    employee_planned_cost = fields.Monetary(string="Cost manoperă planificat", readonly=True)
-    equipment_planned_cost = fields.Monetary(string="Cost utilaje planificat", readonly=True)
-    transport_planned_cost = fields.Monetary(string="Cost transport planificat", readonly=True)
+    employee_cost = fields.Monetary(string="Labour Cost", readonly=True)
+    equipment_cost = fields.Monetary(string="Equipment Cost", readonly=True)
+    transport_cost = fields.Monetary(string="Transport Cost", readonly=True)
+    subcontracting_cost = fields.Monetary(string="Subcontracting Cost", readonly=True)
+    material_cost = fields.Monetary(string="Material Cost", readonly=True)
+    employee_planned_cost = fields.Monetary(string="Planned Labour Cost", readonly=True)
+    equipment_planned_cost = fields.Monetary(string="Planned Equipment Cost", readonly=True)
+    transport_planned_cost = fields.Monetary(string="Planned Transport Cost", readonly=True)
     subcontracting_planned_cost = fields.Monetary(
-        string="Cost subcontractare planificat", readonly=True)
-    material_planned_cost = fields.Monetary(string="Cost materiale planificat", readonly=True)
+        string="Planned Subcontracting Cost", readonly=True)
+    material_planned_cost = fields.Monetary(string="Planned Material Cost", readonly=True)
 
-    risk_level = fields.Selection(RISK_SELECTION, string="Nivel risc", readonly=True,
-                                  help="Doar pentru șantierele în execuție.")
-    risk_reason = fields.Char(string="Motiv risc", readonly=True)
+    risk_level = fields.Selection(RISK_SELECTION, string="Risk Level", readonly=True,
+                                  help="Only for construction sites in execution.")
+    risk_reason = fields.Char(string="Risk Reason", readonly=True)
 
-    closing_date = fields.Date(string="Data recepției", readonly=True)
-    warranty_end_date = fields.Date(string="Sfârșit garanție", readonly=True)
-    warranty_cost = fields.Monetary(string="Cost după recepție", readonly=True,
-                                    help="Costurile înregistrate pe proiect după data recepției.")
-    warranty_days_left = fields.Integer(string="Zile de garanție rămase", readonly=True, aggregator=None)
-    warranty_expiring = fields.Boolean(string="Garanție care expiră în 90 de zile", readonly=True)
+    closing_date = fields.Date(string="Acceptance Date", readonly=True)
+    warranty_end_date = fields.Date(string="Warranty End", readonly=True)
+    warranty_cost = fields.Monetary(string="Cost after Acceptance", readonly=True,
+                                    help="Costs recorded on the project after the acceptance date.")
+    warranty_days_left = fields.Integer(string="Warranty Days Left", readonly=True, aggregator=None)
+    warranty_expiring = fields.Boolean(string="Warranty Expiring within 90 Days", readonly=True)
     guarantee_balance = fields.Monetary(
-        string="Rețineri de recuperat", readonly=True,
-        help="Soldul garanțiilor de bună execuție active pe contul analitic al șantierului.")
-    guarantee_expiration = fields.Date(string="Expirare reținere", readonly=True)
+        string="Retentions to Recover", readonly=True,
+        help="Balance of the active performance guarantees on the analytic account of the construction site.")
+    guarantee_expiration = fields.Date(string="Retention Expiry", readonly=True)
 
     # ------------------------------------------------------------------
-    # Costuri pe categorii: coloanele lipsesc dacă modulul nu e instalat.
+    # Costs per category: the columns are missing when the module is not installed.
     _cost_categories = ("employee", "equipment", "transport", "subcontracting", "material")
 
     def _category_columns(self):
@@ -138,7 +138,7 @@ class ConstructionSitePortfolioReport(models.Model):
         return ",\n                ".join(columns)
 
     def _progress_join(self):
-        """Contractat și executat pe proiect; suprascris de modulul de devize."""
+        """Contracted and executed per project; overridden by the estimates module."""
         return """
             LEFT JOIN (
                 SELECT NULL::integer AS project_id,
@@ -149,7 +149,7 @@ class ConstructionSitePortfolioReport(models.Model):
         """
 
     def _guarantee_join(self):
-        """Rețineri de garanție pe proiect; suprascris de modulul de garanții."""
+        """Retention guarantees per project; overridden by the guarantees module."""
         return """
             LEFT JOIN (
                 SELECT NULL::integer AS project_id,
@@ -236,7 +236,7 @@ class ConstructionSitePortfolioReport(models.Model):
         """
 
     def _progress_query(self):
-        """Valoarea contractului și progresul, peste interogarea de bază."""
+        """Contract value and progress, on top of the base query."""
         return f"""
             SELECT b.*,
                    CASE WHEN b.contracted > 0 THEN b.contracted
@@ -283,38 +283,44 @@ class ConstructionSitePortfolioReport(models.Model):
                 " ELSE GREATEST(m.planned_cost, m.cost) END)")
 
     def _risk_conditions(self):
-        """Motiv -> condiție SQL pentru nivelul „Risc”."""
+        """Reason (in the user's language) -> SQL condition for the "Risk" level."""
+        over_budget = self.env._("cost over budget")
+        estimated_loss = self.env._("estimated loss at completion")
         return {
-            "cost peste buget": (
+            over_budget: (
                 f"(m.planned_cost > 0 AND m.progress > 0"
                 f" AND m.cost > m.planned_cost * m.progress * {self._risk_cost_ratio})"),
-            "pierdere estimată la final": (
+            estimated_loss: (
                 f"(m.contract_value > 0 AND m.cost > 0"
                 f" AND m.contract_value < {self._estimated_cost_sql()})"),
         }
 
     def _warning_conditions(self):
-        """Motiv -> condiție SQL pentru nivelul „Atenție”."""
+        """Reason (in the user's language) -> SQL condition for the "Warning" level."""
+        above_pace = self.env._("cost above the planned pace")
+        margin_below_plan = self.env._("forecast margin below plan")
+        not_invoiced = self.env._("executed not invoiced")
+        late_collections = self.env._("late collections")
         return {
-            "cost peste ritmul planificat": (
+            above_pace: (
                 "(m.planned_cost > 0 AND m.progress > 0"
                 " AND m.cost > m.planned_cost * m.progress"
                 f" AND m.cost <= m.planned_cost * m.progress * {self._risk_cost_ratio})"),
-            "marjă estimată sub plan": (
+            margin_below_plan: (
                 f"(m.contract_value > 0 AND m.cost > 0"
                 f" AND (m.contract_value - {self._estimated_cost_sql()}) / m.contract_value"
                 f" < (m.contract_value - m.planned_cost) / m.contract_value"
                 f" - {self._warning_margin_gap})"),
-            "executat nefacturat": (
+            not_invoiced: (
                 f"(m.contracted > 0"
                 f" AND m.executed - m.invoiced > m.contracted * {self._warning_wip_ratio})"),
-            "încasări întârziate": (
+            late_collections: (
                 f"(m.invoiced > 0 AND m.invoiced - m.paid > m.invoiced * {self._warning_unpaid_ratio})"),
         }
 
     def _reason_sql(self):
         conditions = {**self._risk_conditions(), **self._warning_conditions()}
         return ", ".join(
-            f"CASE WHEN {condition} THEN '{reason}' END"
+            "CASE WHEN {} THEN '{}' END".format(condition, reason.replace("'", "''"))
             for reason, condition in conditions.items()
         )

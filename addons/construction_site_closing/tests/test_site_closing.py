@@ -7,6 +7,16 @@ from odoo.exceptions import RedirectWarning, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 
+# Checks of this module; the ones added by other installed modules
+# (e.g. the construction book) are not under test here.
+BASE_CHECKS = {
+    "stock_remaining", "stock_open_moves", "stock_to_consume",
+    "accounting_stock_value", "accounting_consumption",
+    "sale_to_invoice", "sale_draft_invoices", "sale_settlement",
+    "purchase_to_receive", "purchase_to_bill", "purchase_draft_bills",
+}
+
+
 @tagged("post_install", "-at_install")
 class TestSiteClosing(TransactionCase):
 
@@ -75,10 +85,13 @@ class TestSiteClosing(TransactionCase):
     def _closing(self):
         action = self.project.action_open_site_closing()
         closing = self.env["construction.site.closing"].browse(action["res_id"])
+        closing.check_ids.filtered(
+            lambda c: c.code not in BASE_CHECKS and c.result != "reviewed"
+        ).action_mark_reviewed()
         return closing
 
     def _results(self, closing):
-        return {check.code: check.result for check in closing.check_ids}
+        return {check.code: check.result for check in closing.check_ids if check.code in BASE_CHECKS}
 
     def test_empty_site_closes(self):
         closing = self._closing()
@@ -122,6 +135,11 @@ class TestSiteClosing(TransactionCase):
         self.assertTrue(self.task.active)
         self.assertTrue(self.warehouse.active)
         self.assertTrue(account.active)
+
+    def test_closing_name_follows_the_project(self):
+        closing = self._closing()
+        self.project.name = "[NEW/001] Renamed Site"
+        self.assertIn("[NEW/001] Renamed Site", closing.name)
 
     def test_warranty_closing_keeps_site(self):
         warranty = self.env.ref("construction_site_closing.project_stage_warranty")
@@ -268,6 +286,7 @@ class TestSiteClosing(TransactionCase):
         self.project.message_subscribe(user.partner_id.ids)  # a project user sees the projects he follows
         closing = self.project.with_user(user).action_open_site_closing()
         closing = self.env["construction.site.closing"].with_user(user).browse(closing["res_id"])
+        self._closing()  # other modules' checks reviewed, as in the other tests
         closing.action_validate()
         closing.action_close()
         self.assertFalse(self.project.active)
@@ -395,7 +414,7 @@ class TestSiteClosing(TransactionCase):
         foreign = self.env.ref("base.EUR") if company.currency_id != self.env.ref("base.EUR") else self.env.ref("base.USD")
         foreign.active = True
         self.env["res.currency.rate"].create({
-            "currency_id": foreign.id, "company_id": company.id, "rate": 0.2, "name": "2000-01-01",
+            "currency_id": foreign.id, "company_id": company.id, "rate": 0.2, "name": fields.Date.today(),
         })
         pricelist = self.env["product.pricelist"].create({"name": "Foreign", "currency_id": foreign.id})
         service = self.env["product.product"].create({"name": "Site Works", "type": "service", "invoice_policy": "order"})

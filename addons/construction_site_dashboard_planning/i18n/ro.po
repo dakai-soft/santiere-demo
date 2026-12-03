@@ -1,0 +1,107 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "By Construction Site"
+msgstr "Pe șantier"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Construction Site"
+msgstr "Șantier"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Customer"
+msgstr "Client"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Equipment"
+msgstr "Utilaje"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Labour"
+msgstr "Manoperă"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Period"
+msgstr "Perioadă"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Planned Hours by Construction Site"
+msgstr "Ore planificate pe șantier"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Planned Hours by Week and Resource Type"
+msgstr "Ore planificate pe săptămână și tip de resursă"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid ""
+"Planned hours over time, by resource type and construction site. Choose the "
+"period in the “Period” filter."
+msgstr ""
+"Ore planificate în timp, pe tip de resursă și șantier. Alegeți perioada din "
+"filtrul „Perioadă”."
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Project Manager"
+msgstr "Manager proiect"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_planning.dashboard_resource_planning
+msgid "Resource Planning"
+msgstr "Planificare resurse"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Site Status"
+msgstr "Stare șantier"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Transport"
+msgstr "Transport"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "Weekly Load"
+msgstr "Încărcare pe săptămâni"
+
+#. module: construction_site_dashboard_planning
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_planning/data/files/planning_dashboard.json:0
+msgid "planned hours"
+msgstr "ore planificate"

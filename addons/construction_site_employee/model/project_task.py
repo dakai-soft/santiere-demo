@@ -2,7 +2,7 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 
 
 class Task(models.Model):
@@ -30,6 +30,17 @@ class Task(models.Model):
         super()._convert_related_currency_lines()
         for employee in self.task_employee_ids:
             employee.convert_all_prices()
+
+    def _get_currency_preview_categories(self):
+        categories = super()._get_currency_preview_categories()
+        # hourly_cost is restricted to hr.group_hr_user (see project.task.employee)
+        if self.env.user.has_group('hr.group_hr_user'):
+            categories.append({
+                'category': 'employee',
+                'label': _("Employee"),
+                'line_field': 'task_employee_ids',
+            })
+        return categories
 
     def _compute_planned_employee_cost(self):
         employee_planned_cost = employee_cost = 0

@@ -1,0 +1,74 @@
+:root{
+    --thead-light-mult: 1.4
+}
+
+.accordion {
+
+    .table {
+        --table-bg: transparent !important;
+    }
+
+    .accordion-button:not(.collapsed){
+        background-color: #{$primary};
+        color: white;
+
+        &::after {
+            filter: brightness(0) invert(1);
+        }
+    }
+
+}
+
+.accordion-collapse {
+    display: grid !important;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+
+    &.show {
+        grid-template-rows: 1fr;
+    }
+
+    > * {
+        overflow: hidden;
+        min-height: 0;
+        transition: padding 0.35s ease;
+    }
+
+    &:not(.show) > * {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+.affected-items-table {
+    table-layout: fixed;
+
+    th:first-child, td:first-child { width: 35%; }
+    th:nth-child(2), td:nth-child(2) { width: 15%; }
+    th:nth-child(3), td:nth-child(3) { width: 10%; }
+    th:nth-child(4), td:nth-child(4) { width: 10%; }
+    th:nth-child(5), td:nth-child(5) { width: 10%; }
+    th:nth-child(6), td:nth-child(6) { width: 20%; }
+
+    td:nth-child(3), td:nth-child(5) {
+        color: $secondary;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    & ~ .affected-items-table th:not(:first-child){
+        color:transparent;
+    }
+
+    thead{
+        background-color: oklch(from #{$secondary} calc(l * var(--thead-light-mult)) c h);
+    }
+
+    tr:nth-child(2) > td:first-child{
+        padding-left: 20px;
+    }
+
+    th:first-child{
+        color: $primary;
+    }
+}

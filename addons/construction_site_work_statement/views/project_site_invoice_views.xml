@@ -17,13 +17,13 @@
 
             <xpath expr="//header/button[@name='executeInvoicing']" position="after">
                 <button name="action_reset_decont_lines" type="object"
-                        string="Reset din Situație" class="btn-secondary"
+                        string="Reset from Statement" class="btn-secondary"
                         invisible="invoicing_type != 'statement' or state != 'draft'"
-                        confirm="Se pierd valorile ajustate manual și se re-preiau din situația de lucrări. Continuați?"/>
+                        confirm="Manually adjusted values will be lost and reloaded from the work statement. Continue?"/>
             </xpath>
 
             <xpath expr="//notebook" position="inside">
-                <page string="Decont (valori pe sarcină)" name="decont_lines"
+                <page string="Settlement (Values per Task)" name="decont_lines"
                       invisible="invoicing_type != 'statement'">
                     <field name="decont_line_ids" readonly="state != 'draft'">
                         <list editable="bottom">

@@ -3,7 +3,7 @@
 {
     "name": "Construction Site Closing",
     "summary": "Close a construction site like an accounting period: checks, review, validation, closing",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.2",
     "category": "Construction",
     "author": "Dakai Soft SRL",
     "website": "https://dakai.ro",

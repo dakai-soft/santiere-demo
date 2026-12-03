@@ -4,7 +4,7 @@
         <field name="name">construction.deviz.list</field>
         <field name="model">construction.deviz</field>
         <field name="arch" type="xml">
-            <list string="Devize">
+            <list string="Estimates">
                 <field name="name"/>
                 <field name="project_id"/>
                 <field name="partner_id"/>
@@ -24,12 +24,12 @@
         <field name="name">construction.deviz.form</field>
         <field name="model">construction.deviz</field>
         <field name="arch" type="xml">
-            <form string="Deviz de Lucrări">
+            <form string="Work Estimate">
                 <header>
                     <button name="action_generate_lines" type="object"
                             string="Generate Lines" class="btn-secondary"
                             invisible="state != 'draft'"
-                            confirm="Se vor regenera liniile din planificarea task-urilor. Continuați?"/>
+                            confirm="The lines will be regenerated from the task planning. Continue?"/>
                     <button name="action_confirm" type="object"
                             string="Confirm" class="oe_highlight"
                             invisible="state != 'draft'"/>
@@ -64,7 +64,7 @@
                             <field name="task_ids" widget="many2many_tags"
                                    options="{'no_create': True}"
                                    readonly="state != 'draft'"
-                                   placeholder="Întreg proiectul dacă e gol"/>
+                                   placeholder="Whole project if empty"/>
                         </group>
                         <group>
                             <field name="date" readonly="state != 'draft'"/>
@@ -88,15 +88,15 @@
                                     <field name="qty"/>
                                     <field name="price_unit"/>
                                     <field name="amount" sum="Material"/>
-                                    <field name="norm_time_unit" string="Normă (min)"
+                                    <field name="norm_time_unit" string="Norm (min)"
                                            optional="show"/>
-                                    <field name="manopera_hours" string="Manoperă (ore)"
+                                    <field name="manopera_hours" string="Labor (hours)"
                                            optional="show"/>
-                                    <field name="manopera_rate" string="Tarif"
+                                    <field name="manopera_rate" string="Rate"
                                            optional="hide"/>
-                                    <field name="manopera_amount" string="Val. manoperă"
-                                           sum="Manoperă" optional="show"/>
-                                    <field name="article_amount" string="Total articol"
+                                    <field name="manopera_amount" string="Labor amt."
+                                           sum="Labor" optional="show"/>
+                                    <field name="article_amount" string="Article total"
                                            sum="Total" optional="show"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="source_model" column_invisible="1"/>
@@ -144,17 +144,17 @@
     </record>
 
     <record id="action_construction_deviz" model="ir.actions.act_window">
-        <field name="name">Devize</field>
+        <field name="name">Estimates</field>
         <field name="res_model">construction.deviz</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_construction_deviz_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Creați primul deviz de lucrări.
+                Create your first work estimate.
             </p>
             <p>
-                Devizul se generează din planificarea de resurse a task-urilor
-                (materiale, manoperă, utilaj, transport, subcontractare).
+                The estimate is generated from the resource planning of the tasks
+                (materials, labor, equipment, transport, subcontracting).
             </p>
         </field>
     </record>

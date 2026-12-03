@@ -14,19 +14,19 @@ class ReportEquipments(models.Model):
     # def _task_product_requested_state(self):
     #     return self.env['project.task.product']._fields['requested_state'].selection
 
-    equipment_id = fields.Many2one("maintenance.equipment", _("Equipment"))
-    planned_hours = fields.Float(_("Planned Hours"))
-    planned_cost = fields.Float(_("Planned Cost"))
-    effective_hours = fields.Float(_("Effective Hours"))
-    effective_cost = fields.Float(_("Effective Cost"))
-    task_id = fields.Many2one("project.task", _("Task"))
-    parent_id = fields.Many2one("project.task", _("Parent Task"))
-    user_ids = fields.Many2many("res.users", _("Responsible"), related="task_id.user_ids")
-    stage_id = fields.Many2one("project.task.type", _("Task Stage"))
+    equipment_id = fields.Many2one("maintenance.equipment", "Equipment")
+    planned_hours = fields.Float("Planned Hours")
+    planned_cost = fields.Float("Planned Cost")
+    effective_hours = fields.Float("Effective Hours")
+    effective_cost = fields.Float("Effective Cost")
+    task_id = fields.Many2one("project.task", "Task")
+    parent_id = fields.Many2one("project.task", "Parent Task")
+    user_ids = fields.Many2many("res.users", "Responsible", related="task_id.user_ids")
+    stage_id = fields.Many2one("project.task.type", "Task Stage")
 
-    project_id = fields.Many2one("project.project", _("Project"))
-    project_status_id = fields.Many2one("project.project.stage", _("Project State"))
-    manager_id = fields.Many2one("res.users", _("Project Manager"))
+    project_id = fields.Many2one("project.project", "Project")
+    project_status_id = fields.Many2one("project.project.stage", "Project State")
+    manager_id = fields.Many2one("res.users", "Project Manager")
     description = fields.Char(string='Description')
     
     #task_product_id = fields.Many2one("project.task.product", string=_("Task Product"))

@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "e127405b-0403-520e-b2a4-16525fca8232",
-   "name": "Portofoliu",
+   "name": "Portfolio",
    "colNumber": 7,
    "rowNumber": 200,
    "rows": {
@@ -114,18 +114,18 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Portofoliu șantiere](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A2": "Sume în moneda companiei. Progres = executat / contractat (sau facturat / venit planificat fără devize).",
-    "A7": "[Unde sunt problemele](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A11": "[Șantiere — clasificate după risc](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A12": "Primele 12 șantiere, cele cu risc mai întâi. Motivul explică clasificarea.",
-    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "B14": "=ODOO.LIST.HEADER(1,\"user_id\",\"Manager\")",
-    "C14": "=ODOO.LIST.HEADER(1,\"contract_value\",\"Contract\")",
-    "D14": "=ODOO.LIST.HEADER(1,\"progress\",\"Progres\")",
-    "E14": "=ODOO.LIST.HEADER(1,\"forecast_margin\",\"Marjă estimată\")",
-    "F14": "=ODOO.LIST.HEADER(1,\"risk_level\",\"Risc\")",
-    "G14": "=ODOO.LIST.HEADER(1,\"risk_reason\",\"Motiv\")",
+    "A1": "[Construction Site Portfolio](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Amounts in company currency. Progress = executed / contracted (or invoiced / planned revenue without estimates).\")",
+    "A7": "[Where the Problems Are](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A11": "[Construction Sites — Ranked by Risk](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A12": "=_t(\"The first 12 construction sites, those at risk first. The reason explains the ranking.\")",
+    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "B14": "=ODOO.LIST.HEADER(1,\"user_id\",_t(\"Manager\"))",
+    "C14": "=ODOO.LIST.HEADER(1,\"contract_value\",_t(\"Contract\"))",
+    "D14": "=ODOO.LIST.HEADER(1,\"progress\",_t(\"Progress\"))",
+    "E14": "=ODOO.LIST.HEADER(1,\"forecast_margin\",_t(\"Forecast Margin\"))",
+    "F14": "=ODOO.LIST.HEADER(1,\"risk_level\",_t(\"Risk\"))",
+    "G14": "=ODOO.LIST.HEADER(1,\"risk_reason\",_t(\"Reason\"))",
     "A15": "=ODOO.LIST(1,1,\"project_id\")",
     "B15": "=ODOO.LIST(1,1,\"user_id\")",
     "C15": "=ODOO.LIST(1,1,\"contract_value\")",
@@ -374,7 +374,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "Risc"
+       "=_t(\"Risk\")"
       ],
       "style": {
        "fillColor": "#FDE2E1",
@@ -392,7 +392,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "Atenție"
+       "=_t(\"Warning\")"
       ],
       "style": {
        "fillColor": "#FEF3C7",
@@ -410,7 +410,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "În grafic"
+       "=_t(\"On Track\")"
       ],
       "style": {
        "fillColor": "#DCFCE7",
@@ -447,11 +447,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Valoare contract",
+       "text": "Contract Value",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -460,7 +460,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B9",
+      "baseline": "Data!B9",
       "chartId": "5c200e0d-29b7-55c5-a32a-b61137ac328a"
      },
      "offset": {
@@ -478,11 +478,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost realizat",
+       "text": "Actual Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -491,7 +491,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B10",
+      "baseline": "Data!B10",
       "chartId": "2a698559-c52b-5baa-bc66-29fed952b956"
      },
      "offset": {
@@ -509,20 +509,20 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Marjă estimată la final",
+       "text": "Forecast Margin at Completion",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B5",
+      "keyValue": "Data!B5",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "difference",
       "baselineDescr": {
-       "text": "față de plan"
+       "text": "vs. plan"
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "cf4126b8-fe5c-5535-a80c-cbe9af1ec929"
      },
      "offset": {
@@ -540,7 +540,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Șantiere pe nivel de risc",
+       "text": "Construction Sites by Risk Level",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -550,20 +550,20 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B12:B13",
+        "dataRange": "Data!B12:B13",
         "backgroundColor": "#DC2626"
        },
        {
-        "dataRange": "Date!C12:C13",
+        "dataRange": "Data!C12:C13",
         "backgroundColor": "#F59E0B"
        },
        {
-        "dataRange": "Date!D12:D13",
+        "dataRange": "Data!D12:D13",
         "backgroundColor": "#16A34A"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A13",
+      "labelRange": "Data!A13",
       "axesDesign": {},
       "chartId": "3db3b3d1-950f-596f-b6cf-9c16c34e220f"
      },
@@ -582,7 +582,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Marjă estimată la final pe șantier",
+       "text": "Forecast Margin at Completion by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -658,7 +658,7 @@
   },
   {
    "id": "94ed51e4-f4b6-5355-a96b-4c2700120300",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -701,14 +701,14 @@
     "A8": "paid",
     "B8": "=PIVOT.VALUE(1,\"paid\")",
     "A9": "progress_txt",
-    "B9": "=\"progres \"&TEXT(IFERROR(B2/B1,0),\"0%\")",
+    "B9": "=_t(\"progress\")&\" \"&TEXT(IFERROR(B2/B1,0),\"0%\")",
     "A10": "budget_txt",
-    "B10": "=TEXT(IFERROR(B3/B4,0),\"0%\")&\" din bugetul pentru progres\"",
-    "A12": "Nivel",
-    "B12": "Risc",
-    "C12": "Atenție",
-    "D12": "În grafic",
-    "A13": "Șantiere",
+    "B10": "=TEXT(IFERROR(B3/B4,0),\"0%\")&\" \"&_t(\"of the budget for progress\")",
+    "A12": "=_t(\"Level\")",
+    "B12": "=_t(\"Risk\")",
+    "C12": "=_t(\"Warning\")",
+    "D12": "=_t(\"On Track\")",
+    "A13": "=_t(\"Construction Sites\")",
     "B13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"2_risk\"),0)",
     "C13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"1_warning\"),0)",
     "D13": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"risk_level\",\"0_ok\"),0)"
@@ -810,7 +810,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.portfolio.report",
    "domain": [],
    "context": {},
@@ -878,7 +878,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Risc",
+   "name": "Risk",
    "model": "construction.site.portfolio.report",
    "domain": [],
    "context": {},
@@ -925,35 +925,35 @@
   {
    "id": "f9ca1d23-457b-56e0-b3a9-64dcd9c3f23a",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "23a0c44b-eb04-5748-acce-fd5bf5b15b1b",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "80a076d7-78f2-5a17-918c-abdd61e11398",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "fc3f9cf3-a687-54a2-b6de-9ee521f0127f",
    "type": "relation",
-   "label": "Etapă proiect",
+   "label": "Project Stage",
    "modelName": "project.project.stage",
    "defaultValueDisplayNames": []
   },
   {
    "id": "8199bb17-d8aa-5eb4-89f9-345006cb1953",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {
@@ -967,7 +967,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "Șantiere",
+   "name": "Construction Sites",
    "model": "construction.site.portfolio.report",
    "domain": [],
    "context": {},
@@ -1015,11 +1015,5 @@
   }
  },
  "listNextId": 2,
- "chartOdooMenusReferences": {
-  "5c200e0d-29b7-55c5-a32a-b61137ac328a": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "2a698559-c52b-5baa-bc66-29fed952b956": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "cf4126b8-fe5c-5535-a80c-cbe9af1ec929": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "3db3b3d1-950f-596f-b6cf-9c16c34e220f": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "dad8f5fe-da79-593d-b8f9-2842f983e092": "construction_site_dashboard.construction_site_portfolio_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

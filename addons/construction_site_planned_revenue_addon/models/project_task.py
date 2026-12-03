@@ -6,7 +6,7 @@ import logging
 class Task(models.Model):
     _inherit = "project.task"
 
-    planned_revenue = fields.Monetary(string=_("Task Subtotal Value"), store=True, readonly=False, compute='_compute_distribute_revenu')
+    planned_revenue = fields.Monetary(string="Task Subtotal Value", store=True, readonly=False, compute='_compute_distribute_revenu')
 
     @api.depends('parent_id.child_ids', 'parent_id.revenue', 'cost', 'planned_cost', 'account_move_line_ids','account_move_line_ids.move_id.state','sale_line_id.price_subtotal')
     def _compute_distribute_revenu(self):
@@ -51,8 +51,8 @@ class Task(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
-        for r in records:
-            if 'planned_revenue' not in vals_list:
+        for r, vals in zip(records, vals_list):
+            if 'planned_revenue' not in vals:
                 planned_cost_factor = r.__cost_factor(planned=True)
                 r.planned_revenue =  planned_cost_factor and r.__getPlannedRevenu() * planned_cost_factor or 0
 

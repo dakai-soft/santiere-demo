@@ -27,6 +27,10 @@
         <field name="model">purchase.order</field>
         <field name="inherit_id" ref="purchase.purchase_order_form" />
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="site_usage" widget="badge" decoration-info="site_usage == 'internal'"
+                       invisible="site_usage != 'internal'"/>
+            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button type="object" name="action_view_projects" class="oe_stat_button" icon="fa-folder-open" invisible="construction_project_count == 0">
                     <field name="construction_project_count" widget="statinfo" string="Projects"/>
@@ -64,4 +68,25 @@
         </field>
     </record>
     
+    <record id="purchase_order_list_site_usage" model="ir.ui.view">
+        <field name="name">purchase.order.list.site.usage</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="site_usage" optional="show" widget="badge" decoration-info="site_usage == 'internal'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_search_site_usage" model="ir.ui.view">
+        <field name="name">purchase.order.search.site.usage</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_purchases']" position="before">
+                <filter name="site_internal_use" string="Site Internal Use" domain="[('site_usage', '=', 'internal')]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

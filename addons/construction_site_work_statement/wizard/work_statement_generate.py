@@ -8,13 +8,13 @@ from odoo.exceptions import UserError
 
 class ConstructionWorkStatementGenerateWizard(models.TransientModel):
     _name = "construction.work.statement.generate.wizard"
-    _description = "Generate Situație de Lucrări"
+    _description = "Generate Work Statement"
 
     project_id = fields.Many2one(
         "project.project", string="Project", required=True
     )
     deviz_id = fields.Many2one(
-        "construction.deviz", string="Deviz", required=True,
+        "construction.deviz", string="Estimate", required=True,
         domain="[('project_id', '=', project_id), ('state', '=', 'confirmed')]",
     )
     date_from = fields.Date(string="Period From")
@@ -30,7 +30,7 @@ class ConstructionWorkStatementGenerateWizard(models.TransientModel):
         self.ensure_one()
         if self.deviz_id.state != "confirmed":
             raise UserError(_(
-                "Situațiile de lucrări se pot genera doar dintr-un deviz confirmat."
+                "Work statements can only be generated from a confirmed estimate."
             ))
         prior_count = self.env["construction.work.statement"].search_count([
             ("deviz_id", "=", self.deviz_id.id),
@@ -52,7 +52,7 @@ class ConstructionWorkStatementGenerateWizard(models.TransientModel):
         statement._generate_lines()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Situație de Lucrări"),
+            "name": _("Work Statement"),
             "res_model": "construction.work.statement",
             "res_id": statement.id,
             "view_mode": "form",

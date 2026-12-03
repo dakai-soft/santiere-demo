@@ -15,14 +15,14 @@
                         class="oe_stat_button" icon="fa-calculator"
                         invisible="not is_construction_site"
                         groups="construction_site.group_construction_employee">
-                    <field name="deviz_count" widget="statinfo" string="Devize"/>
+                    <field name="deviz_count" widget="statinfo" string="Estimates"/>
                 </button>
                 <button name="action_open_work_statements" type="object"
                         class="oe_stat_button" icon="fa-file-text-o"
                         invisible="not is_construction_site"
                         groups="construction_site.group_construction_employee">
                     <field name="work_statement_count" widget="statinfo"
-                           string="Situații"/>
+                           string="Statements"/>
                 </button>
             </xpath>
         </field>

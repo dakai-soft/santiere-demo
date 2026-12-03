@@ -2,10 +2,10 @@
 # License OPL-1 (Odoo Proprietary License v1.0).
 {
     "name": "Construction Site - Closing & Warranty Dashboard",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Productivity/Dashboard",
-    "summary": "Starea șantierului (execuție / garanție / închis) din închiderea șantierului "
-               "și dashboard-ul Șantiere în garanție.",
+    "summary": "Construction site status (execution / warranty / closed) from the site closing "
+               "and the Construction Sites under Warranty dashboard.",
     "author": "Dakai Soft SRL",
     "website": "https://dakai.ro",
     "maintainers": ["adrian-dks"],

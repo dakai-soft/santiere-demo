@@ -8,7 +8,7 @@ class OPISParameter(models.Model):
     denumire_document_opis = fields.Char(string="Document name Opis")
     prefix_document = fields.Char(string="Document prefix")
     cod_document = fields.Char(string="Document code")
-    data_document = fields.Date(string="Document data")
+    data_document = fields.Date(string="Document Date")
     document_sablon_id = fields.Many2one('ir.attachment', string="Document template")
     task_id = fields.Many2one(
         comodel_name='project.task',

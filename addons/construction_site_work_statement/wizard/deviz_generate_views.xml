@@ -4,12 +4,12 @@
         <field name="name">construction.deviz.generate.wizard.form</field>
         <field name="model">construction.deviz.generate.wizard</field>
         <field name="arch" type="xml">
-            <form string="Generate Deviz">
+            <form string="Generate Estimate">
                 <group>
                     <field name="project_id"/>
                     <field name="task_ids" widget="many2many_tags"
                            options="{'no_create': True}"
-                           placeholder="Lăsați gol pentru întreg proiectul"/>
+                           placeholder="Leave empty for the whole project"/>
                     <field name="date"/>
                 </group>
                 <footer>
@@ -23,7 +23,7 @@
     </record>
 
     <record id="action_deviz_generate_wizard" model="ir.actions.act_window">
-        <field name="name">Generate Deviz</field>
+        <field name="name">Generate Estimate</field>
         <field name="res_model">construction.deviz.generate.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>

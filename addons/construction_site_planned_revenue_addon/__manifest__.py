@@ -1,6 +1,6 @@
 {
     'name': 'Naiad Planned Revenue Task',
-    'version': '19.0.0.0.0',
+    'version': '19.0.0.0.1',
     'description': 'Module that makes the planned_revenue editable on tasks',
     'author': 'Dakai Soft SRL',
     'website': 'http://www.dakai.ro',

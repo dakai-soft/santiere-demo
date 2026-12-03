@@ -14,6 +14,15 @@ class TaskEmployees(models.Model):
     _cashflow_category = "labor"
     _cashflow_link_field = "employee_id"
 
+    # Currency-change preview metadata (see currency.mixin).
+    _preview_qty_field = "planned_hours"
+    _preview_unit_cost_field = "hourly_cost"
+    _preview_total_cost_field = "planned_cost"
+
+    def _preview_item_name(self):
+        self.ensure_one()
+        return self.employee_id.display_name or self.hr_department_id.display_name
+
     def _effective_timesheets(self):
         """Same employee/department/catch-all split used by
         _compute_effective_cost, so the acquisition date below is rated
@@ -72,6 +81,8 @@ class TaskEmployees(models.Model):
     )
 
     planned_date = fields.Date(string="Planned Date", copy=False,)
+    linked_timesheet_ids = fields.One2many(
+        'account.analytic.line', 'task_employee_id', string="Linked Timesheets")
     planned_hours = fields.Float(string="Planned Hours", copy=False,)
     planned_cost = fields.Float(
         string="Planned Cost", compute="_compute_planned_cost", store=True
@@ -194,7 +205,50 @@ class TaskEmployees(models.Model):
             task_empl.hourly_cost = hourly_cost
             task_empl.hourly_cost_company = task_empl.convert_company(obj.hourly_cost, obj.company_id.currency_id, task_empl.task_id.create_date)
 
-    @api.depends("hourly_cost", "hourly_cost_company", "task_id.timesheet_ids", "planned_date")
+    @api.model
+    def _find_for_timesheet(self, timesheet):
+        """Planificarea de care se leagă pontajul la creare: primul nivel din
+        `_timesheet_candidates` cu o linie în luna pontajului."""
+        for lines in self._timesheet_candidates(timesheet):
+            line = lines._closest_in_month(timesheet.date)
+            if line:
+                return line
+        return self.browse()
+
+    @api.model
+    def _timesheet_candidates(self, timesheet):
+        """Liniile task-ului, pe niveluri: angajatul, apoi departamentul lui."""
+        lines = timesheet.task_id.task_employee_ids
+        employee = timesheet.employee_id
+        return [
+            lines.filtered(lambda line: line.employee_id == employee),
+            lines.filtered(
+                lambda line: not line.employee_id
+                and line.hr_department_id
+                and line.hr_department_id == employee.department_id
+            ),
+        ]
+
+    def _closest_in_month(self, date):
+        """Linia din luna datei: cea mai apropiată planificată până la dată,
+        altfel cea mai apropiată de după."""
+        lines = self.filtered(
+            lambda line: line.planned_date
+            and (line.planned_date.year, line.planned_date.month) == (date.year, date.month)
+        ).sorted(lambda line: (line.planned_date, line.id))
+        before = lines.filtered(lambda line: line.planned_date <= date)
+        return before[-1:] or lines[:1]
+
+    def _is_linked_timesheet(self, timesheet):
+        """Linia pe angajat sau pe departament: pontajele legate la creare
+        (`task_employee_id`). Linia pe rest: pontajele din ziua planificată."""
+        self.ensure_one()
+        if self.employee_id or self.hr_department_id:
+            return timesheet.task_employee_id == self
+        return timesheet.date == self.planned_date
+
+    @api.depends("hourly_cost", "hourly_cost_company", "task_id.timesheet_ids", "planned_date",
+                 "task_id.timesheet_ids.task_employee_id")
     def _compute_effective_cost(self):
         for task_empl in self:
             timesheet_hours = 0.0
@@ -202,7 +256,7 @@ class TaskEmployees(models.Model):
             effective_cost_company = 0.0
 
             filtered_timesheets = task_empl._effective_timesheets().filtered(
-                lambda t: t.date == task_empl.planned_date
+                task_empl._is_linked_timesheet
             )
 
             for timesheet in filtered_timesheets:
@@ -256,9 +310,11 @@ class TaskEmployees(models.Model):
     def unlink(self):
         if not self.env.context.get('skip_timesheet_sync'):
             all_timesheets = self.env['account.analytic.line']
-            for task_empl in self:
+            # căutarea fără drepturi pe pontaje (ca la calculul efectivului);
+            # ștergerea rămâne cu drepturile utilizatorului
+            for task_empl in self.sudo():
                 all_timesheets |= task_empl._effective_timesheets()
-            all_timesheets.with_context(skip_timesheet_sync=True).unlink()
+            all_timesheets.with_env(self.env).with_context(skip_timesheet_sync=True).unlink()
 
         tasks = self.mapped("task_id")
         res = super().unlink()

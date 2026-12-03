@@ -1,10 +1,17 @@
-"""Generează JSON-urile dashboard-urilor de șantier (stil Odoo: centrat, aerisit).
+"""Generate the construction site dashboard JSON files (Odoo style: centred, airy).
 
-Rulare (din rădăcina repo-ului):
+Run (from the repository root):
     python3 construction_site_dashboard/tools/gen_dashboards.py .
 
-Fiecare dashboard: conținut centrat (lățime ~1100 px), cel mult 3 carduri pe rând,
-secțiuni cu titlu subliniat, câte un grafic lat sau două pe rând.
+Each dashboard: centred content (~1100 px wide), at most 3 cards per row,
+sections with an underlined title, one wide chart or two per row.
+
+The texts are in English and translatable: Odoo extracts the `=_t("...")`
+formulas, the markdown link labels, the chart titles, the scorecard baseline
+descriptions and the global filter labels of `*_dashboard.json` files into the
+module's `.pot`, and the web client translates them at runtime
+(`dynamicTranslate`, namespace = the dashboard's module). The Romanian wording
+lives in each module's `i18n/ro.po`.
 """
 import json
 import os
@@ -43,7 +50,7 @@ _UID_NAMESPACE = uuid.UUID("6f1d3a52-8c1e-4f0e-9b2a-2c7d6e5f4a10")
 
 
 class Ids:
-    """Identificatori stabili: aceeași regenerare produce același JSON."""
+    """Stable identifiers: the same regeneration produces the same JSON."""
 
     def __init__(self, prefix):
         self.prefix, self.n = prefix, 0
@@ -61,12 +68,20 @@ def col(i):
     return s
 
 
+def t(text):
+    """Translatable text: a `=_t("...")` formula (plain text cells are not translated)."""
+    if not isinstance(text, str) or text.startswith("=") or not text:
+        return text
+    assert '"' not in text, text
+    return f'=_t("{text}")'
+
+
 # ---------------------------------------------------------------------------
 class Sheet:
     def __init__(self, ids, name, widths, visible=True):
         self.ids = ids
         if visible and sum(widths) != WIDTH:
-            # conținutul e centrat doar dacă foaia are exact lățimea graficelor
+            # the content is centred only when the sheet has exactly the width of the charts
             widths = [widths[0] + WIDTH - sum(widths)] + list(widths[1:])
         self.widths = widths
         self.data = {
@@ -77,9 +92,9 @@ class Sheet:
             "areGridLinesVisible": False, "isVisible": visible,
             "headerGroups": {"ROW": [], "COL": []}, "comments": {},
         }
-        self.row = 0  # rândul curent (0-based)
+        self.row = 0  # current row (0-based)
 
-    # celule ---------------------------------------------------------------
+    # cells -----------------------------------------------------------------
     def cell(self, ref, content, style=None, fmt=None):
         if isinstance(content, str) and content.startswith("="):
             content = content.replace(";", ",")
@@ -98,30 +113,30 @@ class Sheet:
     def cf(self, rng, rule):
         self.data["conditionalFormats"].append({"id": self.ids(), "ranges": [rng], "rule": rule})
 
-    # blocuri de layout ----------------------------------------------------
+    # layout blocks ---------------------------------------------------------
     def spacer(self, px=16):
         self.size(self.row, px)
         self.row += 1
 
     def title(self, text, hint=None, link=None):
         self.size(self.row, 44)
-        self.cell(f"A{self.row + 1}", f"[{text}]({link})" if link else text, "title")
+        self.cell(f"A{self.row + 1}", f"[{text}]({link})" if link else t(text), "title")
         self.row += 1
         if hint:
             self.size(self.row, 26)
-            self.cell(f"A{self.row + 1}", hint, "hint")
+            self.cell(f"A{self.row + 1}", t(hint), "hint")
             self.row += 1
         self.spacer(10)
 
     def section(self, text, link=None, hint=None):
         self.spacer(18)
         self.size(self.row, 40)
-        self.cell(f"A{self.row + 1}", f"[{text}]({link})" if link else text, "section")
+        self.cell(f"A{self.row + 1}", f"[{text}]({link})" if link else t(text), "section")
         self.border(f"A{self.row + 1}:{col(len(self.widths) - 1)}{self.row + 1}")
         self.row += 1
         if hint:
             self.size(self.row, 24)
-            self.cell(f"A{self.row + 1}", hint, "hint")
+            self.cell(f"A{self.row + 1}", t(hint), "hint")
             self.row += 1
         self.spacer(10)
 
@@ -132,7 +147,7 @@ class Sheet:
             "id": fid, "width": width, "height": height, "tag": "chart", "data": data,
             "offset": {"x": x, "y": 0}, "col": 0, "row": self.row,
         })
-        if menu:
+        if menu and menu not in VIEW_LINKS:
             menus[fid] = menu
 
     def _reserve(self, height):
@@ -140,7 +155,7 @@ class Sheet:
         self.row += 1
 
     def cards(self, cards, menus, menu=None):
-        """Cel mult 3 carduri pe rând, distribuite pe toată lățimea."""
+        """At most 3 cards per row, spread over the whole width."""
         for start in range(0, len(cards), 3):
             chunk = cards[start:start + 3]
             width = (WIDTH - GAP * (len(chunk) - 1)) // len(chunk)
@@ -150,24 +165,24 @@ class Sheet:
             self.spacer(GAP)
 
     def charts(self, charts, menus, height=320):
-        """Un grafic pe toată lățimea sau două alăturate. charts = [(data, menu)]."""
+        """One chart over the whole width or two side by side. charts = [(data, menu)]."""
         width = (WIDTH - GAP * (len(charts) - 1)) // len(charts)
         for i, (data, menu) in enumerate(charts):
             self._place(data, i * (width + GAP), width, height, menu, menus)
         self._reserve(height)
 
     def table(self, header, rows, styles=None):
-        """header: [(text, style)], rows: [[(content, fmt)]]; întoarce (prim, ultim) rând 1-based."""
+        """header: [(text, style)], rows: [[(content, fmt)]]; returns the (first, last) 1-based row."""
         self.size(self.row, 34)
         for i, (text, style) in enumerate(header):
-            self.cell(f"{col(i)}{self.row + 1}", text, style)
+            self.cell(f"{col(i)}{self.row + 1}", t(text), style)
         self.border(f"A{self.row + 1}:{col(len(header) - 1)}{self.row + 1}")
         self.row += 1
         first = self.row + 1
         for r in rows:
             self.size(self.row, 30)
             for i, (content, fmt) in enumerate(r):
-                self.cell(f"{col(i)}{self.row + 1}", content, "cell" if i else "bold", fmt)
+                self.cell(f"{col(i)}{self.row + 1}", t(content), "cell" if i else "bold", fmt)
             self.border(f"A{self.row + 1}:{col(len(header) - 1)}{self.row + 1}", "2")
             self.row += 1
         return first, self.row
@@ -199,7 +214,7 @@ def odoo_chart(kind, title, model, measure, group_by, matching, domain=None, ord
 
 
 def bar(title, series, labels, legend="top", horizontal=False, stacked=False):
-    """series: [(range, color)]; primul rând din fiecare interval e titlul seriei."""
+    """series: [(range, color)]; the first row of each range is the series title."""
     return {"type": "bar", "title": {"text": title, "color": TEXT}, "background": "#FFFFFF",
             "legendPosition": legend, "stacked": stacked, "aggregated": False,
             "horizontal": horizontal,
@@ -222,7 +237,7 @@ def _dimension(name):
 
 
 def _measure(measure):
-    """`field` sau (`field`, „etichetă afișată”)."""
+    """`field` or (`field`, "displayed label")."""
     field, label = measure if isinstance(measure, tuple) else (measure, None)
     return {"id": field, "fieldName": field, **({"userDefinedName": label} if label else {})}
 
@@ -244,14 +259,20 @@ def odoo_list(lid, model, columns, matching, domain=None, order=None, name=""):
 
 
 def menu_link(xmlid):
+    """Link to a menu; the reports taken out of the menu (VIEW_LINKS) open their pivot."""
+    if xmlid in VIEW_LINKS:
+        model, name = VIEW_LINKS[xmlid]
+        view = {"name": name, "viewType": "pivot",
+                "action": {"modelName": model, "views": [[False, "pivot"]], "domain": [], "context": {}}}
+        return "odoo://view/" + json.dumps(view, ensure_ascii=False)
     return f"odoo://ir_menu_xml_id/{xmlid}"
 
 
 class Data:
-    """Foaie ascunsă cu valorile folosite de carduri și grafice."""
+    """Hidden sheet with the values used by the cards and charts."""
 
     def __init__(self, ids):
-        self.sheet = Sheet(ids, "Date", [260, 140, 140, 140, 140, 140], visible=False)
+        self.sheet = Sheet(ids, "Data", [260, 140, 140, 140, 140, 140], visible=False)
         self.row = 0
         self.refs = {}
 
@@ -259,22 +280,22 @@ class Data:
         self.row += 1
         self.sheet.cell(f"A{self.row}", label or key)
         self.sheet.cell(f"B{self.row}", formula.format(**self.local()), fmt=fmt)
-        self.refs[key] = f"Date!B{self.row}"
+        self.refs[key] = f"Data!B{self.row}"
         return self.refs[key]
 
     def local(self):
-        return {k: v.replace("Date!", "") for k, v in self.refs.items()}
+        return {k: v.replace("Data!", "") for k, v in self.refs.items()}
 
     def block(self, header, rows):
-        """Tabel cu titluri de serii pe primul rând; întoarce (rând antet, ultim rând)."""
+        """Table with the series titles on the first row; returns (header row, last row)."""
         self.row += 2
         top = self.row
         for i, h in enumerate(header):
-            self.sheet.cell(f"{col(i)}{top}", h)
+            self.sheet.cell(f"{col(i)}{top}", t(h))
         for r in rows:
             self.row += 1
             for i, v in enumerate(r):
-                self.sheet.cell(f"{col(i)}{self.row}", v.format(**self.local()) if isinstance(v, str) else v,
+                self.sheet.cell(f"{col(i)}{self.row}", t(v.format(**self.local())) if isinstance(v, str) else v,
                                 fmt=NUM if i else None)
         return top, self.row
 
@@ -299,7 +320,7 @@ def rel(fid, label, model):
 
 
 def date_filter(fid, default=None):
-    f = {"id": fid, "type": "date", "label": "Perioadă"}
+    f = {"id": fid, "type": "date", "label": "Period"}
     if default:
         f["defaultValue"] = default
     return f
@@ -318,24 +339,33 @@ PORTFOLIO = "construction.site.portfolio.report"
 PRODUCT = "construction.site.product.profitability.report"
 CASH = "construction.site.cash.report"
 MATERIAL = "construction.site.material.report"
+COST_PRODUCT = "project.task.cost.product.report"
 MENU_PORTFOLIO = M + "construction_site_portfolio_report_menu"
 MENU_PRODUCT = M + "construction_site_product_profitability_report_menu"
 MENU_CASH = M + "construction_site_cash_report_menu"
 MENU_MATERIAL = M + "construction_site_material_report_menu"
-MONTHS = ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Noi", "Dec"]
-CATEGORIES = (("Manoperă", "employee"), ("Utilaje", "equipment"), ("Transport", "transport"),
-              ("Subcontractare", "subcontracting"), ("Materiale", "material"))
-YEAR = 'IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE("Perioadă");1;1));YEAR(TODAY()))'
+MENU_COST_PRODUCT = "construction_site.project_task_cost_product_report_menu"
+# reports taken out of the menu (duplicates of the original reports): the links open the model
+VIEW_LINKS = {
+    MENU_PORTFOLIO: (PORTFOLIO, "Construction Site Portfolio"),
+    MENU_PRODUCT: (PRODUCT, "Profitability by Contract Line"),
+    MENU_CASH: (CASH, "Construction Site Cash Flow"),
+    MENU_MATERIAL: (MATERIAL, "Material Supply"),
+}
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+CATEGORIES = (("Labour", "employee"), ("Equipment", "equipment"), ("Transport", "transport"),
+              ("Subcontracting", "subcontracting"), ("Materials", "material"))
+YEAR = 'IFERROR(YEAR(INDEX(ODOO.FILTER.VALUE("Period");1;1));YEAR(TODAY()))'
 
 
 def add_state(ids, filters, targets, default=None):
-    """Filtrul global „Stare șantier” (execuție / garanție / închis).
+    """The "Site Status" global filter (execution / warranty / closed).
 
-    targets: [(fieldMatching, lanț)] — „site_state” pe rapoartele cu mixin,
-    „project_id.site_state” pe modelele legate de proiect.
+    targets: [(fieldMatching, chain)] — "site_state" on the reports with the mixin,
+    "project_id.site_state" on the models linked to a project.
     """
     fid = ids()
-    flt = {"id": fid, "type": "selection", "label": "Stare șantier",
+    flt = {"id": fid, "type": "selection", "label": "Site Status",
            "resModel": PORTFOLIO, "selectionField": "site_state"}
     if default:
         flt["defaultValue"] = {"operator": "in", "selectionValues": default}
@@ -347,12 +377,12 @@ def add_state(ids, filters, targets, default=None):
 
 def project_filters(ids, with_stage=True):
     f = {"project": ids(), "manager": ids(), "partner": ids()}
-    filters = [rel(f["project"], "Șantier", "project.project"),
-               rel(f["manager"], "Manager proiect", "res.users"),
-               rel(f["partner"], "Client", "res.partner")]
+    filters = [rel(f["project"], "Construction Site", "project.project"),
+               rel(f["manager"], "Project Manager", "res.users"),
+               rel(f["partner"], "Customer", "res.partner")]
     if with_stage:
         f["stage"] = ids()
-        filters.append(rel(f["stage"], "Etapă proiect", "project.project.stage"))
+        filters.append(rel(f["stage"], "Project Stage", "project.project.stage"))
     return f, filters
 
 
@@ -366,55 +396,55 @@ def project_matching(f, prefix="", stage=True):
 
 
 # ===========================================================================
-# 1. Portofoliu șantiere
+# 1. Construction site portfolio
 def build_portfolio():
     ids = Ids("portfolio")
     f, filters = project_filters(ids)
     pm = project_matching(f)
-    dash = Sheet(ids, "Portofoliu", [230, 150, 130, 90, 130, 110, 260])
+    dash = Sheet(ids, "Portfolio", [230, 150, 130, 90, 130, 110, 260])
     data = Data(ids)
     menus = {}
     for m in ("contract_value", "earned_value", "cost", "budget_at_progress", "forecast_margin",
               "planned_margin", "invoiced", "paid"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("progress_txt", '="progres "&TEXT(IFERROR({earned_value}/{contract_value};0);"0%")', None)
-    data.add("budget_txt", '=TEXT(IFERROR({cost}/{budget_at_progress};0);"0%")&" din bugetul pentru progres"', None)
+    data.add("progress_txt", '=_t("progress")&" "&TEXT(IFERROR({earned_value}/{contract_value};0);"0%")', None)
+    data.add("budget_txt", '=TEXT(IFERROR({cost}/{budget_at_progress};0);"0%")&" "&_t("of the budget for progress")', None)
     risk_top, risk_last = data.block(
-        ["Nivel", "Risc", "Atenție", "În grafic"],
-        [["Șantiere"] + [f'=IFERROR(PIVOT.VALUE(2;"__count";"risk_level";"{k}");0)'
+        ["Level", "Risk", "Warning", "On Track"],
+        [["Construction Sites"] + [f'=IFERROR(PIVOT.VALUE(2;"__count";"risk_level";"{k}");0)'
                          for k in ("2_risk", "1_warning", "0_ok")]])
     r = data.refs
 
-    dash.title("Portofoliu șantiere", "Sume în moneda companiei. Progres = executat / contractat "
-               "(sau facturat / venit planificat fără devize).", menu_link(MENU_PORTFOLIO))
+    dash.title("Construction Site Portfolio", "Amounts in company currency. Progress = executed / contracted "
+               "(or invoiced / planned revenue without estimates).", menu_link(MENU_PORTFOLIO))
     dash.cards([
-        scorecard("Valoare contract", r["contract_value"], "blue", r["progress_txt"]),
-        scorecard("Cost realizat", r["cost"], "red", r["budget_txt"]),
-        scorecard("Marjă estimată la final", r["forecast_margin"], "green", r["planned_margin"],
-                  "difference", "față de plan"),
+        scorecard("Contract Value", r["contract_value"], "blue", r["progress_txt"]),
+        scorecard("Actual Cost", r["cost"], "red", r["budget_txt"]),
+        scorecard("Forecast Margin at Completion", r["forecast_margin"], "green", r["planned_margin"],
+                  "difference", "vs. plan"),
     ], menus, MENU_PORTFOLIO)
-    dash.section("Unde sunt problemele", menu_link(MENU_PORTFOLIO))
+    dash.section("Where the Problems Are", menu_link(MENU_PORTFOLIO))
     dash.charts([
-        (bar("Șantiere pe nivel de risc",
-             [(f"Date!B{risk_top}:B{risk_last}", RED), (f"Date!C{risk_top}:C{risk_last}", AMBER),
-              (f"Date!D{risk_top}:D{risk_last}", GREEN)], f"Date!A{risk_last}", legend="bottom"),
+        (bar("Construction Sites by Risk Level",
+             [(f"Data!B{risk_top}:B{risk_last}", RED), (f"Data!C{risk_top}:C{risk_last}", AMBER),
+              (f"Data!D{risk_top}:D{risk_last}", GREEN)], f"Data!A{risk_last}", legend="bottom"),
          MENU_PORTFOLIO),
-        (odoo_chart("odoo_bar", "Marjă estimată la final pe șantier", PORTFOLIO, "forecast_margin",
+        (odoo_chart("odoo_bar", "Forecast Margin at Completion by Construction Site", PORTFOLIO, "forecast_margin",
                     ["project_id"], pm, order="ASC"), MENU_PORTFOLIO),
     ], menus)
-    dash.section("Șantiere — clasificate după risc", menu_link(MENU_PORTFOLIO),
-                 "Primele 12 șantiere, cele cu risc mai întâi. Motivul explică clasificarea.")
-    columns = [("project_id", "Șantier", None), ("user_id", "Manager", None),
-               ("contract_value", "Contract", NUM), ("progress", "Progres", PCT),
-               ("forecast_margin", "Marjă estimată", NUM), ("risk_level", "Risc", None),
-               ("risk_reason", "Motiv", None)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head")
+    dash.section("Construction Sites — Ranked by Risk", menu_link(MENU_PORTFOLIO),
+                 "The first 12 construction sites, those at risk first. The reason explains the ranking.")
+    columns = [("project_id", "Construction Site", None), ("user_id", "Manager", None),
+               ("contract_value", "Contract", NUM), ("progress", "Progress", PCT),
+               ("forecast_margin", "Forecast Margin", NUM), ("risk_level", "Risk", None),
+               ("risk_reason", "Reason", None)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head")
               for c, lbl, fmt in columns]
     first, last = dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
                                       for i in range(1, 13)])
-    for text, fill, color in (("Risc", "#FDE2E1", "#B42318"), ("Atenție", "#FEF3C7", "#92400E"),
-                              ("În grafic", "#DCFCE7", "#166534")):
-        dash.cf(f"F{first}:F{last}", {"type": "CellIsRule", "operator": "containsText", "values": [text],
+    for text, fill, color in (("Risk", "#FDE2E1", "#B42318"), ("Warning", "#FEF3C7", "#92400E"),
+                              ("On Track", "#DCFCE7", "#166534")):
+        dash.cf(f"F{first}:F{last}", {"type": "CellIsRule", "operator": "containsText", "values": [t(text)],
                                       "style": {"fillColor": fill, "textColor": color, "bold": True}})
     dash.cf(f"E{first}:E{last}", {"type": "CellIsRule", "operator": "isLessThan", "values": ["0"],
                                   "style": {"textColor": "#B42318", "bold": True}})
@@ -422,123 +452,181 @@ def build_portfolio():
 
     measures = ["contract_value", "earned_value", "cost", "budget_at_progress", "forecast_margin",
                 "planned_margin", "invoiced", "paid"]
-    pivots = {"1": pivot("1", PORTFOLIO, measures, pm, name="Totaluri"),
-              "2": pivot("2", PORTFOLIO, ["__count"], pm, rows=["risk_level"], name="Risc")}
+    pivots = {"1": pivot("1", PORTFOLIO, measures, pm, name="Totals"),
+              "2": pivot("2", PORTFOLIO, ["__count"], pm, rows=["risk_level"], name="Risk")}
     lists = {"1": odoo_list("1", PORTFOLIO, [c for c, _, _ in columns], pm,
-                            order=[("risk_level", False), ("cost_overrun", False)], name="Șantiere")}
+                            order=[("risk_level", False), ("cost_overrun", False)], name="Construction Sites")}
     add_state(ids, filters, [(pm, "site_state")], ["execution"])
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 2. Profitabilitate pe produs părinte
+# 2. Profitability by parent product
 def build_product():
+    """Profitability of the products used in tasks: the revenue of the main task split over
+    the cost lines by planned cost."""
     ids = Ids("product")
     f, filters = project_filters(ids, with_stage=False)
-    f["period"], f["categ"], f["product"] = ids(), ids(), ids()
+    f["period"], f["type"], f["parent"], f["categ"], f["product"] = ids(), ids(), ids(), ids(), ids()
     filters = [date_filter(f["period"])] + filters + [
-        rel(f["categ"], "Categorie produs", "product.category"),
-        rel(f["product"], "Produs", "product.product")]
+        {"id": f["type"], "type": "selection", "label": "Cost Type", "resModel": COST_PRODUCT,
+         "selectionField": "cost_type"},
+        rel(f["parent"], "Parent Category", "product.category"),
+        rel(f["categ"], "Product Category", "product.category"),
+        rel(f["product"], "Product", "product.product")]
     pm = {**project_matching(f, stage=False), **matching({
-        f["period"]: ("date", "date"), f["categ"]: ("product_categ_id", "many2one"),
-        f["product"]: ("product_id", "many2one")})}
-    dash = Sheet(ids, "Produse", [330, 120, 120, 120, 140, 90, 180])
+        f["period"]: ("date", "date"), f["parent"]: ("product_parent_categ_id", "many2one"),
+        f["categ"]: ("product_categ_id", "many2one"), f["product"]: ("product_id", "many2one")}),
+        f["type"]: {"chain": "cost_type", "type": "selection"}}
+    dash = Sheet(ids, "Products", [250, 140, 140, 140, 140, 150, 140])
     data = Data(ids)
     menus = {}
-    for m in ("contract_value", "earned_value", "cost", "margin", "forecast_margin"):
+    for m in ("planned_revenue", "revenue", "planned_cost", "effective_cost", "planned_margin", "margin"):
         data.add(m, f'=PIVOT.VALUE(3;"{m}")')
-    data.add("margin_txt", '="marjă "&TEXT(IFERROR({margin}/{earned_value};0);"0.0%")', None)
-    data.add("forecast_txt", '="marjă "&TEXT(IFERROR({forecast_margin}/{contract_value};0);"0.0%")', None)
-    data.add("progress_txt", '="progres "&TEXT(IFERROR({earned_value}/{contract_value};0);"0%")', None)
-    categ = '"#product_categ_id"'
+    data.add("planned_margin_txt", '=_t("planned margin")&" "&TEXT(IFERROR({planned_margin}/{planned_revenue};0);"0.0%")', None)
+    data.add("done_txt", '=_t("actual")&" "&TEXT(IFERROR({effective_cost}/{planned_cost};0);"0%")&" "&_t("of planned")', None)
+    data.add("margin_txt", '=_t("of invoiced")&" "&TEXT(IFERROR({margin}/{revenue};0);"0.0%")', None)
+    parent = '"#product_categ_id"'
     top, last = data.block(
-        ["Categorie", "Marjă realizată", "Marjă estimată la final"],
-        [[f'=IFERROR(SUBSTITUTE(PIVOT.HEADER(4;{categ};{i});"None";"Fără categorie");"")',
-          f'=IFERROR(PIVOT.VALUE(4;"margin";{categ};{i});0)',
-          f'=IFERROR(PIVOT.VALUE(4;"forecast_margin";{categ};{i});0)'] for i in range(1, 11)])
+        ["Category of Products", "Planned Margin", "Actual Margin"],
+        [[f'=IFERROR(PIVOT.HEADER(4;{parent};{i});"")',
+          f'=IFERROR(PIVOT.VALUE(4;"planned_margin";{parent};{i});0)',
+          f'=IFERROR(PIVOT.VALUE(4;"margin";{parent};{i});0)'] for i in range(1, 11)])
     r = data.refs
 
-    dash.title("Profitabilitate pe produse și categorii", "Produsul = linia din contract (task-ul principal, "
-               "cu sub-task-urile lui). Sume în moneda companiei.", menu_link(MENU_PRODUCT))
+    dash.title("Profitability by Product and Category", "Products used in tasks. The revenue of the main task is split over "
+               "its cost lines by planned cost. Amounts in company currency.",
+               menu_link(MENU_COST_PRODUCT))
     dash.cards([
-        scorecard("Valoare contract", r["contract_value"], "blue", r["progress_txt"]),
-        scorecard("Marjă realizată", r["margin"], "green", r["margin_txt"]),
-        scorecard("Marjă estimată la final", r["forecast_margin"], "green", r["forecast_txt"]),
-    ], menus, MENU_PRODUCT)
+        scorecard("Contract Value", r["planned_revenue"], "blue", r["planned_margin_txt"]),
+        scorecard("Actual Cost", r["effective_cost"], "amber", r["done_txt"]),
+        scorecard("Actual Margin (invoiced − cost)", r["margin"], "green", r["margin_txt"]),
+    ], menus, MENU_COST_PRODUCT)
 
-    dash.section("Profitabilitate pe categorii de produse", menu_link(MENU_PRODUCT),
-                 "Categoriile cu cea mai mare valoare realizată întâi. Marja negativă e marcată cu roșu.")
-    header = [("Categorie", "head"), ("Contract", "head_r"), ("Realizat", "head_r"), ("Cost", "head_r"),
-              ("Marjă realizată", "head_r"), ("Marjă %", "head_r"), ("Marjă estimată", "head_r")]
+    dash.section("By Product Category", menu_link(MENU_COST_PRODUCT),
+                 "Categories of the products used in tasks, highest actual cost first. "
+                 "Equipment, transport and anything without a product are in “By Cost Type”.")
+    header = [("Category of Products", "head"), ("Contract", "head_r"), ("Planned Cost", "head_r"),
+              ("Actual Cost", "head_r"), ("Invoiced", "head_r"), ("Actual Margin", "head_r"),
+              ("Margin %", "head_r")]
     rows = []
     for i in range(1, 11):
-        name = f'PIVOT.HEADER(4;{categ};{i})'
+        name = f'PIVOT.HEADER(4;{parent};{i})'
 
         def v(measure, i=i):
-            return f'PIVOT.VALUE(4;"{measure}";{categ};{i})'
+            return f'PIVOT.VALUE(4;"{measure}";{parent};{i})'
 
         def guard(expr, name=name):
             return f'=IFERROR(IF({name}="";"";{expr});"")'
 
-        rows.append([(f'=IFERROR(SUBSTITUTE({name};"None";"Fără categorie");"")', None), (guard(v("contract_value")), NUM),
-                     (guard(v("earned_value")), NUM), (guard(v("cost")), NUM), (guard(v("margin")), NUM),
-                     (guard(f'IFERROR({v("margin")}/{v("earned_value")};0)'), PCT),
-                     (guard(v("forecast_margin")), NUM)])
+        rows.append([(f'=IFERROR({name};"")', None),
+                     (guard(v("planned_revenue")), NUM), (guard(v("planned_cost")), NUM),
+                     (guard(v("effective_cost")), NUM), (guard(v("revenue")), NUM),
+                     (guard(v("margin")), NUM),
+                     (guard(f'IFERROR({v("margin")}/{v("revenue")};0)'), PCT)])
     first, last_row = dash.table(header, rows)
-    for column in ("E", "F", "G"):
+    for column in ("F", "G"):
         dash.cf(f"{column}{first}:{column}{last_row}", {
             "type": "CellIsRule", "operator": "isLessThan", "values": ["0"],
             "style": {"textColor": "#B42318", "bold": True}})
-    dash.cf(f"C{first}:C{last_row}", {"type": "DataBarRule", "color": 13299967,
-                                      "rangeValues": f"C{first}:C{last_row}"})
+    dash.cf(f"D{first}:D{last_row}", {"type": "DataBarRule", "color": 13299967,
+                                      "rangeValues": f"D{first}:D{last_row}"})
     dash.spacer(GAP)
-    dash.charts([(bar("Marjă realizată și estimată pe categorii",
-                      [(f"Date!B{top}:B{last}", GREEN), (f"Date!C{top}:C{last}", SLATE)],
-                      f"Date!A{top + 1}:A{last}"), MENU_PRODUCT)], menus, height=320)
+    dash.charts([(bar("Planned and Actual Margin by Product Category",
+                      [(f"Data!B{top}:B{last}", SLATE), (f"Data!C{top}:C{last}", GREEN)],
+                      f"Data!A{top + 1}:A{last}"), MENU_COST_PRODUCT)], menus, height=320)
 
-    dash.section("Produsele cu cea mai mare marjă", menu_link(MENU_PRODUCT))
+    dash.section("By Cost Type", menu_link(MENU_COST_PRODUCT),
+                 "The resource reports combined: materials, labour, equipment, transport, "
+                 "subcontracting, other costs (vendor bills per task).")
+    ctype = '"#cost_type"'
+    rows = []
+    for i in range(1, 9):
+        name = f'PIVOT.HEADER(5;{ctype};{i})'
+
+        def v(measure, i=i):
+            return f'PIVOT.VALUE(5;"{measure}";{ctype};{i})'
+
+        def guard(expr, name=name):
+            return f'=IFERROR(IF({name}="";"";{expr});"")'
+
+        rows.append([(f'=IFERROR({name};"")', None), (guard(v("planned_revenue")), NUM),
+                     (guard(v("planned_cost")), NUM), (guard(v("effective_cost")), NUM),
+                     (guard(v("revenue")), NUM), (guard(v("margin")), NUM),
+                     (guard(f'IFERROR({v("margin")}/{v("revenue")};0)'), PCT)])
+    first, last_row = dash.table([("Cost Type", "head"), ("Contract", "head_r"), ("Planned Cost", "head_r"),
+                                  ("Actual Cost", "head_r"), ("Invoiced", "head_r"),
+                                  ("Actual Margin", "head_r"), ("Margin %", "head_r")], rows)
+    for column in ("F", "G"):
+        dash.cf(f"{column}{first}:{column}{last_row}", {
+            "type": "CellIsRule", "operator": "isLessThan", "values": ["0"],
+            "style": {"textColor": "#B42318", "bold": True}})
+    dash.spacer(GAP)
     dash.charts([
-        (odoo_chart("odoo_bar", "Marjă realizată pe produs", PRODUCT, "margin", ["product_id"], pm,
-                    [["product_id", "!=", False]], order="DESC"), MENU_PRODUCT),
-        (odoo_chart("odoo_bar", "Marjă estimată la final pe produs", PRODUCT, "forecast_margin", ["product_id"],
-                    pm, [["product_id", "!=", False]], order="DESC"), MENU_PRODUCT),
+        (odoo_chart("odoo_bar", "Actual Margin by Cost Type", COST_PRODUCT, "margin", ["cost_type"], pm,
+                    order="DESC"), MENU_COST_PRODUCT),
+        (odoo_chart("odoo_bar", "Products with the Highest Planned Margin", COST_PRODUCT, "planned_margin",
+                    ["product_id"], pm, [["product_id", "!=", False]], order="DESC"), MENU_COST_PRODUCT),
     ], menus, height=300)
-    dash.section("Drill-down: categorie → produs", menu_link(MENU_PRODUCT),
-                 "Produsele fiecărei categorii. Click pe o valoare deschide task-urile din spate.")
-    dash.cell(f"A{dash.row + 1}", "=PIVOT(1;24)")
-    dash.row += 27
-    dash.section("Șantier → categorie", menu_link(MENU_PRODUCT))
+    dash.section("Subcontracting", menu_link(MENU_COST_PRODUCT),
+                 "The subcontractor comes from the purchase order of the subcontracting line.")
+    subcontracting = [["cost_type", "=", "subcontracting"]]
+    dash.charts([
+        (odoo_chart("odoo_bar", "Planned Cost by Subcontractor", COST_PRODUCT, "planned_cost", ["vendor_id"],
+                    pm, subcontracting, order="DESC"), MENU_COST_PRODUCT),
+        (odoo_chart("odoo_bar", "Actual Cost by Subcontractor", COST_PRODUCT, "effective_cost", ["vendor_id"],
+                    pm, subcontracting, order="DESC"), MENU_COST_PRODUCT),
+    ], menus, height=300)
+    dash.cell(f"A{dash.row + 1}", "=PIVOT(7;20)")
+    dash.row += 23
+    dash.section("Project → Product Category", menu_link(MENU_COST_PRODUCT),
+                 "Clicking a value opens the cost lines.")
     dash.cell(f"A{dash.row + 1}", "=PIVOT(2;30)")
+    dash.row += 33
+    dash.section("Project → Task → Product Category", menu_link(MENU_COST_PRODUCT))
+    dash.cell(f"A{dash.row + 1}", "=PIVOT(6;40)")
+    dash.row += 43
+    dash.section("Product Category → Product", menu_link(MENU_COST_PRODUCT))
+    dash.cell(f"A{dash.row + 1}", "=PIVOT(1;30)")
     dash.row += 34
 
+    measures = [("planned_revenue", "Contract"), ("planned_cost", "Planned Cost"),
+                ("effective_cost", "Actual Cost"), ("revenue", "Invoiced"), ("margin", "Actual Margin")]
+    with_categ = [["product_categ_id", "!=", False]]
     pivots = {
-        "1": pivot("1", PRODUCT, [("contract_value", "Contract"), ("earned_value", "Realizat"), ("cost", "Cost"),
-                                  ("margin", "Marjă realizată"), ("forecast_margin", "Marjă estimată")], pm,
-                   rows=["product_categ_id", "product_id"], sort="earned_value", name="Categorie → produs"),
-        "2": pivot("2", PRODUCT, [("earned_value", "Realizat"), ("margin", "Marjă realizată"),
-                                  ("forecast_margin", "Marjă estimată")], pm,
-                   rows=["project_id", "product_categ_id"], sort="earned_value", name="Șantier → categorie"),
-        "3": pivot("3", PRODUCT, ["contract_value", "earned_value", "cost", "margin", "forecast_margin"],
-                   pm, name="Totaluri"),
-        "4": pivot("4", PRODUCT, ["contract_value", "earned_value", "cost", "margin", "forecast_margin"],
-                   pm, rows=["product_categ_id"], sort="earned_value", name="Pe categorie"),
+        "1": pivot("1", COST_PRODUCT, measures, pm, rows=["product_categ_id", "product_id"], domain=with_categ,
+                   sort="effective_cost", name="Product Category → Product"),
+        "2": pivot("2", COST_PRODUCT, measures, pm, rows=["project_id", "product_categ_id"], domain=with_categ,
+                   sort="effective_cost", name="Project → Product Category"),
+        "3": pivot("3", COST_PRODUCT, ["planned_revenue", "revenue", "planned_cost", "effective_cost",
+                                       "planned_margin", "margin"], pm, name="Totals"),
+        "4": pivot("4", COST_PRODUCT, ["planned_revenue", "revenue", "planned_cost", "effective_cost",
+                                       "planned_margin", "margin"], pm,
+                   rows=["product_categ_id"], domain=with_categ, sort="effective_cost",
+                   name="By Category of Products"),
+        "5": pivot("5", COST_PRODUCT, ["planned_revenue", "revenue", "planned_cost", "effective_cost", "margin"],
+                   pm, rows=["cost_type"], sort="effective_cost", name="By Cost Type"),
+        "6": pivot("6", COST_PRODUCT, measures, pm, rows=["project_id", "task_id", "product_categ_id"],
+                   domain=with_categ, sort="effective_cost", name="Project → Task → Product Category"),
+        "7": pivot("7", COST_PRODUCT, measures, pm, rows=["vendor_id", "product_categ_id"],
+                   domain=subcontracting, sort="planned_cost", name="Subcontractor → Product Category"),
     }
-    add_state(ids, filters, [(pm, "site_state")])
+    add_state(ids, filters, [(pm, "project_id.site_state")])
     return spreadsheet([dash, data.sheet], pivots, None, filters, menus)
 
 
 # ===========================================================================
-# 3. P&L companie
+# 3. Company P&L
 PL_ROWS = [
-    ("Venituri din exploatare", ["income"], -1, False),
-    ("Alte venituri", ["income_other"], -1, False),
-    ("Total venituri", "=R1+R2", None, True),
-    ("Costul vânzărilor", ["expense_direct_cost"], 1, False),
-    ("Marjă brută", "=R3-R4", None, True),
-    ("Cheltuieli de exploatare", ["expense"], 1, False),
-    ("Amortizare", ["expense_depreciation"], 1, False),
-    ("Total cheltuieli", "=R4+R6+R7", None, True),
-    ("Profit net", "=R3-R8", None, True),
+    ("Operating Revenue", ["income"], -1, False),
+    ("Other Income", ["income_other"], -1, False),
+    ("Total Revenue", "=R1+R2", None, True),
+    ("Cost of Sales", ["expense_direct_cost"], 1, False),
+    ("Gross Margin", "=R3-R4", None, True),
+    ("Operating Expenses", ["expense"], 1, False),
+    ("Depreciation", ["expense_depreciation"], 1, False),
+    ("Total Expenses", "=R4+R6+R7", None, True),
+    ("Net Profit", "=R3-R8", None, True),
 ]
 
 
@@ -554,16 +642,16 @@ def build_pl():
     dash = Sheet(ids, "P&L", [260, 105, 105, 105, 105, 140, 140, 140])
     data = Data(ids)
     menus = {}
-    data.add("year", f"={YEAR}", None, "An")
-    # lunar, pentru grafic
+    data.add("year", f"={YEAR}", None, "Year")
+    # monthly, for the chart
     top = data.row + 2
-    data.sheet.cell(f"A{top}", "Lună")
+    data.sheet.cell(f"A{top}", t("Month"))
     for i, (label, *_rest) in enumerate((PL_ROWS[2], PL_ROWS[7], PL_ROWS[8])):
-        data.sheet.cell(f"{col(i + 1)}{top}", label)
+        data.sheet.cell(f"{col(i + 1)}{top}", t(label))
     for mth in range(12):
         rr = top + 1 + mth
         period_ref = f'{mth + 1}&"/"&$B$1'
-        data.sheet.cell(f"A{rr}", MONTHS[mth])
+        data.sheet.cell(f"A{rr}", t(MONTHS[mth]))
         income = (_balance(["income"], -1, period_ref)[1:] + "+"
                   + _balance(["income_other"], -1, period_ref)[1:])
         costs = "+".join(_balance([a], 1, period_ref)[1:]
@@ -573,20 +661,20 @@ def build_pl():
         data.sheet.cell(f"D{rr}", f"=B{rr}-C{rr}", fmt=NUM)
     data.row = top + 12
 
-    dash.title("Profit și pierdere — companie", "Solduri contabile pe tipuri de cont, din planul de conturi "
-               "al companiei. Anul se alege din filtrul „Perioadă”.")
+    dash.title("Profit and Loss — Company", "Account balances by account type, from the chart of accounts "
+               "of the company. The year is chosen in the “Period” filter.")
     # Tabelul trimestrial
-    quarters = [f'"Q{q}/"&{data.refs["year"].replace("Date!", "Date!$")}' for q in range(1, 5)]
-    year_ref = data.refs["year"].replace("Date!", "Date!$")
-    header = [("Indicator", "head")] + [(f"T{q}", "head_r") for q in range(1, 5)] + [
-        ("Total an", "head_r"), ("An anterior", "head_r"), ("Variație", "head_r")]
+    quarters = [f'"Q{q}/"&{data.refs["year"].replace("Data!", "Data!$")}' for q in range(1, 5)]
+    year_ref = data.refs["year"].replace("Data!", "Data!$")
+    header = [("Indicator", "head")] + [(f"Q{q}", "head_r") for q in range(1, 5)] + [
+        ("Year Total", "head_r"), ("Previous Year", "head_r"), ("Variation", "head_r")]
     cards_row = dash.row
-    dash.row += 2  # loc pentru carduri
+    dash.row += 2  # room for the cards
     dash.spacer(GAP)
-    dash.section("Evoluție lunară")
+    dash.section("Monthly Trend")
     chart_row = dash.row
     dash.row += 1
-    dash.section("Contul de profit și pierdere")
+    dash.section("Profit and Loss Account")
     rows, row_no = [], {}
     first = dash.row + 2
     for i, (label, accounts, sign, _bold) in enumerate(PL_ROWS):
@@ -619,37 +707,37 @@ def build_pl():
                                       "style": {"textColor": "#B42318"}})
     dash.spacer(30)
 
-    # Cardurile și graficul, plasate acum că știm rândurile tabelului
+    # The cards and the chart, placed now that the table rows are known
     pl = "'P&L'!"
     data.row += 1
-    data.sheet.cell(f"A{data.row}", "Marjă netă")
-    data.sheet.cell(f"B{data.row}", f'="marjă netă "&TEXT(IFERROR({pl}F{row_no["R9"]}/{pl}F{row_no["R3"]};0);"0.0%")')
-    margin_txt = f"Date!B{data.row}"
+    data.sheet.cell(f"A{data.row}", "Net Margin")
+    data.sheet.cell(f"B{data.row}", f'=_t("net margin")&" "&TEXT(IFERROR({pl}F{row_no["R9"]}/{pl}F{row_no["R3"]};0);"0.0%")')
+    margin_txt = f"Data!B{data.row}"
     end_row = dash.row
     dash.row = cards_row
     dash.cards([
-        scorecard("Venituri în an", f"{pl}F{row_no['R3']}", "blue", f"{pl}G{row_no['R3']}",
-                  "difference", "față de anul anterior"),
-        scorecard("Cheltuieli în an", f"{pl}F{row_no['R8']}", "red", f"{pl}G{row_no['R8']}",
-                  "difference", "față de anul anterior", BAD_UP),
-        scorecard("Profit net", f"{pl}F{row_no['R9']}", "green", margin_txt),
+        scorecard("Revenue This Year", f"{pl}F{row_no['R3']}", "blue", f"{pl}G{row_no['R3']}",
+                  "difference", "vs. previous year"),
+        scorecard("Expenses This Year", f"{pl}F{row_no['R8']}", "red", f"{pl}G{row_no['R8']}",
+                  "difference", "vs. previous year", BAD_UP),
+        scorecard("Net Profit", f"{pl}F{row_no['R9']}", "green", margin_txt),
     ], menus, "account.menu_action_move_out_invoice_type")
     dash.row = chart_row
-    dash.charts([(line("Venituri, cheltuieli și profit net pe lună",
-                       [(f"Date!B{top}:B{top + 12}", BLUE), (f"Date!C{top}:C{top + 12}", RED),
-                        (f"Date!D{top}:D{top + 12}", GREEN)], f"Date!A{top + 1}:A{top + 12}"),
+    dash.charts([(line("Revenue, Expenses and Net Profit by Month",
+                       [(f"Data!B{top}:B{top + 12}", BLUE), (f"Data!C{top}:C{top + 12}", RED),
+                        (f"Data!D{top}:D{top + 12}", GREEN)], f"Data!A{top + 1}:A{top + 12}"),
                   "account.menu_action_move_out_invoice_type")], menus, height=300)
     dash.row = end_row
     return spreadsheet([dash, data.sheet], None, None, filters, menus)
 
 
 # ===========================================================================
-# 4. Fișă șantier
+# 4. Construction site sheet
 def build_site_sheet():
     ids = Ids("site")
     f, filters = project_filters(ids)
     pm = project_matching(f)
-    dash = Sheet(ids, "Fișă", [300, 160, 160, 160, 160, 160])
+    dash = Sheet(ids, "Site Sheet", [300, 160, 160, 160, 160, 160])
     data = Data(ids)
     menus = {}
     measures = ["contract_value", "earned_value", "invoiced", "paid", "cost", "budget_at_progress",
@@ -657,40 +745,40 @@ def build_site_sheet():
     for m in measures:
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
     data.add("progress", "=IFERROR({earned_value}/{contract_value};0)", PCT)
-    data.add("progress_txt", '="din contract: "&TEXT({progress};"0%")', None)
-    data.add("budget_txt", '=TEXT(IFERROR({cost}/{budget_at_progress};0);"0%")&" din bugetul pentru progres"', None)
+    data.add("progress_txt", '=_t("of contract:")&" "&TEXT({progress};"0%")', None)
+    data.add("budget_txt", '=TEXT(IFERROR({cost}/{budget_at_progress};0);"0%")&" "&_t("of the budget for progress")', None)
     flow_top, flow_last = data.block(
-        ["Etapă", "Contract", "Realizat", "Facturat", "Încasat"],
-        [["Valoare", "={contract_value}", "={earned_value}", "={invoiced}", "={paid}"]])
+        ["Stage", "Contract", "Actual", "Invoiced", "Collected"],
+        [["Value", "={contract_value}", "={earned_value}", "={invoiced}", "={paid}"]])
     cat_top, cat_last = data.block(
-        ["Categorie", "Planificat", "Realizat"],
+        ["Category", "Planned", "Actual"],
         [[label, f'=PIVOT.VALUE(1;"{key}_planned_cost")', f'=PIVOT.VALUE(1;"{key}_cost")']
          for label, key in CATEGORIES])
     r = data.refs
 
-    dash.title("Fișă șantier", "Alegeți șantierul din filtrul „Șantier”. Fără filtru, fișa arată "
-               "totalul tuturor șantierelor.", menu_link(MENU_PORTFOLIO))
+    dash.title("Construction Site Sheet", "Choose the construction site in the “Construction Site” filter. Without a filter, the sheet shows "
+               "the total of all construction sites.", menu_link(MENU_PORTFOLIO))
     dash.cards([
-        scorecard("Valoare realizată", r["earned_value"], "blue", r["progress_txt"]),
-        scorecard("Cost realizat", r["cost"], "red", r["budget_txt"]),
-        scorecard("Marjă estimată la final", r["forecast_margin"], "green", r["planned_margin"],
-                  "difference", "față de plan"),
+        scorecard("Earned Value", r["earned_value"], "blue", r["progress_txt"]),
+        scorecard("Actual Cost", r["cost"], "red", r["budget_txt"]),
+        scorecard("Forecast Margin at Completion", r["forecast_margin"], "green", r["planned_margin"],
+                  "difference", "vs. plan"),
     ], menus, MENU_PORTFOLIO)
-    dash.section("De la contract la încasare")
+    dash.section("From Contract to Collection")
     dash.charts([
-        (bar("Contract, realizat, facturat, încasat",
-             [(f"Date!{col(i + 1)}{flow_top}:{col(i + 1)}{flow_last}", c)
-              for i, c in enumerate((SLATE, BLUE, AMBER, GREEN))], f"Date!A{flow_last}"), MENU_PORTFOLIO),
-        (bar("Buget pe categorii: planificat vs realizat",
-             [(f"Date!B{cat_top}:B{cat_last}", SLATE), (f"Date!C{cat_top}:C{cat_last}", RED)],
-             f"Date!A{cat_top + 1}:A{cat_last}"), MENU_PORTFOLIO),
+        (bar("Contract, Earned, Invoiced, Collected",
+             [(f"Data!{col(i + 1)}{flow_top}:{col(i + 1)}{flow_last}", c)
+              for i, c in enumerate((SLATE, BLUE, AMBER, GREEN))], f"Data!A{flow_last}"), MENU_PORTFOLIO),
+        (bar("Budget by Category: Planned vs. Actual",
+             [(f"Data!B{cat_top}:B{cat_last}", SLATE), (f"Data!C{cat_top}:C{cat_last}", RED)],
+             f"Data!A{cat_top + 1}:A{cat_last}"), MENU_PORTFOLIO),
     ], menus)
-    dash.section("Produsele din contract", menu_link(MENU_PRODUCT),
-                 "Câte un rând pe task principal; cele mai mari valori întâi.")
-    columns = [("product_id", "Produs părinte", None), ("contract_value", "Contract", NUM),
-               ("progress", "Progres", PCT), ("cost", "Cost realizat", NUM),
-               ("margin", "Marjă realizată", NUM), ("forecast_margin", "Marjă estimată", NUM)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    dash.section("Contract Products", menu_link(MENU_PRODUCT),
+                 "One row per main task; largest values first.")
+    columns = [("product_id", "Parent Product", None), ("contract_value", "Contract", NUM),
+               ("progress", "Progress", PCT), ("cost", "Actual Cost", NUM),
+               ("margin", "Actual Margin", NUM), ("forecast_margin", "Forecast Margin", NUM)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
     first, last = dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
                                       for i in range(1, 11)])
     dash.cf(f"C{first}:C{last}", {"type": "DataBarRule", "color": 13299967, "rangeValues": f"C{first}:C{last}"})
@@ -698,15 +786,15 @@ def build_site_sheet():
                                   "style": {"textColor": "#B42318", "bold": True}})
     dash.spacer(30)
     pivots = {"1": pivot("1", PORTFOLIO, measures + [f"{k}_cost" for _, k in CATEGORIES]
-                         + [f"{k}_planned_cost" for _, k in CATEGORIES], pm, name="Șantier")}
+                         + [f"{k}_planned_cost" for _, k in CATEGORIES], pm, name="Construction Site")}
     lists = {"1": odoo_list("1", PRODUCT, [c for c, _, _ in columns], pm,
-                            order=[("contract_value", False)], name="Produse")}
+                            order=[("contract_value", False)], name="Products")}
     add_state(ids, filters, [(pm, "site_state")])
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 5. Costuri pe categorii
+# 5. Costs by category
 def build_costs():
     ids = Ids("costs")
     f, filters = project_filters(ids)
@@ -715,49 +803,49 @@ def build_costs():
     pm = project_matching(f)
     cash_m = {**project_matching(f, stage=False), **matching({f["period"]: ("date", "date")}),
               f["stage"]: {"chain": "project_id.stage_id", "type": "many2one"}}
-    dash = Sheet(ids, "Costuri", [250, 170, 170, 170, 170, 170])
+    dash = Sheet(ids, "Costs", [250, 170, 170, 170, 170, 170])
     data = Data(ids)
     menus = {}
     for m in ("planned_cost", "cost", "estimated_cost", "budget_at_progress"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("used_txt", '=TEXT(IFERROR({cost}/{planned_cost};0);"0%")&" din bugetul total"', None)
+    data.add("used_txt", '=TEXT(IFERROR({cost}/{planned_cost};0);"0%")&" "&_t("of the total budget")', None)
     cat_top, cat_last = data.block(
-        ["Categorie", "Planificat", "Realizat"],
+        ["Category", "Planned", "Actual"],
         [[label, f'=PIVOT.VALUE(1;"{k}_planned_cost")', f'=PIVOT.VALUE(1;"{k}_cost")'] for label, k in CATEGORIES])
     r = data.refs
-    dash.title("Costuri pe categorii", "Manoperă, utilaje, transport, subcontractare și materiale: "
-               "planificat față de realizat. Sume în moneda companiei.", menu_link(MENU_PORTFOLIO))
+    dash.title("Costs by Category", "Labour, equipment, transport, subcontracting and materials: "
+               "planned vs. actual. Amounts in company currency.", menu_link(MENU_PORTFOLIO))
     dash.cards([
-        scorecard("Cost planificat", r["planned_cost"], "grey"),
-        scorecard("Cost realizat", r["cost"], "red", r["used_txt"]),
-        scorecard("Cost estimat la final", r["estimated_cost"], "amber", r["planned_cost"], "difference",
-                  "față de planificat", BAD_UP),
+        scorecard("Planned Cost", r["planned_cost"], "grey"),
+        scorecard("Actual Cost", r["cost"], "red", r["used_txt"]),
+        scorecard("Estimated Cost at Completion", r["estimated_cost"], "amber", r["planned_cost"], "difference",
+                  "vs. planned", BAD_UP),
     ], menus, MENU_PORTFOLIO)
-    dash.section("Planificat față de realizat")
-    dash.charts([(bar("Pe categorii", [(f"Date!B{cat_top}:B{cat_last}", SLATE),
-                                       (f"Date!C{cat_top}:C{cat_last}", RED)],
-                      f"Date!A{cat_top + 1}:A{cat_last}"), MENU_PORTFOLIO)], menus, height=300)
-    dash.section("Cost realizat pe lună", menu_link(MENU_CASH),
-                 "Din înregistrările contabile ale proiectelor (pontaje, utilaje, facturi furnizori).")
-    dash.charts([(odoo_chart("odoo_bar", "Cost realizat pe lună și categorie", CASH, "actual_out",
+    dash.section("Planned vs. Actual")
+    dash.charts([(bar("By Category", [(f"Data!B{cat_top}:B{cat_last}", SLATE),
+                                       (f"Data!C{cat_top}:C{cat_last}", RED)],
+                      f"Data!A{cat_top + 1}:A{cat_last}"), MENU_PORTFOLIO)], menus, height=300)
+    dash.section("Actual Cost by Month", menu_link(MENU_CASH),
+                 "From the accounting entries of the projects (timesheets, equipment, vendor bills).")
+    dash.charts([(odoo_chart("odoo_bar", "Actual Cost by Month and Category", CASH, "actual_out",
                              ["date:month", "category"], cash_m, [["actual_out", ">", 0]],
                              legend="top", stacked=True), MENU_CASH)], menus, height=320)
-    dash.section("Cost realizat pe șantier și categorie", menu_link(MENU_PORTFOLIO))
+    dash.section("Actual Cost by Construction Site and Category", menu_link(MENU_PORTFOLIO))
     dash.cell(f"A{dash.row + 1}", "=PIVOT(2;20)")
     dash.row += 24
     pivots = {
         "1": pivot("1", PORTFOLIO, ["planned_cost", "cost", "estimated_cost", "budget_at_progress"]
                    + [f"{k}_cost" for _, k in CATEGORIES] + [f"{k}_planned_cost" for _, k in CATEGORIES],
-                   pm, name="Totaluri"),
+                   pm, name="Totals"),
         "2": pivot("2", PORTFOLIO, [f"{k}_cost" for _, k in CATEGORIES], pm, rows=["project_id"],
-                   sort="employee_cost", name="Pe șantier"),
+                   sort="employee_cost", name="By Construction Site"),
     }
     add_state(ids, filters, [(pm, "site_state"), (cash_m, "site_state")], ["execution", "warranty"])
     return spreadsheet([dash, data.sheet], pivots, None, filters, menus)
 
 
 # ===========================================================================
-# 6. Cash flow șantiere
+# 6. Construction site cash flow
 def build_cash():
     ids = Ids("cash")
     f, filters = project_filters(ids, with_stage=False)
@@ -767,63 +855,63 @@ def build_cash():
     dash = Sheet(ids, "Cash", [250, 170, 170, 170, 170, 170])
     data = Data(ids)
     menus = {}
-    data.sheet.cell("A1", "An")
+    data.sheet.cell("A1", "Year")
     data.sheet.cell("B1", f"={YEAR}")
     data.row = 1
-    data.refs["year"] = "Date!B1"
+    data.refs["year"] = "Data!B1"
     for m in ("invoiced_in", "paid_in", "actual_out", "planned_out"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("paid_txt", '=TEXT(IFERROR({paid_in}/{invoiced_in};0);"0%")&" din facturat"', None)
+    data.add("paid_txt", '=TEXT(IFERROR({paid_in}/{invoiced_in};0);"0%")&" "&_t("of invoiced")', None)
     data.add("net", "={paid_in}-{actual_out}")
-    # Curba S: cumulat pe lunile anului
+    # S-curve: cumulated over the months of the year
     top = data.row + 2
-    for i, h in enumerate(["Lună", "Cost planificat", "Cost realizat", "Facturat", "Încasat"]):
-        data.sheet.cell(f"{col(i)}{top}", h)
+    for i, h in enumerate(["Month", "Planned Cost", "Actual Cost", "Invoiced", "Collected"]):
+        data.sheet.cell(f"{col(i)}{top}", t(h))
     for mth in range(12):
         rr = top + 1 + mth
         key = f"DATE($B$1;{mth + 1};1)"
-        data.sheet.cell(f"A{rr}", MONTHS[mth])
+        data.sheet.cell(f"A{rr}", t(MONTHS[mth]))
         for i, m in enumerate(("planned_out", "actual_out", "invoiced_in", "paid_in")):
             c = col(i + 1)
             prev = f"+{c}{rr - 1}" if mth else ""
             data.sheet.cell(f"{c}{rr}", f'=IFERROR(PIVOT.VALUE(2;"{m}";"date:month";{key});0){prev}', fmt=NUM)
     last = top + 12
     r = data.refs
-    dash.title("Cash flow șantiere", "Facturat și încasat (fără TVA) față de costuri, în moneda companiei. "
-               "Anul se alege din filtrul „Perioadă”.", menu_link(MENU_CASH))
+    dash.title("Construction Site Cash Flow", "Invoiced and collected (without VAT) vs. costs, in company currency. "
+               "The year is chosen in the “Period” filter.", menu_link(MENU_CASH))
     dash.cards([
-        scorecard("Facturat", r["invoiced_in"], "blue"),
-        scorecard("Încasat", r["paid_in"], "green", r["paid_txt"]),
-        scorecard("Cost realizat", r["actual_out"], "red", r["planned_out"], "difference",
-                  "față de planificat", BAD_UP),
+        scorecard("Invoiced", r["invoiced_in"], "blue"),
+        scorecard("Collected", r["paid_in"], "green", r["paid_txt"]),
+        scorecard("Actual Cost", r["actual_out"], "red", r["planned_out"], "difference",
+                  "vs. planned", BAD_UP),
     ], menus, MENU_CASH)
-    dash.section("Curba S — cumulat de la începutul anului", menu_link(MENU_CASH),
-                 "Când încasatul rămâne sub costul realizat, șantierele se finanțează din banii firmei.")
-    dash.charts([(line("Cumulat pe luni",
-                       [(f"Date!B{top}:B{last}", SLATE), (f"Date!C{top}:C{last}", RED),
-                        (f"Date!D{top}:D{last}", AMBER), (f"Date!E{top}:E{last}", GREEN)],
-                       f"Date!A{top + 1}:A{last}"), MENU_CASH)], menus, height=340)
-    dash.section("Încasări și costuri pe lună", menu_link(MENU_CASH))
+    dash.section("S-Curve — Cumulated since the Start of the Year", menu_link(MENU_CASH),
+                 "When collections stay below the actual cost, the construction sites are financed with company money.")
+    dash.charts([(line("Cumulated by Month",
+                       [(f"Data!B{top}:B{last}", SLATE), (f"Data!C{top}:C{last}", RED),
+                        (f"Data!D{top}:D{last}", AMBER), (f"Data!E{top}:E{last}", GREEN)],
+                       f"Data!A{top + 1}:A{last}"), MENU_CASH)], menus, height=340)
+    dash.section("Collections and Costs by Month", menu_link(MENU_CASH))
     dash.charts([
-        (odoo_chart("odoo_bar", "Încasat pe lună", CASH, "paid_in", ["date:month"], cm,
+        (odoo_chart("odoo_bar", "Collected by Month", CASH, "paid_in", ["date:month"], cm,
                     [["paid_in", ">", 0]]), MENU_CASH),
-        (odoo_chart("odoo_bar", "Cost realizat pe lună", CASH, "actual_out", ["date:month"], cm,
+        (odoo_chart("odoo_bar", "Actual Cost by Month", CASH, "actual_out", ["date:month"], cm,
                     [["actual_out", ">", 0]]), MENU_CASH),
     ], menus, height=280)
-    dash.section("Facturat neîncasat pe șantier", menu_link(MENU_PORTFOLIO))
+    dash.section("Invoiced Not Collected by Construction Site", menu_link(MENU_PORTFOLIO))
     pm = project_matching(f, stage=False)
-    dash.charts([(odoo_chart("odoo_bar", "Facturat neîncasat", PORTFOLIO, "unpaid", ["project_id"], pm,
+    dash.charts([(odoo_chart("odoo_bar", "Invoiced Not Collected", PORTFOLIO, "unpaid", ["project_id"], pm,
                              [["unpaid", ">", 0]], order="DESC"), MENU_PORTFOLIO)], menus, height=280)
     dash.spacer(30)
-    pivots = {"1": pivot("1", CASH, ["invoiced_in", "paid_in", "actual_out", "planned_out"], cm, name="Totaluri"),
+    pivots = {"1": pivot("1", CASH, ["invoiced_in", "paid_in", "actual_out", "planned_out"], cm, name="Totals"),
               "2": pivot("2", CASH, ["planned_out", "actual_out", "invoiced_in", "paid_in"], cm,
-                         rows=["date:month"], name="Pe lună")}
+                         rows=["date:month"], name="By Month")}
     add_state(ids, filters, [(cm, "site_state"), (pm, "site_state")])
     return spreadsheet([dash, data.sheet], pivots, None, filters, menus)
 
 
 # ===========================================================================
-# 7. Facturare progresivă (modulul de devize)
+# 7. Progressive billing (estimates module)
 def build_billing():
     ids = Ids("billing")
     f, filters = project_filters(ids, with_stage=False)
@@ -834,124 +922,124 @@ def build_billing():
                    f["partner"]: ("partner_id", "many2one")})
     wm = matching({f["project"]: ("project_id", "many2one"), f["manager"]: ("project_id.user_id", "many2one"),
                    f["partner"]: ("partner_id", "many2one")})
-    dash = Sheet(ids, "Facturare", [250, 170, 170, 170, 170, 170])
+    dash = Sheet(ids, "Billing", [250, 170, 170, 170, 170, 170])
     data = Data(ids)
     menus = {}
     for m in ("deviz_contracted_company", "executed_cumulated_company", "invoiced_company",
               "executed_not_invoiced_company", "remaining_to_execute_company"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("exec_txt", '=TEXT(IFERROR({executed_cumulated_company}/{deviz_contracted_company};0);"0%")&" din contract"', None)
-    data.add("inv_txt", '=TEXT(IFERROR({invoiced_company}/{executed_cumulated_company};0);"0%")&" din executat"', None)
+    data.add("exec_txt", '=TEXT(IFERROR({executed_cumulated_company}/{deviz_contracted_company};0);"0%")&" "&_t("of contract")', None)
+    data.add("inv_txt", '=TEXT(IFERROR({invoiced_company}/{executed_cumulated_company};0);"0%")&" "&_t("of executed")', None)
     r = data.refs
-    dash.title("Facturare progresivă", "Deviz contractat → executat (situații de lucrări) → facturat. "
-               "Sume în moneda companiei.", menu_link(MENU_WS))
+    dash.title("Progressive Billing", "Contracted estimate → executed (work statements) → invoiced. "
+               "Amounts in company currency.", menu_link(MENU_WS))
     dash.cards([
-        scorecard("Contractat (deviz)", r["deviz_contracted_company"], "grey"),
-        scorecard("Executat", r["executed_cumulated_company"], "blue", r["exec_txt"]),
-        scorecard("Executat nefacturat", r["executed_not_invoiced_company"], "amber", r["inv_txt"]),
+        scorecard("Contracted (Estimate)", r["deviz_contracted_company"], "grey"),
+        scorecard("Executed", r["executed_cumulated_company"], "blue", r["exec_txt"]),
+        scorecard("Executed Not Invoiced", r["executed_not_invoiced_company"], "amber", r["inv_txt"]),
     ], menus, MENU_WS)
-    dash.section("Progres pe șantier", menu_link(MENU_WS))
+    dash.section("Progress by Construction Site", menu_link(MENU_WS))
     dash.cell(f"A{dash.row + 1}", "=PIVOT(2;12)")
     dash.row += 16
-    dash.section("Situații de lucrări", menu_link(MENU_WS))
+    dash.section("Work Statements", menu_link(MENU_WS))
     dash.charts([
-        (odoo_chart("odoo_bar", "Situații pe stare", WS, "__count", ["state"], wm,
+        (odoo_chart("odoo_bar", "Work Statements by Status", WS, "__count", ["state"], wm,
                     [["state", "!=", "cancel"]]), MENU_WS),
-        (odoo_chart("odoo_bar", "Executat nefacturat pe șantier", BILLING, "executed_not_invoiced_company",
+        (odoo_chart("odoo_bar", "Executed Not Invoiced by Construction Site", BILLING, "executed_not_invoiced_company",
                     ["project_id"], bm, [["executed_not_invoiced_company", ">", 0]], order="DESC"), MENU_WS),
     ], menus, height=280)
-    dash.section("Ultimele situații de lucrări", menu_link(MENU_WS))
-    columns = [("name", "Situație", None), ("project_id", "Șantier", None), ("date_to", "Până la", None),
-               ("state", "Stare", None), ("amount_period", "Valoare perioadă", NUM),
-               ("amount_cumulated", "Valoare cumulată", NUM)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    dash.section("Latest Work Statements", menu_link(MENU_WS))
+    columns = [("name", "Statement", None), ("project_id", "Construction Site", None), ("date_to", "Up To", None),
+               ("state", "Status", None), ("amount_period", "Period Value", NUM),
+               ("amount_cumulated", "Cumulated Value", NUM)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
     dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns] for i in range(1, 9)])
     dash.spacer(30)
     measures = ["deviz_contracted_company", "executed_cumulated_company", "invoiced_company",
                 "executed_not_invoiced_company", "remaining_to_execute_company"]
-    pivots = {"1": pivot("1", BILLING, measures, bm, name="Totaluri"),
+    pivots = {"1": pivot("1", BILLING, measures, bm, name="Totals"),
               "2": pivot("2", BILLING, list(zip(measures, (
-                  "Contractat", "Executat", "Facturat", "Executat nefacturat", "Rest de executat"))),
-                  bm, rows=["project_id"], sort="executed_not_invoiced_company", name="Pe șantier")}
+                  "Contracted", "Executed", "Invoiced", "Executed Not Invoiced", "Remaining to Execute"))),
+                  bm, rows=["project_id"], sort="executed_not_invoiced_company", name="By Construction Site")}
     lists = {"1": odoo_list("1", WS, [c for c, _, _ in columns], wm, [["state", "!=", "cancel"]],
-                            [("date_to", False), ("id", False)], name="Situații")}
+                            [("date_to", False), ("id", False)], name="Statements")}
     add_state(ids, filters, [(bm, "project_id.site_state"), (wm, "project_id.site_state")],
               ["execution", "warranty"])
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 8. Aprovizionare materiale
+# 8. Material supply
 def build_materials():
     ids = Ids("materials")
     f, filters = project_filters(ids, with_stage=False)
     f["categ"] = ids()
-    filters.append(rel(f["categ"], "Categorie material", "product.category"))
+    filters.append(rel(f["categ"], "Material Category", "product.category"))
     mm = {**project_matching(f, stage=False), **matching({f["categ"]: ("product_categ_id", "many2one")})}
-    dash = Sheet(ids, "Materiale", [200, 220, 110, 110, 110, 70, 140, 140])
+    dash = Sheet(ids, "Materials", [200, 220, 110, 110, 110, 70, 140, 140])
     data = Data(ids)
     menus = {}
     for m in ("planned_value", "ordered_value", "to_order_value", "to_receive_value", "received_value"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("ordered_txt", '=TEXT(IFERROR({ordered_value}/{planned_value};0);"0%")&" comandat"', None)
-    data.add("received_txt", '=TEXT(IFERROR({received_value}/{planned_value};0);"0%")&" recepționat"', None)
-    data.add("late", '=IFERROR(PIVOT.VALUE(3;"__count";"is_late";"true");0)', NUM, "Întârziate")
-    data.add("late_txt", '={late}&" materiale întârziate"', None)
+    data.add("ordered_txt", '=TEXT(IFERROR({ordered_value}/{planned_value};0);"0%")&" "&_t("ordered")', None)
+    data.add("received_txt", '=TEXT(IFERROR({received_value}/{planned_value};0);"0%")&" "&_t("received")', None)
+    data.add("late", '=IFERROR(PIVOT.VALUE(3;"__count";"is_late";"true");0)', NUM, "Late")
+    data.add("late_txt", '={late}&" "&_t("late materials")', None)
     st_top, st_last = data.block(
-        ["Stare", "Necomandat", "Comandat parțial", "De recepționat", "Recepționat"],
-        [["Valoare planificată"] + [f'=IFERROR(PIVOT.VALUE(2;"planned_value";"status";"{k}");0)'
+        ["Status", "Not Ordered", "Partially Ordered", "To Receive", "Received"],
+        [["Planned Value"] + [f'=IFERROR(PIVOT.VALUE(2;"planned_value";"status";"{k}");0)'
                                     for k in ("0_not_ordered", "1_partial", "2_to_receive", "3_received")]])
     r = data.refs
-    dash.title("Aprovizionare materiale", "Materialele planificate pe task-uri: ce e de comandat și de "
-               "recepționat. Valori la costul unitar planificat.", menu_link(MENU_MATERIAL))
+    dash.title("Material Supply", "Materials planned on tasks: what is to order and "
+               "to receive. Values at planned unit cost.", menu_link(MENU_MATERIAL))
     dash.cards([
-        scorecard("Valoare planificată", r["planned_value"], "grey", r["ordered_txt"]),
-        scorecard("De comandat", r["to_order_value"], "red", r["late_txt"]),
-        scorecard("De recepționat", r["to_receive_value"], "amber", r["received_txt"]),
+        scorecard("Planned Value", r["planned_value"], "grey", r["ordered_txt"]),
+        scorecard("To Order", r["to_order_value"], "red", r["late_txt"]),
+        scorecard("To Receive", r["to_receive_value"], "amber", r["received_txt"]),
     ], menus, MENU_MATERIAL)
-    dash.section("Stare aprovizionare", menu_link(MENU_MATERIAL))
+    dash.section("Supply Status", menu_link(MENU_MATERIAL))
     dash.charts([
-        (bar("Valoare pe stare", [(f"Date!{col(i + 1)}{st_top}:{col(i + 1)}{st_last}", c)
-                                  for i, c in enumerate((RED, AMBER, BLUE, GREEN))], f"Date!A{st_last}",
+        (bar("Value by Status", [(f"Data!{col(i + 1)}{st_top}:{col(i + 1)}{st_last}", c)
+                                  for i, c in enumerate((RED, AMBER, BLUE, GREEN))], f"Data!A{st_last}",
              legend="bottom"), MENU_MATERIAL),
-        (odoo_chart("odoo_bar", "De recepționat pe șantier", MATERIAL, "to_receive_value", ["project_id"], mm,
+        (odoo_chart("odoo_bar", "To Receive by Construction Site", MATERIAL, "to_receive_value", ["project_id"], mm,
                     [["to_receive_value", ">", 0]], order="DESC"), MENU_MATERIAL),
     ], menus, height=300)
-    dash.section("Materiale întârziate", menu_link(MENU_MATERIAL),
-                 "Data de necesar a trecut și cantitatea recepționată e sub cea planificată.")
-    columns = [("project_id", "Șantier", None), ("product_id", "Material", None),
-               ("planned_date", "Necesar la", None), ("planned_qty", "Planificat", DEC),
-               ("received_qty", "Recepționat", DEC), ("uom_id", "UM", None),
-               ("to_receive_value", "De recepționat", NUM), ("status", "Stare", None)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    dash.section("Late Materials", menu_link(MENU_MATERIAL),
+                 "The need date has passed and the received quantity is below the planned one.")
+    columns = [("project_id", "Construction Site", None), ("product_id", "Material", None),
+               ("planned_date", "Needed By", None), ("planned_qty", "Planned", DEC),
+               ("received_qty", "Received", DEC), ("uom_id", "UoM", None),
+               ("to_receive_value", "To Receive", NUM), ("status", "Status", None)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
     first, last = dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
                                       for i in range(1, 11)])
-    for text, fill, color in (("Necomandat", "#FDE2E1", "#B42318"), ("parțial", "#FEF3C7", "#92400E"),
-                              ("De recepționat", "#DBEAFE", "#1E40AF")):
-        dash.cf(f"H{first}:H{last}", {"type": "CellIsRule", "operator": "containsText", "values": [text],
+    for text, fill, color in (("Not Ordered", "#FDE2E1", "#B42318"), ("Partially Ordered", "#FEF3C7", "#92400E"),
+                              ("To Receive", "#DBEAFE", "#1E40AF")):
+        dash.cf(f"H{first}:H{last}", {"type": "CellIsRule", "operator": "containsText", "values": [t(text)],
                                       "style": {"fillColor": fill, "textColor": color, "bold": True}})
     dash.spacer(30)
     measures = ["planned_value", "ordered_value", "to_order_value", "to_receive_value", "received_value"]
-    pivots = {"1": pivot("1", MATERIAL, measures, mm, name="Totaluri"),
-              "2": pivot("2", MATERIAL, ["planned_value"], mm, rows=["status"], name="Pe stare"),
-              "3": pivot("3", MATERIAL, ["__count"], mm, rows=["is_late"], name="Întârziate")}
+    pivots = {"1": pivot("1", MATERIAL, measures, mm, name="Totals"),
+              "2": pivot("2", MATERIAL, ["planned_value"], mm, rows=["status"], name="By Status"),
+              "3": pivot("3", MATERIAL, ["__count"], mm, rows=["is_late"], name="Late")}
     lists = {"1": odoo_list("1", MATERIAL, [c for c, _, _ in columns], mm, [["is_late", "=", True]],
-                            [("planned_date", True)], name="Întârziate")}
+                            [("planned_date", True)], name="Late")}
     add_state(ids, filters, [(mm, "site_state")], ["execution"])
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 9-11. Manoperă, utilaje, transport
+# 9-11. Labour, equipment, transport
 RESOURCES = {
-    "employee": dict(model="project.task.employee", resource="employee_id", label="angajat",
-                     title="Manoperă", unit="ore", planned="planned_hours", effective="effective_hours",
-                     group=("hr_department_id", "Departament", "hr.department"),
+    "employee": dict(model="project.task.employee", resource="employee_id", label="Employee",
+                     title="Labour", unit="hours", planned="planned_hours", effective="effective_hours",
+                     group=("hr_department_id", "Department", "hr.department"),
                      menu="construction_site_employee.project_task_employee_report_menu"),
-    "equipment": dict(model="project.task.equipment", resource="equipment_id", label="utilaj",
-                      title="Utilaje", unit="ore", planned="planned_hours", effective="effective_hours",
+    "equipment": dict(model="project.task.equipment", resource="equipment_id", label="Equipment",
+                      title="Equipment", unit="hours", planned="planned_hours", effective="effective_hours",
                       group=None, menu="construction_site_equipment.project_task_equipment_report_menu"),
-    "transport": dict(model="project.task.transport", resource="transport_id", label="vehicul",
+    "transport": dict(model="project.task.transport", resource="transport_id", label="Vehicle",
                       title="Transport", unit="km", planned="planned_kms", effective="effective_kms",
                       group=None, menu="construction_site_transport.project_task_transport_report_menu"),
 }
@@ -968,7 +1056,8 @@ def build_resource(key):
         filters.append(rel(f["group"], cfg["group"][1], cfg["group"][2]))
         spec[f["group"]] = (cfg["group"][0], "many2one")
     rm = matching(spec)
-    unit, res = cfg["unit"], cfg["resource"]
+    unit, res, label = cfg["unit"], cfg["resource"], cfg["label"]
+    unit_title = unit.capitalize()
     dash = Sheet(ids, cfg["title"], [280, 150, 150, 130, 150, 150])
     data = Data(ids)
     menus = {}
@@ -977,38 +1066,38 @@ def build_resource(key):
     data.add("planned_cost", '=ABS(PIVOT.VALUE(1;"planned_cost_company"))')
     data.add("effective_cost", '=ABS(PIVOT.VALUE(1;"effective_cost_company"))')
     data.add("use", "=IFERROR({effective}/{planned};0)", PCT)
-    data.add("use_txt", '="efectiv față de planificat"', None)
-    data.add("planned_txt", f'="planificat: "&TEXT({{planned}};"#,##0")&" {unit}"', None)
+    data.add("use_txt", '=_t("effective vs. planned")', None)
+    data.add("planned_txt", f'=_t("planned:")&" "&TEXT({{planned}};"#,##0")&" "&_t("{unit}")', None)
     top, last = data.block(
-        [cfg["title"], f"Planificat ({unit})", f"Efectiv ({unit})"],
+        [cfg["title"], f"Planned ({unit})", f"Effective ({unit})"],
         [[f'=IFERROR(PIVOT.HEADER(2;"#{res}";{i});"")',
           f'=IFERROR(PIVOT.VALUE(2;"{cfg["planned"]}";"#{res}";{i});0)',
           f'=IFERROR(PIVOT.VALUE(2;"{cfg["effective"]}";"#{res}";{i});0)'] for i in range(1, 11)])
     r = data.refs
-    dash.title(cfg["title"], f"{unit.capitalize()} și cost, planificat față de efectiv, pe {cfg['label']} "
-               "și șantier. Costuri în moneda companiei.", menu_link(cfg["menu"]))
+    dash.title(cfg["title"], f"{unit_title} and cost, planned vs. effective, by {label.lower()} "
+               "and construction site. Costs in company currency.", menu_link(cfg["menu"]))
     dash.cards([
-        scorecard(f"{unit.capitalize()} efective", r["effective"], "blue", r["planned_txt"]),
-        scorecard("Grad de utilizare", r["use"], "grey", r["use_txt"]),
-        scorecard("Cost efectiv", r["effective_cost"], "red", r["planned_cost"], "difference",
-                  "față de planificat", BAD_UP),
+        scorecard(f"Effective {unit_title}", r["effective"], "blue", r["planned_txt"]),
+        scorecard("Utilisation Rate", r["use"], "grey", r["use_txt"]),
+        scorecard("Effective Cost", r["effective_cost"], "red", r["planned_cost"], "difference",
+                  "vs. planned", BAD_UP),
     ], menus, cfg["menu"])
-    dash.section(f"Top 10: {unit} planificate față de efective", menu_link(cfg["menu"]))
-    dash.charts([(bar(f"Pe {cfg['label']}", [(f"Date!B{top}:B{last}", SLATE),
-                                             (f"Date!C{top}:C{last}", BLUE)],
-                      f"Date!A{top + 1}:A{last}"), cfg["menu"])], menus, height=320)
-    second = [(odoo_chart("odoo_bar", f"{unit.capitalize()} efective pe șantier", cfg["model"],
+    dash.section(f"Top 10: Planned vs. Effective {unit_title}", menu_link(cfg["menu"]))
+    dash.charts([(bar(f"By {label}", [(f"Data!B{top}:B{last}", SLATE),
+                                             (f"Data!C{top}:C{last}", BLUE)],
+                      f"Data!A{top + 1}:A{last}"), cfg["menu"])], menus, height=320)
+    second = [(odoo_chart("odoo_bar", f"Effective {unit_title} by Construction Site", cfg["model"],
                           cfg["effective"], ["project_id"], rm, order="DESC"), cfg["menu"])]
     if cfg["group"]:
-        second.insert(0, (odoo_chart("odoo_pie", f"{unit.capitalize()} efective pe "
-                                     f"{cfg['group'][1].lower()}", cfg["model"], cfg["effective"],
+        second.insert(0, (odoo_chart("odoo_pie", f"Effective {unit_title} by {cfg['group'][1]}",
+                                     cfg["model"], cfg["effective"],
                                      [cfg["group"][0]], rm, legend="right"), cfg["menu"]))
-    dash.section("Unde s-a lucrat", menu_link(cfg["menu"]))
+    dash.section("Where the Work Was Done", menu_link(cfg["menu"]))
     dash.charts(second, menus, height=300)
-    dash.section(f"Detaliu pe {cfg['label']}", menu_link(cfg["menu"]),
-                 "Diferența pozitivă înseamnă depășire față de planificat.")
-    header = [(cfg["title"], "head"), (f"Planificat ({unit})", "head_r"), (f"Efectiv ({unit})", "head_r"),
-              ("Diferență", "head_r"), ("Cost planificat", "head_r"), ("Cost efectiv", "head_r")]
+    dash.section(f"Detail by {label}", menu_link(cfg["menu"]),
+                 "A positive difference means an overrun vs. planned.")
+    header = [(cfg["title"], "head"), (f"Planned ({unit})", "head_r"), (f"Effective ({unit})", "head_r"),
+              ("Difference", "head_r"), ("Planned Cost", "head_r"), ("Effective Cost", "head_r")]
     rows = []
     for i in range(1, 11):
         name = f'PIVOT.HEADER(2;"#{res}";{i})'
@@ -1033,15 +1122,15 @@ def build_resource(key):
                                       "style": {"textColor": "#B42318", "bold": True}})
     dash.spacer(30)
     measures = [cfg["planned"], cfg["effective"], "planned_cost_company", "effective_cost_company"]
-    pivots = {"1": pivot("1", cfg["model"], measures, rm, name="Totaluri"),
+    pivots = {"1": pivot("1", cfg["model"], measures, rm, name="Totals"),
               "2": pivot("2", cfg["model"], measures, rm, rows=[res], sort=cfg["effective"],
-                         name=f"Pe {cfg['label']}")}
+                         name=f"By {label}")}
     add_state(ids, filters, [(rm, "project_id.site_state")], ["execution", "warranty"])
     return spreadsheet([dash, data.sheet], pivots, None, filters, menus)
 
 
 # ===========================================================================
-# 12. Planificare resurse
+# 12. Resource planning
 def build_planning():
     ids = Ids("planning")
     PLAN = "construction.resource.planning"
@@ -1052,79 +1141,79 @@ def build_planning():
     pm = matching({f["period"]: ("date_start", "datetime"), f["project"]: ("project_id", "many2one"),
                    f["manager"]: ("project_id.user_id", "many2one"),
                    f["partner"]: ("project_id.partner_id", "many2one")})
-    dash = Sheet(ids, "Planificare", [280, 160, 160, 160, 160, 180])
+    dash = Sheet(ids, "Planning", [280, 160, 160, 160, 160, 180])
     data = Data(ids)
     menus = {}
     data.add("hours", '=PIVOT.VALUE(1;"planned_hours")')
-    for key, label in (("employee", "Manoperă"), ("equipment", "Utilaje"), ("transport", "Transport")):
+    for key, label in (("employee", "Labour"), ("equipment", "Equipment"), ("transport", "Transport")):
         data.add(key, f'=IFERROR(PIVOT.VALUE(2;"planned_hours";"resource_type";"{key}");0)', NUM, label)
-    data.add("emp_txt", '="ore planificate"', None)
+    data.add("emp_txt", '=_t("planned hours")', None)
     r = data.refs
-    dash.title("Planificare resurse", "Ore planificate în timp, pe tip de resursă și șantier. "
-               "Alegeți perioada din filtrul „Perioadă”.", menu_link(MENU))
+    dash.title("Resource Planning", "Planned hours over time, by resource type and construction site. "
+               "Choose the period in the “Period” filter.", menu_link(MENU))
     dash.cards([
-        scorecard("Manoperă", r["employee"], "blue", r["emp_txt"]),
-        scorecard("Utilaje", r["equipment"], "amber", r["emp_txt"]),
+        scorecard("Labour", r["employee"], "blue", r["emp_txt"]),
+        scorecard("Equipment", r["equipment"], "amber", r["emp_txt"]),
         scorecard("Transport", r["transport"], "green", r["emp_txt"]),
     ], menus, MENU)
-    dash.section("Încărcare pe săptămâni", menu_link(MENU))
-    dash.charts([(odoo_chart("odoo_bar", "Ore planificate pe săptămână și tip de resursă", PLAN, "planned_hours",
+    dash.section("Weekly Load", menu_link(MENU))
+    dash.charts([(odoo_chart("odoo_bar", "Planned Hours by Week and Resource Type", PLAN, "planned_hours",
                              ["date_start:week", "resource_type"], pm, [["date_start", "!=", False]],
                              legend="top", stacked=True), MENU)],
                 menus, height=320)
-    dash.section("Pe șantier", menu_link(MENU))
-    dash.charts([(odoo_chart("odoo_bar", "Ore planificate pe șantier", PLAN, "planned_hours",
+    dash.section("By Construction Site", menu_link(MENU))
+    dash.charts([(odoo_chart("odoo_bar", "Planned Hours by Construction Site", PLAN, "planned_hours",
                              ["project_id", "resource_type"], pm, legend="top", stacked=True), MENU)],
                 menus, height=300)
     dash.spacer(30)
-    pivots = {"1": pivot("1", PLAN, ["planned_hours"], pm, name="Totaluri"),
-              "2": pivot("2", PLAN, ["planned_hours"], pm, rows=["resource_type"], name="Pe tip")}
+    pivots = {"1": pivot("1", PLAN, ["planned_hours"], pm, name="Totals"),
+              "2": pivot("2", PLAN, ["planned_hours"], pm, rows=["resource_type"], name="By Type")}
     add_state(ids, filters, [(pm, "project_id.site_state")], ["execution"])
     return spreadsheet([dash, data.sheet], pivots, None, filters, menus)
 
 
 # ===========================================================================
-# 13. Șantiere închise (istoric)
+# 13. Closed construction sites (history)
 def build_closed():
     ids = Ids("closed")
     f, filters = project_filters(ids, with_stage=False)
     pm = project_matching(f, stage=False)
     closed = [["site_state", "=", "closed"]]
-    dash = Sheet(ids, "Închise", [260, 150, 120, 150, 140, 140, 140])
+    dash = Sheet(ids, "Closed", [260, 150, 120, 150, 140, 140, 140])
     data = Data(ids)
     menus = {}
     data.add("count", '=PIVOT.VALUE(1;"__count")', NUM)
     for m in ("earned_value", "cost", "margin", "planned_margin", "contract_value"):
         data.add(m, f'=PIVOT.VALUE(1;"{m}")')
-    data.add("count_txt", '="valoare contracte: "&TEXT({contract_value};"#,##0")', None)
-    data.add("margin_txt", '="marjă "&TEXT(IFERROR({margin}/{earned_value};0);"0.0%")', None)
+    data.add("count_txt", '=_t("contract value:")&" "&TEXT({contract_value};"#,##0")', None)
+    data.add("margin_txt", '=_t("margin")&" "&TEXT(IFERROR({margin}/{earned_value};0);"0.0%")', None)
     top, last = data.block(
-        ["Șantier", "Marjă planificată", "Marjă finală"],
+        ["Construction Site", "Planned Margin", "Final Margin"],
         [[f'=IFERROR(PIVOT.HEADER(2;"#project_id";{i});"")',
           f'=IFERROR(PIVOT.VALUE(2;"planned_margin";"#project_id";{i});0)',
           f'=IFERROR(PIVOT.VALUE(2;"margin";"#project_id";{i});0)'] for i in range(1, 11)])
     r = data.refs
-    dash.title("Șantiere închise", "Rezultatul final al șantierelor terminate: marja obținută față de cea "
-               "planificată. Sume în moneda companiei.", menu_link(MENU_PORTFOLIO))
+    dash.title("Closed Construction Sites", "Final result of the finished construction sites: the margin achieved vs. the "
+               "planned one. Amounts in company currency.", menu_link(MENU_PORTFOLIO))
     dash.cards([
-        scorecard("Șantiere închise", r["count"], "grey", r["count_txt"]),
-        scorecard("Cost total", r["cost"], "red"),
-        scorecard("Marjă finală", r["margin"], "green", r["margin_txt"]),
+        scorecard("Closed Construction Sites", r["count"], "grey", r["count_txt"]),
+        scorecard("Total Cost", r["cost"], "red"),
+        scorecard("Final Margin", r["margin"], "green", r["margin_txt"]),
     ], menus, MENU_PORTFOLIO)
-    dash.section("Marja finală față de plan", menu_link(MENU_PORTFOLIO), "Cele mai mari 10 șantiere închise.")
-    dash.charts([(bar("Pe șantier", [(f"Date!B{top}:B{last}", SLATE), (f"Date!C{top}:C{last}", GREEN)],
-                      f"Date!A{top + 1}:A{last}"), MENU_PORTFOLIO)], menus, height=320)
-    dash.section("Rezultat pe șantier", menu_link(MENU_PORTFOLIO),
-                 "Diferența negativă înseamnă marjă finală sub plan.")
-    columns = [("project_id", "Șantier", None), ("partner_id", "Client", None),
-               ("closing_date", "Recepție", None), ("earned_value", "Valoare realizată", NUM),
-               ("planned_margin", "Marjă planificată", NUM), ("margin", "Marjă finală", NUM)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
-    header.append(("Diferență", "head_r"))
+    dash.section("Final Margin vs. Plan", menu_link(MENU_PORTFOLIO), "The 10 largest closed construction sites.")
+    dash.charts([(bar("By Construction Site", [(f"Data!B{top}:B{last}", SLATE), (f"Data!C{top}:C{last}", GREEN)],
+                      f"Data!A{top + 1}:A{last}"), MENU_PORTFOLIO)], menus, height=320)
+    dash.section("Result by Construction Site", menu_link(MENU_PORTFOLIO),
+                 "A negative difference means a final margin below plan.")
+    columns = [("project_id", "Construction Site", None), ("partner_id", "Customer", None),
+               ("closing_date", "Acceptance", None), ("earned_value", "Earned Value", NUM),
+               ("planned_margin", "Planned Margin", NUM), ("margin", "Final Margin", NUM)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    header.append(("Difference", "head_r"))
     rows = []
     for i in range(1, 16):
         cells = [(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
-        rr = dash.row + 1 + i  # rândul (1-based) al acestei linii, după antet
+        rr = dash.row + 1 + i  # (1-based) row of this line, after the header
         cells.append((f'=IF(A{rr}="";"";F{rr}-E{rr})', NUM))
         rows.append(cells)
     first, last_row = dash.table(header, rows)
@@ -1132,71 +1221,71 @@ def build_closed():
                                       "style": {"textColor": "#B42318", "bold": True}})
     dash.spacer(30)
     measures = ["earned_value", "cost", "margin", "planned_margin", "contract_value", "__count"]
-    pivots = {"1": pivot("1", PORTFOLIO, measures, pm, domain=closed, name="Totaluri"),
+    pivots = {"1": pivot("1", PORTFOLIO, measures, pm, domain=closed, name="Totals"),
               "2": pivot("2", PORTFOLIO, ["earned_value", "planned_margin", "margin"], pm, rows=["project_id"],
-                         domain=closed, sort="earned_value", name="Pe șantier")}
+                         domain=closed, sort="earned_value", name="By Construction Site")}
     lists = {"1": odoo_list("1", PORTFOLIO, [c for c, _, _ in columns], pm,
-                            closed, [("earned_value", False)], name="Închise")}
+                            closed, [("earned_value", False)], name="Closed")}
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 14. Șantiere în garanție (modulul de închidere)
+# 14. Construction sites under warranty (closing module)
 def build_warranty():
     ids = Ids("warranty")
     f, filters = project_filters(ids, with_stage=False)
     pm = project_matching(f, stage=False)
     in_warranty = [["site_state", "=", "warranty"]]
-    dash = Sheet(ids, "Garanție", [220, 160, 110, 150, 100, 170, 190])
+    dash = Sheet(ids, "Warranty", [220, 160, 110, 150, 100, 170, 190])
     data = Data(ids)
     menus = {}
     data.add("count", '=PIVOT.VALUE(1;"__count")', NUM)
     data.add("warranty_cost", '=PIVOT.VALUE(1;"warranty_cost")')
     data.add("guarantee_balance", '=PIVOT.VALUE(1;"guarantee_balance")')
     data.add("expiring", '=IFERROR(PIVOT.VALUE(2;"__count";"warranty_expiring";"true");0)', NUM)
-    data.add("expiring_txt", '={expiring}&" expiră în 90 de zile"', None)
-    data.add("cost_txt", '="pe "&{count}&" șantiere"', None)
-    data.add("guarantee_txt", '="rețineri de garanție active"', None)
+    data.add("expiring_txt", '=SUBSTITUTE(_t("%s expire within 90 days");"%s";{expiring})', None)
+    data.add("cost_txt", '=SUBSTITUTE(_t("on %s construction sites");"%s";{count})', None)
+    data.add("guarantee_txt", '=_t("active retention guarantees")', None)
     r = data.refs
-    dash.title("Șantiere în garanție", "Șantierele recepționate, aflate în perioada de garanție: cât costă "
-               "garanția și când expiră.", menu_link(MENU_PORTFOLIO))
+    dash.title("Construction Sites under Warranty", "Accepted construction sites in their warranty period: what "
+               "the warranty costs and when it expires.", menu_link(MENU_PORTFOLIO))
     dash.cards([
-        scorecard("Șantiere în garanție", r["count"], "amber", r["expiring_txt"]),
-        scorecard("Cost după recepție", r["warranty_cost"], "red", r["cost_txt"]),
-        scorecard("Rețineri de recuperat", r["guarantee_balance"], "blue", r["guarantee_txt"]),
+        scorecard("Construction Sites under Warranty", r["count"], "amber", r["expiring_txt"]),
+        scorecard("Cost after Acceptance", r["warranty_cost"], "red", r["cost_txt"]),
+        scorecard("Retentions to Recover", r["guarantee_balance"], "blue", r["guarantee_txt"]),
     ], menus, MENU_PORTFOLIO)
-    dash.section("Garanții în ordinea expirării", menu_link(MENU_PORTFOLIO),
-                 "Roșu: sub 30 de zile; chihlimbar: sub 90 de zile.")
-    columns = [("project_id", "Șantier", None), ("partner_id", "Client", None),
-               ("closing_date", "Recepție", None), ("warranty_end_date", "Sfârșit garanție", None),
-               ("warranty_days_left", "Zile rămase", NUM), ("warranty_cost", "Cost după recepție", NUM),
-               ("guarantee_balance", "Rețineri de recuperat", NUM)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    dash.section("Warranties by Expiry Date", menu_link(MENU_PORTFOLIO),
+                 "Red: under 30 days; amber: under 90 days.")
+    columns = [("project_id", "Construction Site", None), ("partner_id", "Customer", None),
+               ("closing_date", "Acceptance", None), ("warranty_end_date", "Warranty End", None),
+               ("warranty_days_left", "Days Left", NUM), ("warranty_cost", "Cost after Acceptance", NUM),
+               ("guarantee_balance", "Retentions to Recover", NUM)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
     first, last = dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
                                       for i in range(1, 13)])
     dash.cf(f"E{first}:E{last}", {"type": "CellIsRule", "operator": "isBetween", "values": ["0", "29"],
                                   "style": {"fillColor": "#FDE2E1", "textColor": "#B42318", "bold": True}})
     dash.cf(f"E{first}:E{last}", {"type": "CellIsRule", "operator": "isBetween", "values": ["30", "90"],
                                   "style": {"fillColor": "#FEF3C7", "textColor": "#92400E", "bold": True}})
-    dash.section("Cost și expirări", menu_link(MENU_PORTFOLIO))
+    dash.section("Cost and Expiries", menu_link(MENU_PORTFOLIO))
     dash.charts([
-        (odoo_chart("odoo_bar", "Cost după recepție pe șantier", PORTFOLIO, "warranty_cost", ["project_id"], pm,
+        (odoo_chart("odoo_bar", "Cost after Acceptance by Construction Site", PORTFOLIO, "warranty_cost", ["project_id"], pm,
                     in_warranty, order="DESC"), MENU_PORTFOLIO),
-        (odoo_chart("odoo_bar", "Garanții care expiră, pe luni", PORTFOLIO, "__count",
+        (odoo_chart("odoo_bar", "Expiring Warranties by Month", PORTFOLIO, "__count",
                     ["warranty_end_date:month"], pm, in_warranty), MENU_PORTFOLIO),
     ], menus, height=300)
     dash.spacer(30)
     pivots = {"1": pivot("1", PORTFOLIO, ["__count", "warranty_cost", "guarantee_balance"], pm,
-                         domain=in_warranty, name="Totaluri"),
+                         domain=in_warranty, name="Totals"),
               "2": pivot("2", PORTFOLIO, ["__count"], pm, rows=["warranty_expiring"], domain=in_warranty,
-                         name="Expiră")}
+                         name="Expiring")}
     lists = {"1": odoo_list("1", PORTFOLIO, [c for c, _, _ in columns], pm, in_warranty,
-                            [("warranty_end_date", True)], name="În garanție")}
+                            [("warranty_end_date", True)], name="Under Warranty")}
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
 # ===========================================================================
-# 15. Intervenții după recepție (șantierul devenit proiect Field Service)
+# 15. Interventions after acceptance (the site turned Field Service project)
 def build_interventions():
     ids = Ids("fsm")
     INTER = "construction.site.intervention.report"
@@ -1204,11 +1293,11 @@ def build_interventions():
     f, filters = project_filters(ids, with_stage=False)
     f["period"], f["billing"] = ids(), ids()
     filters = [date_filter(f["period"], "this_year")] + filters + [
-        {"id": f["billing"], "type": "selection", "label": "Facturare", "resModel": INTER,
+        {"id": f["billing"], "type": "selection", "label": "Billing", "resModel": INTER,
          "selectionField": "billing"}]
     im = {**project_matching(f, stage=False), **matching({f["period"]: ("date", "date")}),
           f["billing"]: {"chain": "billing", "type": "selection"}}
-    dash = Sheet(ids, "Intervenții", [130, 300, 230, 130, 70, 120, 120])
+    dash = Sheet(ids, "Interventions", [130, 300, 230, 130, 70, 120, 120])
     data = Data(ids)
     menus = {}
     data.add("count", '=PIVOT.VALUE(1;"__count")', NUM)
@@ -1217,40 +1306,43 @@ def build_interventions():
     data.add("warranty_cost", '=IFERROR(PIVOT.VALUE(2;"cost";"billing";"warranty");0)')
     data.add("revenue", '=PIVOT.VALUE(1;"revenue")')
     data.add("billable_cost", '={cost}-{warranty_cost}')
-    data.add("hours_txt", '=TEXT({hours};"#,##0")&" ore lucrate"', None)
-    data.add("warranty_txt", '=TEXT(IFERROR({warranty_cost}/{cost};0);"0%")&" din costul intervențiilor"', None)
-    data.add("revenue_txt", '="marjă "&TEXT({revenue}-{billable_cost};"#,##0")', None)
+    data.add("hours_txt", '=TEXT({hours};"#,##0")&" "&_t("hours worked")', None)
+    data.add("warranty_txt", '=TEXT(IFERROR({warranty_cost}/{cost};0);"0%")&" "&_t("of the intervention cost")', None)
+    # selection labels matched by the conditional formats, here so that they are extracted
+    data.add("billing_warranty", t("Under Warranty"), None)
+    data.add("billing_billable", t("Billable"), None)
+    data.add("revenue_txt", '=_t("margin")&" "&TEXT({revenue}-{billable_cost};"#,##0")', None)
     r = data.refs
-    dash.title("Intervenții după recepție", "Task-urile Field Service ale șantierelor recepționate. "
-               "„În garanție” = bifa Under Warranty a intervenției.", menu_link(MENU))
+    dash.title("Interventions after Acceptance", "Field Service tasks of the accepted construction sites. "
+               "“Under Warranty” = the Under Warranty checkbox of the intervention.", menu_link(MENU))
     dash.cards([
-        scorecard("Intervenții", r["count"], "blue", r["hours_txt"]),
-        scorecard("Cost în garanție", r["warranty_cost"], "red", r["warranty_txt"]),
-        scorecard("Facturat", r["revenue"], "green", r["revenue_txt"]),
+        scorecard("Interventions", r["count"], "blue", r["hours_txt"]),
+        scorecard("Cost under Warranty", r["warranty_cost"], "red", r["warranty_txt"]),
+        scorecard("Invoiced", r["revenue"], "green", r["revenue_txt"]),
     ], menus, MENU)
-    dash.section("Intervenții pe lună", menu_link(MENU))
-    dash.charts([(odoo_chart("odoo_bar", "Număr de intervenții", INTER, "__count",
+    dash.section("Interventions by Month", menu_link(MENU))
+    dash.charts([(odoo_chart("odoo_bar", "Number of Interventions", INTER, "__count",
                              ["date:month", "billing"], im, legend="top", stacked=True), MENU)],
                 menus, height=300)
-    dash.section("Cost pe șantier", menu_link(MENU))
-    dash.charts([(odoo_chart("odoo_bar", "Cost intervenții", INTER, "cost", ["project_id", "billing"],
+    dash.section("Cost by Construction Site", menu_link(MENU))
+    dash.charts([(odoo_chart("odoo_bar", "Intervention Cost", INTER, "cost", ["project_id", "billing"],
                              im, legend="top", stacked=True), MENU)], menus, height=300)
-    dash.section("Ultimele intervenții", menu_link(MENU))
-    columns = [("date", "Data", None), ("task_id", "Intervenție", None), ("project_id", "Șantier", None),
-               ("billing", "Facturare", None), ("hours", "Ore", DEC), ("cost", "Cost", NUM),
-               ("revenue", "Facturat", NUM)]
-    header = [(f'=ODOO.LIST.HEADER(1;"{c}";"{lbl}")', "head_r" if fmt else "head") for c, lbl, fmt in columns]
+    dash.section("Latest Interventions", menu_link(MENU))
+    columns = [("date", "Date", None), ("task_id", "Intervention", None), ("project_id", "Construction Site", None),
+               ("billing", "Billing", None), ("hours", "Hours", DEC), ("cost", "Cost", NUM),
+               ("revenue", "Invoiced", NUM)]
+    header = [(f'=ODOO.LIST.HEADER(1;"{c}";_t("{lbl}"))', "head_r" if fmt else "head") for c, lbl, fmt in columns]
     first, last = dash.table(header, [[(f'=ODOO.LIST(1;{i};"{c}")', fmt) for c, _, fmt in columns]
                                       for i in range(1, 11)])
-    for text, fill, color in (("garanție", "#FEF3C7", "#92400E"), ("Facturabilă", "#DCFCE7", "#166534")):
-        dash.cf(f"D{first}:D{last}", {"type": "CellIsRule", "operator": "containsText", "values": [text],
+    for text, fill, color in (("Under Warranty", "#FEF3C7", "#92400E"), ("Billable", "#DCFCE7", "#166534")):
+        dash.cf(f"D{first}:D{last}", {"type": "CellIsRule", "operator": "containsText", "values": [t(text)],
                                       "style": {"fillColor": fill, "textColor": color, "bold": True}})
     dash.spacer(30)
     add_state(ids, filters, [(im, "site_state")])
-    pivots = {"1": pivot("1", INTER, ["__count", "hours", "cost", "revenue", "margin"], im, name="Totaluri"),
-              "2": pivot("2", INTER, ["cost"], im, rows=["billing"], name="Pe facturare")}
+    pivots = {"1": pivot("1", INTER, ["__count", "hours", "cost", "revenue", "margin"], im, name="Totals"),
+              "2": pivot("2", INTER, ["cost"], im, rows=["billing"], name="By Billing")}
     lists = {"1": odoo_list("1", INTER, [c for c, _, _ in columns], im, order=[("date", False)],
-                            name="Intervenții")}
+                            name="Interventions")}
     return spreadsheet([dash, data.sheet], pivots, lists, filters, menus)
 
 
@@ -1279,4 +1371,4 @@ if __name__ == "__main__":
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as fh:
             json.dump(builder(), fh, ensure_ascii=False, indent=1)
-        print("scris", path)
+        print("written", path)

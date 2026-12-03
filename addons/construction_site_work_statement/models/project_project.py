@@ -9,17 +9,19 @@ class ProjectProject(models.Model):
     _inherit = "project.project"
 
     invoice_product_id = fields.Many2one(
-        "product.product", string="Produs de facturat",
-        help="Produsul implicit folosit pe liniile de factură generate din "
-             "situații/deconturi când linia nu are un articol propriu. "
-             "Cota de TVA a facturii se determină din taxele acestui produs "
-             "(ex. execuții cu TVA 11% vs 21%).",
+        "product.product", string="Invoicing Product",
+        help="Default product used on the invoice lines generated from "
+             "statements/settlements when the line has no article of its own. "
+             "The invoice VAT rate is determined from this product's taxes "
+             "(e.g. works with 11% vs 21% VAT).",
     )
 
-    deviz_ids = fields.One2many("construction.deviz", "project_id", string="Devize")
-    deviz_count = fields.Integer(compute="_compute_construction_doc_count")
+    deviz_ids = fields.One2many("construction.deviz", "project_id", string="Estimates")
+    deviz_count = fields.Integer(
+        string="Estimate Count", compute="_compute_construction_doc_count"
+    )
     work_statement_ids = fields.One2many(
-        "construction.work.statement", "project_id", string="Situații de Lucrări"
+        "construction.work.statement", "project_id", string="Work Statements"
     )
     work_statement_count = fields.Integer(compute="_compute_construction_doc_count")
 
@@ -39,7 +41,7 @@ class ProjectProject(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Devize"),
+            "name": _("Estimates"),
             "res_model": "construction.deviz",
             "view_mode": "list,form",
             "domain": [("project_id", "=", self.id)],
@@ -50,7 +52,7 @@ class ProjectProject(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Situații de Lucrări"),
+            "name": _("Work Statements"),
             "res_model": "construction.work.statement",
             "view_mode": "list,form",
             "domain": [("project_id", "=", self.id)],
@@ -61,7 +63,7 @@ class ProjectProject(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Generate Deviz"),
+            "name": _("Generate Estimate"),
             "res_model": "construction.deviz.generate.wizard",
             "view_mode": "form",
             "target": "new",

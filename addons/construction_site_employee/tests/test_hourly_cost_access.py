@@ -137,6 +137,6 @@ class TestHourlyCostAccess(TransactionCase):
         html = report.with_user(self.project_user)._render_qweb_html(COST_REPORT, self.project.ids)[0].decode()
         self.assertIn("HC Worker", html)
         self.assertIn("-200.0", html)
-        self.assertNotIn("Cost angajat/ora", html)
+        self.assertNotIn("Employee Cost/Hour", html)
         html = report.with_user(self.hr_officer)._render_qweb_html(COST_REPORT, self.project.ids)[0].decode()
-        self.assertIn("Cost angajat/ora", html)
+        self.assertIn("Employee Cost/Hour", html)

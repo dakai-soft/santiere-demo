@@ -94,8 +94,8 @@ class TestPortfolioReports(TransactionCase):
         self.assertEqual(row.estimated_cost, 1200.0)
         self.assertEqual(row.forecast_margin, 800.0)
         self.assertEqual(row.risk_level, "2_risk")
-        self.assertIn("cost peste buget", row.risk_reason)
-        self.assertNotIn("cost peste ritmul planificat", row.risk_reason)
+        self.assertIn("cost over budget", row.risk_reason)
+        self.assertNotIn("cost above the planned pace", row.risk_reason)
 
     def test_paid_and_unpaid_from_invoices(self):
         if not self.income:
@@ -115,7 +115,7 @@ class TestPortfolioReports(TransactionCase):
         self.assertAlmostEqual(row.paid, 400.0)
         self.assertAlmostEqual(row.unpaid, 600.0)
         self.assertEqual(row.risk_level, "1_warning")
-        self.assertIn("încasări întârziate", row.risk_reason)
+        self.assertIn("late collections", row.risk_reason)
 
     def test_project_without_figures_is_on_track(self):
         row = self._portfolio()

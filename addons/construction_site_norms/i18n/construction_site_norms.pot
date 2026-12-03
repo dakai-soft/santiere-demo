@@ -1,0 +1,341 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_norms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:21+0000\n"
+"PO-Revision-Date: 2026-11-28 16:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_norms
+#. odoo-python
+#: code:addons/construction_site_norms/models/construction_product_norm.py:0
+msgid " in the general catalog"
+msgstr ""
+
+#. module: construction_site_norms
+#. odoo-python
+#: code:addons/construction_site_norms/models/construction_product_norm.py:0
+msgid " on project '%s'"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.actions.act_window,help:construction_site_norms.action_construction_product_norm
+msgid ""
+"A norm is the installation/execution time in minutes for one\n"
+"                unit of a product (e.g. mounting 1 valve = 10 minutes).\n"
+"                The general catalog applies to every project; a project can\n"
+"                override a norm from its own \"Installation Norms\" tab."
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.actions.act_window,help:construction_site_norms.action_construction_product_norm_projects
+msgid ""
+"A project overrides the general norms from the\n"
+"                \"Installation Norms\" tab of its form. Only the overridden\n"
+"                products appear here; everything else follows the general\n"
+"                catalog."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__active
+msgid "Active"
+msgstr ""
+
+#. module: construction_site_norms
+#. odoo-python
+#: code:addons/construction_site_norms/models/project_project.py:0
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_project__applicable_norm_count
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_list_applicable
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.project_view_form_norms_inherit
+msgid "Applicable Norms"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task_product__effective_normed_hours
+msgid "Consumed quantity x installation norm: the realized normed time."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model,website_form_label:construction_site_norms.model_project_task
+msgid "Create a Task"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_construction_product_norm__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.actions.act_window,help:construction_site_norms.action_construction_product_norm
+msgid "Define your installation norms"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__display_name
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task_product__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields.selection,name:construction_site_norms.selection__construction_product_norm__norm_scope__general
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+msgid "General Catalog"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.actions.act_window,name:construction_site_norms.action_construction_product_norm
+msgid "General Norm Catalog"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__id
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task_product__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_form
+msgid "Installation Norm"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_project__norm_ids
+#: model:ir.ui.menu,name:construction_site_norms.construction_site_menu_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_list
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.project_view_form_norms_inherit
+msgid "Installation Norms"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task_product__norm_time_unit
+msgid ""
+"Installation time norm in minutes per unit, resolved from the project norms "
+"or from the general norm catalog."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_construction_product_norm__time_unit
+msgid ""
+"Installation/execution time in minutes for one unit of the product (in its "
+"base unit of measure). E.g. mounting 1 valve = 10 minutes."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_construction_product_norm__project_id
+msgid ""
+"Leave empty for a general norm. Set a project to override the general norm "
+"on that project only."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__time_unit
+msgid "Minutes / Unit"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.actions.act_window,help:construction_site_norms.action_construction_product_norm_projects
+msgid "No project norm catalogs yet"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task_product__norm_time_unit
+msgid "Norm (min/unit)"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task_product__normed_hours
+msgid "Normed Hours"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task__material_normed_hours
+msgid "Normed Hours (materials)"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task_product__effective_normed_hours
+msgid "Normed Hours Done"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_project_task__material_effective_normed_hours
+msgid "Normed Hours Done (materials)"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.view_task_form2_norms_inherited
+msgid "Normed Time (planned vs done)"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model,name:construction_site_norms.model_project_task_product
+msgid "Plan products on tasks"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task_product__normed_hours
+msgid "Planned quantity x installation norm: the planned normed time."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__product_id
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+msgid "Product"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model,name:construction_site_norms.model_construction_product_norm
+msgid "Product Installation Time Norm"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model,name:construction_site_norms.model_project_project
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+msgid "Project"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields.selection,name:construction_site_norms.selection__construction_product_norm__norm_scope__project
+msgid "Project Catalog"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.actions.act_window,name:construction_site_norms.action_construction_product_norm_projects
+#: model:ir.ui.menu,name:construction_site_norms.construction_site_menu_norms_projects
+msgid "Project Norm Catalogs"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_search
+msgid "Project Overrides"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.project_view_form_norms_inherit
+msgid ""
+"Project catalog: these norms override the general\n"
+"                        catalog on this project only. Products without an\n"
+"                        override follow the general catalog (see the\n"
+"                        \"Applicable Norms\" button above)."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_project__norm_ids
+msgid "Project specific norms overriding the general norm catalog."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__remarks
+msgid "Remarks"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.construction_product_norm_view_form
+msgid "Remarks..."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__norm_scope
+msgid "Scope"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model,name:construction_site_norms.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: construction_site_norms
+#. odoo-python
+#: code:addons/construction_site_norms/models/construction_product_norm.py:0
+msgid "There is already a norm for product '%(product)s'%(project)s."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task__material_normed_hours
+msgid ""
+"Total planned installation time of the materials, according to the norms "
+"(planned qty x norm)."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task__material_effective_normed_hours
+msgid ""
+"Total realized installation time of the materials, according to the norms "
+"(consumed qty x norm)."
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,field_description:construction_site_norms.field_construction_product_norm__uom_id
+msgid "Unit of Measure"
+msgstr ""
+
+#. module: construction_site_norms
+#: model:ir.model.fields,help:construction_site_norms.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: construction_site_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_norms.view_task_form2_norms_inherited
+msgid "Worked Hours (timesheets)"
+msgstr ""
+
+#. module: construction_site_norms
+#. odoo-python
+#: code:addons/construction_site_norms/models/project_project.py:0
+msgid "id"
+msgstr ""

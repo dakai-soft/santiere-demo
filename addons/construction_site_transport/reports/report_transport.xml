@@ -4,7 +4,7 @@
             <field name="name">Project Transport Pivot</field>
             <field name="model">project.task.transport.report</field>
             <field name="arch" type="xml">
-                <pivot string="Project Transport Pivot" sample="1">
+                <pivot class="o_construction_report_pivot" string="Project Transport Pivot" sample="1">
                     <field name="project_id" type="row"/>
                     <field name="task_id" type="row"/>
                     <field name="transport_id" type="row"/>

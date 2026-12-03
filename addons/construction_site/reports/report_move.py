@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ReportMoveMaterials(models.Model):
@@ -12,27 +12,27 @@ class ReportMoveMaterials(models.Model):
     def _picking_selection_state(self):
         return self.env['stock.picking']._fields['state'].selection
 
-    create_date = fields.Datetime(_("Create date"))
-    product_id = fields.Many2one("product.product", _("Product"))
-    task_id = fields.Many2one("project.task", _("Task"))
-    parent_id = fields.Many2one("project.task", _("Parent Task"))
-    user_ids = fields.Many2many("res.users", _("Responsible"), related="task_id.user_ids")
-    stage_id = fields.Many2one("project.task.type", _("Task Stage"))
+    create_date = fields.Datetime("Create date")
+    product_id = fields.Many2one("product.product", "Product")
+    task_id = fields.Many2one("project.task", "Task")
+    parent_id = fields.Many2one("project.task", "Parent Task")
+    user_ids = fields.Many2many("res.users", "Responsible", related="task_id.user_ids")
+    stage_id = fields.Many2one("project.task.type", "Task Stage")
 
-    project_id = fields.Many2one("project.project", _("Project"))
-    project_status_id = fields.Many2one("project.project.stage", _("Project State"))
-    manager_id = fields.Many2one("res.users", _("Project Manager"))
+    project_id = fields.Many2one("project.project", "Project")
+    project_status_id = fields.Many2one("project.project.stage", "Project State")
+    manager_id = fields.Many2one("res.users", "Project Manager")
 
-    required_qty = fields.Float(_("Required Product Quantity"))
-    planned_qty = fields.Float(_("Planned Product Quantity"))
-    received_qty = fields.Float(_("Received Product Quantity"))
-    state = fields.Selection(selection=_picking_selection_state, string=_("State"))
+    required_qty = fields.Float("Required Product Quantity")
+    planned_qty = fields.Float("Planned Product Quantity")
+    received_qty = fields.Float("Received Product Quantity")
+    state = fields.Selection(selection=_picking_selection_state, string="State")
     location_id = fields.Many2one("stock.location")
 
-    move_id = fields.Many2one("stock.move", _("Move"))
-    picking_id = fields.Many2one("stock.picking", _("Picking"))
-    picking_date = fields.Date(_("Picking Date"))
-    effective_date = fields.Date(_("Effective Date"))
+    move_id = fields.Many2one("stock.move", "Move")
+    picking_id = fields.Many2one("stock.picking", "Picking")
+    picking_date = fields.Date("Picking Date")
+    effective_date = fields.Date("Effective Date")
     company_id = fields.Many2one("res.company")
 
 
@@ -61,7 +61,9 @@ class ReportMoveMaterials(models.Model):
         DATE(sp.scheduled_date) as picking_date,
         DATE(sp.date_done) as effective_date,
 
-        tp.company_id as company_id
+        tp.company_id as company_id,
+        tp.product_categ_id as product_categ_id,
+        tp.product_parent_categ_id as product_parent_categ_id
     """
 
     def _from(self):

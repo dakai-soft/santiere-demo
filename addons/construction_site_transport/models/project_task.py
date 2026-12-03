@@ -2,7 +2,7 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/16.0/legal/licenses/licenses.html#).
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 
 
 class Task(models.Model):
@@ -29,6 +29,15 @@ class Task(models.Model):
         super()._convert_related_currency_lines()
         for transport in self.task_transport_ids:
             transport.convert_all_prices()
+
+    def _get_currency_preview_categories(self):
+        categories = super()._get_currency_preview_categories()
+        categories.append({
+            'category': 'transport',
+            'label': _("Transport"),
+            'line_field': 'task_transport_ids',
+        })
+        return categories
 
     @api.depends("task_transport_ids", "task_transport_ids.planned_cost", "task_transport_ids.effective_cost",
                  "task_transport_ids.planned_cost_company", "task_transport_ids.effective_cost_company")

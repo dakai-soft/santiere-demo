@@ -1,14 +1,14 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class Product(models.Model):
     _inherit = "product.template"
     
-    pack_down_id = fields.Many2one("product.product", _("Pack Down"))
-    pack_up_id = fields.Many2one("product.product", _("Pack Up"))
+    pack_down_id = fields.Many2one("product.product", "Pack Down")
+    pack_up_id = fields.Many2one("product.product", "Pack Up")
     
-    pack_down_ids = fields.Many2many("product.product", string=_("Packs Down"), compute="_getPacksDown")
-    pack_up_ids = fields.Many2many("product.product", string=_("Packs Up"), compute="_getPacksUp")
+    pack_down_ids = fields.Many2many("product.product", string="Packs Down", compute="_getPacksDown")
+    pack_up_ids = fields.Many2many("product.product", string="Packs Up", compute="_getPacksUp")
     
     
     @api.depends('pack_line_ids')

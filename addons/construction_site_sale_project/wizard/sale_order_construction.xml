@@ -13,6 +13,10 @@
                                 <field name="construction_order_id" invisible="1"/>
                                 <field name="email" invisible="1"/>
                                 <field name="obiectiv" invisible="construction_order_id == False"/>
+                                <field name="user_id" widget="many2one_avatar_user"
+                                       invisible="construction_order_id == False"
+                                       required="construction_order_id"/>
+                                <field name="main_task_name"/>
 <!--                                <field name="construction_order_ids" invisible="construction_order_ids == []">-->
 <!--                                    <list editable="bottom" create="false">-->
 <!--                                        <field name="construction_order_id" invisible="1"/>-->
@@ -30,4 +34,3 @@
         </record>
 
 </odoo>
-

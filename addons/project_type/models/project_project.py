@@ -1,4 +1,4 @@
-from odoo import fields, models, _, api
+from odoo import fields, models, api
 import logging
 
 _logger = logging.getLogger(__name__)
@@ -8,7 +8,7 @@ class ProjectProject(models.Model):
 
     category_id = fields.Many2one(
         comodel_name="project.category",
-        string=_("Project Category"),
+        string="Project Category",
         copy=False
     )
 

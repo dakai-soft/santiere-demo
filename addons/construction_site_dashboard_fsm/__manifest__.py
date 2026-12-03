@@ -2,10 +2,10 @@
 # License OPL-1 (Odoo Proprietary License v1.0).
 {
     "name": "Construction Site - Field Service Dashboard",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.0.2",
     "category": "Productivity/Dashboard",
-    "summary": "Intervențiile de după recepție pe șantierele devenite Field Service: ore, cost, "
-               "facturat, în garanție (Under Warranty) sau facturabile.",
+    "summary": "Interventions after acceptance on construction sites turned Field Service: hours, "
+               "cost, invoiced, under warranty or billable.",
     "author": "Dakai Soft SRL",
     "website": "https://dakai.ro",
     "maintainers": ["adrian-dks"],

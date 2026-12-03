@@ -1,0 +1,472 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_equipment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 21:13+0000\n"
+"PO-Revision-Date: 2026-11-30 21:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "<b>Actual Cost:</b>"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "<b>EQUIPMENT COST:</b>"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "<b>Planned Cost:</b>"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
+msgid "<span>Equipment Report</span>"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Actual Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Actual Duration"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__analytic_account_line_id
+msgid "Analytic Account Line"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__user_ids
+msgid "Assignees"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__budget_line_id
+msgid "Budget Line"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__category
+msgid "Category"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__company_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__company_currency_id
+msgid "Company Currency"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__conversion_history
+msgid "Conversion History"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,website_form_label:construction_site_equipment.model_project_task
+msgid "Create a Task"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__currency_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__currency_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/project_project.py:0
+msgid "Delivery from Supply WH"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__description
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__description
+msgid "Description"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cash_flow_report__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_site_invoice__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_cost_product_report__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
+msgid "Effective"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_cost
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_cost
+msgid "Effective Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_cost_company
+msgid "Effective Cost Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_hours
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_hours
+msgid "Effective Hours"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/project_task.py:0
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__equipment_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_ok
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__task_equipment_ids
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__equipment_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__equipment_id
+#: model:ir.model.fields.selection,name:construction_site_equipment.selection__project_cashflow_budget_line__category__equipment
+#: model:ir.ui.menu,name:construction_site_equipment.construction_site_menu_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
+msgid "Equipment"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/create_invoice.py:0
+#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
+msgid "Equipment %s"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_cost
+msgid "Equipment Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_cost_company
+msgid "Equipment Cost Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Equipment Cost/Hour"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
+msgid "Equipment Costs"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/project_project.py:0
+msgid "Equipment Items"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_planned_cost
+msgid "Equipment Planned Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_planned_cost_company
+msgid "Equipment Planned Cost Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_task_equipment
+msgid "Equipment linked to Site Work"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__hour_cost
+msgid "Hour Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__hour_cost_company
+msgid "Hour Cost Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,help:construction_site_equipment.field_project_task_equipment__unit_cost_override
+msgid ""
+"Hour cost named by the plan this line came from, instead of the machine's "
+"own cost. Zero means no cost was named."
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cash_flow_report__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_site_invoice__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_cost_product_report__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__invoiced_hours
+msgid "Invoiced Hours"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__ord
+msgid "Ord"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__parent_id
+msgid "Parent Task"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_cost
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Planned Cost"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_cost_company
+msgid "Planned Cost Company"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_date
+msgid "Planned Date"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__unit_cost_override
+msgid "Planned Hour Cost Given"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_hours
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_hours
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Planned Hours"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
+msgid "Planning"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_total_planned
+msgid "Price Total Planned"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_total_received
+msgid "Price Total Received"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_unit
+msgid "Price Unit"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_project
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__project_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__project_id
+msgid "Project"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_cash_flow_report
+msgid "Project Cash Flow Report (Daily)"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_report_pivot
+msgid "Project Equipment Pivot"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_task_equipment_report
+msgid "Project Equipment Purchase"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.actions.act_window,name:construction_site_equipment.project_task_equipment_report_action
+msgid "Project Equipment Report"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__manager_id
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment-report_graph
+msgid "Project Product Procurement Graph"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__project_status_id
+msgid "Project State"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__remarks
+msgid "Remarks"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.ui.menu,name:construction_site_equipment.project_task_equipment_report_menu
+msgid "Report Equipment"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__sale_hour_price
+msgid "Sale Hour Price"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_site_invoice
+msgid "Settlement/invoicing"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_task
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__task_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__task_id
+msgid "Task"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_list
+msgid "Task Equipment"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__stage_id
+msgid "Task Stage"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_report_list
+msgid "Total"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,help:construction_site_equipment.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/project_project.py:0
+msgid "Used Equipment"
+msgstr ""
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__vehicle_id
+msgid "Vehicle"
+msgstr ""
+
+#. module: construction_site_equipment
+#. odoo-python
+#: code:addons/construction_site_equipment/model/create_invoice.py:0
+msgid "hours"
+msgstr ""

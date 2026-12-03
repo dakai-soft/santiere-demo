@@ -1,0 +1,424 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_ir_attachment
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__attachment_id
+msgid "Attachment"
+msgstr "Atașament"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_ir_attachment__attachment_source
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_product_document__attachment_source
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_quotation_document__attachment_source
+msgid "Attachment Source"
+msgstr "Sursa atașamentului"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__attachment_ids
+msgid "Attachments"
+msgstr "Atașamente"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__file_selection_ids
+msgid "Available Files"
+msgstr "Fișiere disponibile"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Available files"
+msgstr "Fișiere disponibile"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__company_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__company_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,website_form_label:construction_site_dynamic_template_renderer.model_project_task
+msgid "Create a Task"
+msgstr "Creați un obiectiv"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__create_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__create_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__create_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__create_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__create_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__create_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__create_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Deselect all"
+msgstr "Deselectează tot"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "Document Code"
+msgstr "Cod document"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__data_document
+msgid "Document Date"
+msgstr "Data documentului"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "Document Prefix"
+msgstr "Prefix document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.actions.act_window,name:construction_site_dynamic_template_renderer.action_document_render_wizard
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_document_render_wizard
+msgid "Document Render Wizard"
+msgstr "Asistent de generare a documentelor"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_document_template
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__document_template_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__document_template_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__document_template_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_ir_attachment__document_template_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_product_document__document_template_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_quotation_document__document_template_id
+msgid "Document Template"
+msgstr "Șablon de document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_document_template_parameter
+msgid "Document Template Parameter"
+msgstr "Parametru al șablonului de document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.actions.act_window,name:construction_site_dynamic_template_renderer.action_document_template_parameter
+msgid "Document Template Parameters"
+msgstr "Parametrii șablonului de document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.actions.act_window,name:construction_site_dynamic_template_renderer.action_document_template
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_project__document_template_ids
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__document_template_ids
+#: model:ir.ui.menu,name:construction_site_dynamic_template_renderer.menu_document_template_root
+msgid "Document Templates"
+msgstr "Șabloane de documente"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__cod_document
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__cod_document
+msgid "Document code"
+msgstr "Cod document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__data_document
+msgid "Document date"
+msgstr "Data documentului"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__name
+msgid "Document name"
+msgstr "Denumire document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__denumire_document_opis
+msgid "Document name Opis"
+msgstr "Denumire document în OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__prefix_document
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__prefix_document
+msgid "Document prefix"
+msgstr "Prefix document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__document_sablon_id
+msgid "Document template"
+msgstr "Șablon de document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "Extract keys"
+msgstr "Extrage cheile"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_template_form
+msgid "Extragere variabile"
+msgstr "Extragere variabile"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__name
+msgid "File Name"
+msgstr "Nume fișier"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_document_render_wizard_file_selection
+msgid "File Selection for Render Wizard"
+msgstr "Selecția fișierelor pentru asistentul de generare"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_project_form_inherit
+msgid "Generate constructor book"
+msgstr "Generează cartea constructorului"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_ir_attachment__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__key
+msgid "Key"
+msgstr "Cheie"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__write_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__write_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__write_uid
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__write_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__write_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__write_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__write_date
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "No."
+msgstr "Nr."
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__opis_ok
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "OPIS"
+msgstr "OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "OPIS Parameters"
+msgstr "Parametri OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__show_opis_page
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "OPIS parameters"
+msgstr "Parametri OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__denumire_document_opis
+msgid "Opis document name"
+msgstr "Denumire document în OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__opis_parameter_ids
+msgid "Opis parameters"
+msgstr "Parametri OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "Pages"
+msgstr "Pagini"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_opis_parameter
+msgid "Parameter Opis"
+msgstr "Parametru OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__parameter_ids
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_project__parameter_ids
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__parameter_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_project_form_inherit
+msgid "Parameters"
+msgstr "Parametri"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_template_form
+msgid "Parametrii"
+msgstr "Parametrii"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template__prefix_document
+msgid "Prefix Document"
+msgstr "Prefix document"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields.selection,name:construction_site_dynamic_template_renderer.selection__ir_attachment__attachment_source__processed
+msgid "Processed"
+msgstr "Procesat"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_project_project
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__project_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__project_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__project_project_id
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_project_form_inherit
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "Render"
+msgstr "Generează"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Render Document Wizard"
+msgstr "Asistent de generare a documentului"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Render Selected"
+msgstr "Generează selecția"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__selected
+msgid "Select"
+msgstr "Selectează"
+
+#. module: construction_site_dynamic_template_renderer
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_document_render_wizard_form
+msgid "Select all"
+msgstr "Selectează tot"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "Table of Contents"
+msgstr "OPIS"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model,name:construction_site_dynamic_template_renderer.model_project_task
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__task_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__task_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__project_task_id
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_opis_parameter__task_id
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_project_task__show_parameters_page
+#: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_task_form2_inherited
+msgid "Template parameters"
+msgstr "Parametrii șablonului"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,help:construction_site_dynamic_template_renderer.field_document_template__attachment_ids
+msgid "Upload files related to this record."
+msgstr "Încărcați fișierele legate de această înregistrare."
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields.selection,name:construction_site_dynamic_template_renderer.selection__ir_attachment__attachment_source__uploaded
+msgid "Uploaded"
+msgstr "Încărcat"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,help:construction_site_dynamic_template_renderer.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
+"\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
+"\n"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_template_parameter__value
+msgid "Value"
+msgstr "Valoare"
+
+#. module: construction_site_dynamic_template_renderer
+#: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__wizard_id
+msgid "Wizard"
+msgstr "Asistent"

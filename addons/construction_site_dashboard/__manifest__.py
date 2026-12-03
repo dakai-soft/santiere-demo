@@ -3,11 +3,11 @@
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
     "name": "Construction Site - Profitability Dashboards",
-    "version": "19.0.0.5.0",
+    "version": "19.0.0.5.5",
     "category": "Productivity/Dashboard",
-    "summary": "Dashboard-uri (moneda companiei) pentru șantiere: portofoliu cu "
-               "semafor de risc, profitabilitate pe produs părinte și P&L, "
-               "financiar și operațional.",
+    "summary": "Construction site dashboards (company currency): portfolio with a "
+               "risk traffic light, profitability by parent product and P&L, "
+               "financial and operational.",
     "author": "Dakai Soft SRL",
     "website": "https://dakai.ro",
     "maintainers": ["adrian-dks"],

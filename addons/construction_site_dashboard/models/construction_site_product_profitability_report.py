@@ -4,22 +4,22 @@ from odoo import fields, models
 
 
 class ConstructionSiteProductProfitabilityReport(models.Model):
-    """Profitabilitatea pe produsul părinte, în moneda companiei.
+    """Profitability by parent product, in company currency.
 
-    Un rând pe task principal al unui șantier. Task-ul principal provine din
-    linia de contract (comanda de vânzare), deci produsul liniei este
-    „produsul părinte”; materialele și resursele sunt pe task și sub-task-uri.
+    One row per main task of a construction site. The main task comes from the
+    contract line (sale order), so the product of the line is the
+    "parent product"; materials and resources are on the task and sub-tasks.
 
-    * venitul și costul total vin de pe task-ul principal, care include deja
-      sub-task-urile;
-    * costurile pe categorii se adună pe tot sub-arborele de task-uri;
-    * costurile sunt pozitive;
-    * marja realizată = valoare realizată − cost, unde valoarea realizată este
-      executatul din situațiile de lucrări (dacă există devize) sau facturatul;
-    * marja estimată la final = valoare contract − cost / progres.
+    * total revenue and cost come from the main task, which already includes
+      its sub-tasks;
+    * the costs per category are summed over the whole task sub-tree;
+    * costs are positive;
+    * actual margin = earned value − cost, where the earned value is the
+      executed amount of the work statements (when there are estimates) or the invoiced one;
+    * forecast margin at completion = contract value − cost / progress.
 
-    Contractatul și executatul pe task vin din
-    `construction_site_dashboard_work_statement` prin `_progress_join()`.
+    Contracted and executed per task come from
+    `construction_site_dashboard_work_statement` through `_progress_join()`.
     """
 
     _name = "construction.site.product.profitability.report"
@@ -42,41 +42,41 @@ class ConstructionSiteProductProfitabilityReport(models.Model):
         "product.category": ["parent_id", "parent_path"],
     }
 
-    project_id = fields.Many2one("project.project", string="Șantier", readonly=True)
-    task_id = fields.Many2one("project.task", string="Task principal", readonly=True)
-    product_id = fields.Many2one("product.product", string="Produs părinte", readonly=True)
+    project_id = fields.Many2one("project.project", string="Construction Site", readonly=True)
+    task_id = fields.Many2one("project.task", string="Main Task", readonly=True)
+    product_id = fields.Many2one("product.product", string="Contract Product", readonly=True)
     product_categ_id = fields.Many2one(
-        "product.category", string="Categorie produs", readonly=True)
+        "product.category", string="Product Category", readonly=True)
     product_parent_categ_id = fields.Many2one(
-        "product.category", string="Categorie părinte", readonly=True)
+        "product.category", string="Parent Category", readonly=True)
     product_root_categ_id = fields.Many2one(
-        "product.category", string="Categorie principală", readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Client", readonly=True)
-    user_id = fields.Many2one("res.users", string="Manager proiect", readonly=True)
-    stage_id = fields.Many2one("project.project.stage", string="Etapă proiect", readonly=True)
-    company_id = fields.Many2one("res.company", string="Companie", readonly=True)
-    currency_id = fields.Many2one("res.currency", string="Monedă", readonly=True)
-    date = fields.Date(string="Data contract", readonly=True)
+        "product.category", string="Root Category", readonly=True)
+    partner_id = fields.Many2one("res.partner", string="Customer", readonly=True)
+    user_id = fields.Many2one("res.users", string="Project Manager", readonly=True)
+    stage_id = fields.Many2one("project.project.stage", string="Project Stage", readonly=True)
+    company_id = fields.Many2one("res.company", string="Company", readonly=True)
+    currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
+    date = fields.Date(string="Contract Date", readonly=True)
 
-    planned_revenue = fields.Monetary(string="Venit planificat", readonly=True)
-    contracted = fields.Monetary(string="Contractat (deviz)", readonly=True)
-    contract_value = fields.Monetary(string="Valoare contract", readonly=True)
-    executed = fields.Monetary(string="Executat", readonly=True)
-    revenue = fields.Monetary(string="Facturat", readonly=True)
-    earned_value = fields.Monetary(string="Valoare realizată", readonly=True)
-    progress = fields.Float(string="Progres", readonly=True, aggregator=None)
-    planned_cost = fields.Monetary(string="Cost planificat", readonly=True)
-    cost = fields.Monetary(string="Cost realizat", readonly=True)
-    estimated_cost = fields.Monetary(string="Cost estimat la final", readonly=True)
-    planned_margin = fields.Monetary(string="Marjă planificată", readonly=True)
-    margin = fields.Monetary(string="Marjă realizată", readonly=True)
-    forecast_margin = fields.Monetary(string="Marjă estimată la final", readonly=True)
+    planned_revenue = fields.Monetary(string="Planned Revenue", readonly=True)
+    contracted = fields.Monetary(string="Contracted (Estimate)", readonly=True)
+    contract_value = fields.Monetary(string="Contract Value", readonly=True)
+    executed = fields.Monetary(string="Executed", readonly=True)
+    revenue = fields.Monetary(string="Invoiced", readonly=True)
+    earned_value = fields.Monetary(string="Earned Value", readonly=True)
+    progress = fields.Float(string="Progress", readonly=True, aggregator=None)
+    planned_cost = fields.Monetary(string="Planned Cost", readonly=True)
+    cost = fields.Monetary(string="Actual Cost", readonly=True)
+    estimated_cost = fields.Monetary(string="Estimated Cost at Completion", readonly=True)
+    planned_margin = fields.Monetary(string="Planned Margin", readonly=True)
+    margin = fields.Monetary(string="Actual Margin", readonly=True)
+    forecast_margin = fields.Monetary(string="Forecast Margin at Completion", readonly=True)
 
-    employee_cost = fields.Monetary(string="Cost manoperă", readonly=True)
-    equipment_cost = fields.Monetary(string="Cost utilaje", readonly=True)
-    transport_cost = fields.Monetary(string="Cost transport", readonly=True)
-    subcontracting_cost = fields.Monetary(string="Cost subcontractare", readonly=True)
-    material_cost = fields.Monetary(string="Cost materiale", readonly=True)
+    employee_cost = fields.Monetary(string="Labour Cost", readonly=True)
+    equipment_cost = fields.Monetary(string="Equipment Cost", readonly=True)
+    transport_cost = fields.Monetary(string="Transport Cost", readonly=True)
+    subcontracting_cost = fields.Monetary(string="Subcontracting Cost", readonly=True)
+    material_cost = fields.Monetary(string="Material Cost", readonly=True)
 
     _cost_categories = ("employee", "equipment", "transport", "subcontracting", "material")
 
@@ -90,7 +90,7 @@ class ConstructionSiteProductProfitabilityReport(models.Model):
         )
 
     def _progress_join(self):
-        """Contractat și executat pe task principal; suprascris de modulul de devize."""
+        """Contracted and executed per main task; overridden by the estimates module."""
         return """
             LEFT JOIN (
                 SELECT NULL::integer AS task_id,

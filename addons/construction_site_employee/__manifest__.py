@@ -5,7 +5,7 @@
 {
     'name': 'Construction Site Employee',
     'description': "Construction Site Employee",
-    'version': "19.0.0.2.4",
+    'version': "19.0.0.2.6",
     'category': "Construction",
     'website': "https://dakai.ro",
     'author': "Dakai SOFT SRL",

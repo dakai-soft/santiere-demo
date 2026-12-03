@@ -2,8 +2,8 @@
  "version": "18.5.10",
  "sheets": [
   {
-   "id": "601d94d1-1979-523b-be71-96885bf94984",
-   "name": "Produse",
+   "id": "3f116ab5-283c-5b22-b3ec-f3197d77ab61",
+   "name": "Products",
    "colNumber": 7,
    "rowNumber": 200,
    "rows": {
@@ -80,145 +80,271 @@
      "size": 40
     },
     "24": {
-     "size": 10
-    },
-    "25": {
-     "size": 300
-    },
-    "26": {
-     "size": 18
-    },
-    "27": {
-     "size": 40
-    },
-    "28": {
      "size": 24
     },
-    "29": {
+    "25": {
      "size": 10
     },
-    "57": {
+    "26": {
+     "size": 34
+    },
+    "27": {
+     "size": 30
+    },
+    "28": {
+     "size": 30
+    },
+    "29": {
+     "size": 30
+    },
+    "30": {
+     "size": 30
+    },
+    "31": {
+     "size": 30
+    },
+    "32": {
+     "size": 30
+    },
+    "33": {
+     "size": 30
+    },
+    "34": {
+     "size": 30
+    },
+    "35": {
+     "size": 24
+    },
+    "36": {
+     "size": 300
+    },
+    "37": {
      "size": 18
     },
-    "58": {
+    "38": {
      "size": 40
     },
-    "59": {
+    "39": {
+     "size": 24
+    },
+    "40": {
+     "size": 10
+    },
+    "41": {
+     "size": 300
+    },
+    "65": {
+     "size": 18
+    },
+    "66": {
+     "size": 40
+    },
+    "67": {
+     "size": 24
+    },
+    "68": {
+     "size": 10
+    },
+    "102": {
+     "size": 18
+    },
+    "103": {
+     "size": 40
+    },
+    "104": {
+     "size": 10
+    },
+    "148": {
+     "size": 18
+    },
+    "149": {
+     "size": 40
+    },
+    "150": {
      "size": 10
     }
    },
    "cols": {
     "0": {
-     "size": 330
+     "size": 250
     },
     "1": {
-     "size": 120
+     "size": 140
     },
     "2": {
-     "size": 120
+     "size": 140
     },
     "3": {
-     "size": 120
+     "size": 140
     },
     "4": {
      "size": 140
     },
     "5": {
-     "size": 90
+     "size": 150
     },
     "6": {
-     "size": 180
+     "size": 140
     }
    },
    "merges": [],
    "cells": {
-    "A1": "[Profitabilitate pe produse și categorii](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
-    "A2": "Produsul = linia din contract (task-ul principal, cu sub-task-urile lui). Sume în moneda companiei.",
-    "A7": "[Profitabilitate pe categorii de produse](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
-    "A8": "Categoriile cu cea mai mare valoare realizată întâi. Marja negativă e marcată cu roșu.",
-    "A10": "Categorie",
-    "B10": "Contract",
-    "C10": "Realizat",
-    "D10": "Cost",
-    "E10": "Marjă realizată",
-    "F10": "Marjă %",
-    "G10": "Marjă estimată",
-    "A11": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",1),\"None\",\"Fără categorie\"),\"\")",
-    "B11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",1)),\"\")",
-    "C11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",1)),\"\")",
-    "D11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",1)),\"\")",
-    "E11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)),\"\")",
-    "F11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",1),0)),\"\")",
-    "G11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",1)),\"\")",
-    "A12": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",2),\"None\",\"Fără categorie\"),\"\")",
-    "B12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",2)),\"\")",
-    "C12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",2)),\"\")",
-    "D12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",2)),\"\")",
-    "E12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)),\"\")",
-    "F12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",2),0)),\"\")",
-    "G12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",2)),\"\")",
-    "A13": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",3),\"None\",\"Fără categorie\"),\"\")",
-    "B13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",3)),\"\")",
-    "C13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",3)),\"\")",
-    "D13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",3)),\"\")",
-    "E13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)),\"\")",
-    "F13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",3),0)),\"\")",
-    "G13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",3)),\"\")",
-    "A14": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",4),\"None\",\"Fără categorie\"),\"\")",
-    "B14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",4)),\"\")",
-    "C14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",4)),\"\")",
-    "D14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",4)),\"\")",
-    "E14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)),\"\")",
-    "F14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",4),0)),\"\")",
-    "G14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",4)),\"\")",
-    "A15": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",5),\"None\",\"Fără categorie\"),\"\")",
-    "B15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",5)),\"\")",
-    "C15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",5)),\"\")",
-    "D15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",5)),\"\")",
-    "E15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)),\"\")",
-    "F15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",5),0)),\"\")",
-    "G15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",5)),\"\")",
-    "A16": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",6),\"None\",\"Fără categorie\"),\"\")",
-    "B16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",6)),\"\")",
-    "C16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",6)),\"\")",
-    "D16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",6)),\"\")",
-    "E16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)),\"\")",
-    "F16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",6),0)),\"\")",
-    "G16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",6)),\"\")",
-    "A17": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",7),\"None\",\"Fără categorie\"),\"\")",
-    "B17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",7)),\"\")",
-    "C17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",7)),\"\")",
-    "D17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",7)),\"\")",
-    "E17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)),\"\")",
-    "F17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",7),0)),\"\")",
-    "G17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",7)),\"\")",
-    "A18": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",8),\"None\",\"Fără categorie\"),\"\")",
-    "B18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",8)),\"\")",
-    "C18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",8)),\"\")",
-    "D18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",8)),\"\")",
-    "E18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)),\"\")",
-    "F18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",8),0)),\"\")",
-    "G18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",8)),\"\")",
-    "A19": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",9),\"None\",\"Fără categorie\"),\"\")",
-    "B19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",9)),\"\")",
-    "C19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",9)),\"\")",
-    "D19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",9)),\"\")",
-    "E19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)),\"\")",
-    "F19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",9),0)),\"\")",
-    "G19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",9)),\"\")",
-    "A20": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",10),\"None\",\"Fără categorie\"),\"\")",
-    "B20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"contract_value\",\"#product_categ_id\",10)),\"\")",
-    "C20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",10)),\"\")",
-    "D20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"cost\",\"#product_categ_id\",10)),\"\")",
-    "E20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)),\"\")",
-    "F20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)/PIVOT.VALUE(4,\"earned_value\",\"#product_categ_id\",10),0)),\"\")",
-    "G20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",10)),\"\")",
-    "A24": "[Produsele cu cea mai mare marjă](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
-    "A28": "[Drill-down: categorie → produs](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
-    "A29": "Produsele fiecărei categorii. Click pe o valoare deschide task-urile din spate.",
-    "A31": "=PIVOT(1,24)",
-    "A59": "[Șantier → categorie](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_product_profitability_report_menu)",
-    "A61": "=PIVOT(2,30)"
+    "A1": "[Profitability by Product and Category](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A2": "=_t(\"Products used in tasks. The revenue of the main task is split over its cost lines by planned cost. Amounts in company currency.\")",
+    "A7": "[By Product Category](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A8": "=_t(\"Categories of the products used in tasks, highest actual cost first. Equipment, transport and anything without a product are in “By Cost Type”.\")",
+    "A10": "=_t(\"Category of Products\")",
+    "B10": "=_t(\"Contract\")",
+    "C10": "=_t(\"Planned Cost\")",
+    "D10": "=_t(\"Actual Cost\")",
+    "E10": "=_t(\"Invoiced\")",
+    "F10": "=_t(\"Actual Margin\")",
+    "G10": "=_t(\"Margin %\")",
+    "A11": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",1),\"\")",
+    "B11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",1)),\"\")",
+    "C11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",1)),\"\")",
+    "D11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",1)),\"\")",
+    "E11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",1)),\"\")",
+    "F11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)),\"\")",
+    "G11": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",1)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",1),0)),\"\")",
+    "A12": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",2),\"\")",
+    "B12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",2)),\"\")",
+    "C12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",2)),\"\")",
+    "D12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",2)),\"\")",
+    "E12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",2)),\"\")",
+    "F12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)),\"\")",
+    "G12": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",2)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",2),0)),\"\")",
+    "A13": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",3),\"\")",
+    "B13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",3)),\"\")",
+    "C13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",3)),\"\")",
+    "D13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",3)),\"\")",
+    "E13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",3)),\"\")",
+    "F13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)),\"\")",
+    "G13": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",3)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",3),0)),\"\")",
+    "A14": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",4),\"\")",
+    "B14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",4)),\"\")",
+    "C14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",4)),\"\")",
+    "D14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",4)),\"\")",
+    "E14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",4)),\"\")",
+    "F14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)),\"\")",
+    "G14": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",4)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",4),0)),\"\")",
+    "A15": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",5),\"\")",
+    "B15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",5)),\"\")",
+    "C15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",5)),\"\")",
+    "D15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",5)),\"\")",
+    "E15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",5)),\"\")",
+    "F15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)),\"\")",
+    "G15": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",5)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",5),0)),\"\")",
+    "A16": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",6),\"\")",
+    "B16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",6)),\"\")",
+    "C16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",6)),\"\")",
+    "D16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",6)),\"\")",
+    "E16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",6)),\"\")",
+    "F16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)),\"\")",
+    "G16": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",6)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",6),0)),\"\")",
+    "A17": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",7),\"\")",
+    "B17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",7)),\"\")",
+    "C17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",7)),\"\")",
+    "D17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",7)),\"\")",
+    "E17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",7)),\"\")",
+    "F17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)),\"\")",
+    "G17": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",7)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",7),0)),\"\")",
+    "A18": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",8),\"\")",
+    "B18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",8)),\"\")",
+    "C18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",8)),\"\")",
+    "D18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",8)),\"\")",
+    "E18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",8)),\"\")",
+    "F18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)),\"\")",
+    "G18": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",8)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",8),0)),\"\")",
+    "A19": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",9),\"\")",
+    "B19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",9)),\"\")",
+    "C19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",9)),\"\")",
+    "D19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",9)),\"\")",
+    "E19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",9)),\"\")",
+    "F19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)),\"\")",
+    "G19": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",9)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",9),0)),\"\")",
+    "A20": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",10),\"\")",
+    "B20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"planned_revenue\",\"#product_categ_id\",10)),\"\")",
+    "C20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"planned_cost\",\"#product_categ_id\",10)),\"\")",
+    "D20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"effective_cost\",\"#product_categ_id\",10)),\"\")",
+    "E20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",10)),\"\")",
+    "F20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)),\"\")",
+    "G20": "=IFERROR(IF(PIVOT.HEADER(4,\"#product_categ_id\",10)=\"\",\"\",IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10)/PIVOT.VALUE(4,\"revenue\",\"#product_categ_id\",10),0)),\"\")",
+    "A24": "[By Cost Type](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A25": "=_t(\"The resource reports combined: materials, labour, equipment, transport, subcontracting, other costs (vendor bills per task).\")",
+    "A27": "=_t(\"Cost Type\")",
+    "B27": "=_t(\"Contract\")",
+    "C27": "=_t(\"Planned Cost\")",
+    "D27": "=_t(\"Actual Cost\")",
+    "E27": "=_t(\"Invoiced\")",
+    "F27": "=_t(\"Actual Margin\")",
+    "G27": "=_t(\"Margin %\")",
+    "A28": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",1),\"\")",
+    "B28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",1)),\"\")",
+    "C28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",1)),\"\")",
+    "D28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",1)),\"\")",
+    "E28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",1)),\"\")",
+    "F28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",1)),\"\")",
+    "G28": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",1)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",1)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",1),0)),\"\")",
+    "A29": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",2),\"\")",
+    "B29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",2)),\"\")",
+    "C29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",2)),\"\")",
+    "D29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",2)),\"\")",
+    "E29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",2)),\"\")",
+    "F29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",2)),\"\")",
+    "G29": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",2)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",2)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",2),0)),\"\")",
+    "A30": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",3),\"\")",
+    "B30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",3)),\"\")",
+    "C30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",3)),\"\")",
+    "D30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",3)),\"\")",
+    "E30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",3)),\"\")",
+    "F30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",3)),\"\")",
+    "G30": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",3)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",3)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",3),0)),\"\")",
+    "A31": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",4),\"\")",
+    "B31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",4)),\"\")",
+    "C31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",4)),\"\")",
+    "D31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",4)),\"\")",
+    "E31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",4)),\"\")",
+    "F31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",4)),\"\")",
+    "G31": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",4)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",4)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",4),0)),\"\")",
+    "A32": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",5),\"\")",
+    "B32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",5)),\"\")",
+    "C32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",5)),\"\")",
+    "D32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",5)),\"\")",
+    "E32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",5)),\"\")",
+    "F32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",5)),\"\")",
+    "G32": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",5)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",5)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",5),0)),\"\")",
+    "A33": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",6),\"\")",
+    "B33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",6)),\"\")",
+    "C33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",6)),\"\")",
+    "D33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",6)),\"\")",
+    "E33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",6)),\"\")",
+    "F33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",6)),\"\")",
+    "G33": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",6)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",6)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",6),0)),\"\")",
+    "A34": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",7),\"\")",
+    "B34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",7)),\"\")",
+    "C34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",7)),\"\")",
+    "D34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",7)),\"\")",
+    "E34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",7)),\"\")",
+    "F34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",7)),\"\")",
+    "G34": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",7)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",7)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",7),0)),\"\")",
+    "A35": "=IFERROR(PIVOT.HEADER(5,\"#cost_type\",8),\"\")",
+    "B35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",PIVOT.VALUE(5,\"planned_revenue\",\"#cost_type\",8)),\"\")",
+    "C35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",PIVOT.VALUE(5,\"planned_cost\",\"#cost_type\",8)),\"\")",
+    "D35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",PIVOT.VALUE(5,\"effective_cost\",\"#cost_type\",8)),\"\")",
+    "E35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",PIVOT.VALUE(5,\"revenue\",\"#cost_type\",8)),\"\")",
+    "F35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",PIVOT.VALUE(5,\"margin\",\"#cost_type\",8)),\"\")",
+    "G35": "=IFERROR(IF(PIVOT.HEADER(5,\"#cost_type\",8)=\"\",\"\",IFERROR(PIVOT.VALUE(5,\"margin\",\"#cost_type\",8)/PIVOT.VALUE(5,\"revenue\",\"#cost_type\",8),0)),\"\")",
+    "A39": "[Subcontracting](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A40": "=_t(\"The subcontractor comes from the purchase order of the subcontracting line.\")",
+    "A43": "=PIVOT(7,20)",
+    "A67": "[Project → Product Category](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A68": "=_t(\"Clicking a value opens the cost lines.\")",
+    "A70": "=PIVOT(2,30)",
+    "A104": "[Project → Task → Product Category](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A106": "=PIVOT(6,40)",
+    "A150": "[Product Category → Product](odoo://ir_menu_xml_id/construction_site.project_task_cost_product_report_menu)",
+    "A152": "=PIVOT(1,30)"
    },
    "styles": {
     "A1": "1",
@@ -303,71 +429,186 @@
     "F20": "6",
     "G20": "6",
     "A24": "2",
-    "A28": "2",
-    "A29": "3",
-    "A59": "2"
+    "A25": "3",
+    "A27": "4",
+    "B27": "5",
+    "C27": "5",
+    "D27": "5",
+    "E27": "5",
+    "F27": "5",
+    "G27": "5",
+    "A28": "7",
+    "B28": "6",
+    "C28": "6",
+    "D28": "6",
+    "E28": "6",
+    "F28": "6",
+    "G28": "6",
+    "A29": "7",
+    "B29": "6",
+    "C29": "6",
+    "D29": "6",
+    "E29": "6",
+    "F29": "6",
+    "G29": "6",
+    "A30": "7",
+    "B30": "6",
+    "C30": "6",
+    "D30": "6",
+    "E30": "6",
+    "F30": "6",
+    "G30": "6",
+    "A31": "7",
+    "B31": "6",
+    "C31": "6",
+    "D31": "6",
+    "E31": "6",
+    "F31": "6",
+    "G31": "6",
+    "A32": "7",
+    "B32": "6",
+    "C32": "6",
+    "D32": "6",
+    "E32": "6",
+    "F32": "6",
+    "G32": "6",
+    "A33": "7",
+    "B33": "6",
+    "C33": "6",
+    "D33": "6",
+    "E33": "6",
+    "F33": "6",
+    "G33": "6",
+    "A34": "7",
+    "B34": "6",
+    "C34": "6",
+    "D34": "6",
+    "E34": "6",
+    "F34": "6",
+    "G34": "6",
+    "A35": "7",
+    "B35": "6",
+    "C35": "6",
+    "D35": "6",
+    "E35": "6",
+    "F35": "6",
+    "G35": "6",
+    "A39": "2",
+    "A40": "3",
+    "A67": "2",
+    "A68": "3",
+    "A104": "2",
+    "A150": "2"
    },
    "formats": {
     "B11": "1",
     "C11": "1",
     "D11": "1",
     "E11": "1",
-    "F11": "2",
-    "G11": "1",
+    "F11": "1",
+    "G11": "2",
     "B12": "1",
     "C12": "1",
     "D12": "1",
     "E12": "1",
-    "F12": "2",
-    "G12": "1",
+    "F12": "1",
+    "G12": "2",
     "B13": "1",
     "C13": "1",
     "D13": "1",
     "E13": "1",
-    "F13": "2",
-    "G13": "1",
+    "F13": "1",
+    "G13": "2",
     "B14": "1",
     "C14": "1",
     "D14": "1",
     "E14": "1",
-    "F14": "2",
-    "G14": "1",
+    "F14": "1",
+    "G14": "2",
     "B15": "1",
     "C15": "1",
     "D15": "1",
     "E15": "1",
-    "F15": "2",
-    "G15": "1",
+    "F15": "1",
+    "G15": "2",
     "B16": "1",
     "C16": "1",
     "D16": "1",
     "E16": "1",
-    "F16": "2",
-    "G16": "1",
+    "F16": "1",
+    "G16": "2",
     "B17": "1",
     "C17": "1",
     "D17": "1",
     "E17": "1",
-    "F17": "2",
-    "G17": "1",
+    "F17": "1",
+    "G17": "2",
     "B18": "1",
     "C18": "1",
     "D18": "1",
     "E18": "1",
-    "F18": "2",
-    "G18": "1",
+    "F18": "1",
+    "G18": "2",
     "B19": "1",
     "C19": "1",
     "D19": "1",
     "E19": "1",
-    "F19": "2",
-    "G19": "1",
+    "F19": "1",
+    "G19": "2",
     "B20": "1",
     "C20": "1",
     "D20": "1",
     "E20": "1",
-    "F20": "2",
-    "G20": "1"
+    "F20": "1",
+    "G20": "2",
+    "B28": "1",
+    "C28": "1",
+    "D28": "1",
+    "E28": "1",
+    "F28": "1",
+    "G28": "2",
+    "B29": "1",
+    "C29": "1",
+    "D29": "1",
+    "E29": "1",
+    "F29": "1",
+    "G29": "2",
+    "B30": "1",
+    "C30": "1",
+    "D30": "1",
+    "E30": "1",
+    "F30": "1",
+    "G30": "2",
+    "B31": "1",
+    "C31": "1",
+    "D31": "1",
+    "E31": "1",
+    "F31": "1",
+    "G31": "2",
+    "B32": "1",
+    "C32": "1",
+    "D32": "1",
+    "E32": "1",
+    "F32": "1",
+    "G32": "2",
+    "B33": "1",
+    "C33": "1",
+    "D33": "1",
+    "E33": "1",
+    "F33": "1",
+    "G33": "2",
+    "B34": "1",
+    "C34": "1",
+    "D34": "1",
+    "E34": "1",
+    "F34": "1",
+    "G34": "2",
+    "B35": "1",
+    "C35": "1",
+    "D35": "1",
+    "E35": "1",
+    "F35": "1",
+    "G35": "2"
    },
    "borders": {
     "A7:G7": "1",
@@ -383,29 +624,23 @@
     "A19:G19": "2",
     "A20:G20": "2",
     "A24:G24": "1",
-    "A28:G28": "1",
-    "A59:G59": "1"
+    "A27:G27": "1",
+    "A28:G28": "2",
+    "A29:G29": "2",
+    "A30:G30": "2",
+    "A31:G31": "2",
+    "A32:G32": "2",
+    "A33:G33": "2",
+    "A34:G34": "2",
+    "A35:G35": "2",
+    "A39:G39": "1",
+    "A67:G67": "1",
+    "A104:G104": "1",
+    "A150:G150": "1"
    },
    "conditionalFormats": [
     {
-     "id": "1454da22-82b2-519b-9150-f47753a10a74",
-     "ranges": [
-      "E11:E20"
-     ],
-     "rule": {
-      "type": "CellIsRule",
-      "operator": "isLessThan",
-      "values": [
-       "0"
-      ],
-      "style": {
-       "textColor": "#B42318",
-       "bold": true
-      }
-     }
-    },
-    {
-     "id": "ba3afd2f-8f8f-5e96-a8e9-fff2f58984b5",
+     "id": "fe24556a-76f7-55f1-a667-db789637e0c2",
      "ranges": [
       "F11:F20"
      ],
@@ -422,7 +657,7 @@
      }
     },
     {
-     "id": "fe24556a-76f7-55f1-a667-db789637e0c2",
+     "id": "f672fb46-e121-5c52-9243-1f85d0bd07bc",
      "ranges": [
       "G11:G20"
      ],
@@ -439,32 +674,66 @@
      }
     },
     {
-     "id": "f672fb46-e121-5c52-9243-1f85d0bd07bc",
+     "id": "82629712-e160-52bd-9bd9-071015eab43b",
      "ranges": [
-      "C11:C20"
+      "D11:D20"
      ],
      "rule": {
       "type": "DataBarRule",
       "color": 13299967,
-      "rangeValues": "C11:C20"
+      "rangeValues": "D11:D20"
+     }
+    },
+    {
+     "id": "9ba46f51-eadc-5dc0-b909-e747f5c32d6a",
+     "ranges": [
+      "F28:F35"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
+     }
+    },
+    {
+     "id": "8d88957c-f842-5904-ace7-495db5a61de2",
+     "ranges": [
+      "G28:G35"
+     ],
+     "rule": {
+      "type": "CellIsRule",
+      "operator": "isLessThan",
+      "values": [
+       "0"
+      ],
+      "style": {
+       "textColor": "#B42318",
+       "bold": true
+      }
      }
     }
    ],
    "dataValidationRules": [],
    "figures": [
     {
-     "id": "3f116ab5-283c-5b22-b3ec-f3197d77ab61",
+     "id": "ea7aed51-6af8-510b-b735-e5ffe691c05f",
      "width": 350,
      "height": 112,
      "tag": "chart",
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Valoare contract",
+       "text": "Contract Value",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -473,8 +742,8 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B8",
-      "chartId": "3f116ab5-283c-5b22-b3ec-f3197d77ab61"
+      "baseline": "Data!B7",
+      "chartId": "ea7aed51-6af8-510b-b735-e5ffe691c05f"
      },
      "offset": {
       "x": 0,
@@ -484,19 +753,19 @@
      "row": 3
     },
     {
-     "id": "606ff782-335c-521c-92e7-24cb90026264",
+     "id": "1454da22-82b2-519b-9150-f47753a10a74",
      "width": 350,
      "height": 112,
      "tag": "chart",
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Marjă realizată",
+       "text": "Actual Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
-      "background": "#F0FDF4",
+      "keyValue": "Data!B4",
+      "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "text",
       "baselineDescr": {
@@ -504,8 +773,8 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
-      "chartId": "606ff782-335c-521c-92e7-24cb90026264"
+      "baseline": "Data!B8",
+      "chartId": "1454da22-82b2-519b-9150-f47753a10a74"
      },
      "offset": {
       "x": 374,
@@ -515,18 +784,18 @@
      "row": 3
     },
     {
-     "id": "ea7aed51-6af8-510b-b735-e5ffe691c05f",
+     "id": "ba3afd2f-8f8f-5e96-a8e9-fff2f58984b5",
      "width": 350,
      "height": 112,
      "tag": "chart",
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Marjă estimată la final",
+       "text": "Actual Margin (invoiced − cost)",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B5",
+      "keyValue": "Data!B6",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "text",
@@ -535,8 +804,8 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
-      "chartId": "ea7aed51-6af8-510b-b735-e5ffe691c05f"
+      "baseline": "Data!B9",
+      "chartId": "ba3afd2f-8f8f-5e96-a8e9-fff2f58984b5"
      },
      "offset": {
       "x": 748,
@@ -546,14 +815,14 @@
      "row": 3
     },
     {
-     "id": "82629712-e160-52bd-9bd9-071015eab43b",
+     "id": "558a5609-67d6-5db1-9f8f-18e62bfd52f0",
      "width": 1100,
      "height": 320,
      "tag": "chart",
      "data": {
       "type": "bar",
       "title": {
-       "text": "Marjă realizată și estimată pe categorii",
+       "text": "Planned and Actual Margin by Product Category",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -563,18 +832,18 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B10:B20",
-        "backgroundColor": "#16A34A"
+        "dataRange": "Data!B11:B21",
+        "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C10:C20",
-        "backgroundColor": "#94A3B8"
+        "dataRange": "Data!C11:C21",
+        "backgroundColor": "#16A34A"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A11:A20",
+      "labelRange": "Data!A12:A21",
       "axesDesign": {},
-      "chartId": "82629712-e160-52bd-9bd9-071015eab43b"
+      "chartId": "558a5609-67d6-5db1-9f8f-18e62bfd52f0"
      },
      "offset": {
       "x": 0,
@@ -584,25 +853,25 @@
      "row": 21
     },
     {
-     "id": "558a5609-67d6-5db1-9f8f-18e62bfd52f0",
+     "id": "b0e8298a-ac36-5893-bbf1-3bb9ffa0003a",
      "width": 538,
      "height": 300,
      "tag": "chart",
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Marjă realizată pe produs",
+       "text": "Actual Margin by Cost Type",
        "color": "#434343"
       },
       "background": "#FFFFFF",
       "legendPosition": "none",
       "metaData": {
        "groupBy": [
-        "product_id"
+        "cost_type"
        ],
        "measure": "margin",
        "order": "DESC",
-       "resModel": "construction.site.product.profitability.report",
+       "resModel": "project.task.cost.product.report",
        "cumulatedStart": false,
        "mode": "bar"
       },
@@ -611,15 +880,9 @@
        "context": {
         "group_by": []
        },
-       "domain": [
-        [
-         "product_id",
-         "!=",
-         false
-        ]
-       ],
+       "domain": [],
        "groupBy": [
-        "product_id"
+        "cost_type"
        ],
        "orderBy": []
       },
@@ -648,37 +911,45 @@
         "type": "date",
         "offset": 0
        },
-       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_parent_categ_id",
+        "type": "many2one"
+       },
+       "601d94d1-1979-523b-be71-96885bf94984": {
         "chain": "product_categ_id",
         "type": "many2one"
        },
-       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+       "c789fdaa-93da-56fe-aa67-706d34449e14": {
         "chain": "product_id",
         "type": "many2one"
        },
-       "8d88957c-f842-5904-ace7-495db5a61de2": {
-        "chain": "site_state",
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "cost_type",
+        "type": "selection"
+       },
+       "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+        "chain": "project_id.site_state",
         "type": "selection"
        }
       },
-      "chartId": "558a5609-67d6-5db1-9f8f-18e62bfd52f0"
+      "chartId": "b0e8298a-ac36-5893-bbf1-3bb9ffa0003a"
      },
      "offset": {
       "x": 0,
       "y": 0
      },
      "col": 0,
-     "row": 25
+     "row": 36
     },
     {
-     "id": "9ba46f51-eadc-5dc0-b909-e747f5c32d6a",
+     "id": "dbffd7d0-1c30-509f-8ffb-c3fce47050ee",
      "width": 538,
      "height": 300,
      "tag": "chart",
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Marjă estimată la final pe produs",
+       "text": "Products with the Highest Planned Margin",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -687,9 +958,9 @@
        "groupBy": [
         "product_id"
        ],
-       "measure": "forecast_margin",
+       "measure": "planned_margin",
        "order": "DESC",
-       "resModel": "construction.site.product.profitability.report",
+       "resModel": "project.task.cost.product.report",
        "cumulatedStart": false,
        "mode": "bar"
       },
@@ -735,27 +1006,225 @@
         "type": "date",
         "offset": 0
        },
-       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_parent_categ_id",
+        "type": "many2one"
+       },
+       "601d94d1-1979-523b-be71-96885bf94984": {
         "chain": "product_categ_id",
         "type": "many2one"
        },
-       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+       "c789fdaa-93da-56fe-aa67-706d34449e14": {
         "chain": "product_id",
         "type": "many2one"
        },
-       "8d88957c-f842-5904-ace7-495db5a61de2": {
-        "chain": "site_state",
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "cost_type",
+        "type": "selection"
+       },
+       "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+        "chain": "project_id.site_state",
         "type": "selection"
        }
       },
-      "chartId": "9ba46f51-eadc-5dc0-b909-e747f5c32d6a"
+      "chartId": "dbffd7d0-1c30-509f-8ffb-c3fce47050ee"
      },
      "offset": {
       "x": 562,
       "y": 0
      },
      "col": 0,
-     "row": 25
+     "row": 36
+    },
+    {
+     "id": "510618b6-f411-5db9-a0ec-0090bec8c697",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Planned Cost by Subcontractor",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "vendor_id"
+       ],
+       "measure": "planned_cost",
+       "order": "DESC",
+       "resModel": "project.task.cost.product.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "cost_type",
+         "=",
+         "subcontracting"
+        ]
+       ],
+       "groupBy": [
+        "vendor_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "303acd94-2288-51c0-8629-c32343463e12": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_parent_categ_id",
+        "type": "many2one"
+       },
+       "601d94d1-1979-523b-be71-96885bf94984": {
+        "chain": "product_categ_id",
+        "type": "many2one"
+       },
+       "c789fdaa-93da-56fe-aa67-706d34449e14": {
+        "chain": "product_id",
+        "type": "many2one"
+       },
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "cost_type",
+        "type": "selection"
+       },
+       "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+        "chain": "project_id.site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "510618b6-f411-5db9-a0ec-0090bec8c697"
+     },
+     "offset": {
+      "x": 0,
+      "y": 0
+     },
+     "col": 0,
+     "row": 41
+    },
+    {
+     "id": "53c4ca9b-87a1-56e4-ba08-233bca4fa988",
+     "width": 538,
+     "height": 300,
+     "tag": "chart",
+     "data": {
+      "type": "odoo_bar",
+      "title": {
+       "text": "Actual Cost by Subcontractor",
+       "color": "#434343"
+      },
+      "background": "#FFFFFF",
+      "legendPosition": "none",
+      "metaData": {
+       "groupBy": [
+        "vendor_id"
+       ],
+       "measure": "effective_cost",
+       "order": "DESC",
+       "resModel": "project.task.cost.product.report",
+       "cumulatedStart": false,
+       "mode": "bar"
+      },
+      "searchParams": {
+       "comparison": null,
+       "context": {
+        "group_by": []
+       },
+       "domain": [
+        [
+         "cost_type",
+         "=",
+         "subcontracting"
+        ]
+       ],
+       "groupBy": [
+        "vendor_id"
+       ],
+       "orderBy": []
+      },
+      "dataSets": [
+       {}
+      ],
+      "verticalAxisPosition": "left",
+      "stacked": false,
+      "cumulative": false,
+      "cumulatedStart": false,
+      "fieldMatching": {
+       "303acd94-2288-51c0-8629-c32343463e12": {
+        "chain": "project_id",
+        "type": "many2one"
+       },
+       "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+        "chain": "user_id",
+        "type": "many2one"
+       },
+       "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+        "chain": "partner_id",
+        "type": "many2one"
+       },
+       "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+        "chain": "date",
+        "type": "date",
+        "offset": 0
+       },
+       "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+        "chain": "product_parent_categ_id",
+        "type": "many2one"
+       },
+       "601d94d1-1979-523b-be71-96885bf94984": {
+        "chain": "product_categ_id",
+        "type": "many2one"
+       },
+       "c789fdaa-93da-56fe-aa67-706d34449e14": {
+        "chain": "product_id",
+        "type": "many2one"
+       },
+       "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+        "chain": "cost_type",
+        "type": "selection"
+       },
+       "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+        "chain": "project_id.site_state",
+        "type": "selection"
+       }
+      },
+      "chartId": "53c4ca9b-87a1-56e4-ba08-233bca4fa988"
+     },
+     "offset": {
+      "x": 562,
+      "y": 0
+     },
+     "col": 0,
+     "row": 41
     }
    ],
    "tables": [],
@@ -768,8 +1237,8 @@
    "comments": {}
   },
   {
-   "id": "c789fdaa-93da-56fe-aa67-706d34449e14",
-   "name": "Date",
+   "id": "606ff782-335c-521c-92e7-24cb90026264",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -795,55 +1264,57 @@
    },
    "merges": [],
    "cells": {
-    "A1": "contract_value",
-    "B1": "=PIVOT.VALUE(3,\"contract_value\")",
-    "A2": "earned_value",
-    "B2": "=PIVOT.VALUE(3,\"earned_value\")",
-    "A3": "cost",
-    "B3": "=PIVOT.VALUE(3,\"cost\")",
-    "A4": "margin",
-    "B4": "=PIVOT.VALUE(3,\"margin\")",
-    "A5": "forecast_margin",
-    "B5": "=PIVOT.VALUE(3,\"forecast_margin\")",
-    "A6": "margin_txt",
-    "B6": "=\"marjă \"&TEXT(IFERROR(B4/B2,0),\"0.0%\")",
-    "A7": "forecast_txt",
-    "B7": "=\"marjă \"&TEXT(IFERROR(B5/B1,0),\"0.0%\")",
-    "A8": "progress_txt",
-    "B8": "=\"progres \"&TEXT(IFERROR(B2/B1,0),\"0%\")",
-    "A10": "Categorie",
-    "B10": "Marjă realizată",
-    "C10": "Marjă estimată la final",
-    "A11": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",1),\"None\",\"Fără categorie\"),\"\")",
-    "B11": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1),0)",
-    "C11": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",1),0)",
-    "A12": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",2),\"None\",\"Fără categorie\"),\"\")",
-    "B12": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2),0)",
-    "C12": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",2),0)",
-    "A13": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",3),\"None\",\"Fără categorie\"),\"\")",
-    "B13": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3),0)",
-    "C13": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",3),0)",
-    "A14": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",4),\"None\",\"Fără categorie\"),\"\")",
-    "B14": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4),0)",
-    "C14": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",4),0)",
-    "A15": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",5),\"None\",\"Fără categorie\"),\"\")",
-    "B15": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5),0)",
-    "C15": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",5),0)",
-    "A16": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",6),\"None\",\"Fără categorie\"),\"\")",
-    "B16": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6),0)",
-    "C16": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",6),0)",
-    "A17": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",7),\"None\",\"Fără categorie\"),\"\")",
-    "B17": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7),0)",
-    "C17": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",7),0)",
-    "A18": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",8),\"None\",\"Fără categorie\"),\"\")",
-    "B18": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8),0)",
-    "C18": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",8),0)",
-    "A19": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",9),\"None\",\"Fără categorie\"),\"\")",
-    "B19": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9),0)",
-    "C19": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",9),0)",
-    "A20": "=IFERROR(SUBSTITUTE(PIVOT.HEADER(4,\"#product_categ_id\",10),\"None\",\"Fără categorie\"),\"\")",
-    "B20": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10),0)",
-    "C20": "=IFERROR(PIVOT.VALUE(4,\"forecast_margin\",\"#product_categ_id\",10),0)"
+    "A1": "planned_revenue",
+    "B1": "=PIVOT.VALUE(3,\"planned_revenue\")",
+    "A2": "revenue",
+    "B2": "=PIVOT.VALUE(3,\"revenue\")",
+    "A3": "planned_cost",
+    "B3": "=PIVOT.VALUE(3,\"planned_cost\")",
+    "A4": "effective_cost",
+    "B4": "=PIVOT.VALUE(3,\"effective_cost\")",
+    "A5": "planned_margin",
+    "B5": "=PIVOT.VALUE(3,\"planned_margin\")",
+    "A6": "margin",
+    "B6": "=PIVOT.VALUE(3,\"margin\")",
+    "A7": "planned_margin_txt",
+    "B7": "=_t(\"planned margin\")&\" \"&TEXT(IFERROR(B5/B1,0),\"0.0%\")",
+    "A8": "done_txt",
+    "B8": "=_t(\"actual\")&\" \"&TEXT(IFERROR(B4/B3,0),\"0%\")&\" \"&_t(\"of planned\")",
+    "A9": "margin_txt",
+    "B9": "=_t(\"of invoiced\")&\" \"&TEXT(IFERROR(B6/B2,0),\"0.0%\")",
+    "A11": "=_t(\"Category of Products\")",
+    "B11": "=_t(\"Planned Margin\")",
+    "C11": "=_t(\"Actual Margin\")",
+    "A12": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",1),\"\")",
+    "B12": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",1),0)",
+    "C12": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",1),0)",
+    "A13": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",2),\"\")",
+    "B13": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",2),0)",
+    "C13": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",2),0)",
+    "A14": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",3),\"\")",
+    "B14": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",3),0)",
+    "C14": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",3),0)",
+    "A15": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",4),\"\")",
+    "B15": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",4),0)",
+    "C15": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",4),0)",
+    "A16": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",5),\"\")",
+    "B16": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",5),0)",
+    "C16": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",5),0)",
+    "A17": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",6),\"\")",
+    "B17": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",6),0)",
+    "C17": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",6),0)",
+    "A18": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",7),\"\")",
+    "B18": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",7),0)",
+    "C18": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",7),0)",
+    "A19": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",8),\"\")",
+    "B19": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",8),0)",
+    "C19": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",8),0)",
+    "A20": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",9),\"\")",
+    "B20": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",9),0)",
+    "C20": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",9),0)",
+    "A21": "=IFERROR(PIVOT.HEADER(4,\"#product_categ_id\",10),\"\")",
+    "B21": "=IFERROR(PIVOT.VALUE(4,\"planned_margin\",\"#product_categ_id\",10),0)",
+    "C21": "=IFERROR(PIVOT.VALUE(4,\"margin\",\"#product_categ_id\",10),0)"
    },
    "styles": {},
    "formats": {
@@ -852,8 +1323,7 @@
     "B3": "1",
     "B4": "1",
     "B5": "1",
-    "B11": "1",
-    "C11": "1",
+    "B6": "1",
     "B12": "1",
     "C12": "1",
     "B13": "1",
@@ -871,7 +1341,9 @@
     "B19": "1",
     "C19": "1",
     "B20": "1",
-    "C20": "1"
+    "C20": "1",
+    "B21": "1",
+    "C21": "1"
    },
    "borders": {},
    "conditionalFormats": [],
@@ -956,9 +1428,15 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Categorie → produs",
-   "model": "construction.site.product.profitability.report",
-   "domain": [],
+   "name": "Product Category → Product",
+   "model": "project.task.cost.product.report",
+   "domain": [
+    [
+     "product_categ_id",
+     "!=",
+     false
+    ]
+   ],
    "context": {},
    "rows": [
     {
@@ -971,29 +1449,29 @@
    "columns": [],
    "measures": [
     {
-     "id": "contract_value",
-     "fieldName": "contract_value",
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue",
      "userDefinedName": "Contract"
     },
     {
-     "id": "earned_value",
-     "fieldName": "earned_value",
-     "userDefinedName": "Realizat"
+     "id": "planned_cost",
+     "fieldName": "planned_cost",
+     "userDefinedName": "Planned Cost"
     },
     {
-     "id": "cost",
-     "fieldName": "cost",
-     "userDefinedName": "Cost"
+     "id": "effective_cost",
+     "fieldName": "effective_cost",
+     "userDefinedName": "Actual Cost"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue",
+     "userDefinedName": "Invoiced"
     },
     {
      "id": "margin",
      "fieldName": "margin",
-     "userDefinedName": "Marjă realizată"
-    },
-    {
-     "id": "forecast_margin",
-     "fieldName": "forecast_margin",
-     "userDefinedName": "Marjă estimată"
+     "userDefinedName": "Actual Margin"
     }
    ],
    "fieldMatching": {
@@ -1014,21 +1492,29 @@
      "type": "date",
      "offset": 0
     },
-    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
      "chain": "product_categ_id",
      "type": "many2one"
     },
-    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
      "chain": "product_id",
      "type": "many2one"
     },
-    "8d88957c-f842-5904-ace7-495db5a61de2": {
-     "chain": "site_state",
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
      "type": "selection"
     }
    },
    "sortedColumn": {
-    "measure": "earned_value",
+    "measure": "effective_cost",
     "order": "desc",
     "domain": []
    }
@@ -1037,9 +1523,15 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Șantier → categorie",
-   "model": "construction.site.product.profitability.report",
-   "domain": [],
+   "name": "Project → Product Category",
+   "model": "project.task.cost.product.report",
+   "domain": [
+    [
+     "product_categ_id",
+     "!=",
+     false
+    ]
+   ],
    "context": {},
    "rows": [
     {
@@ -1052,19 +1544,29 @@
    "columns": [],
    "measures": [
     {
-     "id": "earned_value",
-     "fieldName": "earned_value",
-     "userDefinedName": "Realizat"
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue",
+     "userDefinedName": "Contract"
+    },
+    {
+     "id": "planned_cost",
+     "fieldName": "planned_cost",
+     "userDefinedName": "Planned Cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost",
+     "userDefinedName": "Actual Cost"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue",
+     "userDefinedName": "Invoiced"
     },
     {
      "id": "margin",
      "fieldName": "margin",
-     "userDefinedName": "Marjă realizată"
-    },
-    {
-     "id": "forecast_margin",
-     "fieldName": "forecast_margin",
-     "userDefinedName": "Marjă estimată"
+     "userDefinedName": "Actual Margin"
     }
    ],
    "fieldMatching": {
@@ -1085,21 +1587,29 @@
      "type": "date",
      "offset": 0
     },
-    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
      "chain": "product_categ_id",
      "type": "many2one"
     },
-    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
      "chain": "product_id",
      "type": "many2one"
     },
-    "8d88957c-f842-5904-ace7-495db5a61de2": {
-     "chain": "site_state",
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
      "type": "selection"
     }
    },
    "sortedColumn": {
-    "measure": "earned_value",
+    "measure": "effective_cost",
     "order": "desc",
     "domain": []
    }
@@ -1108,32 +1618,36 @@
    "type": "ODOO",
    "id": "3",
    "formulaId": "3",
-   "name": "Totaluri",
-   "model": "construction.site.product.profitability.report",
+   "name": "Totals",
+   "model": "project.task.cost.product.report",
    "domain": [],
    "context": {},
    "rows": [],
    "columns": [],
    "measures": [
     {
-     "id": "contract_value",
-     "fieldName": "contract_value"
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue"
     },
     {
-     "id": "earned_value",
-     "fieldName": "earned_value"
+     "id": "revenue",
+     "fieldName": "revenue"
     },
     {
-     "id": "cost",
-     "fieldName": "cost"
+     "id": "planned_cost",
+     "fieldName": "planned_cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost"
+    },
+    {
+     "id": "planned_margin",
+     "fieldName": "planned_margin"
     },
     {
      "id": "margin",
      "fieldName": "margin"
-    },
-    {
-     "id": "forecast_margin",
-     "fieldName": "forecast_margin"
     }
    ],
    "fieldMatching": {
@@ -1154,16 +1668,24 @@
      "type": "date",
      "offset": 0
     },
-    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
      "chain": "product_categ_id",
      "type": "many2one"
     },
-    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
      "chain": "product_id",
      "type": "many2one"
     },
-    "8d88957c-f842-5904-ace7-495db5a61de2": {
-     "chain": "site_state",
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
      "type": "selection"
     }
    },
@@ -1173,9 +1695,15 @@
    "type": "ODOO",
    "id": "4",
    "formulaId": "4",
-   "name": "Pe categorie",
-   "model": "construction.site.product.profitability.report",
-   "domain": [],
+   "name": "By Category of Products",
+   "model": "project.task.cost.product.report",
+   "domain": [
+    [
+     "product_categ_id",
+     "!=",
+     false
+    ]
+   ],
    "context": {},
    "rows": [
     {
@@ -1185,24 +1713,28 @@
    "columns": [],
    "measures": [
     {
-     "id": "contract_value",
-     "fieldName": "contract_value"
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue"
     },
     {
-     "id": "earned_value",
-     "fieldName": "earned_value"
+     "id": "revenue",
+     "fieldName": "revenue"
     },
     {
-     "id": "cost",
-     "fieldName": "cost"
+     "id": "planned_cost",
+     "fieldName": "planned_cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost"
+    },
+    {
+     "id": "planned_margin",
+     "fieldName": "planned_margin"
     },
     {
      "id": "margin",
      "fieldName": "margin"
-    },
-    {
-     "id": "forecast_margin",
-     "fieldName": "forecast_margin"
     }
    ],
    "fieldMatching": {
@@ -1223,73 +1755,369 @@
      "type": "date",
      "offset": 0
     },
-    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
      "chain": "product_categ_id",
      "type": "many2one"
     },
-    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
      "chain": "product_id",
      "type": "many2one"
     },
-    "8d88957c-f842-5904-ace7-495db5a61de2": {
-     "chain": "site_state",
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
      "type": "selection"
     }
    },
    "sortedColumn": {
-    "measure": "earned_value",
+    "measure": "effective_cost",
+    "order": "desc",
+    "domain": []
+   }
+  },
+  "5": {
+   "type": "ODOO",
+   "id": "5",
+   "formulaId": "5",
+   "name": "By Cost Type",
+   "model": "project.task.cost.product.report",
+   "domain": [],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "cost_type"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue"
+    },
+    {
+     "id": "planned_cost",
+     "fieldName": "planned_cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "effective_cost",
+    "order": "desc",
+    "domain": []
+   }
+  },
+  "6": {
+   "type": "ODOO",
+   "id": "6",
+   "formulaId": "6",
+   "name": "Project → Task → Product Category",
+   "model": "project.task.cost.product.report",
+   "domain": [
+    [
+     "product_categ_id",
+     "!=",
+     false
+    ]
+   ],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "project_id"
+    },
+    {
+     "fieldName": "task_id"
+    },
+    {
+     "fieldName": "product_categ_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue",
+     "userDefinedName": "Contract"
+    },
+    {
+     "id": "planned_cost",
+     "fieldName": "planned_cost",
+     "userDefinedName": "Planned Cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost",
+     "userDefinedName": "Actual Cost"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue",
+     "userDefinedName": "Invoiced"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin",
+     "userDefinedName": "Actual Margin"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "effective_cost",
+    "order": "desc",
+    "domain": []
+   }
+  },
+  "7": {
+   "type": "ODOO",
+   "id": "7",
+   "formulaId": "7",
+   "name": "Subcontractor → Product Category",
+   "model": "project.task.cost.product.report",
+   "domain": [
+    [
+     "cost_type",
+     "=",
+     "subcontracting"
+    ]
+   ],
+   "context": {},
+   "rows": [
+    {
+     "fieldName": "vendor_id"
+    },
+    {
+     "fieldName": "product_categ_id"
+    }
+   ],
+   "columns": [],
+   "measures": [
+    {
+     "id": "planned_revenue",
+     "fieldName": "planned_revenue",
+     "userDefinedName": "Contract"
+    },
+    {
+     "id": "planned_cost",
+     "fieldName": "planned_cost",
+     "userDefinedName": "Planned Cost"
+    },
+    {
+     "id": "effective_cost",
+     "fieldName": "effective_cost",
+     "userDefinedName": "Actual Cost"
+    },
+    {
+     "id": "revenue",
+     "fieldName": "revenue",
+     "userDefinedName": "Invoiced"
+    },
+    {
+     "id": "margin",
+     "fieldName": "margin",
+     "userDefinedName": "Actual Margin"
+    }
+   ],
+   "fieldMatching": {
+    "303acd94-2288-51c0-8629-c32343463e12": {
+     "chain": "project_id",
+     "type": "many2one"
+    },
+    "1bcea4a2-6ba7-510c-b4d6-1cf53043e325": {
+     "chain": "user_id",
+     "type": "many2one"
+    },
+    "dc1c9199-c9c7-5b9a-8251-fff61670d4a6": {
+     "chain": "partner_id",
+     "type": "many2one"
+    },
+    "98951bdd-ea9a-5936-8ddc-0563ef592297": {
+     "chain": "date",
+     "type": "date",
+     "offset": 0
+    },
+    "c902b283-32ef-5d94-9e93-2d40f37257c6": {
+     "chain": "product_parent_categ_id",
+     "type": "many2one"
+    },
+    "601d94d1-1979-523b-be71-96885bf94984": {
+     "chain": "product_categ_id",
+     "type": "many2one"
+    },
+    "c789fdaa-93da-56fe-aa67-706d34449e14": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "f55fdbb4-db2f-5a40-990e-5ae654598992": {
+     "chain": "cost_type",
+     "type": "selection"
+    },
+    "cef889f7-81d5-54b0-b11a-bf135d4f832c": {
+     "chain": "project_id.site_state",
+     "type": "selection"
+    }
+   },
+   "sortedColumn": {
+    "measure": "planned_cost",
     "order": "desc",
     "domain": []
    }
   }
  },
- "pivotNextId": 5,
+ "pivotNextId": 8,
  "customTableStyles": {},
  "globalFilters": [
   {
    "id": "98951bdd-ea9a-5936-8ddc-0563ef592297",
    "type": "date",
-   "label": "Perioadă"
+   "label": "Period"
   },
   {
    "id": "303acd94-2288-51c0-8629-c32343463e12",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "1bcea4a2-6ba7-510c-b4d6-1cf53043e325",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "dc1c9199-c9c7-5b9a-8251-fff61670d4a6",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "f55fdbb4-db2f-5a40-990e-5ae654598992",
-   "type": "relation",
-   "label": "Categorie produs",
-   "modelName": "product.category",
-   "defaultValueDisplayNames": []
+   "type": "selection",
+   "label": "Cost Type",
+   "resModel": "project.task.cost.product.report",
+   "selectionField": "cost_type"
   },
   {
    "id": "c902b283-32ef-5d94-9e93-2d40f37257c6",
    "type": "relation",
-   "label": "Produs",
+   "label": "Parent Category",
+   "modelName": "product.category",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "601d94d1-1979-523b-be71-96885bf94984",
+   "type": "relation",
+   "label": "Product Category",
+   "modelName": "product.category",
+   "defaultValueDisplayNames": []
+  },
+  {
+   "id": "c789fdaa-93da-56fe-aa67-706d34449e14",
+   "type": "relation",
+   "label": "Product",
    "modelName": "product.product",
    "defaultValueDisplayNames": []
   },
   {
-   "id": "8d88957c-f842-5904-ace7-495db5a61de2",
+   "id": "cef889f7-81d5-54b0-b11a-bf135d4f832c",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state"
   }
@@ -1297,11 +2125,13 @@
  "lists": {},
  "listNextId": 1,
  "chartOdooMenusReferences": {
-  "3f116ab5-283c-5b22-b3ec-f3197d77ab61": "construction_site_dashboard.construction_site_product_profitability_report_menu",
-  "606ff782-335c-521c-92e7-24cb90026264": "construction_site_dashboard.construction_site_product_profitability_report_menu",
-  "ea7aed51-6af8-510b-b735-e5ffe691c05f": "construction_site_dashboard.construction_site_product_profitability_report_menu",
-  "82629712-e160-52bd-9bd9-071015eab43b": "construction_site_dashboard.construction_site_product_profitability_report_menu",
-  "558a5609-67d6-5db1-9f8f-18e62bfd52f0": "construction_site_dashboard.construction_site_product_profitability_report_menu",
-  "9ba46f51-eadc-5dc0-b909-e747f5c32d6a": "construction_site_dashboard.construction_site_product_profitability_report_menu"
+  "ea7aed51-6af8-510b-b735-e5ffe691c05f": "construction_site.project_task_cost_product_report_menu",
+  "1454da22-82b2-519b-9150-f47753a10a74": "construction_site.project_task_cost_product_report_menu",
+  "ba3afd2f-8f8f-5e96-a8e9-fff2f58984b5": "construction_site.project_task_cost_product_report_menu",
+  "558a5609-67d6-5db1-9f8f-18e62bfd52f0": "construction_site.project_task_cost_product_report_menu",
+  "b0e8298a-ac36-5893-bbf1-3bb9ffa0003a": "construction_site.project_task_cost_product_report_menu",
+  "dbffd7d0-1c30-509f-8ffb-c3fce47050ee": "construction_site.project_task_cost_product_report_menu",
+  "510618b6-f411-5db9-a0ec-0090bec8c697": "construction_site.project_task_cost_product_report_menu",
+  "53c4ca9b-87a1-56e4-ba08-233bca4fa988": "construction_site.project_task_cost_product_report_menu"
  }
 }

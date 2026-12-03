@@ -23,6 +23,40 @@ class Project(models.Model):
         for project in self:
             project.site_closing_state = project.site_closing_ids[:1].state
 
+    site_sales_locked = fields.Boolean(
+        "Sales Locked", compute="_compute_site_sales_locked", store=True, index=True,
+        help="Closed, archived or in warranty construction site: no sale can be added to it.",
+    )
+
+    @api.depends('is_construction_site', 'active', 'stage_id', 'site_closing_ids.state')
+    def _compute_site_sales_locked(self):
+        # Pe un șantier închis sau în garanție nu există vânzări: proiectul arhivat,
+        # etapa Garanție (și mutat manual) sau închiderea făcută.
+        warranty = self.env.ref('construction_site_closing.project_stage_warranty', raise_if_not_found=False)
+        for project in self:
+            project.site_sales_locked = project.is_construction_site and (
+                not project.active
+                or project.stage_id == warranty
+                or 'closed' in project.sudo().site_closing_ids.mapped('state')
+            )
+
+    @api.model
+    def _get_sales_locked_sites_of_accounts(self, account_ids):
+        """Șantierele blocate ale conturilor analitice date.
+
+        Un cont folosit și de un proiect activ deschis nu blochează: linia poate fi a
+        acelui proiect.
+        """
+        Project = self.sudo().with_context(active_test=False)
+        locked = Project.search([('account_id', 'in', list(account_ids)), ('site_sales_locked', '=', True)])
+        if not locked:
+            return locked
+        open_accounts = Project.search([
+            ('account_id', 'in', locked.account_id.ids),
+            ('site_sales_locked', '=', False), ('active', '=', True),
+        ]).account_id
+        return locked.filtered(lambda project: project.account_id not in open_accounts)
+
     def action_open_site_closing(self):
         """Open the closing of the site, created on first use."""
         self.ensure_one()

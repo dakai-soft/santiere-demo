@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Management Garanții (SMR & Imobiliare)',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Accounting/Accounting',
     'summary': 'Gestionare unitară a garanțiilor de bună execuție și depozitelor imobiliare',
     'description': """

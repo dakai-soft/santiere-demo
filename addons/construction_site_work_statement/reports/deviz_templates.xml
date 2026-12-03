@@ -6,29 +6,29 @@
                 <t t-call="web.external_layout">
                     <div class="page">
                         <div class="text-center mb-3">
-                            <h2 class="mb-0">Deviz de Lucrări</h2>
+                            <h2 class="mb-0">Work Estimate</h2>
                             <h4 class="text-muted mt-0"><span t-field="doc.name"/></h4>
                         </div>
 
                         <div class="row mb-3">
                             <div class="col-6">
-                                <strong>Executant:</strong>
+                                <strong>Contractor:</strong>
                                 <div t-field="doc.company_id.partner_id"
                                      t-options='{"widget": "contact", "fields": ["name", "vat", "address"], "no_marker": true}'/>
                             </div>
                             <div class="col-6">
-                                <strong>Beneficiar:</strong>
+                                <strong>Beneficiary:</strong>
                                 <div t-if="doc.partner_id" t-field="doc.partner_id"
                                      t-options='{"widget": "contact", "fields": ["name", "vat", "address"], "no_marker": true}'/>
                             </div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-6">
-                                <strong>Proiect:</strong>
+                                <strong>Project:</strong>
                                 <span t-field="doc.project_id.name"/>
                             </div>
                             <div class="col-6 text-end">
-                                <strong>Data:</strong>
+                                <strong>Date:</strong>
                                 <span t-field="doc.date"/>
                             </div>
                         </div>
@@ -36,19 +36,19 @@
                         <!-- Articole: material + manoperă normată cuplată -->
                         <t t-set="materials" t-value="doc.material_lines()"/>
                         <t t-if="materials">
-                            <h5 class="mt-3 mb-1">Articole (material + manoperă normată)</h5>
+                            <h5 class="mt-3 mb-1">Articles (material + normed labor)</h5>
                             <table class="table table-sm table-bordered" style="font-size:0.85rem;">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width:4%;">Nr.</th>
-                                        <th>Denumire articol</th>
-                                        <th class="text-center" style="width:7%;">U.M.</th>
-                                        <th class="text-end" style="width:9%;">Cant.</th>
-                                        <th class="text-end" style="width:9%;">Preț mat.</th>
+                                        <th class="text-center" style="width:4%;">No.</th>
+                                        <th>Article name</th>
+                                        <th class="text-center" style="width:7%;">UoM</th>
+                                        <th class="text-end" style="width:9%;">Qty</th>
+                                        <th class="text-end" style="width:9%;">Mat. price</th>
                                         <th class="text-end" style="width:11%;">Material (M)</th>
-                                        <th class="text-end" style="width:8%;">Ore man.</th>
-                                        <th class="text-end" style="width:11%;">Manoperă (m)</th>
-                                        <th class="text-end" style="width:12%;">Total articol</th>
+                                        <th class="text-end" style="width:8%;">Labor hrs</th>
+                                        <th class="text-end" style="width:11%;">Labor (m)</th>
+                                        <th class="text-end" style="width:12%;">Article total</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -74,7 +74,7 @@
                                         <td class="text-end fw-bold"><span t-field="line.article_amount"/></td>
                                     </tr>
                                     <tr class="fw-bold table-light">
-                                        <td colspan="5" class="text-end">Subtotal articole</td>
+                                        <td colspan="5" class="text-end">Articles subtotal</td>
                                         <td class="text-end">
                                             <span t-esc="doc.amount_material"
                                                   t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
@@ -93,8 +93,8 @@
                             </table>
                             <t t-set="no_norm" t-value="doc.lines_without_norm()"/>
                             <p t-if="no_norm" class="text-danger fst-italic" style="font-size:0.8rem;">
-                                <sup>*</sup> Articole fără normă de manoperă definită (manoperă = 0).
-                                Completați normele în catalogul de norme pentru a valoriza manopera.
+                                <sup>*</sup> Articles without a defined labor norm (labor = 0).
+                                Complete the norms in the norm catalog to value the labor.
                             </p>
                         </t>
 
@@ -105,12 +105,12 @@
                             <table class="table table-sm table-bordered" style="font-size:0.85rem;">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width:5%;">Nr.</th>
-                                        <th>Denumire resursă</th>
-                                        <th class="text-center" style="width:8%;">U.M.</th>
-                                        <th class="text-end" style="width:12%;">Cantitate</th>
-                                        <th class="text-end" style="width:14%;">Preț unitar</th>
-                                        <th class="text-end" style="width:16%;">Valoare</th>
+                                        <th class="text-center" style="width:5%;">No.</th>
+                                        <th>Resource name</th>
+                                        <th class="text-center" style="width:8%;">UoM</th>
+                                        <th class="text-end" style="width:12%;">Quantity</th>
+                                        <th class="text-end" style="width:14%;">Unit Price</th>
+                                        <th class="text-end" style="width:16%;">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -139,25 +139,25 @@
                         </t>
 
                         <t t-if="not materials and not others">
-                            <p class="text-muted fst-italic">Devizul nu conține linii.</p>
+                            <p class="text-muted fst-italic">The estimate has no lines.</p>
                         </t>
 
                         <table class="table table-sm mt-3">
                             <tr>
-                                <td class="text-end">Total materiale / resurse:</td>
+                                <td class="text-end">Total materials / resources:</td>
                                 <td class="text-end" style="width:20%;">
                                     <span t-field="doc.amount_material"/>
                                 </td>
                             </tr>
                             <tr>
-                                <td class="text-end">Total manoperă:</td>
+                                <td class="text-end">Total labor:</td>
                                 <td class="text-end">
                                     <span t-field="doc.amount_manopera"/>
                                 </td>
                             </tr>
                             <tr class="border-top">
                                 <td class="text-end fw-bold" style="font-size:1.1rem;">
-                                    TOTAL GENERAL DEVIZ:
+                                    ESTIMATE GRAND TOTAL:
                                 </td>
                                 <td class="text-end fw-bold" style="font-size:1.1rem;">
                                     <span t-field="doc.amount_total"/>
@@ -167,11 +167,11 @@
 
                         <div class="row mt-5">
                             <div class="col-6 text-center">
-                                <p class="mb-5"><strong>Întocmit (Executant)</strong></p>
+                                <p class="mb-5"><strong>Prepared by (Contractor)</strong></p>
                                 <p>_______________________</p>
                             </div>
                             <div class="col-6 text-center">
-                                <p class="mb-5"><strong>Beneficiar</strong></p>
+                                <p class="mb-5"><strong>Beneficiary</strong></p>
                                 <p>_______________________</p>
                             </div>
                         </div>

@@ -1,0 +1,137 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_employee_norms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:21+0000\n"
+"PO-Revision-Date: 2026-11-28 16:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_employee_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__hr_department_id
+msgid "Department"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
+msgid "Generate Labor Lines"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#. odoo-python
+#: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
+msgid "Generated from installation norms"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__normed_hours
+msgid "Normed Hours"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__worker_count
+msgid "Number of Workers"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__employee_id
+msgid "Optional. Only used when planning a single worker."
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model,name:construction_site_employee_norms.model_project_task_norm_labor_wizard
+msgid "Plan Labor from Installation Norms"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.actions.act_window,name:construction_site_employee_norms.action_task_norm_labor_wizard
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.task_norm_labor_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_employee_norms.view_task_form2_norm_labor_inherited
+msgid "Plan Labor from Norms"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__planned_date
+msgid "Planned Date"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,field_description:construction_site_employee_norms.field_project_task_norm_labor_wizard__task_id
+msgid "Task"
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__worker_count
+msgid ""
+"The normed hours are man-hours: they are split equally over the workers, one"
+" employee planning line per worker."
+msgstr ""
+
+#. module: construction_site_employee_norms
+#. odoo-python
+#: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
+msgid "The number of workers must be at least 1."
+msgstr ""
+
+#. module: construction_site_employee_norms
+#. odoo-python
+#: code:addons/construction_site_employee_norms/wizard/task_norm_labor_wizard.py:0
+msgid ""
+"The task has no normed hours: none of its planned materials carries an "
+"installation norm."
+msgstr ""
+
+#. module: construction_site_employee_norms
+#: model:ir.model.fields,help:construction_site_employee_norms.field_project_task_norm_labor_wizard__normed_hours
+msgid ""
+"Total planned installation time of the materials, according to the norms "
+"(planned qty x norm)."
+msgstr ""

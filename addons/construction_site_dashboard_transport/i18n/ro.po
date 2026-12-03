@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "A positive difference means an overrun vs. planned."
+msgstr "Diferența pozitivă înseamnă depășire față de planificat."
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "By Vehicle"
+msgstr "Pe vehicul"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Construction Site"
+msgstr "Șantier"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Customer"
+msgstr "Client"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Detail by Vehicle"
+msgstr "Detaliu pe vehicul"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Difference"
+msgstr "Diferență"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Effective (km)"
+msgstr "Efectiv (km)"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Effective Cost"
+msgstr "Cost efectiv"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Effective Km"
+msgstr "Km efective"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Effective Km by Construction Site"
+msgstr "Km efective pe șantier"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid ""
+"Km and cost, planned vs. effective, by vehicle and construction site. Costs "
+"in company currency."
+msgstr ""
+"Km și cost, planificat față de efectiv, pe vehicul și șantier. Costuri în "
+"moneda companiei."
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Planned (km)"
+msgstr "Planificat (km)"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Planned Cost"
+msgstr "Cost planificat"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Project Manager"
+msgstr "Manager proiect"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Site Status"
+msgstr "Stare șantier"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Top 10: Planned vs. Effective Km"
+msgstr "Top 10: km planificate față de efective"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_transport.dashboard_transport_occupancy
+msgid "Transport"
+msgstr "Transport"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Utilisation Rate"
+msgstr "Grad de utilizare"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "Where the Work Was Done"
+msgstr "Unde s-a lucrat"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "effective vs. planned"
+msgstr "efectiv față de planificat"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "km"
+msgstr "km"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "planned:"
+msgstr "planificat:"
+
+#. module: construction_site_dashboard_transport
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_transport/data/files/transport_dashboard.json:0
+msgid "vs. planned"
+msgstr "față de planificat"

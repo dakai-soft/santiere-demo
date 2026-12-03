@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _, SUPERUSER_ID
+from odoo import api, fields, models, SUPERUSER_ID
 from collections import defaultdict
 from dateutil.relativedelta import relativedelta
 from itertools import groupby
@@ -7,7 +7,7 @@ from itertools import groupby
 class ProcurementGroup(models.Model):
     _inherit = "stock.reference"
 
-    task_id = fields.Many2one("project.task", _("Task"))
+    task_id = fields.Many2one("project.task", "Task")
 
 
 class StockRule(models.Model):

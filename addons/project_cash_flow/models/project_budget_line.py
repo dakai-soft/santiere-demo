@@ -9,10 +9,9 @@ class ProjectCashflowBudgetLine(models.Model):
     project_id = fields.Many2one('project.project')
     milestone_id = fields.Many2one('project.milestone')
     date = fields.Date('Planned Date', required=True, index=True)
-    # 'equipment' nu exista upstream, dar project_fitout_budget si
-    # project_cost_structure il folosesc ca cheie de tip cost
-    # (TIPCOST_KEYS, planned_equipment, budget.control.line). Scos de aici,
-    # bucket-ul ramane gol in tacere.
+    # 'equipment' nu exista upstream, dar project_fitout_budget il foloseste ca
+    # cheie de tip cost (TIPCOST_KEYS, planned_equipment, budget.control.line).
+    # Scos de aici, bucket-ul ramane gol in tacere.
     category = fields.Selection([
         ('labor', 'Labor'),
         ('material', 'Materials'),

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="dashboard_resource_planning" model="spreadsheet.dashboard">
-        <field name="name">Planificare resurse</field>
+        <field name="name">Resource Planning</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard_planning/data/files/planning_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('construction_site_planning.model_construction_resource_planning'))]"/>

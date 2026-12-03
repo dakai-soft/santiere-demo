@@ -1,12 +1,12 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ProductpackLine(models.Model):
     _inherit = 'product.pack.line'
     
-    sequence = fields.Integer(_("Sequence"))
-    price_unit = fields.Float(_("Price Unit"))
-    default_price = fields.Boolean(_("Default Price Unit"), default=True)
+    sequence = fields.Integer("Sequence")
+    price_unit = fields.Float("Price Unit")
+    default_price = fields.Boolean("Default Price Unit", default=True)
     
     @api.onchange('product_id')
     def changeProductToPrice(self):

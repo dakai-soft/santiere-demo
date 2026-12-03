@@ -4,7 +4,7 @@
     "name": "Construction Site l10n RO Stock",
     "summary": "Locația și operația de consum RO pe depozitul de șantier; "
                "ieșiri de stoc RO validate de Inventar/Utilizator",
-    "version": "19.0.0.0.3",
+    "version": "19.0.0.0.4",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai Soft SRL",

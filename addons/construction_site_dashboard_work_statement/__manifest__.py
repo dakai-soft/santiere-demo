@@ -5,9 +5,8 @@
     "name": "Construction Site - Billing Progress Dashboard",
     "version": "19.0.1.2.2",
     "category": "Productivity/Dashboard",
-    "summary": "Dashboard de facturare progresivă (deviz / executat / facturat / "
-               "rest) peste situațiile de lucrări și deconturi, cu reprezentări "
-               "grafice.",
+    "summary": "Progressive billing dashboard (estimate / executed / invoiced / "
+               "remaining) over work statements and settlements, with charts.",
     "author": "Dakai SOFT SRL",
     "license": "OPL-1",
     "depends": [

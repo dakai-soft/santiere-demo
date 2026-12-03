@@ -9,7 +9,7 @@ class ProjectTask(models.Model):
     _name = "project.task"
     _inherit = ["project.task", "construction.site.import.mixin"]
 
-    reference = fields.Char(_("Internal Reference"))
+    reference = fields.Char("Internal Reference")
     upload_materials_excel = fields.Binary(string="Import Plan from XLS File")
 
     def _importColumns(self):

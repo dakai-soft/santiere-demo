@@ -1,0 +1,10 @@
+// Pivoturile rapoartelor de șantier: numele lungi (task-uri, categorii) se încadrează pe mai
+// multe rânduri, cu lățime limitată, ca tabelul să rămână lizibil.
+.o_construction_report_pivot .o_pivot table tbody th.o_pivot_header_cell_closed,
+.o_construction_report_pivot .o_pivot table tbody th.o_pivot_header_cell_opened {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    min-width: 12rem;
+    max-width: 22rem;
+    line-height: 1.25;
+}

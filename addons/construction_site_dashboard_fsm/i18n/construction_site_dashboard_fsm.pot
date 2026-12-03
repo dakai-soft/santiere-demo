@@ -1,0 +1,263 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_dashboard_fsm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:20+0000\n"
+"PO-Revision-Date: 2026-11-28 16:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields.selection,name:construction_site_dashboard_fsm.selection__construction_site_intervention_report__billing__billable
+msgid "Billable"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Billable Interventions"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__billing
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Billing"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields.selection,name:construction_site_dashboard_fsm.selection__construction_site_intervention_report__task_state__canceled
+msgid "Cancelled"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Construction Site"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model,name:construction_site_dashboard_fsm.model_construction_site_intervention_report
+msgid "Construction Site Interventions"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__cost
+msgid "Cost"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Cost by Construction Site"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Cost under Warranty"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__date
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Date"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields.selection,name:construction_site_dashboard_fsm.selection__construction_site_intervention_report__task_state__done
+msgid "Done"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid ""
+"Field Service tasks of the accepted construction sites. “Under Warranty” = "
+"the Under Warranty checkbox of the intervention."
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,help:construction_site_dashboard_fsm.field_construction_site_intervention_report__billing
+msgid "From the Under Warranty checkbox of the intervention."
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__hours
+msgid "Hours"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields.selection,name:construction_site_dashboard_fsm.selection__construction_site_intervention_report__task_state__open
+msgid "In Progress"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__task_id
+msgid "Intervention"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Intervention Cost"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__task_state
+msgid "Intervention Status"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_pivot
+msgid "Interventions"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.actions.act_window,name:construction_site_dashboard_fsm.construction_site_intervention_report_action
+#: model:ir.ui.menu,name:construction_site_dashboard_fsm.construction_site_intervention_report_menu
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_fsm.dashboard_construction_interventions
+msgid "Interventions after Acceptance"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Interventions by Month"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__revenue
+msgid "Invoiced"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Latest Interventions"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__margin
+msgid "Margin"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Month"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Number of Interventions"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Period"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__user_id
+msgid "Site Manager"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__site_state
+msgid "Site Status"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_list
+msgid "Total"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_fsm.field_construction_site_intervention_report__under_warranty
+#: model:ir.model.fields.selection,name:construction_site_dashboard_fsm.selection__construction_site_intervention_report__billing__warranty
+#: model_terms:ir.ui.view,arch_db:construction_site_dashboard_fsm.construction_site_intervention_report_search
+msgid "Under Warranty"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "hours worked"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "margin"
+msgstr ""
+
+#. module: construction_site_dashboard_fsm
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_fsm/data/files/interventions_dashboard.json:0
+msgid "of the intervention cost"
+msgstr ""

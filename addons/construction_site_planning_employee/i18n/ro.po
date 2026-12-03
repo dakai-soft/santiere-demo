@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# * construction_site_planning_employee
 #
 msgid ""
 msgstr ""
@@ -12,7 +9,41 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_planning_employee
+#: model:ir.model,name:construction_site_planning_employee.model_construction_resource_planning
+msgid "Construction Resource Planning Overview"
+msgstr "Vedere generală planificare resurse șantier"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__hr_department_id
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Department"
+msgstr "Departament"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__display_name
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_planning_employee
+#. odoo-python
+#: code:addons/construction_site_planning_employee/models/project_task_employee.py:0
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__employee_id
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Employee"
+msgstr "Angajat"
+
+#. module: construction_site_planning_employee
+#: model:ir.actions.act_window,name:construction_site_planning_employee.action_employee_planning_gantt
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_form_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_gantt
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_list_planning
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Employee Planning"
+msgstr "Planificare angajați"
 
 #. module: construction_site_planning_employee
 #: model:ir.ui.menu,name:construction_site_planning_employee.construction_site_menu_planning_employee
@@ -20,21 +51,46 @@ msgid "Employees"
 msgstr "Angajați"
 
 #. module: construction_site_planning_employee
-#. odoo-python
-#: code:addons/construction_site_planning_employee/models/project_task_employee.py:0
-#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__employee_id
-msgid "Employee"
-msgstr "Angajat"
+#: model:ir.model,name:construction_site_planning_employee.model_project_task_employee
+msgid "Employees linked to Site Work"
+msgstr "Angajați atribuiți pe șantier"
 
 #. module: construction_site_planning_employee
-#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__hr_department_id
-msgid "Department"
-msgstr "Departament"
+#: model:ir.model.fields,help:construction_site_planning_employee.field_project_task_employee__planned_date_end
+msgid ""
+"End of the planned consumption: the allocated hours spread over the working "
+"schedule (skipping nights, weekends and leaves). Resizing the pill in the "
+"Gantt updates the allocated hours, counted as working hours."
+msgstr ""
+"Sfârșitul consumului planificat: orele alocate distribuite pe programul de "
+"lucru (fără nopți, weekenduri și concedii). Redimensionarea barei în Gantt "
+"actualizează orele alocate, socotite ca ore lucrătoare."
 
 #. module: construction_site_planning_employee
-#: model:ir.actions.act_window,name:construction_site_planning_employee.action_employee_planning_gantt
-msgid "Employee Planning"
-msgstr "Planificare angajați"
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_construction_resource_planning__id
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_planning_employee
+#: model_terms:ir.actions.act_window,help:construction_site_planning_employee.action_employee_planning_gantt
+msgid "No planned employees yet"
+msgstr "Încă nu există angajați planificați"
+
+#. module: construction_site_planning_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Not Planned"
+msgstr "Neplanificat"
+
+#. module: construction_site_planning_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Planned"
+msgstr "Planificat"
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__planned_date_end
+msgid "Planned End"
+msgstr "Sfârșit planificat"
 
 #. module: construction_site_planning_employee
 #: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__planned_date_start
@@ -42,6 +98,30 @@ msgid "Planned Start"
 msgstr "Început planificat"
 
 #. module: construction_site_planning_employee
-#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__planned_date_end
-msgid "Planned End"
-msgstr "Sfârșit planificat"
+#: model:ir.model.fields,field_description:construction_site_planning_employee.field_project_task_employee__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_planning_employee
+#: model_terms:ir.actions.act_window,help:construction_site_planning_employee.action_employee_planning_gantt
+msgid ""
+"Set a planned date and planned hours on the employee lines of\n"
+"                your construction tasks to see them here."
+msgstr ""
+"Setați o dată planificată și ore planificate pe liniile de angajați ale\n"
+"                obiectivelor de șantier pentru a le vedea aici."
+
+#. module: construction_site_planning_employee
+#: model:ir.model.fields,help:construction_site_planning_employee.field_project_task_employee__planned_date_start
+msgid ""
+"Start of the planned consumption: the first working moment of the planned "
+"date, according to the working schedule of the resource."
+msgstr ""
+"Începutul consumului planificat: primul moment lucrător al datei "
+"planificate, conform programului de lucru al resursei."
+
+#. module: construction_site_planning_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_planning_employee.project_task_employee_view_search_planning
+msgid "Task"
+msgstr "Obiectiv"

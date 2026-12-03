@@ -3,30 +3,30 @@
 from odoo import fields, models
 
 SITE_STATE_SELECTION = [
-    ("execution", "În execuție"),
-    ("warranty", "În garanție"),
-    ("closed", "Închis"),
+    ("execution", "In Execution"),
+    ("warranty", "Under Warranty"),
+    ("closed", "Closed"),
 ]
 
 
 class ConstructionSiteStateMixin(models.AbstractModel):
-    """Starea șantierului pentru rapoartele SQL, ca filtrul global „Stare șantier”
-    să funcționeze la fel în toate dashboard-urile.
+    """Construction site status for the SQL reports, so that the "Site Status"
+    global filter works the same in all dashboards.
 
-    Aici: șantierul arhivat e „Închis”, cel activ „În execuție”. Modulul
-    `construction_site_dashboard_closing` suprascrie `_site_state_sql()` și
-    `_site_closing_join()` cu închiderea șantierului (recepție, garanție).
+    Here: an archived site is "Closed", an active one "In Execution". The
+    `construction_site_dashboard_closing` module overrides `_site_state_sql()` and
+    `_site_closing_join()` with the site closing (acceptance, warranty).
     """
 
     _name = "construction.site.state.mixin"
     _description = "Construction Site State (reports)"
 
-    site_state = fields.Selection(SITE_STATE_SELECTION, string="Stare șantier", readonly=True)
+    site_state = fields.Selection(SITE_STATE_SELECTION, string="Site Status", readonly=True)
 
     @property
     def _table_sql(self):
-        """Rapoartele citesc din multe tabele (închideri, plăți, garanții, pontaje),
-        nu doar cele din `_depends`: totul se scrie în DB înainte de interogare."""
+        """The reports read many tables (closings, payments, guarantees, timesheets),
+        not only those of `_depends`: everything is flushed to the DB before the query."""
         self.env.flush_all()
         return super()._table_sql
 
@@ -42,5 +42,5 @@ class ConstructionSiteStateMixin(models.AbstractModel):
         """
 
     def _site_state_sql(self, project="p"):
-        """Expresia SQL a stării; poate folosi aliasul `closing`."""
+        """SQL expression of the status; may use the `closing` alias."""
         return f"(CASE WHEN {project}.active THEN 'execution' ELSE 'closed' END)"

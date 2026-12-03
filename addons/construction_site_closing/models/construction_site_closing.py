@@ -77,7 +77,6 @@ class ConstructionSiteClosing(models.Model):
 
     _project_uniq = models.Constraint("unique(project_id)", "A construction site has a single closing.")
 
-    @api.depends('project_id.name')
     @api.depends('closing_type', 'closed_date', 'warranty_months')
     def _compute_warranty_end_date(self):
         for closing in self:
@@ -86,6 +85,7 @@ class ConstructionSiteClosing(models.Model):
                 and fields.Date.add(closing.closed_date, months=closing.warranty_months)
             )
 
+    @api.depends('project_id.name')
     def _compute_name(self):
         for closing in self:
             closing.name = _("Closing %s", closing.project_id.name)

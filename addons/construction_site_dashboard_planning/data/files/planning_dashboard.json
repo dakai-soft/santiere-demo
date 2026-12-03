@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "e7571288-dd2b-53bc-8479-47824ebdb529",
-   "name": "Planificare",
+   "name": "Planning",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {
@@ -72,10 +72,10 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Planificare resurse](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)",
-    "A2": "Ore planificate în timp, pe tip de resursă și șantier. Alegeți perioada din filtrul „Perioadă”.",
-    "A7": "[Încărcare pe săptămâni](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)",
-    "A11": "[Pe șantier](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)"
+    "A1": "[Resource Planning](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)",
+    "A2": "=_t(\"Planned hours over time, by resource type and construction site. Choose the period in the “Period” filter.\")",
+    "A7": "[Weekly Load](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)",
+    "A11": "[By Construction Site](odoo://ir_menu_xml_id/construction_site_planning.construction_site_menu_planning_overview)"
    },
    "styles": {
     "A1": "1",
@@ -99,11 +99,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Manoperă",
+       "text": "Labour",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -112,7 +112,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "7ccd70ed-99a8-5b5a-a9c6-bde0d965c823"
      },
      "offset": {
@@ -130,11 +130,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Utilaje",
+       "text": "Equipment",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "text",
@@ -143,7 +143,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "140e2a0d-080e-5ea0-879e-19cf794d0b55"
      },
      "offset": {
@@ -165,7 +165,7 @@
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "text",
@@ -174,7 +174,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "468e512b-ca6c-5311-95dd-e4ba02dee389"
      },
      "offset": {
@@ -192,7 +192,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Ore planificate pe săptămână și tip de resursă",
+       "text": "Planned Hours by Week and Resource Type",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -273,7 +273,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Ore planificate pe șantier",
+       "text": "Planned Hours by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -352,7 +352,7 @@
   },
   {
    "id": "fb0f4173-95bd-5c74-8c06-ac14460cbd6c",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -380,14 +380,14 @@
    "cells": {
     "A1": "hours",
     "B1": "=PIVOT.VALUE(1,\"planned_hours\")",
-    "A2": "Manoperă",
+    "A2": "Labour",
     "B2": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"resource_type\",\"employee\"),0)",
-    "A3": "Utilaje",
+    "A3": "Equipment",
     "B3": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"resource_type\",\"equipment\"),0)",
     "A4": "Transport",
     "B4": "=IFERROR(PIVOT.VALUE(2,\"planned_hours\",\"resource_type\",\"transport\"),0)",
     "A5": "emp_txt",
-    "B5": "=\"ore planificate\""
+    "B5": "=_t(\"planned hours\")"
    },
    "styles": {},
    "formats": {
@@ -479,7 +479,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.resource.planning",
    "domain": [],
    "context": {},
@@ -520,7 +520,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe tip",
+   "name": "By Type",
    "model": "construction.resource.planning",
    "domain": [],
    "context": {},
@@ -568,33 +568,33 @@
   {
    "id": "354357d9-8415-53cc-8331-77a37ece1733",
    "type": "date",
-   "label": "Perioadă"
+   "label": "Period"
   },
   {
    "id": "f431914c-b486-5cbd-bf13-aa5153738a2b",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "ebbae348-ae27-5c61-a205-ff798e7b4be3",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "7e0c93ee-39f0-5ac4-a390-80dc7c8089da",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "e0dfca50-b3ba-57ed-a1b5-2d43326f6153",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {

@@ -1,0 +1,140 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "%s expire within 90 days"
+msgstr "%s expiră în 90 de zile"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Acceptance"
+msgstr "Recepție"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid ""
+"Accepted construction sites in their warranty period: what the warranty "
+"costs and when it expires."
+msgstr ""
+"Șantierele recepționate, aflate în perioada de garanție: cât costă garanția "
+"și când expiră."
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Construction Site"
+msgstr "Șantier"
+
+#. module: construction_site_dashboard_closing
+#: model:ir.model,name:construction_site_dashboard_closing.model_construction_site_state_mixin
+msgid "Construction Site State (reports)"
+msgstr "Stare șantier (rapoarte)"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_closing.dashboard_construction_warranty
+msgid "Construction Sites under Warranty"
+msgstr "Șantiere în garanție"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Cost after Acceptance"
+msgstr "Cost după recepție"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Cost after Acceptance by Construction Site"
+msgstr "Cost după recepție pe șantier"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Cost and Expiries"
+msgstr "Cost și expirări"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Customer"
+msgstr "Client"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Days Left"
+msgstr "Zile rămase"
+
+#. module: construction_site_dashboard_closing
+#: model:ir.model.fields,field_description:construction_site_dashboard_closing.field_construction_site_state_mixin__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Expiring Warranties by Month"
+msgstr "Garanții care expiră, pe luni"
+
+#. module: construction_site_dashboard_closing
+#: model:ir.model.fields,field_description:construction_site_dashboard_closing.field_construction_site_state_mixin__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Project Manager"
+msgstr "Manager proiect"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Red: under 30 days, amber: under 90 days."
+msgstr "Roșu: sub 30 de zile; chihlimbar: sub 90 de zile."
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Retentions to Recover"
+msgstr "Rețineri de recuperat"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Warranties by Expiry Date"
+msgstr "Garanții în ordinea expirării"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "Warranty End"
+msgstr "Sfârșit garanție"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "active retention guarantees"
+msgstr "rețineri de garanție active"
+
+#. module: construction_site_dashboard_closing
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_closing/data/files/warranty_dashboard.json:0
+msgid "on %s construction sites"
+msgstr "pe %s șantiere"

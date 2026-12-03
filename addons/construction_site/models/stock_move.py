@@ -2,7 +2,7 @@
 # License OPL-1.0 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 from .procurement_chatter import mirror_chatter_message, should_mirror
 
@@ -41,12 +41,12 @@ class StockPicking(models.Model):
 class StockMove(models.Model):
     _inherit = "stock.move"
 
-    task_id = fields.Many2one("project.task", string=_("Task"), index=True)
+    task_id = fields.Many2one("project.task", string="Task", index=True)
     task_product_ids = fields.Many2many(comodel_name="project.task.product",
                                        relation="stock_move_task_product_rel",
                                        column1="move_id",
                                        column2="task_product_id",
-                                       string=_("Task Product"), index=True)
+                                       string="Task Product", index=True)
     procurement_ids = fields.Many2many('project.site.procurement', relation="procurement_move_objs", column2="procurement_id", column1="stock_move_id", string="Stock Move")
     product_description = fields.Text(string="Description")
     

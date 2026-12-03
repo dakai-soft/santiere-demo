@@ -16,7 +16,7 @@ class ProjectTaskCashflowMixin(models.AbstractModel):
     """
 
     _name = "project.task.cashflow.mixin"
-    _description = "Resursă de sarcină cu linie de cash flow"
+    _description = "Task Resource with Cash Flow Line"
 
     _cashflow_category = None
     _cashflow_link_field = None

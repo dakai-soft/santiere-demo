@@ -17,3 +17,6 @@ from . import test_access_rights
 from . import test_cash_flow_category
 from . import test_profitability_report
 from . import test_cash_flow_date
+from . import test_internal_use
+from . import test_i18n_reload
+from . import test_task_revenue_refund

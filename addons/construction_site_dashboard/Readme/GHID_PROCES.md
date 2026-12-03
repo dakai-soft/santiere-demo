@@ -13,7 +13,7 @@ urmărește periodic. Calitatea lor depinde de cât de la zi sunt aceste documen
 | Manager proiect | Ține la zi devizul, situațiile de lucrări, pontajele și resursele pe task-uri. | Construction Site → proiect / task-uri, Devize |
 | Șef de echipă (*Executor*) | Urmărește portofoliul, explică abaterile pe șantierele lui. | Dashboards → Portofoliu șantiere |
 | Contabilitate | Emite și postează facturile pe task-uri, înregistrează încasările. | Facturare |
-| Conducere (*Administrator*) | Analizează portofoliul, profitabilitatea pe produs și P&L-ul; decide măsuri. | Dashboards → toate |
+| Conducere (*Administrator*) | Analizează portofoliul, profitabilitatea pe produse și P&L-ul; decide măsuri. | Dashboards → toate |
 | Conducere (*Administrator*) | Compară marja finală a șantierelor închise cu cea planificată. | Dashboards → Șantiere închise |
 | Administrator de șantier | Închide șantierul (cu garanție / definitiv): schimbă starea șantierului în rapoarte. | Șantier → Închideri șantier |
 
@@ -68,8 +68,8 @@ stateDiagram-v2
 
 ## 5. Controale și guvernanță
 
-- **Acces**: Portofoliu și *Garanție și mentenanță* — *Executor* și *Administrator*; Profitabilitate
-  pe produs, P&L și Șantiere închise — doar *Administrator*. Rapoartele sunt doar de citire.
+- **Acces**: Portofoliu și *Garanție și mentenanță* — *Executor* și *Administrator*;
+  Profitabilitate pe produse, P&L și Șantiere închise — doar *Administrator*. Rapoartele sunt doar de citire.
 - **Stare unică**: toate rapoartele folosesc aceeași regulă de stare (`construction.site.state.mixin`),
   deci filtrul *Stare șantier* dă aceleași șantiere peste tot.
 - **Încasat**: doar plățile reconciliate pe factură; plățile încă *În plată* (nereconciliate
@@ -91,7 +91,7 @@ stateDiagram-v2
 | Săptămânal | Șeful de echipă verifică *Manoperă / Utilaje / Transport* și *Planificare resurse*. |
 | La fiecare situație de lucrări | Situația confirmată, factura emisă; se verifică *Executat nefacturat*. |
 | Lunar | Financiar: *Cash flow șantiere* (curba S) și *Facturare progresivă* (executat nefacturat). |
-| Lunar | Conducerea analizează *Costuri pe categorii*, *Profitabilitatea pe produs* și *P&L*; decide măsuri. |
+| Lunar | Conducerea analizează *Costuri pe categorii*, *Profitabilitate pe produse* și *P&L*; decide măsuri. |
 | Lunar | Șeful de echipă verifică *Șantiere în garanție*: garanțiile care expiră și costul după recepție. |
 | La închiderea unui șantier | Conducerea verifică marja finală în *Șantiere închise*. |
 | La închiderea anului | P&L-ul anual, comparat cu anul anterior. |

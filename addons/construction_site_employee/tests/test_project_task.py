@@ -28,7 +28,11 @@ class TestProjectTaskEmployeeCost(TransactionCase):
             'employee_id': self.employee.id,
             'hr_department_id': self.department.id,
             'planned_hours': 4,
-            'manual_effective_hours': 2,
+            'planned_date': '2026-03-02',
+        })
+        self.env['account.analytic.line'].create({
+            'name': 'Work', 'project_id': self.project.id, 'task_id': self.task.id,
+            'employee_id': self.employee.id, 'unit_amount': 2, 'date': '2026-03-02',
         })
         task_employee._compute_planned_cost()
         task_employee._compute_effective_cost()

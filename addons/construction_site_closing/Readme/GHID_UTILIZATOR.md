@@ -150,7 +150,39 @@ pe o închidere *Închisă* cu șantierul păstrat, **Închide definitiv** arhiv
 proiectul și contul analitic, ca la închiderea definitivă. Depozitul trebuie să fie gol (stocul
 din intervențiile de garanție consumat sau returnat). Verificările nu se recalculează.
 
-### 3.9. Redeschiderea
+### 3.9. Vânzările pe un șantier închis sau în garanție
+
+Pe un șantier **în garanție** (etapa *Garanție*, inclusiv mutat manual în această etapă),
+**închis** (închiderea în starea *Închis*, orice tip) sau **arhivat** nu se mai adaugă vânzări:
+
+- șantierul nu mai apare în câmpul **Proiect** al comenzii de vânzare;
+- o comandă nu se poate salva legată de șantier: prin **Proiect**, prin **distribuția analitică**
+  a unei linii (contul analitic al șantierului) sau printr-un **produs care creează sarcini în
+  șantier**;
+- o ciornă făcută înainte de închidere nu se mai poate **confirma**.
+
+Comenzile confirmate dinainte rămân și se facturează în continuare, inclusiv avansurile, dar nu
+li se pot adăuga linii noi.
+
+**Refacturarea cheltuielilor** se oprește și ea. O factură de furnizor (sau o cheltuială) cu un
+produs refacturabil, pe contul analitic al șantierului, se postează normal și costul rămâne pe
+șantier, dar nu se mai adaugă linie pe comanda de vânzare. Pe factură apare o notă:
+*„… nu s-a refacturat pe S0…: șantierul … este închis sau în garanție.”*
+
+O factură refacturată cât șantierul era deschis își păstrează refacturarea: dacă e resetată în
+ciornă și postată din nou (sau i se corectează distribuția analitică), se leagă la loc de linia
+ei de pe comandă. Dacă între timp i s-a mărit cantitatea, i s-a schimbat unitatea de măsură
+într-una mai mare sau produsul, nu se mai refacturează (apare nota), pentru că diferența ar fi o
+vânzare nouă. O factură anulată sau resetată în ciornă cât șantierul era deschis își pierde
+refacturarea: postată după închidere, nu se mai refacturează. O comandă copiată care conține
+linii de refacturare pe un șantier blocat nu se poate confirma.
+Facturile de furnizor ale unui șantier deschis se refacturează normal, chiar dacă comanda lui
+are și linii pe un șantier în garanție.
+
+Un cont analitic folosit și de un alt proiect deschis nu blochează: linia poate fi a acelui
+proiect. **Redeschide** (3.10) deblochează vânzările.
+
+### 3.10. Redeschiderea
 
 Pe o închidere *Închisă*, **Redeschide** aduce șantierul cum era înainte de închidere: reactivează
 proiectul (cu sarcinile), depozitul și contul analitic arhivat de închidere, refac etapa
@@ -161,6 +193,8 @@ inclusiv cele arhivate înainte de închidere.
 
 | Mesaj / situație | De ce apare | Ce faceți |
 |------------------|-------------|-----------|
+| Cheltuiala de pe factura de furnizor nu apare pe comanda de vânzare; pe factură: *„… nu s-a refacturat pe …”* | Șantierul e închis, arhivat sau în etapa *Garanție*: costul se înregistrează pe șantier, dar nu se refacturează clientului. | Pe un șantier în garanție nu există vânzări. Dacă cheltuiala trebuie refacturată, se redeschide închiderea și se postează din nou factura (după *Resetează în ciornă*). |
+| *Nu se pot adăuga vânzări pe șantierul …: este închis sau în garanție.* | Comanda e legată de un șantier închis, arhivat sau în etapa *Garanție* (proiect, cont analitic pe o linie sau produs cu sarcini în șantier), la salvare sau la confirmare. | Pe un șantier în garanție nu există vânzări. Dacă vânzarea e reală, se face pe alt proiect sau se redeschide închiderea. |
 | *Șantierul este deja închis definitiv.* | **Închide definitiv** pe o închidere deja arhivată. | Nimic de făcut. |
 | *Unele verificări nu sunt trecute; rezolvați-le sau marcați-le verificate: …* | La validare, verificările din listă sunt *Anomalie* sau *De verificat*. | Rezolvați-le sau, dacă situația e acceptată, **Marchează verificat**. |
 | *Șantierul are operațiuni în curs: …* | Consum sau transfer cerut cât timp există transferuri nevalidate; mesajul le listează (primele 10). | **Afișează operațiunile în curs** deschide transferurile: validați-le sau anulați-le. |

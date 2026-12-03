@@ -1,4 +1,4 @@
-from odoo import fields, models, _
+from odoo import _, api, fields, models
 import logging
 
 
@@ -7,18 +7,38 @@ class Project(models.Model):
 
     consume_loc_id = fields.Many2one(
         "stock.location",
-        string=_("Consume Location"),
-        related="warehouse_id.l10n_ro_wh_consume_loc_id",
+        string="Consume Location",
+        compute="_compute_l10n_ro_consume",
         store=True,
+        readonly=False,
     )
     consume_type_id = fields.Many2one(
         "stock.picking.type",
-        string=_("Consume Type"),
-        related="warehouse_id.l10n_ro_consume_type_id",
+        string="Consume Type",
+        compute="_compute_l10n_ro_consume",
         store=True,
+        readonly=False,
     )
 
+    @api.depends(
+        "warehouse_id.l10n_ro_wh_consume_loc_id",
+        "warehouse_id.l10n_ro_consume_type_id",
+    )
+    def _compute_l10n_ro_consume(self):
+        """Romanian warehouses consume through their l10n_ro location and type;
+        the other companies keep the generic, user-set values."""
+        for project in self:
+            wh = project.warehouse_id
+            if wh.is_l10n_ro_record:
+                project.consume_loc_id = wh.l10n_ro_wh_consume_loc_id
+                project.consume_type_id = wh.l10n_ro_consume_type_id
+            else:
+                project.consume_loc_id = project.consume_loc_id
+                project.consume_type_id = project.consume_type_id
+
     def _after_create_logistic_warehouse(self, wh):
+        if not wh.is_l10n_ro_record:
+            return super()._after_create_logistic_warehouse(wh)
         consume_loc_vals = {
             'name': '%s - Consume' % wh.name,
             'location_id': wh.view_location_id.id,
@@ -51,11 +71,13 @@ class StockWarehouse(models.Model):
 
     l10n_ro_wh_consume_loc_id = fields.Many2one(
         "stock.location",
-        string=_("Consume Location (RO)"),
+        string="Consume Location (RO)",
         store=True,
     )
 
     def _get_consume_route_values(self):
+        if not self.is_l10n_ro_record:
+            return super()._get_consume_route_values()
         if not self.l10n_ro_wh_consume_loc_id:
             from odoo.exceptions import UserError
             raise UserError(

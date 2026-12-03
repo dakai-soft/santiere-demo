@@ -48,7 +48,8 @@
 
     <menuitem id="menu_document_template_root"
               name="Document Templates"
-              parent="project.menu_project_config"
+              parent="construction_site.construction_site_menu_config"
               sequence="50"
               action="action_document_template"/>
+              
 </odoo>

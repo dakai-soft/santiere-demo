@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "80ace833-6f8c-5a42-be4f-95e985dd7040",
-   "name": "Închise",
+   "name": "Closed",
    "colNumber": 7,
    "rowNumber": 200,
    "rows": {
@@ -126,19 +126,19 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Șantiere închise](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A2": "Rezultatul final al șantierelor terminate: marja obținută față de cea planificată. Sume în moneda companiei.",
-    "A7": "[Marja finală față de plan](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A8": "Cele mai mari 10 șantiere închise.",
-    "A12": "[Rezultat pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A13": "Diferența negativă înseamnă marjă finală sub plan.",
-    "A15": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "B15": "=ODOO.LIST.HEADER(1,\"partner_id\",\"Client\")",
-    "C15": "=ODOO.LIST.HEADER(1,\"closing_date\",\"Recepție\")",
-    "D15": "=ODOO.LIST.HEADER(1,\"earned_value\",\"Valoare realizată\")",
-    "E15": "=ODOO.LIST.HEADER(1,\"planned_margin\",\"Marjă planificată\")",
-    "F15": "=ODOO.LIST.HEADER(1,\"margin\",\"Marjă finală\")",
-    "G15": "Diferență",
+    "A1": "[Closed Construction Sites](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Final result of the finished construction sites: the margin achieved vs. the planned one. Amounts in company currency.\")",
+    "A7": "[Final Margin vs. Plan](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A8": "=_t(\"The 10 largest closed construction sites.\")",
+    "A12": "[Result by Construction Site](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A13": "=_t(\"A negative difference means a final margin below plan.\")",
+    "A15": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "B15": "=ODOO.LIST.HEADER(1,\"partner_id\",_t(\"Customer\"))",
+    "C15": "=ODOO.LIST.HEADER(1,\"closing_date\",_t(\"Acceptance\"))",
+    "D15": "=ODOO.LIST.HEADER(1,\"earned_value\",_t(\"Earned Value\"))",
+    "E15": "=ODOO.LIST.HEADER(1,\"planned_margin\",_t(\"Planned Margin\"))",
+    "F15": "=ODOO.LIST.HEADER(1,\"margin\",_t(\"Final Margin\"))",
+    "G15": "=_t(\"Difference\")",
     "A16": "=ODOO.LIST(1,1,\"project_id\")",
     "B16": "=ODOO.LIST(1,1,\"partner_id\")",
     "C16": "=ODOO.LIST(1,1,\"closing_date\")",
@@ -476,11 +476,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Șantiere închise",
+       "text": "Closed Construction Sites",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -489,7 +489,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "9005b80a-6b28-5a8d-a292-b204e3b3204e"
      },
      "offset": {
@@ -507,11 +507,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost total",
+       "text": "Total Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -537,11 +537,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Marjă finală",
+       "text": "Final Margin",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "text",
@@ -550,7 +550,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B8",
+      "baseline": "Data!B8",
       "chartId": "27914058-34ed-599a-ba32-087140ebd877"
      },
      "offset": {
@@ -568,7 +568,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Pe șantier",
+       "text": "By Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -578,16 +578,16 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B10:B20",
+        "dataRange": "Data!B10:B20",
         "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C10:C20",
+        "dataRange": "Data!C10:C20",
         "backgroundColor": "#16A34A"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A11:A20",
+      "labelRange": "Data!A11:A20",
       "axesDesign": {},
       "chartId": "17ecd7f8-f18b-5642-ad41-246fb4f44b11"
      },
@@ -610,7 +610,7 @@
   },
   {
    "id": "684e9566-ebd5-537b-8451-c2c82a3245c4",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -649,12 +649,12 @@
     "A6": "contract_value",
     "B6": "=PIVOT.VALUE(1,\"contract_value\")",
     "A7": "count_txt",
-    "B7": "=\"valoare contracte: \"&TEXT(B6,\"#,##0\")",
+    "B7": "=_t(\"contract value:\")&\" \"&TEXT(B6,\"#,##0\")",
     "A8": "margin_txt",
-    "B8": "=\"marjă \"&TEXT(IFERROR(B4/B2,0),\"0.0%\")",
-    "A10": "Șantier",
-    "B10": "Marjă planificată",
-    "C10": "Marjă finală",
+    "B8": "=_t(\"margin\")&\" \"&TEXT(IFERROR(B4/B2,0),\"0.0%\")",
+    "A10": "=_t(\"Construction Site\")",
+    "B10": "=_t(\"Planned Margin\")",
+    "C10": "=_t(\"Final Margin\")",
     "A11": "=IFERROR(PIVOT.HEADER(2,\"#project_id\",1),\"\")",
     "B11": "=IFERROR(PIVOT.VALUE(2,\"planned_margin\",\"#project_id\",1),0)",
     "C11": "=IFERROR(PIVOT.VALUE(2,\"margin\",\"#project_id\",1),0)",
@@ -798,7 +798,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -856,7 +856,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe șantier",
+   "name": "By Construction Site",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -913,21 +913,21 @@
   {
    "id": "7769432d-03c0-53eb-b6cf-04effddfd63f",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "819a5c31-6d5a-5a40-9a81-f7ff3cad1235",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "25547c47-9b2c-5610-9da7-a967a746452f",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   }
@@ -935,7 +935,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "Închise",
+   "name": "Closed",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -976,10 +976,5 @@
   }
  },
  "listNextId": 2,
- "chartOdooMenusReferences": {
-  "9005b80a-6b28-5a8d-a292-b204e3b3204e": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "74fd58e4-417a-5ed6-a0cf-779e5a3dade6": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "27914058-34ed-599a-ba32-087140ebd877": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "17ecd7f8-f18b-5642-ad41-246fb4f44b11": "construction_site_dashboard.construction_site_portfolio_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

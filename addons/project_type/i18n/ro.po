@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: project_type
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_form
+msgid "Add a description..."
+msgstr "Adăugați o descriere..."
+
+#. module: project_type
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_form
+msgid "Advanced"
+msgstr "Avansat"
+
+#. module: project_type
+#: model_terms:ir.ui.view,arch_db:project_type.project_search
+msgid "Category"
+msgstr "Categorie"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__project_sequence_id
+msgid "Code Project"
+msgstr "Cod proiect"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__complete_name
+msgid "Complete Name"
+msgstr "Nume complet"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__description
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_form
+msgid "Description"
+msgstr "Descriere"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__display_name
+#: model:ir.model.fields,field_description:project_type.field_project_project__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__id
+#: model:ir.model.fields,field_description:project_type.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__parent_id
+msgid "Parent Category"
+msgstr "Categorie părinte"
+
+#. module: project_type
+#: model:ir.model,name:project_type.model_project_project
+msgid "Project"
+msgstr "Proiect"
+
+#. module: project_type
+#: model:ir.model,name:project_type.model_project_category
+#: model:ir.model.fields,field_description:project_type.field_project_project__category_id
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_form
+#: model_terms:ir.ui.view,arch_db:project_type.project_search
+msgid "Project Category"
+msgstr "Categorie proiect"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__project_task_type_ids
+msgid "Project Task Type"
+msgstr "Etapă obiectiv"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__sequence_code
+msgid "Sequence Code"
+msgstr "Cod secvență"
+
+#. module: project_type
+#: model:ir.model.fields,field_description:project_type.field_project_category__child_ids
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_form
+msgid "Subtypes"
+msgstr "Subtipuri"
+
+#. module: project_type
+#: model_terms:ir.ui.view,arch_db:project_type.project_category_search
+msgid "Type"
+msgstr "Tip"
+
+#. module: project_type
+#. odoo-python
+#: code:addons/project_type/models/project_category.py:0
+msgid "You cannot create recursive project categories."
+msgstr "Nu se pot crea categorii de proiect recursive."

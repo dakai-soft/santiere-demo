@@ -5,12 +5,12 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
-from .resource_extractor import CATEGORY_SELECTION, CATEGORY_LABELS, CATEGORY_ORDER
+from .resource_extractor import CATEGORY_SELECTION, CATEGORY_ORDER
 
 
 class ConstructionDeviz(models.Model):
     _name = "construction.deviz"
-    _description = "Deviz de Lucrări"
+    _description = "Work Estimate"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "date desc, id desc"
 
@@ -24,7 +24,7 @@ class ConstructionDeviz(models.Model):
     task_ids = fields.Many2many(
         "project.task", string="Tasks",
         domain="[('project_id', '=', project_id)]",
-        help="Task-urile acoperite de deviz. Lăsat gol = întreg proiectul.",
+        help="Tasks covered by the estimate. Leave empty for the whole project.",
     )
     date = fields.Date(
         string="Date", default=fields.Date.context_today, tracking=True
@@ -52,16 +52,16 @@ class ConstructionDeviz(models.Model):
         "construction.deviz.line", "deviz_id", string="Lines", copy=True
     )
     amount_material = fields.Monetary(
-        string="Total Materiale/Resurse", compute="_compute_amount_total",
+        string="Total Materials/Resources", compute="_compute_amount_total",
         store=True, currency_field="currency_id",
-        help="Valoarea resurselor (material/utilaj/transport/subcontractare), "
-             "fără manoperă.",
+        help="Value of the resources (material/equipment/transport/"
+             "subcontracting), without labor.",
     )
     amount_manopera = fields.Monetary(
-        string="Total Manoperă", compute="_compute_amount_total", store=True,
+        string="Total Labor", compute="_compute_amount_total", store=True,
         currency_field="currency_id",
-        help="Valoarea manoperei normate cuplate la materiale (ore normate × "
-             "tarif orar).",
+        help="Value of the normed labor coupled to the materials (normed "
+             "hours × hourly rate).",
     )
     amount_total = fields.Monetary(
         compute="_compute_amount_total", store=True, currency_field="currency_id"
@@ -121,8 +121,8 @@ class ConstructionDeviz(models.Model):
         for deviz in self:
             if deviz.state != "draft":
                 raise UserError(_(
-                    "Liniile pot fi regenerate doar cât timp devizul este în "
-                    "starea Draft."
+                    "Lines can only be regenerated while the estimate is in "
+                    "Draft state."
                 ))
             deviz.line_ids.unlink()
             rows = extractor._extract_budget_rows(deviz._get_source_tasks())
@@ -170,9 +170,7 @@ class ConstructionDeviz(models.Model):
     def action_confirm(self):
         for deviz in self:
             if not deviz.line_ids:
-                raise UserError(_(
-                    "Nu se poate confirma un deviz fără linii."
-                ))
+                raise UserError(_("An estimate without lines cannot be confirmed."))
             deviz.state = "confirmed"
 
     def action_cancel(self):
@@ -200,7 +198,7 @@ class ConstructionDeviz(models.Model):
         self.ensure_one()
         if self.state != "confirmed":
             raise UserError(_(
-                "Situațiile de lucrări se pot genera doar dintr-un deviz confirmat."
+                "Work statements can only be generated from a confirmed estimate."
             ))
         return {
             "type": "ir.actions.act_window",
@@ -217,16 +215,23 @@ class ConstructionDeviz(models.Model):
     # ------------------------------------------------------------------
     # Reporting helpers
     # ------------------------------------------------------------------
+    def _category_labels(self):
+        """Category labels translated in the language of the environment."""
+        return dict(
+            self.line_ids._fields["category"]._description_selection(self.env)
+        )
+
     def lines_by_category(self):
         """Return an ordered list of ``(label, lines, subtotal)`` tuples for
         the PDF, one entry per non-empty resource category."""
         self.ensure_one()
         groups = []
+        labels = self._category_labels()
         for category in CATEGORY_ORDER:
             lines = self.line_ids.filtered(lambda l, c=category: l.category == c)
             if lines:
                 groups.append((
-                    CATEGORY_LABELS[category],
+                    labels[category],
                     lines,
                     sum(lines.mapped("amount")),
                 ))
@@ -245,13 +250,14 @@ class ConstructionDeviz(models.Model):
         not norm-coupled and keep a plain value presentation."""
         self.ensure_one()
         groups = []
+        labels = self._category_labels()
         for category in CATEGORY_ORDER:
             if category in ("material", "labor"):
                 continue
             lines = self.line_ids.filtered(lambda l, c=category: l.category == c)
             if lines:
                 groups.append((
-                    CATEGORY_LABELS[category],
+                    labels[category],
                     lines,
                     sum(lines.mapped("amount")),
                 ))
@@ -269,11 +275,11 @@ class ConstructionDeviz(models.Model):
 
 class ConstructionDevizLine(models.Model):
     _name = "construction.deviz.line"
-    _description = "Linie Deviz de Lucrări"
+    _description = "Work Estimate Line"
     _order = "sequence, id"
 
     deviz_id = fields.Many2one(
-        "construction.deviz", string="Deviz", required=True, ondelete="cascade",
+        "construction.deviz", string="Estimate", required=True, ondelete="cascade",
         index=True,
     )
     sequence = fields.Integer(default=10)
@@ -281,7 +287,7 @@ class ConstructionDevizLine(models.Model):
     task_id = fields.Many2one("project.task", string="Task", ondelete="set null")
     budget_line_id = fields.Many2one(
         "project.cashflow.budget.line", string="Budget Line", ondelete="set null",
-        help="Linia de buget (project_cash_flow) din care provine articolul.",
+        help="Budget line (project_cash_flow) the article comes from.",
     )
     source_model = fields.Char(string="Source Model")
     source_res_id = fields.Integer(string="Source ID")
@@ -297,26 +303,26 @@ class ConstructionDevizLine(models.Model):
     # -- Coupled (normed) labor on the same article line ---------------------
     norm_time_unit = fields.Float(
         string="Norm (min/unit)",
-        help="Timpul de manoperă normat pe unitatea de material (minute), "
-             "din catalogul de norme. 0 = fără normă → fără manoperă cuplată.",
+        help="Normed labor time per material unit (minutes), from the norm "
+             "catalog. 0 = no norm → no coupled labor.",
     )
     manopera_hours = fields.Float(
-        string="Manoperă (ore)", compute="_compute_manopera", store=True,
-        help="Ore de manoperă normate = cantitate × normă / 60.",
+        string="Labor (hours)", compute="_compute_manopera", store=True,
+        help="Normed labor hours = quantity × norm / 60.",
     )
     manopera_rate = fields.Monetary(
-        string="Tarif Manoperă", currency_field="currency_id",
-        help="Tarif orar (angajat → departament → task) aplicat manoperei "
-             "normate.",
+        string="Labor Rate", currency_field="currency_id",
+        help="Hourly rate (employee → department → task) applied to the normed "
+             "labor.",
     )
     manopera_amount = fields.Monetary(
-        string="Valoare Manoperă", compute="_compute_manopera", store=True,
+        string="Labor Amount", compute="_compute_manopera", store=True,
         currency_field="currency_id",
     )
     article_amount = fields.Monetary(
-        string="Total Articol", compute="_compute_manopera", store=True,
+        string="Article Total", compute="_compute_manopera", store=True,
         currency_field="currency_id",
-        help="Valoare material + valoare manoperă normată.",
+        help="Material amount + normed labor amount.",
     )
     currency_id = fields.Many2one(
         "res.currency", related="deviz_id.currency_id", readonly=True

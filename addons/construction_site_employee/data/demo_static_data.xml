@@ -2,7 +2,7 @@
 <odoo>
     <data noupdate="1">
         <record id="hr_department_construction" model="hr.department">
-            <field name="name">Departament Șantier</field>
+            <field name="name">Site Department</field>
         </record>
         <record id="hr_department_management" model="hr.department">
             <field name="name">Departament Management Proiect</field>

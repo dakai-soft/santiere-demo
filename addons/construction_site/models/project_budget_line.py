@@ -4,7 +4,7 @@ from odoo import api, fields, models
 
 class ProjectCashflowBudgetLine(models.Model):
     _inherit = 'project.cashflow.budget.line'
-    _description = 'Linii de Buget Detaliate'
+    _description = 'Detailed Budget Lines'
 
     # Indexate: calculele de mai jos își caută liniile după aceste legături.
     task_id = fields.Many2one(index=True)

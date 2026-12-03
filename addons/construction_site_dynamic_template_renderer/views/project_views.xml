@@ -33,6 +33,13 @@
                 <button string="Render" name="render" type="object"/>
                 <button string="Extract keys" name="sync_parameters_hierarchy" type="object"/>
             </xpath>
+
+            <div name="options" position='inside'>
+                <span class="d-inline-flex">
+                    <field name="opis_ok"/>
+                    <label for="opis_ok"/>
+                </span>
+            </div>
             <xpath expr="//notebook" position="inside">
                 <page string="OPIS" invisible="opis_ok == False">
                     <group>

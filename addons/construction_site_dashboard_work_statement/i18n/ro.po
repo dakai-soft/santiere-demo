@@ -1,0 +1,250 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Construction Site"
+msgstr "Șantier"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model,name:construction_site_dashboard_work_statement.model_construction_site_billing_report
+msgid "Construction Site Billing Progress Report"
+msgstr "Raport facturare progresivă șantiere"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model,name:construction_site_dashboard_work_statement.model_construction_site_portfolio_report
+msgid "Construction Site Portfolio"
+msgstr "Portofoliu șantiere"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model,name:construction_site_dashboard_work_statement.model_construction_site_product_profitability_report
+msgid "Construction Site Profitability by Parent Product"
+msgstr "Profitabilitate șantier pe produs părinte"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__deviz_contracted_company
+msgid "Contracted (Company)"
+msgstr "Contractat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__deviz_contracted
+msgid "Contracted (Estimate)"
+msgstr "Contractat (deviz)"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid ""
+"Contracted estimate → executed (work statements) → invoiced. Amounts in "
+"company currency."
+msgstr ""
+"Deviz contractat → executat (situații de lucrări) → facturat. Sume în moneda"
+" companiei."
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Cumulated Value"
+msgstr "Valoare cumulată"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__display_name
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_portfolio_report__display_name
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_product_profitability_report__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Executed"
+msgstr "Executat"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__executed_cumulated_company
+msgid "Executed (Company)"
+msgstr "Executat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__executed_cumulated
+msgid "Executed Cumulated"
+msgstr "Executat cumulat"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__executed_not_invoiced
+msgid "Executed Not Invoiced"
+msgstr "Executat nefacturat"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__executed_not_invoiced_company
+msgid "Executed Not Invoiced (Company)"
+msgstr "Executat nefacturat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Executed Not Invoiced by Construction Site"
+msgstr "Executat nefacturat pe șantier"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__id
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_portfolio_report__id
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_product_profitability_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__invoiced
+msgid "Invoiced"
+msgstr "Facturat"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__invoiced_company
+msgid "Invoiced (Company)"
+msgstr "Facturat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Latest Work Statements"
+msgstr "Ultimele situații de lucrări"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Period Value"
+msgstr "Valoare perioadă"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Progress by Construction Site"
+msgstr "Progres pe șantier"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+#: model:spreadsheet.dashboard,name:construction_site_dashboard_work_statement.dashboard_construction_billing
+msgid "Progressive Billing"
+msgstr "Facturare progresivă"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__project_id
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Project Manager"
+msgstr "Manager proiect"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__remaining_to_execute
+msgid "Remaining To Execute"
+msgstr "Rest de executat"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__remaining_to_invoice
+msgid "Remaining To Invoice"
+msgstr "Rest de facturat"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__remaining_to_execute_company
+msgid "Remaining to Execute (Company)"
+msgstr "Rest de executat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__remaining_to_invoice_company
+msgid "Remaining to Invoice (Company)"
+msgstr "Rest de facturat (moneda companiei)"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Site Status"
+msgstr "Stare șantier"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Statement"
+msgstr "Situație"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Status"
+msgstr "Stare"
+
+#. module: construction_site_dashboard_work_statement
+#: model:ir.model.fields,field_description:construction_site_dashboard_work_statement.field_construction_site_billing_report__task_id
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Up To"
+msgstr "Până la"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Work Statements"
+msgstr "Situații de lucrări"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "Work Statements by Status"
+msgstr "Situații pe stare"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "of contract"
+msgstr "din contract"
+
+#. module: construction_site_dashboard_work_statement
+#. odoo-javascript
+#: code:addons/construction_site_dashboard_work_statement/data/files/billing_dashboard.json:0
+msgid "of executed"
+msgstr "din executat"

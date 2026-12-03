@@ -1,0 +1,456 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_subcontracting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 21:13+0000\n"
+"PO-Revision-Date: 2026-11-30 21:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "<b>Actual cost:</b>"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "<b>Planned cost:</b>"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "<b>SUBCONTRACTING COST:</b>"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "<span>Subcontracting Report</span>"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__analytic_account_line_id
+msgid "Analytic Account Line"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__budget_line_id
+msgid "Budget Line"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,help:construction_site_subcontracting.field_project_task_subcontracting__product_categ_id
+msgid ""
+"Category of the product when it was set on the line; a later change of the "
+"product category does not change it."
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__company_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__contract_id
+msgid "Contract"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "Contracts"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__conversion_history
+msgid "Conversion History"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,website_form_label:construction_site_subcontracting.model_project_task
+msgid "Create a Task"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__create_contract
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "Create contract"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "Create purchase for subcontracting"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__currency_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__company_currency_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__name
+msgid "Description"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cash_flow_report__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cashflow_budget_line__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_cost_product_report__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__display_name
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
+msgid "Effective"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Effective Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost_company
+msgid "Effective Cost Company"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_qty
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__effective_qty
+msgid "Effective Qty"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Effective Quantity"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__effective_cost_unit
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Effective Unit Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cash_flow_report__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cashflow_budget_line__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_cost_product_report__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_purchase_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#. odoo-python
+#: code:addons/construction_site_subcontracting/models/project_task.py:0
+msgid "No subcontracting lines found for this task."
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__ord
+msgid "Ord"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__product_parent_categ_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Parent Product Category"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__parent_id
+msgid "Parent Task"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,help:construction_site_subcontracting.field_project_task_subcontracting__product_parent_categ_id
+msgid ""
+"Parent of the product category (the category itself when it has no parent)."
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,help:construction_site_subcontracting.field_project_task_subcontracting_report__product_parent_categ_id
+msgid ""
+"Parent of the product category; the category itself when it has no parent."
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Planned Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost_company
+msgid "Planned Cost Company"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_qty
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__planned_qty
+msgid "Planned Qty"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Planned Quantity"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__planned_cost_unit
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+msgid "Planned Unit Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
+msgid "Planning"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__product_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__product_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.construction_cost_structure_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Product"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__product_categ_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__product_categ_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Product Category"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__project_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Project"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_cash_flow_report
+msgid "Project Cash Flow Report (Daily)"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__manager_id
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__project_status_id
+msgid "Project State"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting-report_graph
+msgid "Project Subcontracting Graph"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_pivot
+msgid "Project Subcontracting Pivot"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_task_subcontracting_report
+msgid "Project Subcontracting Purchase"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.actions.act_window,name:construction_site_subcontracting.project_task_subcontracting_report_action
+msgid "Project Subcontracting Report"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__purchase_order_created
+msgid "Purchase Order Created"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_purchase_order_line
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__purchase_order_line_id
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__remarks
+msgid "Remarks"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.ui.menu,name:construction_site_subcontracting.project_task_subcontracting_report_menu
+msgid "Report Subcontracting"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__user_ids
+msgid "Responsible"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#. odoo-python
+#: code:addons/construction_site_subcontracting/models/project_task.py:0
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_cashflow_budget_line__subcontracting_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_ok
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__task_subcontracting_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "Subcontracting"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#. odoo-python
+#: code:addons/construction_site_subcontracting/models/project_task_subcontracting.py:0
+msgid "Subcontracting %s"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_cost
+msgid "Subcontracting Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_cost_company
+msgid "Subcontracting Cost Company"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.view_task_form2_subcontracting_inherited
+msgid "Subcontracting Costs"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_planned_cost
+msgid "Subcontracting Planned Cost"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task__subcontracting_planned_cost_company
+msgid "Subcontracting Planned Cost Company"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_task_subcontracting
+msgid "Subcontracting linked to Site Work"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__vendor_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Subcontractor"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model,name:construction_site_subcontracting.model_project_task
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__task_id
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__task_id
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_search
+msgid "Task"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting__task_edit_price
+msgid "Task Edit Price"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_project_task_subcontracting_report__stage_id
+msgid "Task Stage"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,field_description:construction_site_subcontracting.field_purchase_order_line__task_subcontracting_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_form
+msgid "Task Subcontracting"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_view_list
+msgid "Task subcontracting"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model_terms:ir.ui.view,arch_db:construction_site_subcontracting.project_task_subcontracting_report_list
+msgid "Total"
+msgstr ""
+
+#. module: construction_site_subcontracting
+#: model:ir.model.fields,help:construction_site_subcontracting.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""

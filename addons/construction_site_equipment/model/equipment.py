@@ -1,4 +1,4 @@
-from odoo import fields, models, _
+from odoo import fields, models
 
 
 class Equipment(models.Model):
@@ -6,6 +6,6 @@ class Equipment(models.Model):
 
     sale_hour_price = fields.Float()
     currency_id = fields.Many2one('res.currency',
-                                  string=_('Currency'),
+                                  string='Currency',
                                   default=lambda self: self.env.company.currency_id)
     vehicle_id = fields.Many2one('fleet.vehicle', string='Vehicle')

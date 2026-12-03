@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "f45e1879-92d4-51f7-8241-5a548fa2228b",
-   "name": "Facturare",
+   "name": "Billing",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {
@@ -105,18 +105,18 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Facturare progresivă](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
-    "A2": "Deviz contractat → executat (situații de lucrări) → facturat. Sume în moneda companiei.",
-    "A7": "[Progres pe șantier](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A1": "[Progressive Billing](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A2": "=_t(\"Contracted estimate → executed (work statements) → invoiced. Amounts in company currency.\")",
+    "A7": "[Progress by Construction Site](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
     "A9": "=PIVOT(2,12)",
-    "A26": "[Situații de lucrări](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
-    "A30": "[Ultimele situații de lucrări](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
-    "A32": "=ODOO.LIST.HEADER(1,\"name\",\"Situație\")",
-    "B32": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "C32": "=ODOO.LIST.HEADER(1,\"date_to\",\"Până la\")",
-    "D32": "=ODOO.LIST.HEADER(1,\"state\",\"Stare\")",
-    "E32": "=ODOO.LIST.HEADER(1,\"amount_period\",\"Valoare perioadă\")",
-    "F32": "=ODOO.LIST.HEADER(1,\"amount_cumulated\",\"Valoare cumulată\")",
+    "A26": "[Work Statements](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A30": "[Latest Work Statements](odoo://ir_menu_xml_id/construction_site_work_statement.menu_construction_work_statement)",
+    "A32": "=ODOO.LIST.HEADER(1,\"name\",_t(\"Statement\"))",
+    "B32": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "C32": "=ODOO.LIST.HEADER(1,\"date_to\",_t(\"Up To\"))",
+    "D32": "=ODOO.LIST.HEADER(1,\"state\",_t(\"Status\"))",
+    "E32": "=ODOO.LIST.HEADER(1,\"amount_period\",_t(\"Period Value\"))",
+    "F32": "=ODOO.LIST.HEADER(1,\"amount_cumulated\",_t(\"Cumulated Value\"))",
     "A33": "=ODOO.LIST(1,1,\"name\")",
     "B33": "=ODOO.LIST(1,1,\"project_id\")",
     "C33": "=ODOO.LIST(1,1,\"date_to\")",
@@ -270,11 +270,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Contractat (deviz)",
+       "text": "Contracted (Estimate)",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -300,11 +300,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Executat",
+       "text": "Executed",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -313,7 +313,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "725fdf16-1785-51f2-a5e2-17d42b255f9e"
      },
      "offset": {
@@ -331,11 +331,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Executat nefacturat",
+       "text": "Executed Not Invoiced",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "text",
@@ -344,7 +344,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "844e435f-1733-57cd-bddc-4064bb42a060"
      },
      "offset": {
@@ -362,7 +362,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Situații pe stare",
+       "text": "Work Statements by Status",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -436,7 +436,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Executat nefacturat pe șantier",
+       "text": "Executed Not Invoiced by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -514,7 +514,7 @@
   },
   {
    "id": "3eb41988-2f7e-57b7-bedb-4d71d5adc762",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -551,9 +551,9 @@
     "A5": "remaining_to_execute_company",
     "B5": "=PIVOT.VALUE(1,\"remaining_to_execute_company\")",
     "A6": "exec_txt",
-    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" din contract\"",
+    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" \"&_t(\"of contract\")",
     "A7": "inv_txt",
-    "B7": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" din executat\""
+    "B7": "=TEXT(IFERROR(B3/B2,0),\"0%\")&\" \"&_t(\"of executed\")"
    },
    "styles": {},
    "formats": {
@@ -646,7 +646,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.billing.report",
    "domain": [],
    "context": {},
@@ -698,7 +698,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe șantier",
+   "name": "By Construction Site",
    "model": "construction.site.billing.report",
    "domain": [],
    "context": {},
@@ -712,27 +712,27 @@
     {
      "id": "deviz_contracted_company",
      "fieldName": "deviz_contracted_company",
-     "userDefinedName": "Contractat"
+     "userDefinedName": "Contracted"
     },
     {
      "id": "executed_cumulated_company",
      "fieldName": "executed_cumulated_company",
-     "userDefinedName": "Executat"
+     "userDefinedName": "Executed"
     },
     {
      "id": "invoiced_company",
      "fieldName": "invoiced_company",
-     "userDefinedName": "Facturat"
+     "userDefinedName": "Invoiced"
     },
     {
      "id": "executed_not_invoiced_company",
      "fieldName": "executed_not_invoiced_company",
-     "userDefinedName": "Executat nefacturat"
+     "userDefinedName": "Executed Not Invoiced"
     },
     {
      "id": "remaining_to_execute_company",
      "fieldName": "remaining_to_execute_company",
-     "userDefinedName": "Rest de executat"
+     "userDefinedName": "Remaining to Execute"
     }
    ],
    "fieldMatching": {
@@ -766,28 +766,28 @@
   {
    "id": "d9cf6575-52be-5445-87ff-42a797736893",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "1e8a97fb-74b3-5f1c-8732-864a6d371f3e",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "14936591-46bf-5d7d-9d1f-84178d63e0b9",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "3de49cac-25ba-5837-a7fe-a8305dd7c852",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {
@@ -802,7 +802,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "Situații",
+   "name": "Statements",
    "model": "construction.work.statement",
    "domain": [
     [

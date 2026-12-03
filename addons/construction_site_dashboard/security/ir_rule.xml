@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
     <record id="rule_portfolio_report_company" model="ir.rule">
-        <field name="name">Portofoliu șantiere: companiile permise</field>
+        <field name="name">Construction Site Portfolio: allowed companies</field>
         <field name="model_id" ref="model_construction_site_portfolio_report"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
     <record id="rule_product_profitability_report_company" model="ir.rule">
-        <field name="name">Profitabilitate pe produs: companiile permise</field>
+        <field name="name">Product Profitability: allowed companies</field>
         <field name="model_id" ref="model_construction_site_product_profitability_report"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
     <record id="rule_cash_report_company" model="ir.rule">
-        <field name="name">Cash șantiere: companiile permise</field>
+        <field name="name">Construction Site Cash: allowed companies</field>
         <field name="model_id" ref="model_construction_site_cash_report"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
     <record id="rule_material_report_company" model="ir.rule">
-        <field name="name">Aprovizionare materiale: companiile permise</field>
+        <field name="name">Material Supply: allowed companies</field>
         <field name="model_id" ref="model_construction_site_material_report"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>

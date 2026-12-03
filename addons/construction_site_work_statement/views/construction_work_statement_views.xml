@@ -4,7 +4,7 @@
         <field name="name">construction.work.statement.list</field>
         <field name="model">construction.work.statement</field>
         <field name="arch" type="xml">
-            <list string="Situații de Lucrări">
+            <list string="Work Statements">
                 <field name="name"/>
                 <field name="sequence_no" string="No."/>
                 <field name="project_id"/>
@@ -27,7 +27,7 @@
         <field name="name">construction.work.statement.form</field>
         <field name="model">construction.work.statement</field>
         <field name="arch" type="xml">
-            <form string="Situație de Lucrări">
+            <form string="Work Statement">
                 <header>
                     <button name="action_confirm_constructor" type="object"
                             string="Confirm (Contractor)" class="oe_highlight"
@@ -39,7 +39,7 @@
                             string="Approve (Beneficiary)" class="oe_highlight"
                             invisible="state != 'diriginte'"/>
                     <button name="action_create_decont" type="object"
-                            string="Create Decont" class="btn-primary"
+                            string="Create Settlement" class="btn-primary"
                             invisible="state not in ('diriginte', 'approved')"/>
                     <button name="action_draft" type="object"
                             string="Reset to Draft"
@@ -56,7 +56,7 @@
                                 class="oe_stat_button" icon="fa-file-text-o"
                                 invisible="invoice_count == 0">
                             <field name="invoice_count" widget="statinfo"
-                                   string="Deconturi"/>
+                                   string="Settlements"/>
                         </button>
                     </div>
                     <div class="oe_title">
@@ -106,21 +106,21 @@
                                     <field name="qty_cumulated" string="Cumulated"/>
                                     <field name="qty_remaining" string="Remaining"/>
                                     <field name="price_unit"/>
-                                    <field name="amount_period" string="Material perioadă"
-                                           sum="Material perioadă"/>
-                                    <field name="norm_time_unit" string="Normă (min)"
+                                    <field name="amount_period" string="Period material"
+                                           sum="Period material"/>
+                                    <field name="norm_time_unit" string="Norm (min)"
                                            optional="hide"/>
                                     <field name="manopera_amount_period"
-                                           string="Manoperă perioadă"
-                                           sum="Manoperă perioadă" optional="show"/>
+                                           string="Period labor"
+                                           sum="Period labor" optional="show"/>
                                     <field name="article_amount_period"
-                                           string="Total perioadă" sum="Total perioadă"
+                                           string="Period total" sum="Period total"
                                            optional="show"/>
                                     <field name="article_amount_cumulated"
-                                           string="Total cumulat" sum="Total cumulat"
+                                           string="Cumulated total" sum="Cumulated total"
                                            optional="show"/>
                                     <field name="amount_cumulated"
-                                           string="Material cumulat" optional="hide"/>
+                                           string="Cumulated material" optional="hide"/>
                                     <field name="currency_id" column_invisible="1"/>
                                 </list>
                             </field>
@@ -174,7 +174,7 @@
                 <group>
                     <filter name="group_project" string="Project"
                             context="{'group_by': 'project_id'}"/>
-                    <filter name="group_deviz" string="Deviz"
+                    <filter name="group_deviz" string="Estimate"
                             context="{'group_by': 'deviz_id'}"/>
                     <filter name="group_state" string="Status"
                             context="{'group_by': 'state'}"/>
@@ -184,16 +184,16 @@
     </record>
 
     <record id="action_construction_work_statement" model="ir.actions.act_window">
-        <field name="name">Situații de Lucrări</field>
+        <field name="name">Work Statements</field>
         <field name="res_model">construction.work.statement</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_construction_work_statement_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Nicio situație de lucrări încă.
+                No work statements yet.
             </p>
             <p>
-                Generați situații de lucrări periodice dintr-un deviz confirmat.
+                Generate periodic work statements from a confirmed estimate.
             </p>
         </field>
     </record>

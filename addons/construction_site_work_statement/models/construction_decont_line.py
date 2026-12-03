@@ -17,38 +17,38 @@ class ConstructionDecontLine(models.Model):
     """
 
     _name = "construction.decont.line"
-    _description = "Linie Decont (valoare pe sarcină)"
+    _description = "Settlement Line (Value per Task)"
     _order = "sequence, id"
 
     decont_id = fields.Many2one(
-        "project.site.invoice", string="Decont", required=True,
+        "project.site.invoice", string="Settlement", required=True,
         ondelete="cascade", index=True,
     )
     sequence = fields.Integer(default=10)
-    task_id = fields.Many2one("project.task", string="Sarcină", required=True)
+    task_id = fields.Many2one("project.task", string="Task", required=True)
     product_id = fields.Many2one(
-        "product.product", string="Articol",
-        help="Articolul/produsul care determină cota de TVA a liniei de "
-             "factură (ex. execuții cu TVA 11% vs 21%). Prestabilit din "
-             "situația de lucrări, editabil.",
+        "product.product", string="Article",
+        help="Article/product that determines the VAT rate of the invoice "
+             "line (e.g. works with 11% vs 21% VAT). Defaults from the work "
+             "statement, editable.",
     )
-    name = fields.Char(string="Descriere")
+    name = fields.Char(string="Description")
     statement_amount = fields.Monetary(
-        string="Valoare Situație", readonly=True, currency_field="currency_id",
-        help="Valoarea executată în perioadă pe această sarcină, preluată din "
-             "situația de lucrări (referință, needitabilă).",
+        string="Statement Amount", readonly=True, currency_field="currency_id",
+        help="Amount executed in the period on this task, taken from the "
+             "work statement (reference, read-only).",
     )
     amount = fields.Monetary(
-        string="Valoare Decontată", currency_field="currency_id",
-        help="Valoarea efectiv decontată/facturată pe sarcină. Prestabilită "
-             "din situație, dar editabilă manual (rotunjiri, decontare "
-             "parțială).",
+        string="Settled Amount", currency_field="currency_id",
+        help="Amount actually settled/invoiced on the task. Defaults from "
+             "the statement, but can be edited manually (rounding, partial "
+             "settlement).",
     )
     diff = fields.Monetary(
-        string="Diferență", compute="_compute_diff", store=True,
+        string="Difference", compute="_compute_diff", store=True,
         currency_field="currency_id",
-        help="Valoare decontată − valoare situație. Diferit de 0 = decontul "
-             "deviază intenționat de la situație.",
+        help="Settled amount − statement amount. Non-zero = the settlement "
+             "intentionally deviates from the statement.",
     )
     currency_id = fields.Many2one(
         "res.currency", related="decont_id.statement_id.currency_id",

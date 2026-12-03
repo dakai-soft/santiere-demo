@@ -2,10 +2,10 @@
 # License OPL-1 or later
 # (https://www.odoo.com/documentation/user/14.0/legal/licenses/licenses.html#).
 {
-    "name": "Construction Site - Ocupare Manoperă Dashboard",
+    "name": "Construction Site - Labour Occupancy Dashboard",
     "version": "19.0.1.1.2",
     "category": "Productivity/Dashboard",
-    "summary": "Grafice de ocupare (Ocupare Manoperă) pe șantiere: ore/km planificat vs efectiv.",
+    "summary": "Labour occupancy charts per construction site: planned vs. effective hours.",
     "author": "Dakai SOFT SRL",
     "license": "OPL-1",
     "depends": ["construction_site_dashboard", "construction_site_employee"],

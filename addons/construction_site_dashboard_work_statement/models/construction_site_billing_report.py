@@ -37,7 +37,9 @@ class ConstructionSiteBillingReport(models.Model):
 
     # Project-currency figures (accurate per project, do not sum across
     # different project currencies).
-    deviz_contracted = fields.Monetary(currency_field="currency_id", readonly=True)
+    deviz_contracted = fields.Monetary(
+        currency_field="currency_id", string="Contracted (Estimate)", readonly=True
+    )
     executed_cumulated = fields.Monetary(currency_field="currency_id", readonly=True)
     invoiced = fields.Monetary(currency_field="currency_id", readonly=True)
     remaining_to_invoice = fields.Monetary(currency_field="currency_id", readonly=True)

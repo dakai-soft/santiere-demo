@@ -12,23 +12,32 @@ class TaskEquipment(models.Model):
     _cashflow_category = "equipment"
     _cashflow_link_field = "equipment_id"
 
+    # Currency-change preview metadata (see currency.mixin).
+    _preview_qty_field = "planned_hours"
+    _preview_unit_cost_field = "hour_cost"
+    _preview_total_cost_field = "planned_cost"
+
+    def _preview_item_name(self):
+        self.ensure_one()
+        return self.equipment_id.display_name
+
     @property
     def _effective_conversion_date(self):
         return self.planned_date or super()._effective_conversion_date
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
-    task_id = fields.Many2one("project.task", string=_("Task"), ondelete="cascade")
+    task_id = fields.Many2one("project.task", string="Task", ondelete="cascade")
     project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     equipment_id = fields.Many2one(
-        "maintenance.equipment", string=_("Equipment"), copy=True,
+        "maintenance.equipment", string="Equipment", copy=True,
     )
     hour_cost = fields.Float(compute="_compute_hour_cost", store=True)
     hour_cost_company = fields.Float(compute="_compute_hour_cost", store=True)
 
     unit_cost_override = fields.Float(
-        string=_("Planned Hour Cost Given"),
+        string="Planned Hour Cost Given",
         copy=True,
         help="Hour cost named by the plan this line came from, instead of the "
              "machine's own cost. Zero means no cost was named.",
@@ -36,17 +45,17 @@ class TaskEquipment(models.Model):
         # recomputed away. A named cost lives here and the compute reads it.
     )
 
-    planned_date = fields.Date(string=_("Planned Date"), copy=True,)
-    planned_hours = fields.Float(string=_("Planned Hours"), copy=True,)
+    planned_date = fields.Date(string="Planned Date", copy=True,)
+    planned_hours = fields.Float(string="Planned Hours", copy=True,)
 
-    effective_hours = fields.Float(string=_("Effective Hours"), copy=True,)
+    effective_hours = fields.Float(string="Effective Hours", copy=True,)
     invoiced_hours = fields.Integer()
     planned_cost = fields.Float(
-        string=_("Planned Cost"), compute="_compute_planned_cost", store=True
+        string="Planned Cost", compute="_compute_planned_cost", store=True
     )
     planned_cost_company = fields.Float(compute="_compute_planned_cost", store=True)
     effective_cost = fields.Float(
-        string=_("Effective Cost"), compute="_compute_effective_cost", store=True
+        string="Effective Cost", compute="_compute_effective_cost", store=True
     )
     effective_cost_company = fields.Float(compute="_compute_effective_cost", store=True)
     currency_id = fields.Many2one(related="task_id.currency_id")
@@ -78,16 +87,6 @@ class TaskEquipment(models.Model):
             else:
                 s.ord = 0
 
-    def convert_price(self, price, from_currency, date=None):
-        date = date or fields.Date.today()
-        if self.currency_id != from_currency:
-            return from_currency._convert(
-                price,
-                self.currency_id,
-                self.task_id.company_id or self.env.company,
-                date,
-            )
-        return price
 
     def convert_company(self, price, from_currency, date=None):
         date = date or fields.Date.today()

@@ -6,15 +6,15 @@
             <field name="type">product</field>
         </record>
         <record id="product_product_rebar" model="product.product">
-            <field name="name">Bară oțel beton 12mm</field>
+            <field name="name">Rebar 12 mm</field>
             <field name="type">product</field>
         </record>
         <record id="product_product_gravel" model="product.product">
-            <field name="name">Pietriș Tona</field>
+            <field name="name">Gravel (t)</field>
             <field name="type">product</field>
         </record>
         <record id="product_product_bricks" model="product.product">
-            <field name="name">Cărămizi Roșii (x1000)</field>
+            <field name="name">Red Bricks (x1000)</field>
             <field name="type">product</field>
         </record>
         <record id="product_product_subcontracting" model="product.product">
@@ -40,7 +40,7 @@
         </record>
 
         <record id="product_template_construction_service" model="product.template">
-            <field name="name">Serviciu Proiect Construcții</field>
+            <field name="name">Construction Project Service</field>
             <field name="is_construction" eval="True"/>
             <field name="type">service</field>
             <field name="service_tracking">task_in_project</field>

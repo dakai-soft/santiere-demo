@@ -14,19 +14,19 @@ class ProjectTask(models.Model):
     _inherit = "project.task"
 
     deviz_contracted_amount = fields.Monetary(
-        string="Contracted (Deviz)", compute="_compute_ws_invoicing",
+        string="Contracted (Estimate)", compute="_compute_ws_invoicing",
         currency_field="currency_id",
-        help="Valoarea contractată pe task din devizele confirmate.",
+        help="Amount contracted on the task from the confirmed estimates.",
     )
     ws_invoiced_amount = fields.Monetary(
         string="Invoiced (Statements)", compute="_compute_ws_invoicing",
         currency_field="currency_id",
-        help="Valoarea deja facturată pe task (facturi client postate).",
+        help="Amount already invoiced on the task (posted customer invoices).",
     )
     remaining_to_invoice = fields.Monetary(
         string="Remaining to Invoice", compute="_compute_ws_invoicing",
         currency_field="currency_id",
-        help="Rest de facturat = contractat − facturat.",
+        help="Remaining to invoice = contracted − invoiced.",
     )
 
     def _deviz_labor_rate(self):

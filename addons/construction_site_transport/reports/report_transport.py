@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ReportTransports(models.Model):
@@ -14,19 +14,19 @@ class ReportTransports(models.Model):
     # def _task_product_requested_state(self):
     #     return self.env['project.task.product']._fields['requested_state'].selection
 
-    transport_id = fields.Many2one("fleet.vehicle", _("Transport"))
-    planned_kms = fields.Float(_("Planned km"))
-    planned_cost = fields.Float(_("Planned Cost"))
-    effective_kms = fields.Float(_("Effective km"))
-    effective_cost = fields.Float(_("Effective Cost"))
-    task_id = fields.Many2one("project.task", _("Task"))
-    parent_id = fields.Many2one("project.task", _("Parent Task"))
-    user_ids = fields.Many2many("res.users", _("Responsible"), related="task_id.user_ids")
-    stage_id = fields.Many2one("project.task.type", _("Task Stage"))
+    transport_id = fields.Many2one("fleet.vehicle", "Transport")
+    planned_kms = fields.Float("Planned km")
+    planned_cost = fields.Float("Planned Cost")
+    effective_kms = fields.Float("Effective km")
+    effective_cost = fields.Float("Effective Cost")
+    task_id = fields.Many2one("project.task", "Task")
+    parent_id = fields.Many2one("project.task", "Parent Task")
+    user_ids = fields.Many2many("res.users", "Responsible", related="task_id.user_ids")
+    stage_id = fields.Many2one("project.task.type", "Task Stage")
 
-    project_id = fields.Many2one("project.project", _("Project"))
-    project_status_id = fields.Many2one("project.project.stage", _("Project State"))
-    manager_id = fields.Many2one("res.users", _("Project Manager"))
+    project_id = fields.Many2one("project.project", "Project")
+    project_status_id = fields.Many2one("project.project.stage", "Project State")
+    manager_id = fields.Many2one("res.users", "Project Manager")
 
     company_id = fields.Many2one("res.company")
     description = fields.Char(string='Description')

@@ -41,6 +41,7 @@ DEFAULT_COLUMNS = {
     "hours_cost": 5,
     "ehours_qty": 6,
     "ehours_cost": 7,
+    "description": 8,
 }
 
 # Header labels recognised per column, normalised the same way as the file's
@@ -59,6 +60,7 @@ HEADER_ALIASES = {
                    "ore utilaje", "echipament", "utilaj"),
     "ehours_cost": ("cost ora echipament", "cost echipament",
                     "cost ora utilaj", "cost utilaj", "tarif echipament"),
+    "description": ("descriere", "description"),
 }
 
 # A bare "Cost Ora" is ambiguous -- the template uses that same label twice,
@@ -79,6 +81,7 @@ COLUMN_NAMES = {
     "ehours_qty": "Equipment Hours",
     "ehours_cost": "Equipment Cost per Hour",
     "cost": "Planned Unit Cost",
+    "description": "Description",
 }
 
 

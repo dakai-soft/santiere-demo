@@ -43,3 +43,9 @@ class TestProjectProject(TransactionCase):
         project2 = self.env['project.project'].create({'name': 'Another Project'})
         with self.assertRaises(Exception):
             (self.project + project2).consumeProducts()
+    def test_site_management_task_optional(self):
+        self.env.company.main_task_create = False
+        project = self.env['project.project'].create({
+            'name': 'Site without organization', 'is_construction_site': True, 'company_id': self.env.company.id})
+        self.assertFalse(project.task_ids.filtered('site_management'),
+                         "No main task when the offers do not include the site organization.")

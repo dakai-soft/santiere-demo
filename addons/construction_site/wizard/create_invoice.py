@@ -7,7 +7,7 @@ _logger = logging.getLogger(__name__)
 
 class MakeInvoice(models.Model):
     _name = "project.site.invoice"
-    _description = _("Settlement/invoicing")
+    _description = "Settlement/invoicing"
     _rec_name = "task_id"
 
     state = fields.Selection([
@@ -15,21 +15,21 @@ class MakeInvoice(models.Model):
         ('open', 'Open'),
         ('done', 'Done'),
         ('cancel', 'Cancel'),
-        ],_("State"), default="draft")
+        ],"State", default="draft")
     company_id = fields.Many2one("res.company", related="project_id.company_id", string="Company", store=True)
-    task_id = fields.Many2one("project.task", _("Parent Task"))
-    project_id = fields.Many2one("project.project", _("Project"))
+    task_id = fields.Many2one("project.task", "Parent Task")
+    project_id = fields.Many2one("project.project", "Project")
     task_ids = fields.Many2many(comodel_name="project.task",
                                 relation="project_site_invoicing_task_rel",
                                 column1="project_site_procurement_id",
                                 column2="task_id",
-                                string=_("Invoicing tasks"))
+                                string="Invoicing tasks")
     stock_picking_ids = fields.Many2many("stock.picking")
     invoice_id = fields.Many2one("account.move")
     invoicing_type = fields.Selection([
-            ('syntetic',_("Syntetic")),
-            ('detailed', _("Detailed"))
-            ], string=_("Invoice Method"), default='syntetic', required=True)
+            ('syntetic',"Syntetic"),
+            ('detailed', "Detailed")
+            ], string="Invoice Method", default='syntetic', required=True)
 
     def default_get(self, field_list):
         res = super(MakeInvoice, self).default_get(field_list)

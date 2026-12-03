@@ -8,15 +8,16 @@ from odoo import models
 # (project_cash_flow + the construction_site resource bridges). The labels add
 # the Romanian deviz resource markers (M / m / U / t) for the printed
 # documents; the keys are exactly the budget line ``category`` selection.
+# The labels are translated through the field selection (see
+# ``_category_labels``), never read from this list directly.
 CATEGORY_SELECTION = [
-    ("material", "Materiale (M)"),
-    ("labor", "Manoperă (m)"),
-    ("equipment", "Utilaj (U)"),
+    ("material", "Materials (M)"),
+    ("labor", "Labor (m)"),
+    ("equipment", "Equipment (U)"),
     ("transport", "Transport (t)"),
-    ("subcon", "Subcontractare"),
-    ("other", "Altele"),
+    ("subcon", "Subcontracting"),
+    ("other", "Other"),
 ]
-CATEGORY_LABELS = dict(CATEGORY_SELECTION)
 CATEGORY_ORDER = [c[0] for c in CATEGORY_SELECTION]
 
 # Budget line category -> (reverse m2o field on the budget line, source model).
@@ -60,6 +61,7 @@ class ConstructionResourceExtractor(models.AbstractModel):
     def _source_accessors(self, model_name):
         """Return the accessors for a resource consumption ``model_name`` or
         ``None`` when the model is not one of the known resource lines."""
+        hours = self.env._("hours")
         accessors = {
             "project.task.product": {
                 "name": lambda l: l.name or l.product_id.display_name,
@@ -75,10 +77,10 @@ class ConstructionResourceExtractor(models.AbstractModel):
             "project.task.employee": {
                 "name": lambda l: (
                     l.employee_id.name or l.hr_department_id.name
-                    or l.description or "Manoperă"
+                    or l.description or self.env._("Labor")
                 ),
                 "product": lambda l: False,
-                "uom": lambda l: "ore",
+                "uom": lambda l: hours,
                 "qty_planned": lambda l: l.planned_hours,
                 "qty_executed": lambda l: l.effective_hours,
                 # hourly_cost is an HR field; the document values the labor
@@ -87,17 +89,17 @@ class ConstructionResourceExtractor(models.AbstractModel):
             },
             "project.task.equipment": {
                 "name": lambda l: (
-                    l.equipment_id.display_name or l.description or "Utilaj"
+                    l.equipment_id.display_name or l.description or self.env._("Equipment")
                 ),
                 "product": lambda l: False,
-                "uom": lambda l: "ore",
+                "uom": lambda l: hours,
                 "qty_planned": lambda l: l.planned_hours,
                 "qty_executed": lambda l: l.effective_hours,
                 "price_unit": lambda l: abs(l.price_unit) or abs(l.hour_cost),
             },
             "project.task.transport": {
                 "name": lambda l: (
-                    l.transport_id.display_name or l.description or "Transport"
+                    l.transport_id.display_name or l.description or self.env._("Transport")
                 ),
                 "product": lambda l: False,
                 "uom": lambda l: "km",

@@ -4,6 +4,8 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import clean_context
+from odoo.tools import format_amount, format_date
+from markupsafe import Markup
 from datetime import datetime
 import json
 import logging
@@ -19,13 +21,13 @@ class Project(models.Model):
     currency_history_show = fields.Text(store=False,compute = "_compute_history")
 
     pricelist_id = fields.Many2one("product.pricelist", compute="_setPriceList", store=True)
-    is_construction_site = fields.Boolean(_("Is Construction Site"))
+    is_construction_site = fields.Boolean("Is Construction Site")
     need_procurement = fields.Boolean(compute="_compute_procurement_need", compute_sudo=True)
     need_consume = fields.Boolean(compute="_compute_consume_need", compute_sudo=True)
     invoice_method = fields.Selection([
-        ('consume', _("Consummed QTY")),
-        ('received', _("Received QTY")),
-        ('planned', _("Planned QTY")),
+        ('consume', "Consummed QTY"),
+        ('received', "Received QTY"),
+        ('planned', "Planned QTY"),
         ], default="consume")
     
     stock_inform_user_ids = fields.Many2many("res.users", relation="stock_project_inform")
@@ -86,12 +88,244 @@ class Project(models.Model):
             'changed_at': datetime.now().isoformat(),
         })
         self.currency_history = current_history
+
+        # Must run before the conversion below overwrites the costs it reads.
+        self._log_currency_change(old_currency)
+
         for task in self.task_ids:
             # Each call resolves its own rate date via currency.mixin's
             # _conversion_date: the task's own sale order, else the
             # project's, else today.
             task.convert_all_prices()
             task._convert_related_currency_lines()
+
+    def _currency_change_project_totals(self, old_currency, new_currency):
+        """Project-level Revenue/Expense totals for a currency change from
+        `old_currency` to `new_currency`, each as (before, after,
+        rounding_diff) -- summing each contributing
+        project.cashflow.budget.line independently vs. converting the
+        already-summed total directly, which (being the same underlying
+        data either way) can only ever differ by rounding. Shared by the
+        change-currency wizard's preview and the currency-change log below.
+
+        `old_currency` must be passed explicitly, not read from
+        self.currency_id: by the time _log_currency_change calls this
+        (after the project's own currency_id write has already gone
+        through), that field already holds the *new* currency."""
+        self.ensure_one()
+        company = self.company_id
+        Currency = self.env['res.currency']
+        sale_order_date = self.sale_order_id.date_order
+        date = fields.Date.to_date(sale_order_date) if sale_order_date else fields.Date.context_today(self)
+
+        budget_line_type = {'total_planned_revenue': 'income', 'total_planned_expense': 'expense'}
+        budget_lines = self.env['project.cashflow.budget.line'].search([
+            ('project_id', '=', self.id),
+            ('type', 'in', list(budget_line_type.values())),
+        ])
+
+        totals = {'date': date}
+        for field, line_type in budget_line_type.items():
+            before = self[field]
+            after = old_currency._convert(before, new_currency, company, date)
+            lines = budget_lines.filtered(lambda l, t=line_type: l.type == t)
+            # project.cash.flow.report negates expense-line amounts before
+            # summing them into "planned" (and the expense total itself is
+            # the abs() of that) -- match the same sign here, since budget
+            # lines are stored negative for an expense.
+            sign = -1 if field == 'total_planned_expense' else 1
+            converted_lines = [sign * old_currency._convert(line.amount, new_currency, company, date) for line in lines]
+            totals[field] = (before, after, Currency._rounding_diff(converted_lines, after))
+        return totals
+
+    def _currency_change_rounding_note(self, amount, currency):
+        """Plain-text "(+X rounding)"/"(-X rounding)" for a non-zero
+        rounding_diff, or an empty string when there's nothing to flag."""
+        if not amount:
+            return ""
+        sign = "+" if amount > 0 else ""
+        return _(" (%(amount)s rounding)") % {'amount': sign + format_amount(self.env, amount, currency)}
+
+    def _log_currency_change(self, old_currency):
+        """Log the currency change as a project.update record: the project
+        and per-task Revenue/Cost/Profit totals, the exchange rate/date
+        used for each, and the pre-conversion cost of every item affected.
+
+        Links the change inside chatter.
+        """
+        self.ensure_one()
+        new_currency = self.currency_id
+        company = self.company_id
+        Currency = self.env['res.currency']
+
+        project_totals = self._currency_change_project_totals(old_currency, new_currency)
+        project_rate = Currency._get_conversion_rate(old_currency, new_currency, company, project_totals['date'])
+        project_rows = Markup("").join(
+            Markup("<tr><td>%s</td><td class='text-end'>%s</td><td class='text-end'>%s%s</td></tr>") % (
+                label,
+                format_amount(self.env, before, old_currency),
+                format_amount(self.env, after, new_currency),
+                self._currency_change_rounding_note(rounding_diff, new_currency),
+            )
+            for label, (before, after, rounding_diff) in (
+                (_("Total Revenue"), project_totals['total_planned_revenue']),
+                (_("Total Expense"), project_totals['total_planned_expense']),
+            )
+        )
+        project_block = Markup(
+            "<p class='mb-1'><strong>%s</strong> — 1 %s = %s %s (%s)</p>"
+            "<table class='table table-sm'>"
+                "<colgroup>"
+                    "<col style='width:55%%'/>"
+                    "<col style='width:20%%'/><col style='width:25%%'/>"
+                "</colgroup>"
+                "<thead>"
+                    "<tr>"
+                        "<th>%s</th><th class='text-end'>%s</th><th class='text-end'>%s</th>"
+                    "</tr>"
+                "</thead>"
+            "<tbody>%s</tbody>"
+            "</table>"
+        ) % (
+            _("Project"), old_currency.name, f"{project_rate:.4f}", new_currency.name,
+            format_date(self.env, project_totals['date']),
+            _("Field"), _("Before"), _("After"),
+            project_rows,
+        )
+
+        task_blocks = []
+        for task in self.task_ids.filtered(lambda t: not t.parent_id):
+            task_totals = task._currency_change_task_totals(old_currency, new_currency)
+            task_date = task_totals['date']
+            task_rate = Currency._get_conversion_rate(old_currency, new_currency, company, task_date)
+            # The rate actually applied can be dated earlier than task_date
+            # when there's no exact rate for it -- see res.currency's
+            # _resolve_conversion_rate_date (res_currency.py).
+            actual_task_date = Currency._resolve_conversion_rate_date(old_currency, new_currency, company, task_date)
+
+            field_labels = task.fields_get(['planned_revenue', 'planned_cost'], attributes=['string'])
+            revenue_before, revenue_after = task_totals['revenue']
+            cost_before, cost_after = task_totals['cost']
+            profit_before, profit_after, profit_rounding_diff = task_totals['profit']
+            summary_rows = Markup("").join(
+                Markup("<tr><td>%s</td><td class='text-end'>%s</td><td class='text-end'>%s%s</td></tr>") % (
+                    label,
+                    format_amount(self.env, before, old_currency),
+                    format_amount(self.env, after, new_currency),
+                    self._currency_change_rounding_note(rounding_diff, new_currency),
+                )
+                for label, before, after, rounding_diff in (
+                    (field_labels['planned_revenue']['string'], revenue_before, revenue_after, 0.0),
+                    (field_labels['planned_cost']['string'], cost_before, cost_after, 0.0),
+                    (_("Planned Profit"), profit_before, profit_after, profit_rounding_diff),
+                )
+            )
+            summary_table = Markup(
+                "<table class='table table-sm'>"
+                    "<colgroup>"
+                        "<col style='width:55%%'/>"
+                        "<col style='width:20%%'/><col style='width:25%%'/>"
+                    "</colgroup>"
+                "<thead>"
+                    "<tr>"
+                        "<th>%s</th><th class='text-end'>%s</th><th class='text-end'>%s</th>"
+                    "</tr>"
+                "</thead>"
+                "<tbody>%s</tbody>"
+                "</table>"
+            ) % (_("Field"), _("Before"), _("After"), summary_rows)
+
+            category_tables = []
+            for descriptor in task._get_currency_preview_categories():
+                rows = []
+                for line in task[descriptor['line_field']]:
+                    total_cost = line[line._preview_total_cost_field]
+                    if not total_cost:
+                        continue
+                    rows.append(Markup(
+                        "<tr>"
+                        "<td>%s</td><td class='text-end'>%s</td>"
+                        "<td class='text-end'>%s</td><td class='text-end'>%s</td>"
+                        "</tr>"
+                    ) % (
+                        line._preview_item_name(),
+                        line[line._preview_qty_field],
+                        format_amount(self.env, line[line._preview_unit_cost_field], old_currency),
+                        format_amount(self.env, total_cost, old_currency),
+                    ))
+                if not rows:
+                    continue
+                category_tables.append(Markup(
+                    "<p class='mb-1 mt-2'><strong>%s</strong></p>"
+                    "<table class='table table-sm' style='table-layout:fixed;width:100%%'>"
+                        "<colgroup>"
+                            "<col style='width:40%%'/><col style='width:15%%'/>"
+                            "<col style='width:20%%'/><col style='width:25%%'/>"
+                        "</colgroup>"
+                    "<thead>"
+                        "<tr>"
+                            "<th>%s</th>"
+                            "<th class='text-end'>%s</th>"
+                            "<th class='text-end'>%s</th>"
+                            "<th class='text-end'>%s</th>"
+                        "</tr>"
+                    "</thead>"
+                    "<tbody>%s</tbody>"
+                    "</table>"
+                ) % (
+                    descriptor['label'],
+                    _("Item"), _("Qty"), _("Initial Unit Cost"), _("Initial Total Cost"),
+                    Markup("").join(rows),
+                ))
+
+            # Skip only a task with nothing at all to report -- no revenue,
+            # no cost, no affected items.
+            if not category_tables and not revenue_before and not cost_before:
+                continue
+
+            date_text = format_date(self.env, task_date)
+            if actual_task_date != task_date:
+                date_text = _("%(requested)s (rate as of %(actual)s)") % {
+                    'requested': date_text,
+                    'actual': format_date(self.env, actual_task_date),
+                }
+
+            task_blocks.append(Markup(
+                "<p class='mb-1'><strong>%s</strong> — 1 %s = %s %s (%s)</p>%s%s"
+            ) % (
+                task.name, old_currency.name, f"{task_rate:.4f}", new_currency.name,
+                date_text,
+                summary_table,
+                Markup("").join(category_tables),
+            ))
+
+        if not task_blocks:
+            return
+
+        header_text = _("Currency changed from %(old)s to %(new)s on %(date)s.") % {
+            'old': old_currency.name,
+            'new': new_currency.name,
+            'date': format_date(self.env, fields.Date.context_today(self)),
+        }
+        description = Markup("<p>%s</p>") % header_text + project_block + Markup("").join(task_blocks)
+
+        update = self.env['project.update'].create({
+            'project_id': self.id,
+            'name': _("Currency Change: %(old)s → %(new)s") % {
+                'old': old_currency.name,
+                'new': new_currency.name,
+            },
+            # Keep current project status
+            'status': self.last_update_status if self.last_update_status != 'to_define' else 'on_track',
+            'description': description,
+        })
+
+        link_sentence = _("Currency change logged: %(link)s") % {'link': update._get_html_link()}
+        self.message_post(
+            body=Markup(f"<p>{link_sentence}</p>"),
+            subject=_("Currency Change"),
+            subtype_xmlid='mail.mt_note',
+        )
 
     def _compute_count_docs(self):
         procurement_obj = self.env['project.site.procurement']
@@ -500,11 +734,16 @@ class Project(models.Model):
         taskModel = self.env['project.task']
         stageModel = self.env['project.task.type']
         for s in self:
+            company = s.company_id or self.env.company
+            if not company.main_task_create:
+                continue
             stage = stageModel.search([('project_ids','in',[s.id])], limit=1, order='sequence ASC')
             taskmanagement = taskModel.search([('project_id', '=', s.id), ('site_management','=',True)])
+           
             if not taskmanagement:
                 taskModel.create({
-                    'name': _("Construction Management"),
+                    # 'name': _("Construction Management"),
+                    'name': company.main_task_name,
                     'site_management': True,
                     'project_id': s.id,
                     'stage_id': stage and stage.id or None,
@@ -516,9 +755,11 @@ class Project(models.Model):
         res = super(Project, self).create(vals_list)
 
         for project, val in zip(res, vals_list):
+            if 'currency_id' in val:
+                continue
             sale_line = self.env['sale.order.line'].browse(val.get('sale_line_id'))
-            currency = sale_line.order_id.pricelist_id.currency_id
-            if currency:
+            currency = (sale_line.order_id.pricelist_id or project.pricelist_id).currency_id
+            if currency and currency != project.currency_id:
                 # Correcting the just-created default before the project has
                 # any tasks or history yet -- not a real currency switch, so
                 # skip logging/conversion (create()'s own history seed right

@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "2c86d3bf-f297-5ffd-8ab2-02cd163a85a5",
-   "name": "Materiale",
+   "name": "Materials",
    "colNumber": 8,
    "rowNumber": 200,
    "rows": {
@@ -111,19 +111,19 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Aprovizionare materiale](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
-    "A2": "Materialele planificate pe task-uri: ce e de comandat și de recepționat. Valori la costul unitar planificat.",
-    "A7": "[Stare aprovizionare](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
-    "A11": "[Materiale întârziate](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_material_report_menu)",
-    "A12": "Data de necesar a trecut și cantitatea recepționată e sub cea planificată.",
-    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "B14": "=ODOO.LIST.HEADER(1,\"product_id\",\"Material\")",
-    "C14": "=ODOO.LIST.HEADER(1,\"planned_date\",\"Necesar la\")",
-    "D14": "=ODOO.LIST.HEADER(1,\"planned_qty\",\"Planificat\")",
-    "E14": "=ODOO.LIST.HEADER(1,\"received_qty\",\"Recepționat\")",
-    "F14": "=ODOO.LIST.HEADER(1,\"uom_id\",\"UM\")",
-    "G14": "=ODOO.LIST.HEADER(1,\"to_receive_value\",\"De recepționat\")",
-    "H14": "=ODOO.LIST.HEADER(1,\"status\",\"Stare\")",
+    "A1": "[Material Supply](odoo://view/{\"name\": \"Material Supply\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.material.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Materials planned on tasks: what is to order and to receive. Values at planned unit cost.\")",
+    "A7": "[Supply Status](odoo://view/{\"name\": \"Material Supply\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.material.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A11": "[Late Materials](odoo://view/{\"name\": \"Material Supply\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.material.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A12": "=_t(\"The need date has passed and the received quantity is below the planned one.\")",
+    "A14": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "B14": "=ODOO.LIST.HEADER(1,\"product_id\",_t(\"Material\"))",
+    "C14": "=ODOO.LIST.HEADER(1,\"planned_date\",_t(\"Needed By\"))",
+    "D14": "=ODOO.LIST.HEADER(1,\"planned_qty\",_t(\"Planned\"))",
+    "E14": "=ODOO.LIST.HEADER(1,\"received_qty\",_t(\"Received\"))",
+    "F14": "=ODOO.LIST.HEADER(1,\"uom_id\",_t(\"UoM\"))",
+    "G14": "=ODOO.LIST.HEADER(1,\"to_receive_value\",_t(\"To Receive\"))",
+    "H14": "=ODOO.LIST.HEADER(1,\"status\",_t(\"Status\"))",
     "A15": "=ODOO.LIST(1,1,\"project_id\")",
     "B15": "=ODOO.LIST(1,1,\"product_id\")",
     "C15": "=ODOO.LIST(1,1,\"planned_date\")",
@@ -357,7 +357,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "Necomandat"
+       "=_t(\"Not Ordered\")"
       ],
       "style": {
        "fillColor": "#FDE2E1",
@@ -375,7 +375,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "parțial"
+       "=_t(\"Partially Ordered\")"
       ],
       "style": {
        "fillColor": "#FEF3C7",
@@ -393,7 +393,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "De recepționat"
+       "=_t(\"To Receive\")"
       ],
       "style": {
        "fillColor": "#DBEAFE",
@@ -413,11 +413,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Valoare planificată",
+       "text": "Planned Value",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -426,7 +426,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "8f5d00b7-feaf-5272-af0f-dd6f893bb7c8"
      },
      "offset": {
@@ -444,11 +444,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "De comandat",
+       "text": "To Order",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -457,7 +457,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B9",
+      "baseline": "Data!B9",
       "chartId": "7c594c8a-9e68-5ba6-b548-977df22bbf69"
      },
      "offset": {
@@ -475,11 +475,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "De recepționat",
+       "text": "To Receive",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "text",
@@ -488,7 +488,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "9dbd5487-e635-5317-abd1-c6f93d50522e"
      },
      "offset": {
@@ -506,7 +506,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Valoare pe stare",
+       "text": "Value by Status",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -516,24 +516,24 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B11:B12",
+        "dataRange": "Data!B11:B12",
         "backgroundColor": "#DC2626"
        },
        {
-        "dataRange": "Date!C11:C12",
+        "dataRange": "Data!C11:C12",
         "backgroundColor": "#F59E0B"
        },
        {
-        "dataRange": "Date!D11:D12",
+        "dataRange": "Data!D11:D12",
         "backgroundColor": "#3B82F6"
        },
        {
-        "dataRange": "Date!E11:E12",
+        "dataRange": "Data!E11:E12",
         "backgroundColor": "#16A34A"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A12",
+      "labelRange": "Data!A12",
       "axesDesign": {},
       "chartId": "1d0f65a5-7131-53c6-9b58-0cbdbc096e58"
      },
@@ -552,7 +552,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "De recepționat pe șantier",
+       "text": "To Receive by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -634,7 +634,7 @@
   },
   {
    "id": "a42354dc-895f-5433-8505-7f820df0f5f0",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -671,19 +671,19 @@
     "A5": "received_value",
     "B5": "=PIVOT.VALUE(1,\"received_value\")",
     "A6": "ordered_txt",
-    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" comandat\"",
+    "B6": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" \"&_t(\"ordered\")",
     "A7": "received_txt",
-    "B7": "=TEXT(IFERROR(B5/B1,0),\"0%\")&\" recepționat\"",
-    "A8": "Întârziate",
+    "B7": "=TEXT(IFERROR(B5/B1,0),\"0%\")&\" \"&_t(\"received\")",
+    "A8": "Late",
     "B8": "=IFERROR(PIVOT.VALUE(3,\"__count\",\"is_late\",\"true\"),0)",
     "A9": "late_txt",
-    "B9": "=B8&\" materiale întârziate\"",
-    "A11": "Stare",
-    "B11": "Necomandat",
-    "C11": "Comandat parțial",
-    "D11": "De recepționat",
-    "E11": "Recepționat",
-    "A12": "Valoare planificată",
+    "B9": "=B8&\" \"&_t(\"late materials\")",
+    "A11": "=_t(\"Status\")",
+    "B11": "=_t(\"Not Ordered\")",
+    "C11": "=_t(\"Partially Ordered\")",
+    "D11": "=_t(\"To Receive\")",
+    "E11": "=_t(\"Received\")",
+    "A12": "=_t(\"Planned Value\")",
     "B12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"0_not_ordered\"),0)",
     "C12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"1_partial\"),0)",
     "D12": "=IFERROR(PIVOT.VALUE(2,\"planned_value\",\"status\",\"2_to_receive\"),0)",
@@ -785,7 +785,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.material.report",
    "domain": [],
    "context": {},
@@ -841,7 +841,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe stare",
+   "name": "By Status",
    "model": "construction.site.material.report",
    "domain": [],
    "context": {},
@@ -885,7 +885,7 @@
    "type": "ODOO",
    "id": "3",
    "formulaId": "3",
-   "name": "Întârziate",
+   "name": "Late",
    "model": "construction.site.material.report",
    "domain": [],
    "context": {},
@@ -932,35 +932,35 @@
   {
    "id": "8f787913-a067-5427-bd52-b363156011a0",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "410a15c3-6b34-57f1-a6fc-d44ea9484fe0",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "b673fac9-21dc-5a91-88ce-5de524362019",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "0237f296-0422-520a-9acd-c183a03a0837",
    "type": "relation",
-   "label": "Categorie material",
+   "label": "Material Category",
    "modelName": "product.category",
    "defaultValueDisplayNames": []
   },
   {
    "id": "a8348649-5c17-54e1-8c32-04be2d7b9c8b",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {
@@ -974,7 +974,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "Întârziate",
+   "name": "Late",
    "model": "construction.site.material.report",
    "domain": [
     [
@@ -1025,11 +1025,5 @@
   }
  },
  "listNextId": 2,
- "chartOdooMenusReferences": {
-  "8f5d00b7-feaf-5272-af0f-dd6f893bb7c8": "construction_site_dashboard.construction_site_material_report_menu",
-  "7c594c8a-9e68-5ba6-b548-977df22bbf69": "construction_site_dashboard.construction_site_material_report_menu",
-  "9dbd5487-e635-5317-abd1-c6f93d50522e": "construction_site_dashboard.construction_site_material_report_menu",
-  "1d0f65a5-7131-53c6-9b58-0cbdbc096e58": "construction_site_dashboard.construction_site_material_report_menu",
-  "6ae6f930-4f7a-5c3b-ae19-01259f8dae25": "construction_site_dashboard.construction_site_material_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

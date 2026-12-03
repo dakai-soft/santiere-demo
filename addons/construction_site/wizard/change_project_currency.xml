@@ -7,13 +7,104 @@
         <field name="type">form</field>
         <field name="arch" type="xml">
             <form string="Change Project Currency">
-                <group>
+                <group invisible="state != 'select'">
                     <field name="project_id" readonly="1" invisible="1"/>
                     <field name="current_currency_id"/>
                     <field name="new_currency_id"/>
                 </group>
+                
+                <group invisible="state != 'preview'" readonly="1" >
+                    <group>
+                        <label for="total_planned_revenue_before"/>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <field name="total_planned_revenue_before"
+                                string="Project Total Revenue"
+                                widget="monetary"
+                                options="{'currency_field': 'current_currency_id'}"
+                                class="oe_inline"
+                                readonly="1"/>
+                            <i class="fa fa-long-arrow-right" style="margin-bottom:0.35rem"/>
+                            <field name="total_planned_revenue_after"
+                                string="Revenue (After)"
+                                nolabel="1"
+                                widget="monetary"
+                                options="{'currency_field': 'new_currency_id'}"
+                                class="oe_inline"
+                                readonly="1"/>
+                            <span class="small text-success" invisible="total_planned_revenue_rounding_diff &lt;= 0">
+                                (+<field name="total_planned_revenue_rounding_diff" nolabel="1" widget="monetary"
+                                    options="{'currency_field': 'new_currency_id'}" class="oe_inline" readonly="1"/> rounding)
+                            </span>
+                            <span class="small text-danger" invisible="total_planned_revenue_rounding_diff &gt;= 0">
+                                (<field name="total_planned_revenue_rounding_diff" nolabel="1" widget="monetary"
+                                    options="{'currency_field': 'new_currency_id'}" class="oe_inline" readonly="1"/> rounding)
+                            </span>
+                        </div>
+                    </group>
+                    <group>
+                        <label for="total_planned_expense_before"/>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <field name="total_planned_expense_before"
+                                string="Project Total Expense"
+                                widget="monetary"
+                                options="{'currency_field': 'current_currency_id'}"
+                                class="oe_inline"
+                                readonly="1"/>
+                            <i class="fa fa-long-arrow-right" style="margin-bottom:0.35rem"/>
+                            <field name="total_planned_expense_after"
+                                string="Expense (After)"
+                                nolabel="1"
+                                widget="monetary"
+                                options="{'currency_field': 'new_currency_id'}"
+                                class="oe_inline"
+                                readonly="1"/>
+                            <span class="small text-success" invisible="total_planned_expense_rounding_diff &lt;= 0">
+                                (+<field name="total_planned_expense_rounding_diff" nolabel="1" widget="monetary"
+                                    options="{'currency_field': 'new_currency_id'}" class="oe_inline" readonly="1"/> rounding)
+                            </span>
+                            <span class="small text-danger" invisible="total_planned_expense_rounding_diff &gt;= 0">
+                                (<field name="total_planned_expense_rounding_diff" nolabel="1" widget="monetary"
+                                    options="{'currency_field': 'new_currency_id'}" class="oe_inline" readonly="1"/> rounding)
+                            </span>
+                        </div>
+                    </group>
+                    
+                    <hr class="col-12 col-lg-12"/>
+
+                    <div class="text-muted small ms-2">
+                        Project rate: 1
+                        <field name="current_currency_id" nolabel="1" class="oe_inline"/>
+                        =
+                        <field name="project_exchange_rate" nolabel="1" class="oe_inline" options="{'digits': [0, 4]}" readonly="1"/>
+                        <field name="new_currency_id" nolabel="1" class="oe_inline ms-1" readonly="1" />
+                        &#160;·
+                        <field name="project_rate_date" nolabel="1" class="oe_inline" readonly="1"/>
+                        <span invisible="project_rate_date == project_actual_rate_date" class="text-muted">
+                            (rate as of
+                            <field name="project_actual_rate_date" nolabel="1" class="oe_inline" readonly="1"/>)
+                        </span>
+                    </div>
+                </group>
+
+                <group invisible="state != 'preview'" readonly="1">
+                    <field name="preview_lines" nolabel="1" invisible="1">
+                        <list create="0" delete="0" readonly="1">
+                            <field name="task_name"/>
+                            <field name="field_name" string="Field"/>
+                            <field name="before_amount" string="Before"/>
+                            <field name="before_currency_id" string="From"/>
+                            <field name="after_amount" string="After"/>
+                            <field name="after_currency_id" string="To"/>
+                        </list>
+                    </field>
+                    <field name="preview_lines" widget="task_accordion" nolabel="1"/>
+                </group>
+
                 <footer>
-                    <button name="action_confirm" string="Change Currency" class="oe_highlight" type="object"
+                    <button name="action_preview" string="Preview" type="object"
+                            invisible="state != 'select'" class="oe_highlight"/>
+                    <button name="action_confirm" string="Change Currency" type="object"
+                            invisible="state != 'preview'" class="oe_highlight"
                             confirm="Are you sure you want to change the project currency? Every cost and price on its tasks will be converted."/>
                     <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
@@ -21,4 +112,4 @@
         </field>
     </record>
 
-</odoo>
+</odoo>   

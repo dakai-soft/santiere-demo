@@ -9,9 +9,9 @@ class ProjectProject(models.Model):
     _inherit = "project.project"
 
     site_state = fields.Selection(
-        SITE_STATE_SELECTION, string="Stare șantier",
+        SITE_STATE_SELECTION, string="Site Status",
         compute="_compute_site_state", search="_search_site_state",
-        help="În execuție, în garanție sau închis; folosit de filtrele din dashboard-uri.",
+        help="In execution, under warranty or closed; used by the dashboard filters.",
     )
 
     def _portfolio(self):

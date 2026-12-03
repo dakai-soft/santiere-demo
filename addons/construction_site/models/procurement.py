@@ -13,24 +13,24 @@ _logger = logging.getLogger(__name__)
 class MakeProcurement(models.Model):
     _name = "project.site.procurement"
     _inherit = ['portal.mixin', 'mail.thread', 'mail.activity.mixin']
-    _description = _("Procurement Document")
+    _description = "Procurement Document"
 
     name = fields.Char(default='/')
-    task_id = fields.Many2one("project.task", _("Parent Task"), ondelete="cascade")
-    project_id = fields.Many2one("project.project", _("Project"))
+    task_id = fields.Many2one("project.task", "Parent Task", ondelete="cascade")
+    project_id = fields.Many2one("project.project", "Project")
     posible_wh_ids = fields.Many2many("stock.warehouse", compute="_compute_wh_ids")
-    warehouse_id = fields.Many2one("stock.warehouse", string=_("Destination warehouse"))
-    location_id = fields.Many2one("stock.location", related="warehouse_id.lot_stock_id", string=_("Warehouse"))
-    task_product_ids = fields.One2many("project.site.procurement.product", "procurement_id", string=_("Replenishment tasks"))
-    route_id = fields.Many2one("stock.route", _("Prefered Route"))
+    warehouse_id = fields.Many2one("stock.warehouse", string="Destination warehouse")
+    location_id = fields.Many2one("stock.location", related="warehouse_id.lot_stock_id", string="Warehouse")
+    task_product_ids = fields.One2many("project.site.procurement.product", "procurement_id", string="Replenishment tasks")
+    route_id = fields.Many2one("stock.route", "Prefered Route")
     route_type = fields.Selection([
                 ('buy', 'Buy'),
                 ('transfer', 'Transfer'),
                 ])
     procurement_type = fields.Selection([
-            ('in_site',_("To Construction Site")),
-            ('in_supply_warehouse', _("To supply warehouse"))
-            ], string=_("Procurement Type"), default='in_site', required=True)
+            ('in_site',"To Construction Site"),
+            ('in_supply_warehouse', "To supply warehouse")
+            ], string="Procurement Type", default='in_site', required=True)
     state = fields.Selection(
         [
             ('draft','Draft'),
@@ -306,7 +306,7 @@ class MakeProcurement(models.Model):
         self.action_presave_form()
         
         if self.env.user not in self.purchase_inform_user_ids:
-            raise ValidationError("Action forbiden!\nYou'r not one of the purchase users.")
+            raise ValidationError("Action forbiden!\nYou're not one of the purchase users.")
 
         if not all(self.task_product_ids.mapped(lambda x: len(x.supplier_id)==1)):
             raise ValidationError("All product for procurement need at last one supplier:\n" +
@@ -331,15 +331,19 @@ class MakeProcurement(models.Model):
             
         self.state = 'done'
         self.executed_date = fields.Datetime().now()
-        if self.purchase_line_ids:
-            orders = self.purchase_line_ids.mapped("order_id")
+        purchase_lines = self.sudo().purchase_line_ids
+        if purchase_lines:
+            orders = purchase_lines.mapped("order_id")
             orders.write({
                 'user_id': self.env.user.id,
             })
             for order in orders:
+                task = purchase_lines.filtered(lambda line: line.order_id == order).task_id
+                if task and len(task) == 1:
+                    order.write({'task_id': task[0].id})
                 # Posted as a 'notification', so it is not mirrored back on the
                 # procurement it already points to.
-                order.message_post_with_source(
+                order.sudo().message_post_with_source(
                     'mail.message_origin_link',
                     render_values={'self': order, 'origin': self},
                     subtype_xmlid='mail.mt_note',
@@ -417,14 +421,14 @@ class MakeProcurementProduct(models.Model):
     _inherit = ['portal.mixin', 'mail.thread']
 
     procurement_id = fields.Many2one("project.site.procurement", ondelete="cascade")
-    project_id = fields.Many2one("project.project", _("Project"), required=True)
+    project_id = fields.Many2one("project.project", "Project", required=True)
     company_id = fields.Many2one("res.company", related="project_id.company_id", store=True, index=True)
-    task_id = fields.Many2one("project.task", _("Task"), required=True, ondelete="cascade",  domain="[('project_id', '=', project_id)]")
+    task_id = fields.Many2one("project.task", "Task", required=True, ondelete="cascade",  domain="[('project_id', '=', project_id)]")
     task_product_id = fields.Many2one("project.task.product")
-    product_id = fields.Many2one("product.product", string=_("Product"), required=True)
-    to_procure_qty = fields.Float(string=_("Procure Qty"), required=True)
-    product_uom_id = fields.Many2one("uom.uom", string=_("UOM"), related="product_id.uom_id", store=True)
-    planned_date = fields.Date(string=_("Planned Receive Date"), default=fields.Date.today)
+    product_id = fields.Many2one("product.product", string="Product", required=True)
+    to_procure_qty = fields.Float(string="Procure Qty", required=True)
+    product_uom_id = fields.Many2one("uom.uom", string="UOM", related="product_id.uom_id", store=True)
+    planned_date = fields.Date(string="Planned Receive Date", default=fields.Date.today)
     supplier_id = fields.Many2one("res.partner")
     restrict_product = fields.Boolean(default=False)
     name = fields.Text(string='Description')

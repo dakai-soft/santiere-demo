@@ -8,12 +8,23 @@ class TaskSubcontracting(models.Model):
     _description = "Subcontracting linked to Site Work"
     _order = "sequence,id"
     _inherit = ["currency.mixin", "project.task.cashflow.mixin"]
-    _price_fields = ["planned_cost_unit","effective_cost_unit","effective_cost"]
+    # planned_cost itself must convert too, not just planned_cost_unit: with
+    # task_edit_price, _compute_planned_cost deliberately leaves a manually
+    # set total untouched (see its own comment), so nothing would otherwise
+    # convert it -- it would keep its old-currency number, now silently
+    # misread as the new currency. Same reasoning as
+    # project.task.product's unit_cost_override.
+    _price_fields = ["planned_cost_unit", "planned_cost", "effective_cost_unit", "effective_cost"]
     _effective_price_fields = ["effective_cost_unit","effective_cost"]
     _cashflow_category = "subcon"
     _cashflow_link_field = "subcontracting_id"
     # Subcontractarea nu are dată proprie: se planifică pe orizontul sarcinii.
     _cashflow_date_field = None
+
+    # Currency-change preview metadata (see currency.mixin)
+    _preview_qty_field = "planned_qty"
+    _preview_unit_cost_field = "planned_cost_unit"
+    _preview_total_cost_field = "planned_cost"
 
     @property
     def _effective_conversion_date(self):
@@ -22,20 +33,20 @@ class TaskSubcontracting(models.Model):
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
-    task_id = fields.Many2one("project.task", string=_("Task"), ondelete="cascade")
+    task_id = fields.Many2one("project.task", string="Task", ondelete="cascade")
     project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
-    product_id = fields.Many2one("product.product", string=_("Product"), copy=False, required=True)
+    product_id = fields.Many2one("product.product", string="Product", copy=False, required=True)
 
     # Float, not Integer: a unit cost of 7.8 lei is a unit cost of 7.8 lei,
     # and rounding it to 8 on the way in silently moved every planned total.
     planned_cost_unit = fields.Float(string="Planned Unit Cost")
     effective_cost_unit = fields.Float(string="Effective Unit Cost")
-    planned_qty = fields.Float(string=_("Planned Qty"))
-    effective_qty = fields.Float(string=_("Effective Qty"))
+    planned_qty = fields.Float(string="Planned Qty")
+    effective_qty = fields.Float(string="Effective Qty")
 
     planned_cost = fields.Float(
-        string=_("Planned Cost"), compute="_compute_planned_cost", store=True,
+        string="Planned Cost", compute="_compute_planned_cost", store=True,
         # readonly=False is what actually makes the cost editable with
         # task_edit_price. Without it Odoo treats the field as a readonly
         # computed field, and then: an onchange on an existing line recomputes
@@ -47,12 +58,12 @@ class TaskSubcontracting(models.Model):
     )
     planned_cost_company = fields.Float(compute="_compute_planned_cost_company", store=True)
     effective_cost = fields.Float(
-        string=_("Effective Cost"), compute="_compute_effective_cost", store=True
+        string="Effective Cost", compute="_compute_effective_cost", store=True
     )
     effective_cost_company = fields.Float(compute="_compute_effective_cost", store=True)
     currency_id = fields.Many2one(related="task_id.currency_id")
     analytic_account_line_id = fields.Many2one('account.analytic.line', ondelete="cascade")
-    purchase_order_line_id = fields.Many2one("purchase.order.line", _("Purchase Order Line"), ondelete="cascade")
+    purchase_order_line_id = fields.Many2one("purchase.order.line", "Purchase Order Line", ondelete="cascade")
     name = fields.Text(
             string='Description', compute='_compute_name', store=True, readonly=False)
     remarks = fields.Text(string='Remarks', readonly=False)
@@ -101,16 +112,6 @@ class TaskSubcontracting(models.Model):
             else:
                 s.ord = 0
 
-    def convert_price(self, price, from_currency, date=None):
-        date = date or fields.Date.today()
-        if self.currency_id != from_currency:
-            return from_currency._convert(
-                price,
-                self.currency_id,
-                self.task_id.company_id or self.env.company,
-                date,
-            )
-        return price
 
     def convert_company(self, price, from_currency, date=None):
         date = date or fields.Date.today()
@@ -241,3 +242,8 @@ class TaskSubcontracting(models.Model):
         analytic_lines.unlink()
         # self._incrementParentTask(tasks=tasks)
         return res
+
+
+class ProjectTaskSubcontractingCategory(models.Model):
+    _name = "project.task.subcontracting"
+    _inherit = ["project.task.subcontracting", "construction.site.product.category.snapshot"]

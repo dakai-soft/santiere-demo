@@ -1,39 +1,45 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site_equipment
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-28 11:31+0000\n"
-"PO-Revision-Date: 2026-05-28 11:31+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "<b>COST ECHIPAMENTE:</b>"
-msgstr ""
+msgid "<b>Actual Cost:</b>"
+msgstr "<b>Cost efectiv:</b>"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "<b>Cost efectiv:</b>"
-msgstr "Cost efectiv"
+msgid "<b>EQUIPMENT COST:</b>"
+msgstr "<b>COST UTILAJE:</b>"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "<b>Cost planificat:</b>"
-msgstr "Cost planificat"
+msgid "<b>Planned Cost:</b>"
+msgstr "<b>Cost planificat:</b>"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
 msgid "<span>Equipment Report</span>"
-msgstr ""
+msgstr "<span>Raport utilaje</span>"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Actual Cost"
+msgstr "Cost efectiv"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Actual Duration"
+msgstr "Durată efectivă"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__analytic_account_line_id
@@ -43,7 +49,17 @@ msgstr "Linie cont analitic"
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__user_ids
 msgid "Assignees"
-msgstr ""
+msgstr "Alocați"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__budget_line_id
+msgid "Budget Line"
+msgstr "Linie de buget"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__category
+msgid "Category"
+msgstr "Categorie"
 
 #. module: construction_site_equipment
 #: model:ir.model,name:construction_site_equipment.model_res_company
@@ -51,29 +67,30 @@ msgid "Companies"
 msgstr "Companii"
 
 #. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__company_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__company_id
 msgid "Company"
-msgstr ""
+msgstr "Companie"
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Cost echipament/ora"
-msgstr "Cost echipament/oră"
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Cost efectiv"
-msgstr ""
+#: model:ir.model,name:construction_site_equipment.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr "Profitabilitate șantier"
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Cost planificat"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__conversion_history
+msgid "Conversion History"
+msgstr "Istoric conversii"
 
 #. module: construction_site_equipment
 #: model:ir.model,website_form_label:construction_site_equipment.model_project_task
 msgid "Create a Task"
-msgstr "Creați o sarcină"
+msgstr "Creați un obiectiv"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__create_uid
@@ -83,33 +100,40 @@ msgstr "Creat de"
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__create_date
 msgid "Created on"
-msgstr "Creat în"
+msgstr "Creat la"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__currency_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__currency_id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__currency_id
 msgid "Currency"
-msgstr "Moneda"
+msgstr "Monedă"
 
 #. module: construction_site_equipment
 #. odoo-python
 #: code:addons/construction_site_equipment/model/project_project.py:0
 msgid "Delivery from Supply WH"
-msgstr ""
+msgstr "Livrare din depozitul de aprovizionare"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__description
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__description
 msgid "Description"
-msgstr ""
+msgstr "Descriere"
+
+#. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr "Linii de buget detaliate"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cash_flow_report__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_project__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_site_invoice__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_cost_product_report__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__display_name
 #: model:ir.model.fields,field_description:construction_site_equipment.field_res_company__display_name
@@ -117,82 +141,94 @@ msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Durata efectiva"
-msgstr "Durata efectivă"
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
+msgid "Effective"
+msgstr "Efectiv"
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Echipament"
-msgstr ""
-
-#. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_cost
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_cost
 msgid "Effective Cost"
-msgstr "Cost Efectiv"
+msgstr "Cost efectiv"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr "Cost efectiv (companie)"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_cost_company
+msgid "Effective Cost Company"
+msgstr "Cost efectiv companie"
+
+#. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__effective_hours
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__effective_hours
 msgid "Effective Hours"
-msgstr "Durată Efectiva"
+msgstr "Ore efective"
 
 #. module: construction_site_equipment
 #. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
+#: code:addons/construction_site_equipment/model/project_task.py:0
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__equipment_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_ok
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__task_equipment_ids
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__equipment_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__equipment_id
+#: model:ir.model.fields.selection,name:construction_site_equipment.selection__project_cashflow_budget_line__category__equipment
+#: model:ir.ui.menu,name:construction_site_equipment.construction_site_menu_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
 msgid "Equipment"
-msgstr "Echipament"
+msgstr "Utilaje"
 
 #. module: construction_site_equipment
 #. odoo-python
 #: code:addons/construction_site_equipment/model/create_invoice.py:0
 #: code:addons/construction_site_equipment/model/project_task_equipment.py:0
 msgid "Equipment %s"
-msgstr ""
+msgstr "Utilaj %s"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_cost
 msgid "Equipment Cost"
-msgstr "Cost Echipament"
+msgstr "Cost utilaje"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_cost_company
+msgid "Equipment Cost Company"
+msgstr "Cost utilaje companie"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
+msgid "Equipment Cost/Hour"
+msgstr "Cost utilaj/oră"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
 msgid "Equipment Costs"
-msgstr "Cost Echipamente"
+msgstr "Costuri utilaje"
 
 #. module: construction_site_equipment
 #. odoo-python
 #: code:addons/construction_site_equipment/model/project_project.py:0
 msgid "Equipment Items"
-msgstr ""
+msgstr "Utilaje"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_planned_cost
 msgid "Equipment Planned Cost"
-msgstr "Cost planificat echipamente"
+msgstr "Cost planificat utilaje"
 
 #. module: construction_site_equipment
-#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__task_equipment_ids
-#: model:ir.ui.menu,name:construction_site_equipment.construction_site_menu_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.view_task_form2_inherited
-msgid "Equipments"
-msgstr "Utilaje"
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__equipment_planned_cost_company
+msgid "Equipment Planned Cost Company"
+msgstr "Cost planificat utilaje companie"
 
 #. module: construction_site_equipment
 #: model:ir.model,name:construction_site_equipment.model_project_task_equipment
-msgid "Equipments linked to Site Work"
-msgstr "Echipamente pe șantier"
+msgid "Equipment linked to Site Work"
+msgstr "Utilaje asociate lucrării de șantier"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__hour_cost
@@ -200,15 +236,32 @@ msgid "Hour Cost"
 msgstr "Cost pe oră"
 
 #. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__hour_cost_company
+msgid "Hour Cost Company"
+msgstr "Cost orar companie"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,help:construction_site_equipment.field_project_task_equipment__unit_cost_override
+msgid ""
+"Hour cost named by the plan this line came from, instead of the machine's "
+"own cost. Zero means no cost was named."
+msgstr ""
+"Costul orar indicat de planul din care provine această linie, în locul "
+"costului propriu al utilajului. Zero înseamnă că nu s-a indicat niciun cost."
+
+#. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cash_flow_report__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_cashflow_budget_line__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_project__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_site_invoice__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_cost_product_report__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_res_company__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__invoiced_hours
@@ -218,59 +271,66 @@ msgstr "Ore facturate"
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__write_uid
 msgid "Last Updated by"
-msgstr "Ultima modificare de"
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__write_date
 msgid "Last Updated on"
-msgstr "Ultima modificare de"
+msgstr "Ultima actualizare la"
 
 #. module: construction_site_equipment
 #: model:ir.model,name:construction_site_equipment.model_maintenance_equipment
 msgid "Maintenance Equipment"
-msgstr "Echipament de mentenanță"
+msgstr "Utilaj de mentenanță"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__ord
 msgid "Ord"
-msgstr "Nr."
+msgstr "Nr. crt."
 
 #. module: construction_site_equipment
-#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
-msgid "Ore planificate"
-msgstr ""
-
-#. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__parent_id
 msgid "Parent Task"
-msgstr ""
+msgstr "Obiectiv principal"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_cost
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
 msgid "Planned Cost"
 msgstr "Cost planificat"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_date
-msgid "Planned Date"
-msgstr "Data planificată"
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr "Cost planificat (companie)"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_cost_company
+msgid "Planned Cost Company"
+msgstr "Cost planificat companie"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_date
+msgid "Planned Date"
+msgstr "Dată planificată"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__unit_cost_override
+msgid "Planned Hour Cost Given"
+msgstr "Cost orar planificat indicat"
+
+#. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__planned_hours
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__planned_hours
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.construction_cost_structure_equipment
 msgid "Planned Hours"
 msgstr "Ore planificate"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
+msgid "Planning"
+msgstr "Planificare"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_total_planned
@@ -280,7 +340,7 @@ msgstr "Preț total planificat"
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_total_received
 msgid "Price Total Received"
-msgstr "Preț total receptionat"
+msgstr "Preț total recepționat"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__price_unit
@@ -288,62 +348,61 @@ msgid "Price Unit"
 msgstr "Preț unitar"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model,name:construction_site_equipment.model_project_project
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__project_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__project_id
 msgid "Project"
 msgstr "Proiect"
 
 #. module: construction_site_equipment
+#: model:ir.model,name:construction_site_equipment.model_project_cash_flow_report
+msgid "Project Cash Flow Report (Daily)"
+msgstr "Raport cash flow proiect (zilnic)"
+
+#. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_report_pivot
 msgid "Project Equipment Pivot"
-msgstr ""
+msgstr "Pivot utilaje proiect"
 
 #. module: construction_site_equipment
 #: model:ir.model,name:construction_site_equipment.model_project_task_equipment_report
 msgid "Project Equipment Purchase"
-msgstr ""
+msgstr "Achiziție utilaje proiect"
 
 #. module: construction_site_equipment
 #: model:ir.actions.act_window,name:construction_site_equipment.project_task_equipment_report_action
 msgid "Project Equipment Report"
-msgstr ""
+msgstr "Raport utilaje proiect"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__manager_id
 msgid "Project Manager"
-msgstr ""
+msgstr "Manager proiect"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment-report_graph
 msgid "Project Product Procurement Graph"
-msgstr ""
+msgstr "Grafic aprovizionare pe proiect"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__project_status_id
 msgid "Project State"
-msgstr ""
+msgstr "Stare proiect"
+
+#. module: construction_site_equipment
+#: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__remarks
+msgid "Remarks"
+msgstr "Observații"
 
 #. module: construction_site_equipment
 #: model:ir.ui.menu,name:construction_site_equipment.project_task_equipment_report_menu
 msgid "Report Equipment"
-msgstr ""
-
-#. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
-msgid "Responsible"
-msgstr ""
+msgstr "Raport utilaje"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__sale_hour_price
 msgid "Sale Hour Price"
-msgstr "Preț Vănzare Ore"
+msgstr "Preț vânzare oră"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__sequence
@@ -353,30 +412,30 @@ msgstr "Secvență"
 #. module: construction_site_equipment
 #: model:ir.model,name:construction_site_equipment.model_project_site_invoice
 msgid "Settlement/invoicing"
-msgstr "Wizard Facturare"
+msgstr "Decont/facturare"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/model/project_task_equipment.py:0
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model,name:construction_site_equipment.model_project_task
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment__task_id
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__task_id
 msgid "Task"
-msgstr "Sarcină"
+msgstr "Obiectiv"
 
 #. module: construction_site_equipment
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_form
 #: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_view_list
 msgid "Task Equipment"
-msgstr "Echipamente/Obiectiv"
+msgstr "Utilaje pe obiectiv"
 
 #. module: construction_site_equipment
-#. odoo-python
-#: code:addons/construction_site_equipment/reports/report_equipment.py:0
 #: model:ir.model.fields,field_description:construction_site_equipment.field_project_task_equipment_report__stage_id
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapă obiectiv"
+
+#. module: construction_site_equipment
+#: model_terms:ir.ui.view,arch_db:construction_site_equipment.project_task_equipment_report_list
+msgid "Total"
+msgstr "Total"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,help:construction_site_equipment.field_project_task__display_name
@@ -392,30 +451,30 @@ msgid ""
 "\n"
 "        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
 msgstr ""
-"Utilizați aceste cuvinte cheie în titlu pentru a seta sarcini noi:\n"
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
 "\n"
-"        30h Alocați 30 de ore sarcinii\n"
-"        #tags Setează etichete pe sarcină\n"
-"        @user Atribuie sarcina unui utilizator\n"
-"        ! Setează sarcina o prioritate medie\n"
-"        !! Setează sarcina o prioritate mare\n"
-"        !!! Setează sarcina o prioritate urgentă\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
 "\n"
-"Asigurați-vă că utilizați formatul și ordinea corectă, de exemplu Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
 
 #. module: construction_site_equipment
 #. odoo-python
 #: code:addons/construction_site_equipment/model/project_project.py:0
-msgid "Used Equipments"
-msgstr ""
+msgid "Used Equipment"
+msgstr "Utilaje folosite"
 
 #. module: construction_site_equipment
 #: model:ir.model.fields,field_description:construction_site_equipment.field_maintenance_equipment__vehicle_id
 msgid "Vehicle"
-msgstr ""
+msgstr "Vehicul"
 
 #. module: construction_site_equipment
 #. odoo-python
 #: code:addons/construction_site_equipment/model/create_invoice.py:0
 msgid "hours"
-msgstr ""
+msgstr "ore"

@@ -4,7 +4,7 @@
 {
     "name": "Construction Site",
     "summary": "Construction Site",
-    "version": "19.0.0.4.13",
+    "version": "19.0.0.6.3",
     "category": "Construction",
     "website": "https://dakai.ro",
     "author": "Dakai SOFT SRL",
@@ -12,6 +12,7 @@
     "license": "OPL-1",
     "installable": True,
     "depends": [
+        'web',
         'purchase_stock',
         'project',
         'project_type',
@@ -49,7 +50,9 @@
         #"views/reports/project_decont.xml",
         "reports/report_materials.xml",
         "reports/profitability.xml",
+        "reports/cost_product_report.xml",
         "reports/report_move.xml",
+        "reports/product_category_views.xml",
         'reports/project_cost_structure.xml',
         # 'data/demo_static_data.xml',
         # 'data/construction_site_demo.xml',
@@ -57,6 +60,13 @@
     'assets': {
         'web.assets_backend': [
             'construction_site/static/src/components/project_right_side_panel/**/*',
+            'construction_site/static/src/components/task_accordion/task_accordion.js',
+            'construction_site/static/src/components/task_accordion/task_accordion.xml',
+            'construction_site/static/src/components/task_accordion/task_accordion.scss',
+        ],
+        'web.assets_web_dark': [
+            'construction_site/static/src/components/task_accordion/task_accordion.dark.scss',
+            'construction_site/static/src/scss/report_pivot.scss',
         ],
     },
     "application": True,

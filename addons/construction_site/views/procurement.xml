@@ -80,6 +80,7 @@
                                                 <field name="restrict_product" widget="boolean_toggle"/>
                                                 <field name="task_id" invisible="1"/>
                                                 <field name="product_id"/>
+                                                <field name="site_usage" widget="radio" options="{'horizontal': true}"/>
                                                 <field name="supplier_id"/>
                                                 <field name="to_procure_qty"/>
                                                 <field name="planned_date"/>
@@ -92,6 +93,7 @@
                                             <field name="product_id" string="Odoo Product"/>
                                             <field name="name" widget="section_and_note_text" optional="show"/>
                                             <field name="product_uom_id"/>
+                                            <field name="site_usage" decoration-info="site_usage == 'internal'"/>
                                             <field name="supplier_id"/>
                                             <field name="to_procure_qty"/>
                                             <field name="planned_date"/>

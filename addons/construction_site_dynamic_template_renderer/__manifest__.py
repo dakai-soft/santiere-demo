@@ -2,7 +2,7 @@
 {
     'name': 'Construction site dynamic template renderer',
     'description': "",
-    'version': '19.0.0.0.2',
+    'version': '19.0.1.0.2',
     'author': 'Dakai SOFT',
     'data': [
         'security/ir.model.access.csv',

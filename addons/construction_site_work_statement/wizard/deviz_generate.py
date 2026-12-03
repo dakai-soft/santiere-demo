@@ -8,7 +8,7 @@ from odoo.exceptions import UserError
 
 class ConstructionDevizGenerateWizard(models.TransientModel):
     _name = "construction.deviz.generate.wizard"
-    _description = "Generate Deviz de Lucrări"
+    _description = "Generate Work Estimate"
 
     project_id = fields.Many2one(
         "project.project", string="Project", required=True
@@ -16,7 +16,7 @@ class ConstructionDevizGenerateWizard(models.TransientModel):
     task_ids = fields.Many2many(
         "project.task", string="Tasks",
         domain="[('project_id', '=', project_id)]",
-        help="Lăsați gol pentru a genera devizul pe întreg proiectul.",
+        help="Leave empty to generate the estimate for the whole project.",
     )
     date = fields.Date(string="Date", default=fields.Date.context_today)
 
@@ -30,7 +30,7 @@ class ConstructionDevizGenerateWizard(models.TransientModel):
     def action_generate(self):
         self.ensure_one()
         if not self.project_id.task_ids:
-            raise UserError(_("Proiectul selectat nu are task-uri."))
+            raise UserError(_("The selected project has no tasks."))
         deviz = self.env["construction.deviz"].create({
             "project_id": self.project_id.id,
             "task_ids": [(6, 0, self.task_ids.ids)],
@@ -39,7 +39,7 @@ class ConstructionDevizGenerateWizard(models.TransientModel):
         deviz.action_generate_lines()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Deviz de Lucrări"),
+            "name": _("Work Estimate"),
             "res_model": "construction.deviz",
             "res_id": deviz.id,
             "view_mode": "form",

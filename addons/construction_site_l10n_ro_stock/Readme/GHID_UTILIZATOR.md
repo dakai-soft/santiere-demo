@@ -61,6 +61,19 @@ Inventar → Prezentare generală → <Depozit>: Utilizare → Nou
 Operația *Utilizare* (dare în folosință) se validează la fel. Pe lângă nota de stoc, se înregistrează automat nota în afara
 bilanțului (8035).
 
+### 3.3a Uz intern (obiecte de inventar, scule)
+
+Pe linia de aprovizionare din task, coloana **Usage** are două valori: *Work* (implicit,
+materiale pentru lucrare) și *Internal Use*, pentru ce folosesc oamenii firmei pe șantier.
+Restul se face singur:
+
+| Pas | Ce se întâmplă |
+|---|---|
+| Aprovizionarea | liniile *Internal Use* merg pe o **comandă de achiziție separată**, marcată *Internal Use* |
+| Recepția | operația *Internal Use Receipts* aduce marfa în locația **`<Depozit>/Internal Use`**, nu în stocul lucrării; nu se consumă și nu intră în custodia clientului |
+| Factura | linia produsului merge pe **303**, oricare ar fi categoria produsului |
+| Darea în folosință | operația *Utilizare* pornește din locația *Internal Use*: **603 = 303** și **8035 = 899** |
+
 ### 3.4 Alte ieșiri
 
 Livrarea, returul la furnizor, transferul între depozite și consumul automat de la
@@ -76,4 +89,6 @@ recepția în custodie (`naiad_stock_custody`) se validează tot cu
 | *You are not allowed to create 'Product Value' (product.value) records.* la modificarea valorii unei mișcări | ajustarea manuală a valorii e rezervată *Inventar/Administrator* (Odoo standard) | cereți ajustarea unui administrator de stoc |
 | Aceeași eroare sau *… 'Journal Entry' (account.move)* la **validarea** unui bon de consum / dare în folosință | modulul e la o versiune mai veche de 19.0.0.0.3 | actualizați modulul |
 | Eroare de acces la validarea unui cost de achiziție (landed cost) | costurile de achiziție cer *Inventar/Administrator* (Odoo standard) | validarea o face un administrator de stoc |
+| Linia *Internal Use* dă *… has no internal use stock* | aprovizionarea e spre alt depozit decât cel al șantierului, sau depozitul nu are încă stocul de uz intern | alegeți depozitul șantierului; după actualizarea modulului depozitele existente îl primesc automat |
+| *Internal use goods are bought: choose the buy route.* | linia *Internal Use* e pe o aprovizionare prin transfer | folosiți cumpărarea; transferul rămâne pentru *Work* |
 | *Only a Construction Site Administrator can generate the warehouse.* | butonul cere rolul de administrator de șantier (`construction_site`) | cereți rolul sau generarea de către administrator |

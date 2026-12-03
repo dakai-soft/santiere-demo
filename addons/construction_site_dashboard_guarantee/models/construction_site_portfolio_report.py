@@ -7,10 +7,10 @@ class ConstructionSitePortfolioReport(models.Model):
     _inherit = "construction.site.portfolio.report"
 
     def _guarantee_join(self):
-        """Garanțiile active legate de contul analitic al șantierului.
+        """Active guarantees linked to the analytic account of the construction site.
 
-        `balance_company_curr` e soldul garanției în moneda companiei: suma
-        reținută de beneficiar și încă nerestituită, deci de recuperat.
+        `balance_company_curr` is the guarantee balance in company currency: the amount
+        retained by the customer and not yet released, hence to recover.
         """
         return """
             LEFT JOIN (

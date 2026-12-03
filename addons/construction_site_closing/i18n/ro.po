@@ -1,19 +1,15 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site_closing
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 07:20+0000\n"
-"PO-Revision-Date: 2026-10-23 07:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -46,7 +42,7 @@ msgstr ""
 msgid ""
 "%(count)s task(s) with received materials neither consumed nor returned."
 msgstr ""
-"%(count)s sarcină(i) cu materiale recepționate, nici consumate, nici "
+"%(count)s obiectiv(e) cu materiale recepționate, nici consumate, nici "
 "returnate."
 
 #. module: construction_site_closing
@@ -54,6 +50,16 @@ msgstr ""
 #: code:addons/construction_site_closing/models/construction_site_closing.py:0
 msgid "%(count)s vendor bill(s) in draft."
 msgstr "%(count)s factură(i) furnizor în ciornă."
+
+#. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/account_move_line.py:0
+msgid ""
+"%(line)s was not re-invoiced on %(order)s: construction site %(sites)s is "
+"closed or in warranty."
+msgstr ""
+"%(line)s nu s-a refacturat pe %(order)s: șantierul %(sites)s este închis sau"
+" în garanție."
 
 #. module: construction_site_closing
 #: model:ir.model.constraint,message:construction_site_closing.constraint_construction_site_closing_check_code_uniq
@@ -64,6 +70,17 @@ msgstr "O verificare apare o singură dată pe închiderea unui șantier."
 #: model:ir.model.constraint,message:construction_site_closing.constraint_construction_site_closing_project_uniq
 msgid "A construction site has a single closing."
 msgstr "Un șantier are o singură închidere."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_sale_order__project_id
+msgid ""
+"A task will be created for the project upon sales order confirmation. The "
+"analytic distribution of this project will also serve as a reference for "
+"newly created sales order items."
+msgstr ""
+"La confirmarea comenzii de vânzare se va crea un obiectiv pentru proiect. "
+"Distribuția analitică a acestui proiect va servi și ca referință pentru "
+"noile linii ale comenzii de vânzare."
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__action
@@ -83,7 +100,7 @@ msgstr "Activități"
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Activitate Excepție Decorare"
+msgstr "Decorare excepție activitate"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_state
@@ -99,6 +116,11 @@ msgstr "Pictograma tipului de activitate"
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__analytic_archived
 msgid "Analytic Archived"
 msgstr "Cont analitic arhivat"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Linie analitică"
 
 #. module: construction_site_closing
 #: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__result__anomaly
@@ -182,6 +204,14 @@ msgid "Closed, Site Kept"
 msgstr "Închis, șantier păstrat"
 
 #. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_project_project__site_sales_locked
+msgid ""
+"Closed, archived or in warranty construction site: no sale can be added to "
+"it."
+msgstr ""
+"Șantier închis, arhivat sau în garanție: nu i se mai pot adăuga vânzări."
+
+#. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__closing_id
 msgid "Closing"
 msgstr "Închidere"
@@ -216,7 +246,7 @@ msgstr "Închidere șantier"
 #. module: construction_site_closing
 #: model:ir.model,name:construction_site_closing.model_construction_site_closing_check
 msgid "Construction Site Closing Check"
-msgstr "Verificare închidere șantier"
+msgstr "Verificare la închiderea șantierului"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -288,7 +318,7 @@ msgstr "Creat de"
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__create_date
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__create_date
 msgid "Created on"
-msgstr "Creat în"
+msgstr "Creat la"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__currency_id
@@ -301,11 +331,24 @@ msgid "Definitive"
 msgstr "Definitivă"
 
 #. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__display_name
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__display_name
 #: model:ir.model.fields,field_description:construction_site_closing.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_closing.field_sale_order__display_name
+#: model:ir.model.fields,field_description:construction_site_closing.field_sale_order_line__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__warranty_end_date
+msgid ""
+"End of the warranty: closing date + warranty months. At this date the site "
+"can be closed definitively."
+msgstr ""
+"Sfârșitul garanției: data închiderii + lunile de garanție. La această dată "
+"șantierul poate fi închis definitiv."
 
 #. module: construction_site_closing
 #. odoo-python
@@ -328,17 +371,17 @@ msgstr "Toate transferurile șantierului sunt finalizate sau anulate."
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_follower_ids
 msgid "Followers"
-msgstr "Persoane interesate"
+msgstr "Urmăritori"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_partner_ids
 msgid "Followers (Partners)"
-msgstr "Urmăritori (Parteneri)"
+msgstr "Urmăritori (parteneri)"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Pictogramă minunată pentru font, de ex. fa-sarcini"
+msgstr "Pictogramă Font Awesome, de ex. fa-tasks"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__has_action
@@ -351,9 +394,13 @@ msgid "Has Message"
 msgstr "Are mesaj"
 
 #. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_move_line__id
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__id
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__id
 #: model:ir.model.fields,field_description:construction_site_closing.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_closing.field_sale_order__id
+#: model:ir.model.fields,field_description:construction_site_closing.field_sale_order_line__id
 msgid "ID"
 msgstr "ID"
 
@@ -365,18 +412,18 @@ msgstr "Pictogramă"
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr "Pictograma pentru a indica o activitate de excepție."
+msgstr "Pictograma care indică o activitate de excepție."
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Dacă este selectat, mesajele noi necesită atenția dumneavoastră."
+msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_error
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Dacă este bifată, unele mesaje au o eroare de livrare."
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
 
 #. module: construction_site_closing
 #: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_search
@@ -400,16 +447,21 @@ msgid "Issues"
 msgstr "Probleme"
 
 #. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_account_move_line
+msgid "Journal Item"
+msgstr "Element jurnal"
+
+#. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__write_uid
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__write_uid
 msgid "Last Updated by"
-msgstr "Ultima actualizare făcută de"
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__write_date
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing_check__write_date
 msgid "Last Updated on"
-msgstr "Ultima actualizare pe"
+msgstr "Ultima actualizare la"
 
 #. module: construction_site_closing
 #: model_terms:ir.ui.view,arch_db:construction_site_closing.construction_site_closing_view_form
@@ -434,7 +486,7 @@ msgstr "Mesaje"
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr "Data limită a activității mele"
+msgstr "Termenul limită al activității mele"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__name
@@ -451,22 +503,22 @@ msgstr "Nou"
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
-msgstr ""
+msgstr "Următoarea activitate din calendar"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr "Data limită pentru următoarea activitate"
+msgstr "Termenul limită al următoarei activități"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_summary
 msgid "Next Activity Summary"
-msgstr "Sumarul următoarei activități"
+msgstr "Rezumatul următoarei activități"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul următoarei activități"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -511,6 +563,16 @@ msgid "No ongoing operation"
 msgstr "Fără operațiuni în curs"
 
 #. module: construction_site_closing
+#. odoo-python
+#: code:addons/construction_site_closing/models/sale_order.py:0
+msgid ""
+"No sale can be added to construction site %(sites)s: it is closed or in "
+"warranty."
+msgstr ""
+"Nu se pot adăuga vânzări pe șantierul %(sites)s: este închis sau în "
+"garanție."
+
+#. module: construction_site_closing
 #: model_terms:ir.actions.act_window,help:construction_site_closing.action_construction_site_closing
 msgid "No site closing yet"
 msgstr "Nicio închidere de șantier încă"
@@ -541,7 +603,7 @@ msgstr "Număr de acțiuni"
 #. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_has_error_counter
 msgid "Number of errors"
-msgstr "Numărul de erori"
+msgstr "Număr de erori"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_needaction_counter
@@ -551,7 +613,7 @@ msgstr "Număr de mesaje care necesită acțiune"
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "Numărul de mesaje cu eroare de livrare"
+msgstr "Număr de mesaje cu eroare de livrare"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__archive_analytic
@@ -604,6 +666,7 @@ msgstr "Etapa anterioară"
 #. module: construction_site_closing
 #: model:ir.model,name:construction_site_closing.model_project_project
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__project_id
+#: model:ir.model.fields,field_description:construction_site_closing.field_sale_order__project_id
 msgid "Project"
 msgstr "Proiect"
 
@@ -632,9 +695,24 @@ msgid "Purchases received"
 msgstr "Achiziții recepționate"
 
 #. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_account_move_line__site_reinvoice_qty
+msgid "Quantity re-invoiced, in the unit of the sale line."
+msgstr "Cantitatea refacturată, în unitatea liniei de vânzare."
+
+#. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__rating_ids
 msgid "Ratings"
 msgstr "Evaluări"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_move_line__site_reinvoice_line_id
+msgid "Re-invoiced On"
+msgstr "Refacturat pe"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_account_move_line__site_reinvoice_qty
+msgid "Re-invoiced Quantity"
+msgstr "Cantitate refacturată"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -705,6 +783,32 @@ msgstr "Data verificării"
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Eroare livrare SMS"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_account_move_line__site_reinvoice_line_id
+msgid ""
+"Sale line on which this cost was re-invoiced. It survives a reset to draft, "
+"so the re-invoicing is kept once the construction site is closed or in "
+"warranty."
+msgstr ""
+"Linia de vânzare pe care s-a refacturat acest cost. Rămâne și după resetarea"
+" în ciornă, astfel încât refacturarea se păstrează după ce șantierul e "
+"închis sau în garanție."
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_project_project__site_sales_locked
+msgid "Sales Locked"
+msgstr "Vânzări blocate"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_sale_order
+msgid "Sales Order"
+msgstr "Comandă de vânzare"
+
+#. module: construction_site_closing
+#: model:ir.model,name:construction_site_closing.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Linie comandă de vânzare"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -815,9 +919,9 @@ msgid ""
 "Planned: Future activities."
 msgstr ""
 "Stare bazată pe activități\n"
-"Întârziată: data scadentă este deja trecută\n"
-"Astăzi: activității pentru astăzi\n"
-"Planificate: activități viitoare."
+"Întârziată: termenul limită a trecut deja\n"
+"Astăzi: activitatea este astăzi\n"
+"Planificată: activități viitoare."
 
 #. module: construction_site_closing
 #: model:ir.model.fields.selection,name:construction_site_closing.selection__construction_site_closing_check__section__accounting
@@ -839,26 +943,19 @@ msgstr "Valoare de stoc rămasă pe șantier: %(value)s."
 #. odoo-python
 #: code:addons/construction_site_closing/models/construction_site_closing.py:0
 msgid "Task value %(planned)s, invoiced %(invoiced)s."
-msgstr "Valoare sarcini %(planned)s, facturat %(invoiced)s."
+msgstr "Valoare obiectiv %(planned)s, facturat %(invoiced)s."
 
 #. module: construction_site_closing
 #. odoo-python
 #: code:addons/construction_site_closing/models/construction_site_closing.py:0
 msgid "Tasks to Invoice"
-msgstr "Sarcini de facturat"
+msgstr "Obiective de facturat"
 
 #. module: construction_site_closing
 #. odoo-python
 #: code:addons/construction_site_closing/models/construction_site_closing.py:0
 msgid "Tasks with Materials to Consume"
-msgstr "Sarcini cu materiale de consumat"
-
-#. module: construction_site_closing
-#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__warehouse_id
-msgid ""
-"The project warehouse. Materials consumed during project interventions are "
-"deducted from this warehouse's stock."
-msgstr ""
+msgstr "Obiective cu materiale de consumat"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -900,7 +997,7 @@ msgid ""
 "The site will be as before the closing: project, tasks, warehouse, analytic "
 "account and project stage. Continue?"
 msgstr ""
-"Șantierul va reveni la starea dinaintea închiderii: proiect, sarcini, "
+"Șantierul va reveni la starea dinaintea închiderii: proiect, obiective, "
 "depozit, cont analitic și etapa proiectului. Continuați?"
 
 #. module: construction_site_closing
@@ -924,8 +1021,8 @@ msgid ""
 "The warehouse, the project with all its tasks and, if ticked, the analytic "
 "account will be archived. Continue?"
 msgstr ""
-"Se vor arhiva depozitul, proiectul cu toate sarcinile și, dacă este bifat, "
-"contul analitic. Continuați?"
+"Se vor arhiva depozitul, proiectul cu toate obiectivele și, dacă este bifat,"
+" contul analitic. Continuați?"
 
 #. module: construction_site_closing
 #. odoo-python
@@ -995,9 +1092,24 @@ msgid "Warranty"
 msgstr "Garanție"
 
 #. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__warranty_months
+msgid "Warranty (months)"
+msgstr "Garanție (luni)"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__warranty_end_date
+msgid "Warranty End Date"
+msgstr "Data de sfârșit a garanției"
+
+#. module: construction_site_closing
+#: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__warranty_months
+msgid "Warranty period after the reception (closing with warranty)."
+msgstr "Perioada de garanție după recepție (închidere cu garanție)."
+
+#. module: construction_site_closing
 #: model:ir.model.fields,field_description:construction_site_closing.field_construction_site_closing__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje Website"
+msgstr "Mesaje website"
 
 #. module: construction_site_closing
 #: model:ir.model.fields,help:construction_site_closing.field_construction_site_closing__website_message_ids
@@ -1016,4 +1128,4 @@ msgid ""
 "Definitive: the warehouse, the project with its tasks and the analytic account are archived."
 msgstr ""
 "Cu garanție: proiectul trece în etapa Garanție, proiectul și depozitul rămân active până la închiderea definitivă.\n"
-"Definitivă: depozitul, proiectul cu sarcinile și contul analitic se arhivează."
+"Definitivă: depozitul, proiectul cu obiectivele și contul analitic se arhivează."

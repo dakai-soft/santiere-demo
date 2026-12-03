@@ -15,6 +15,18 @@ class CurrencyMixin(models.AbstractModel):
     _price_fields = []
     _effective_price_fields = []
 
+    # Metadata for the currency-change preview (see project.task._get_currency_preview_categories)
+    _preview_qty_field = None
+    _preview_unit_cost_field = None
+    _preview_total_cost_field = None
+
+    def _preview_item_name(self):
+        """Display label for one line in the currency-change preview.
+        Defaults to display_name; override where that isn't meaningful
+        (e.g. a line model with no _rec_name of its own)."""
+        self.ensure_one()
+        return self.display_name
+
     def _get_price_fields(self):
         """
         Recalculated fields on currency conversion

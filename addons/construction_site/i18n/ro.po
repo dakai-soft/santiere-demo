@@ -1,20 +1,33 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-28 11:26+0000\n"
-"PO-Revision-Date: 2026-05-28 11:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid " (%(amount)s rounding)"
+msgstr " (rotunjire %(amount)s)"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "%(requested)s (rate as of %(actual)s)"
+msgstr "%(requested)s (curs la %(actual)s)"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+msgid "%s: Buy for Internal Use"
+msgstr "%s: Cumpărare pentru uz intern"
 
 #. module: construction_site
 #: model:ir.actions.report,print_report_name:construction_site.action_cost_struct_construction_site
@@ -22,39 +35,51 @@ msgid "'Cost Analysis - %s ' % object.name"
 msgstr "'Analiza de cost - %s ' % object.name"
 
 #. module: construction_site
+#: model:ir.actions.report,print_report_name:construction_site.project_procurement_report_action
+msgid "(object._get_report_base_filename())"
+msgstr "(object._get_report_base_filename())"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "(rate as of"
+msgstr "(curs la"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>Actual cost:</b>"
-msgstr ""
+msgstr "<b>Cost efectiv:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>CLIENT:</b>"
-msgstr ""
+msgstr "<b>CLIENT:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>MATERIAL COST:</b>"
-msgstr ""
+msgstr "<b>COST MATERIALE:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>NAME: </b>"
-msgstr ""
+msgstr "<b>NUME: </b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>PROJECT MANAGER:</b>"
-msgstr ""
+msgstr "<b>MANAGER PROIECT:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>Planned cost:</b>"
-msgstr ""
+msgstr "<b>Cost planificat:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "<b>RESPONSIBLE:</b>"
-msgstr ""
+msgstr "<b>RESPONSABIL:</b>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
@@ -72,7 +97,7 @@ msgstr "<span>Achiziții</span>"
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "<span>Settlement</span>"
-msgstr "Decont"
+msgstr "<span>Decont</span>"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
@@ -81,12 +106,62 @@ msgid "<span>Transfers</span>"
 msgstr "<span>Transferuri</span>"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Inventory Users:</strong>"
+msgstr "<strong>Utilizatori logistică:</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Ordered</strong>"
+msgstr "<strong>Comandat</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Planned Date</strong>"
+msgstr "<strong>Data planificată</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Product</strong>"
+msgstr "<strong>Produs</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Project:</strong>"
+msgstr "<strong>Proiect:</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Purchase Users:</strong>"
+msgstr "<strong>Achizitori:</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Route:</strong>"
+msgstr "<strong>Rută:</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_procurement_document
+msgid "<strong>Supplier</strong>"
+msgstr "<strong>Furnizor</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
+msgid ""
+"A main task on each new construction site, for the site organization costs. "
+"Off when the offers do not include the site organization."
+msgstr ""
+"Un obiectiv principal pe fiecare șantier nou, pentru costurile de organizare"
+" de șantier. Debifat când ofertele nu cuprind organizarea de șantier."
+
+#. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_task_product__requested_state__hiper_request
 msgid "Above plan"
 msgstr "Peste planificare"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__access_warning
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__access_warning
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__access_warning
 msgid "Access warning"
 msgstr "Alertă acces"
@@ -98,9 +173,10 @@ msgstr "Linie factură"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_needaction
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_needaction
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_needaction
 msgid "Action Needed"
-msgstr "Necesită acțiune"
+msgstr "Intervenție necesară"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.project_site_invoice_action
@@ -122,35 +198,113 @@ msgstr "Acțiunea va înlocui lista de materiale. Doriți să continuați?"
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_ids
 msgid "Activities"
-msgstr "Activitați"
+msgstr "Activități"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_exception_decoration
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Decor exceptie în activitate"
+msgstr "Decorare excepție activitate"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_state
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_state
 msgid "Activity State"
-msgstr "Status activitate"
+msgstr "Stare activitate"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_type_icon
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Pictogramă Tip activitate"
+msgstr "Pictograma tipului de activitate"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__effective_cost
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Actual Cost"
+msgstr "Cost efectiv"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__margin
+msgid "Actual Margin"
+msgstr "Marjă efectivă"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__effective_qty
+msgid "Actual Qty"
+msgstr "Cantitate efectivă"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__actual_rate_date
+msgid "Actual Rate Date"
+msgstr "Data cursului efectiv"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__variance
+msgid "Actual cost minus planned cost: positive is an overrun."
 msgstr ""
+"Costul efectiv minus costul planificat: o valoare pozitivă înseamnă "
+"depășire."
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+msgid "Affected items"
+msgstr "Elemente afectate"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "After"
+msgstr "După"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__after_amount
+msgid "After Amount"
+msgstr "Valoare după"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__after_currency_id
+msgid "After Currency"
+msgstr "Moneda după"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__after_total_cost
+msgid "After Total Cost"
+msgstr "Cost total după"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__after_unit_cost
+msgid "After Unit Cost"
+msgstr "Cost unitar după"
+
+#. module: construction_site
+#: model_terms:ir.actions.act_window,help:construction_site.project_task_cost_product_report_action
+msgid ""
+"All the costs of the construction sites in one report (materials, labour,\n"
+"               equipment, transport, subcontracting, other costs), with the product and the\n"
+"               category of each cost line. The revenue of a main task is split over its cost\n"
+"               lines in proportion to their planned cost."
+msgstr ""
+"Toate costurile șantierelor într-un singur raport (materiale, manoperă,\n"
+"               utilaje, transport, subcontractare, alte costuri), cu produsul și\n"
+"               categoria fiecărei linii de cost. Venitul unui obiectiv principal este repartizat pe liniile\n"
+"               lui de cost proporțional cu costul lor planificat."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_project__analytic_account_id
 msgid "Analytic Account"
+msgstr "Cont analitic"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid ""
+"Are you sure you want to change the project currency? Every cost and price "
+"on its tasks will be converted."
 msgstr ""
+"Sigur doriți să schimbați moneda proiectului? Toate costurile și prețurile "
+"de pe obiectivele lui vor fi convertite."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__assigned_users
@@ -161,13 +315,14 @@ msgstr "Utilizatori Asignați"
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__user_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__user_ids
 msgid "Assignees"
-msgstr "Asignați"
+msgstr "Alocați"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_attachment_count
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_attachment_count
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_attachment_count
 msgid "Attachment Count"
-msgstr "Nr. atașamente"
+msgstr "Număr atașamente"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__rating_avg
@@ -179,27 +334,47 @@ msgstr "Rating Mediu"
 #: code:addons/construction_site/models/project_project.py:0
 #: code:addons/construction_site/models/project_task.py:0
 msgid "BOQ"
-msgstr ""
+msgstr "Deviz"
 
 #. module: construction_site
 #. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
+#: code:addons/construction_site/models/project_project.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Before"
+msgstr "Înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__before_amount
+msgid "Before Amount"
+msgstr "Valoare înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__before_currency_id
+msgid "Before Currency"
+msgstr "Moneda înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__before_total_cost
+msgid "Before Total Cost"
+msgstr "Cost total înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__before_unit_cost
+msgid "Before Unit Cost"
+msgstr "Cost unitar înainte"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_billed
 msgid "Billed Cost"
 msgstr "Costuri facturate"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__billed_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__billed_qty
 msgid "Billed Product Quantity"
 msgstr "Cantitate de produse facturate"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__billed_qty
 msgid "Billed Quantity"
 msgstr "Cantitate facturată"
@@ -208,7 +383,13 @@ msgstr "Cantitate facturată"
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Bills"
-msgstr ""
+msgstr "Facturi de furnizor"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cashflow_mixin__budget_line_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__budget_line_id
+msgid "Budget Line"
+msgstr "Linie de buget"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__route_type__buy
@@ -218,6 +399,7 @@ msgstr "Cumpără"
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_invoice__state__cancel
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__state__cancel
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_consume_wizard_form
 msgid "Cancel"
@@ -230,6 +412,8 @@ msgid ""
 "Cannot convert to draft this purchase, delete it instad and regenerate "
 "purchase"
 msgstr ""
+"Nu se poate readuce în ciornă această achiziție; ștergeți-o și generați din "
+"nou achiziția."
 
 #. module: construction_site
 #. odoo-python
@@ -238,12 +422,54 @@ msgid ""
 "Cannot delete construction warehouse\n"
 " Project linked %s"
 msgstr ""
+"Nu se poate șterge depozitul de șantier\n"
+" Proiect asociat: %s"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__category
+msgid "Category"
+msgstr "Categorie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__category_label
+msgid "Category Label"
+msgstr "Etichetă categorie"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_account_move_line__product_categ_id
+#: model:ir.model.fields,help:construction_site.field_construction_site_product_category_snapshot__product_categ_id
+#: model:ir.model.fields,help:construction_site.field_project_task_product__product_categ_id
+msgid ""
+"Category of the product when it was set on the line; a later change of the "
+"product category does not change it."
+msgstr ""
+"Categoria produsului din momentul setării lui pe linie; o modificare "
+"ulterioară a categoriei produsului nu o schimbă."
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
+msgid "Change Currency"
+msgstr "Schimbă moneda"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_product_category__change_planned_cost
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__change_planned_cost
 msgid "Change Planned Cost"
 msgstr "Schimbă Costul Planificat"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+#: model:ir.model,name:construction_site.model_project_change_currency_wizard
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Change Project Currency"
+msgstr "Schimbă moneda proiectului"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_project_change_currency_preview_line
+msgid "Change Project Currency Preview Line"
+msgstr "Linie de previzualizare la schimbarea monedei proiectului"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
@@ -258,12 +484,22 @@ msgstr "Companii"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__company_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__company_id
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__company_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__company_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__company_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__company_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__company_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__company_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__company_id
 msgid "Company"
 msgstr "Companie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__company_currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__company_currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
 
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_res_config_settings
@@ -276,25 +512,33 @@ msgid "Configuration"
 msgstr "Configurare"
 
 #. module: construction_site
-#: model:ir.module.category,name:construction_site.module_category_construction
 #: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
+msgid "Configure construction project behavior."
+msgstr "Configurați comportamentul proiectelor de șantier."
+
+#. module: construction_site
+#: model:ir.module.category,name:construction_site.module_category_construction
 #: model_terms:ir.ui.view,arch_db:construction_site.stock_warehouse_form
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "Construction"
 msgstr "Șantier"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/res_company.py:0
 #: model:ir.model.fields,field_description:construction_site.field_res_company__purchase_force_qty
 #: model:ir.model.fields,field_description:construction_site.field_res_config_settings__purchase_force_qty
 msgid "Construction - Purchase Force Qty"
-msgstr "Șantier - Impune cantitatea achiziționată "
+msgstr "Șantier - Impune cantitatea achiziționată"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_res_company__procure_services
+#: model:ir.model.fields,field_description:construction_site.field_res_config_settings__procure_services
+msgid "Construction - RFQ for Services"
+msgstr "Șantier - Cerere de ofertă pentru servicii"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_purchase_order_line__product_description
 msgid "Construction Description"
-msgstr ""
+msgstr "Descriere șantier"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_stock_picking__construction_invoice_id
@@ -303,9 +547,9 @@ msgstr "Facturi Șantier"
 
 #. module: construction_site
 #. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
+#: code:addons/construction_site/models/res_company.py:0
 msgid "Construction Management"
-msgstr ""
+msgstr "Organizare de șantier"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_purchase_order__construction_project_ids
@@ -324,36 +568,37 @@ msgstr "Nr. de șantiere"
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu
-#: model_terms:ir.ui.view,arch_db:construction_site.view_project_project_filter
 msgid "Construction Projects"
 msgstr "Proiect de construcții"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__project_id
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_root
+#: model:res.groups.privilege,name:construction_site.res_groups_privilege_privilege_construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.product_category_form_view_construction
+#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
 msgid "Construction Site"
 msgstr "Șantier"
 
 #. module: construction_site
 #: model:res.groups,name:construction_site.group_construction_manager
-#: model:res.groups.privilege,name:construction_site.privilege_construction_manager
 msgid "Construction Site Administrator"
 msgstr "Manager Șantier"
 
 #. module: construction_site
 #: model:res.groups,name:construction_site.group_construction_employee
-#: model:res.groups.privilege,name:construction_site.privilege_construction_employee
 msgid "Construction Site Employee"
 msgstr "Angajat Șantier"
 
 #. module: construction_site
 #: model:res.groups,name:construction_site.group_construction_team_leader
-#: model:res.groups.privilege,name:construction_site.privilege_construction_team_leader
 msgid "Construction Site Executor"
 msgstr "Executant Șantier"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr "Profitabilitate șantier"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.open_view_construction_site
@@ -361,12 +606,20 @@ msgid "Construction Site Projects"
 msgstr "Proiecte de Șantier"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/account_move_line.py:0
 #: model:ir.model.fields,field_description:construction_site.field_account_bank_statement_line__project_picking_ids
 #: model:ir.model.fields,field_description:construction_site.field_account_move__project_picking_ids
 msgid "Construction Site Related Pickings"
-msgstr "Mișcari legate de Șantier"
+msgstr "Transferuri legate de șantier"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_construction_site_product_category_mixin
+msgid "Construction Site Report: Product Category"
+msgstr "Raport șantier: categorie produs"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
+msgid "Construction Site Settings"
+msgstr "Setări șantier"
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.project_stock_warehouse_menu
@@ -375,13 +628,16 @@ msgid "Construction Site Stock"
 msgstr "Depozite Șantiere"
 
 #. module: construction_site
+#: model:ir.model,name:construction_site.model_construction_site_product_category_snapshot
+msgid "Construction Site: Product Category of a Cost Line"
+msgstr "Șantier: categoria produsului unei linii de cost"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_invoice_form
 msgid "Consume"
 msgstr "Consum"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__consume_loc_id
 msgid "Consume Location"
 msgstr "Locație de consum"
@@ -390,7 +646,7 @@ msgstr "Locație de consum"
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "Consume Location is required!"
-msgstr ""
+msgstr "Locația de consum este obligatorie!"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
@@ -398,8 +654,6 @@ msgid "Consume Products"
 msgstr "Consumă produse"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__consume_type_id
 msgid "Consume Type"
 msgstr "Tip consum"
@@ -408,32 +662,60 @@ msgstr "Tip consum"
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "Consume Type is required!"
-msgstr ""
+msgstr "Tipul de consum este obligatoriu!"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Consumed Cost"
-msgstr "Cost pe consum"
+msgstr "Cost consumat"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Consumed Qty"
 msgstr "Cantitate consumată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__consumed_qty
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Consumed Quantity"
 msgstr "Cantitate consumată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
 #: model:ir.model.fields.selection,name:construction_site.selection__project_project__invoice_method__consume
 msgid "Consummed QTY"
 msgstr "Cantitate consumată"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__sale_order_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Contract"
+msgstr "Contract"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__planned_revenue
+msgid "Contract Value"
+msgstr "Valoare contract"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__planned_revenue
+msgid ""
+"Contract value of the main task, split over its cost lines by planned cost."
+msgstr ""
+"Valoarea de contract a obiectivului principal, repartizată pe liniile lui de"
+" cost după costul planificat."
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_currency_mixin__conversion_history
+#: model:ir.model.fields,field_description:construction_site.field_project_task__conversion_history
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__conversion_history
+msgid "Conversion History"
+msgstr "Istoric conversii"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__real_cost_company
+msgid "Cost (Company)"
+msgstr "Cost (companie)"
 
 #. module: construction_site
 #: model:ir.actions.report,name:construction_site.action_cost_struct_construction_site
@@ -441,9 +723,20 @@ msgid "Cost Analysis"
 msgstr "Analiză de costuri"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__cost_company
+msgid "Cost Company"
+msgstr "Cost companie"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__cost_increment
 msgid "Cost Increment"
 msgstr "Incrementare cost"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__cost_type
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Cost Type"
+msgstr "Tip cost"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
@@ -453,12 +746,20 @@ msgstr "Crează factură pe proiect"
 #. module: construction_site
 #: model:ir.model,website_form_label:construction_site.model_project_task
 msgid "Create a Task"
-msgstr "Creați o sarcină"
+msgstr "Creați un obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model.fields,help:construction_site.field_res_company__main_task_create
+#: model:ir.model.fields,help:construction_site.field_res_config_settings__main_task_create
+msgid ""
+"Create a main task on each new construction site, for the site organization "
+"costs. Off when the offers do not include the site organization."
+msgstr ""
+"Creează un obiectiv principal pe fiecare șantier nou, pentru costurile de "
+"organizare de șantier. Debifat când ofertele nu cuprind organizarea de "
+"șantier."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__create_date
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__create_date
 msgid "Create date"
@@ -470,10 +771,18 @@ msgid ""
 "Create projects to organize your tasks. Define a different workflow for each"
 " project."
 msgstr ""
-"Crează proiecte pentru a-ți organiza sarcinile. Definește un flux de lucru "
-"diferit pentru fiecare proiect"
+"Crează proiecte pentru a-ți organiza obiectivele. Definește un flux de lucru"
+" diferit pentru fiecare proiect"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_res_company__main_task_create
+#: model:ir.model.fields,field_description:construction_site.field_res_config_settings__main_task_create
+msgid "Create the Main Task"
+msgstr "Creează obiectivul principal"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__create_uid
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__create_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__create_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__create_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__create_uid
@@ -485,6 +794,8 @@ msgid "Created by"
 msgstr "Creat de"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__create_date
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__create_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__create_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__create_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__create_date
@@ -493,13 +804,62 @@ msgstr "Creat de"
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__create_date
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__create_date
 msgid "Created on"
-msgstr "Creat în"
+msgstr "Creat la"
 
 #. module: construction_site
+#: model:ir.model,name:construction_site.model_res_currency
 #: model:ir.model.fields,field_description:construction_site.field_project_task__currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__currency_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__order_currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__project_currency_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__currency_id
 msgid "Currency"
 msgstr "Monedă"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Currency Change"
+msgstr "Schimbare monedă"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Currency Change: %(old)s → %(new)s"
+msgstr "Schimbare monedă: %(old)s → %(new)s"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_project__currency_history
+msgid "Currency History"
+msgstr "Istoric monedă"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_project__currency_history_show
+msgid "Currency History Show"
+msgstr "Afișare istoric monedă"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_currency_mixin
+msgid "Currency Mixin"
+msgstr "Mixin monedă"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Currency change logged: %(link)s"
+msgstr "Schimbare de monedă înregistrată: %(link)s"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Currency changed from %(old)s to %(new)s on %(date)s."
+msgstr "Moneda a fost schimbată din %(old)s în %(new)s la %(date)s."
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__current_currency_id
+msgid "Current Currency"
+msgstr "Moneda curentă"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__current_location_id
@@ -507,16 +867,17 @@ msgid "Current Location"
 msgstr "Locație curentă"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__partner_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__commercial_partner_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__partner_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__partner_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_search
 msgid "Customer"
-msgstr "Contact comercial"
+msgstr "Client"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__access_url
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__access_url
 #: model:ir.model.fields,help:construction_site.field_project_task_product__access_url
 msgid "Customer Portal URL"
 msgstr "URL Portal clienți"
@@ -525,20 +886,25 @@ msgstr "URL Portal clienți"
 #. odoo-python
 #: code:addons/construction_site/wizard/create_invoice.py:0
 msgid "Custommer is required on project"
-msgstr ""
+msgstr "Clientul este obligatoriu pe proiect"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
+msgid "Debug values"
+msgstr "Valori de depanare"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__product_uom_id
 #: model:ir.model.fields,help:construction_site.field_project_task_product__uom_id
 #: model:ir.model.fields,help:construction_site.field_project_task_product_consume_wizard_line__uom_id
 msgid "Default unit of measure used for all stock operations."
-msgstr "Unitatea de masură standard folosită în toate operațiunile de stoc."
+msgstr "Unitatea de măsură implicită folosită în toate operațiunile de stoc."
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/procurement.py:0
 msgid "Delete procurement is permited just in status Cancel"
-msgstr ""
+msgstr "Aprovizionarea se poate șterge doar în starea Anulat"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
@@ -554,39 +920,50 @@ msgstr "Itemi Livrați"
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Delivery from Supply WH"
-msgstr ""
+msgstr "Livrare din depozitul de aprovizionare"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__name
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__name
 #: model:ir.model.fields,field_description:construction_site.field_stock_move__product_description
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
 msgid "Description"
-msgstr ""
+msgstr "Descriere"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__warehouse_id
 msgid "Destination warehouse"
 msgstr "Depozit"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_invoice__invoicing_type__detailed
 msgid "Detailed"
 msgstr "Detaliat"
 
 #. module: construction_site
+#: model:ir.model,name:construction_site.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr "Linii de buget detaliate"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_account_move__display_name
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_mixin__display_name
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_snapshot__display_name
+#: model:ir.model.fields,field_description:construction_site.field_currency_mixin__display_name
 #: model:ir.model.fields,field_description:construction_site.field_product_category__display_name
 #: model:ir.model.fields,field_description:construction_site.field_product_product__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_cash_flow_report__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_project__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cashflow_mixin__display_name
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__display_name
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard__display_name
@@ -599,6 +976,8 @@ msgstr "Detaliat"
 #: model:ir.model.fields,field_description:construction_site.field_report_construction_site_construction_cost_structure__display_name
 #: model:ir.model.fields,field_description:construction_site.field_res_company__display_name
 #: model:ir.model.fields,field_description:construction_site.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:construction_site.field_res_currency__display_name
+#: model:ir.model.fields,field_description:construction_site.field_stock_location__display_name
 #: model:ir.model.fields,field_description:construction_site.field_stock_move__display_name
 #: model:ir.model.fields,field_description:construction_site.field_stock_picking__display_name
 #: model:ir.model.fields,field_description:construction_site.field_stock_reference__display_name
@@ -620,16 +999,19 @@ msgid "Draft"
 msgstr "Ciornă"
 
 #. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
-msgid "Edit product price"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_search
+msgid "Draft & Procure"
+msgstr "Ciornă și aprovizionare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_move.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
+msgid "Edit product price"
+msgstr "Editare preț produs"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__effective_date
 msgid "Effective Date"
-msgstr "Data efectivă "
+msgstr "Data efectivă"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__email_cc
@@ -639,12 +1021,32 @@ msgstr "Email CC"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__employee_cost
 msgid "Employee Cost"
-msgstr ""
+msgstr "Cost manoperă"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__employee_cost_company
+msgid "Employee Cost (Company)"
+msgstr "Cost manoperă (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__equipment
+msgid "Equipment"
+msgstr "Utilaje"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__equipment_cost
 msgid "Equipment Cost"
-msgstr ""
+msgstr "Cost utilaje"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__equipment_cost_company
+msgid "Equipment Cost (Company)"
+msgstr "Cost utilaje (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__exchange_rate
+msgid "Exchange Rate"
+msgstr "Curs de schimb"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
@@ -661,12 +1063,34 @@ msgstr "Data execuției"
 #. odoo-python
 #: code:addons/construction_site/models/procurement.py:0
 msgid "Execution on done procurement is not permited"
-msgstr ""
+msgstr "Nu se poate executa o aprovizionare finalizată"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Expense (After)"
+msgstr "Cheltuială (după)"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__extra_cost
 msgid "Extra Cost"
 msgstr "Cost suplimentar"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__extra_cost_company
+msgid "Extra Cost Company"
+msgstr "Cost suplimentar companie"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Field"
+msgstr "Câmp"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__field_name
+msgid "Field Name"
+msgstr "Nume câmp"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_task_product__requested_state__fix_request
@@ -675,21 +1099,23 @@ msgstr "Se potriveste în plan"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_follower_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_follower_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_follower_ids
 msgid "Followers"
 msgstr "Urmăritori"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_partner_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_partner_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_partner_ids
 msgid "Followers (Partners)"
-msgstr "Parteneri Urmăritori"
+msgstr "Urmăritori (parteneri)"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__activity_type_icon
 #: model:ir.model.fields,help:construction_site.field_project_task_product__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Pictogramă Font Awesome, de ex. fa-tasks"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_form
@@ -704,7 +1130,12 @@ msgstr "Wizard bon consum"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_form
 msgid "Form project.task.product.report.product_id.name"
-msgstr ""
+msgstr "Formular project.task.product.report.product_id.name"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "From"
+msgstr "Din"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
@@ -722,22 +1153,45 @@ msgid "Future Revenue"
 msgstr "Venit Viitor"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_res_company__procure_services
+#: model:ir.model.fields,help:construction_site.field_res_config_settings__procure_services
+#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
+msgid "Generate RFQ from procurement for service products."
+msgstr ""
+"Generează cerere de ofertă din aprovizionare pentru produsele de tip "
+"serviciu."
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 msgid "Generate Warehouse"
 msgstr "Generează Depozit Șantier"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
+msgid "Generate purchase from procurement regardless supply warehouse stock."
+msgstr ""
+"Generează achiziția din aprovizionare indiferent de stocul din depozitul de "
+"aprovizionare."
+
+#. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_res_company__purchase_force_qty
 #: model:ir.model.fields,help:construction_site.field_res_config_settings__purchase_force_qty
-#: model_terms:ir.ui.view,arch_db:construction_site.res_config_settings_view_form
 msgid "Generate purchase from procurment regardless supply warehouse stock."
 msgstr ""
 "Generează achiziții din aprovizionare pentru depozitul de aprovizionare"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_stock_warehouse__internal_use_location_id
+msgid ""
+"Goods used by the company on the site: received here, not consumed in the "
+"work."
+msgstr ""
+"Bunuri folosite de companie pe șantier: recepționate aici, neconsumate în "
+"lucrare."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__has_message
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__has_message
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__has_message
 msgid "Has Message"
 msgstr "Are mesaj"
@@ -745,13 +1199,22 @@ msgstr "Are mesaj"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_account_move__id
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_mixin__id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_snapshot__id
+#: model:ir.model.fields,field_description:construction_site.field_currency_mixin__id
 #: model:ir.model.fields,field_description:construction_site.field_product_category__id
 #: model:ir.model.fields,field_description:construction_site.field_product_product__id
+#: model:ir.model.fields,field_description:construction_site.field_project_cash_flow_report__id
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__id
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__id
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__id
 #: model:ir.model.fields,field_description:construction_site.field_project_project__id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__id
 #: model:ir.model.fields,field_description:construction_site.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cashflow_mixin__id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard__id
@@ -764,44 +1227,116 @@ msgstr "Are mesaj"
 #: model:ir.model.fields,field_description:construction_site.field_report_construction_site_construction_cost_structure__id
 #: model:ir.model.fields,field_description:construction_site.field_res_company__id
 #: model:ir.model.fields,field_description:construction_site.field_res_config_settings__id
+#: model:ir.model.fields,field_description:construction_site.field_res_currency__id
+#: model:ir.model.fields,field_description:construction_site.field_stock_location__id
 #: model:ir.model.fields,field_description:construction_site.field_stock_move__id
 #: model:ir.model.fields,field_description:construction_site.field_stock_picking__id
 #: model:ir.model.fields,field_description:construction_site.field_stock_reference__id
 #: model:ir.model.fields,field_description:construction_site.field_stock_rule__id
 #: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_exception_icon
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_exception_icon
 msgid "Icon"
-msgstr "Iconiță"
+msgstr "Pictogramă"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__activity_exception_icon
 #: model:ir.model.fields,help:construction_site.field_project_task_product__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr "Iconiță care indică o activitate exceptională"
+msgstr "Pictograma care indică o activitate de excepție."
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__message_needaction
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__message_needaction
 #: model:ir.model.fields,help:construction_site.field_project_task_product__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Dacă este bifat, un nou mesaj iți va atrage atenția"
+msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__message_has_error
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__message_has_sms_error
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__message_has_error
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__message_has_sms_error
 #: model:ir.model.fields,help:construction_site.field_project_task_product__message_has_error
 #: model:ir.model.fields,help:construction_site.field_project_task_product__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Dacă este bifat, unele mesaje au eroare de livrare"
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_task_product__requested_state__hipo_request
 msgid "In plan"
 msgstr "în planificare"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Initial Total Cost"
+msgstr "Cost total inițial"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Initial Unit Cost"
+msgstr "Cost unitar inițial"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+#: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement_product__site_usage__internal
+#: model:ir.model.fields.selection,name:construction_site.selection__purchase_order__site_usage__internal
+msgid "Internal Use"
+msgstr "Uz intern"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__internal_use_route_id
+msgid "Internal Use Buy Route"
+msgstr "Rută de cumpărare pentru uz intern"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__internal_use_location_id
+msgid "Internal Use Location"
+msgstr "Locație uz intern"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+#: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__internal_use_type_id
+msgid "Internal Use Receipts"
+msgstr "Recepții uz intern"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_purchase_order__site_usage
+msgid ""
+"Internal Use: received in the internal use stock of the site, not consumed "
+"in the work."
+msgstr ""
+"Uz intern: recepționat în stocul de uz intern al șantierului, neconsumat în "
+"lucrare."
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+msgid ""
+"Internal use goods are bought for the site warehouse only, and %s has no "
+"internal use stock."
+msgstr ""
+"Bunurile de uz intern se cumpără doar pentru depozitul șantierului, iar %s "
+"nu are stoc de uz intern."
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+msgid "Internal use goods are bought: choose the buy route."
+msgstr "Bunurile de uz intern se cumpără: alegeți ruta de cumpărare."
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_stock_location
+msgid "Inventory Locations"
+msgstr "Locații de stoc"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__invoice_id
@@ -814,8 +1349,6 @@ msgid "Invoice In"
 msgstr "Facturi furnizor"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__invoice_method
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__invoicing_type
 msgid "Invoice Method"
@@ -827,17 +1360,34 @@ msgid "Invoice Out"
 msgstr "Facturi client"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__revenue
+msgid "Invoiced"
+msgstr "Facturat"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__invoiced_qty
 msgid "Invoiced Quantity"
 msgstr "Cantitatea facturată"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__margin
+msgid "Invoiced minus actual cost."
+msgstr "Valoarea facturată minus costul efectiv."
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__revenue
+msgid ""
+"Invoiced revenue of the main task, split over its cost lines by planned "
+"cost."
+msgstr ""
+"Venitul facturat al obiectivului principal, repartizat pe liniile lui de "
+"cost după costul planificat."
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Invoices"
-msgstr ""
+msgstr "Facturi"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_invoice_form
@@ -845,16 +1395,11 @@ msgid "Invoicing Wizard"
 msgstr "Wizard facturi"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__task_ids
 msgid "Invoicing tasks"
-msgstr "Sarcini facturabile"
+msgstr "Obiective facturabile"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__is_construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__is_construction_site
 #: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__is_construction_site
@@ -863,14 +1408,31 @@ msgstr "Este un Șantier"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_is_follower
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_is_follower
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_is_follower
 msgid "Is Follower"
 msgstr "Este urmăritor"
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Item"
+msgstr "Element"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__item_name
+msgid "Item Name"
+msgstr "Nume element"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__item_qty
+msgid "Item Qty"
+msgstr "Cantitate element"
+
+#. module: construction_site
 #: model:ir.model,name:construction_site.model_account_move
 msgid "Journal Entry"
-msgstr "Înregistrare jurnal"
+msgstr "Notă contabilă"
 
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_account_move_line
@@ -878,6 +1440,13 @@ msgid "Journal Item"
 msgstr "Element jurnal"
 
 #. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__employee
+msgid "Labour"
+msgstr "Manoperă"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__write_uid
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__write_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__write_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__write_uid
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__write_uid
@@ -889,6 +1458,8 @@ msgid "Last Updated by"
 msgstr "Ultima actualizare de"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__write_date
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__write_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__write_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__write_date
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__write_date
@@ -902,10 +1473,9 @@ msgstr "Ultima actualizare la"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
 msgid "Late Activities"
-msgstr "Activități intârziate"
+msgstr "Activități întârziate"
 
 #. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "Launch Procurement"
 msgstr "Lansează aprovizionarea"
@@ -913,7 +1483,7 @@ msgstr "Lansează aprovizionarea"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 msgid "Let users edit product price on tasks"
-msgstr ""
+msgstr "Permite utilizatorilor să editeze prețul produselor pe obiective"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
@@ -926,6 +1496,18 @@ msgid "Location"
 msgstr "Gestiune"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__root_task_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Main Task"
+msgstr "Obiectiv principal"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_res_company__main_task_name
+#: model:ir.model.fields,field_description:construction_site.field_res_config_settings__main_task_name
+msgid "Main Task Name"
+msgstr "Nume obiectiv principal"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_invoice_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
@@ -933,8 +1515,6 @@ msgid "Make Invoice"
 msgstr "Realizare facturi"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task__material_cost
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_cost
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__material_cost
@@ -942,14 +1522,35 @@ msgid "Material Cost"
 msgstr "Cost materiale"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_cost_company
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__material_cost_company
+msgid "Material Cost (Company)"
+msgstr "Cost materiale (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__material_cost_company
+msgid "Material Cost Company"
+msgstr "Cost materiale companie"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "Material Costs"
 msgstr "Cost materiale"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
+msgid "Material Line"
+msgstr "Linie de material"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Material On Location Information"
 msgstr "Informare, materiale pe Locație"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__material_planned_cost_company
+msgid "Material Planned Cost Company"
+msgstr "Cost planificat materiale companie"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
@@ -967,21 +1568,21 @@ msgid "Material Received Cost"
 msgstr "Cost materiale Recepționate"
 
 #. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__material
+msgid "Materials"
+msgstr "Materiale"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__max_limit
 msgid "Max Limit"
 msgstr "Limita maximă"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_has_error
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_has_error
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_has_error
 msgid "Message Delivery error"
-msgstr "Eroare de livrare mesaj"
-
-#. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_ids
-#: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_ids
-msgid "Messages"
-msgstr "Mesaje"
+msgstr "Eroare livrare mesaj"
 
 #. module: construction_site
 #. odoo-python
@@ -990,8 +1591,13 @@ msgid "Message written on"
 msgstr "Mesaj scris pe"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__move_id
 msgid "Move"
 msgstr "Mută"
@@ -1005,7 +1611,7 @@ msgstr "Mută liniile"
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__my_activity_date_deadline
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr "Termenul meu limită de activitate"
+msgstr "Termenul limită al activității mele"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__name
@@ -1030,45 +1636,65 @@ msgid "Need Procurement"
 msgstr "Necesită aprovizionare"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Negative Margin"
+msgstr "Marjă negativă"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_search
+msgid "Negative Profit"
+msgstr "Profit negativ"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__new_currency_id
+msgid "New Currency"
+msgstr "Moneda nouă"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_calendar_event_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
-msgstr "Următoarea activitate în calendar"
+msgstr "Următoarea activitate din calendar"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_date_deadline
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr "Următrul teremn limită pentru activitate"
+msgstr "Termenul limită al următoarei activități"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_summary
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_summary
 msgid "Next Activity Summary"
-msgstr "Următorul sumar de activitate"
+msgstr "Rezumatul următoarei activități"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_type_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_type_id
 msgid "Next Activity Type"
-msgstr "Următorul tip de activitate"
+msgstr "Tipul următoarei activități"
+
+#. module: construction_site
+#: model_terms:ir.actions.act_window,help:construction_site.project_task_cost_product_report_action
+msgid "No cost planned on the construction sites yet"
+msgstr "Încă nu există costuri planificate pe șantiere"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "No inter-transit location"
-msgstr ""
+msgstr "Nu există locație de tranzit între depozite"
 
 #. module: construction_site
 #: model_terms:ir.actions.act_window,help:construction_site.open_view_construction_site
 msgid "No projects found. Let's create one!"
-msgstr "Nu am găsit nici un proiect. Hai sa creem unul"
+msgstr "Nu există proiecte. Creați unul!"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_task.py:0
 msgid "No route Consume [project_task/consumeProducts]"
-msgstr ""
+msgstr "Nu există rută de consum [project_task/consumeProducts]"
 
 #. module: construction_site
 #. odoo-python
@@ -1077,6 +1703,8 @@ msgid ""
 "No route for internal transfer\n"
 " project_project/runReverseMaterials"
 msgstr ""
+"Nu există rută pentru transferul intern\n"
+" project_project/runReverseMaterials"
 
 #. module: construction_site
 #. odoo-python
@@ -1084,6 +1712,14 @@ msgstr ""
 msgid ""
 "No routes found for project! Make sure you have created a project warehouse."
 msgstr ""
+"Nu s-au găsit rute pentru proiect! Verificați că depozitul proiectului a "
+"fost creat."
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+msgid "No tasks yet"
+msgstr "Încă nu există obiective"
 
 #. module: construction_site
 #. odoo-python
@@ -1092,6 +1728,8 @@ msgstr ""
 msgid ""
 "No warehouse or stock location [project_task_product/launch_replenishment]"
 msgstr ""
+"Nu există depozit sau locație de stoc "
+"[project_task_product/launch_replenishment]"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_task_product__requested_state__no_plan
@@ -1100,12 +1738,14 @@ msgstr "Ne-planificat"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_needaction_counter
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_needaction_counter
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Număr de acțiuni"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_has_error_counter
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_has_error_counter
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_has_error_counter
 msgid "Number of errors"
 msgstr "Număr de erori"
@@ -1117,21 +1757,34 @@ msgstr "Numărul de facturi client"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__message_needaction_counter
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__message_needaction_counter
 #: model:ir.model.fields,help:construction_site.field_project_task_product__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "Număr de mesaje ce necesită intervenție"
+msgstr "Număr de mesaje care necesită acțiune"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__message_has_error_counter
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__message_has_error_counter
 #: model:ir.model.fields,help:construction_site.field_project_task_product__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Număr de mesaje cu eroare de livrare"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
+msgid "Odoo Product"
+msgstr "Produs Odoo"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_warehouse.py:0
+msgid "Only a Construction Site Administrator can generate the warehouse."
+msgstr "Doar un administrator de șantier poate genera depozitul."
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Only one project at a time can be randered"
-msgstr ""
+msgstr "Se poate afișa un singur proiect odată"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_invoice__state__open
@@ -1141,19 +1794,27 @@ msgstr "Deschis"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__ord
 msgid "Ord"
-msgstr "Nr."
+msgstr "Nr. crt."
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__purchase_qty
 msgid "Ordered Quantity"
 msgstr "Cantitate comandată"
 
 #. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__other
+msgid "Other Costs"
+msgstr "Alte costuri"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Over Budget"
+msgstr "Peste buget"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "PROJECT:"
-msgstr ""
+msgstr "PROIECT:"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__parent_id
@@ -1161,17 +1822,44 @@ msgid "Parent"
 msgstr "Părinte"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
-#: code:addons/construction_site/wizard/create_invoice.py:0
+#: model:ir.model.fields,field_description:construction_site.field_account_move_line__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_mixin__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_snapshot__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__product_parent_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__product_parent_categ_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_search
+msgid "Parent Product Category"
+msgstr "Categorie de produse părinte"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__parent_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__parent_id
 msgid "Parent Task"
-msgstr "Sarcina Părinte"
+msgstr "Obiectiv principal"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_account_move_line__product_parent_categ_id
+#: model:ir.model.fields,help:construction_site.field_construction_site_product_category_snapshot__product_parent_categ_id
+#: model:ir.model.fields,help:construction_site.field_project_task_product__product_parent_categ_id
+msgid ""
+"Parent of the product category (the category itself when it has no parent)."
+msgstr ""
+"Părintele categoriei de produse (categoria însăși, dacă nu are părinte)."
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site_product_category_mixin__product_parent_categ_id
+#: model:ir.model.fields,help:construction_site.field_project_task_move_report__product_parent_categ_id
+#: model:ir.model.fields,help:construction_site.field_project_task_product_report__product_parent_categ_id
+msgid ""
+"Parent of the product category; the category itself when it has no parent."
+msgstr ""
+"Părintele categoriei de produse; categoria însăși, dacă nu are părinte."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_stock_reference__partner_id
@@ -1180,8 +1868,6 @@ msgid "Partner"
 msgstr "Partener"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_move.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__picking_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__picking_id
 msgid "Picking"
@@ -1198,8 +1884,6 @@ msgid "Picking Count"
 msgstr "Num.Transferuri"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_move.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__picking_date
 msgid "Picking Date"
 msgstr "Data de transfer"
@@ -1213,7 +1897,7 @@ msgstr "Recepții"
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Picking Items"
-msgstr ""
+msgstr "Elemente transfer"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_project__picking_out_ids
@@ -1228,18 +1912,40 @@ msgstr "Recepții centr."
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_project_task_product
 msgid "Plan products on tasks"
-msgstr "Produse planificate pe obiectiv"
+msgstr "Produse planificate pe obiective"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__amount
+msgid "Planned Amount"
+msgstr "Valoare planificată"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__planned_cost
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__planned_cost
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_planned_cost
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_cost
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Planned Cost"
-msgstr "Cost Planificat"
+msgstr "Cost planificat"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_planned_cost_company
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr "Cost planificat (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__planned_cost_company
+msgid "Planned Cost Company"
+msgstr "Cost planificat companie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__date
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__date
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Planned Date"
+msgstr "Dată planificată"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__planned_extra_cost
@@ -1247,15 +1953,21 @@ msgid "Planned Extra Cost"
 msgstr "Cost extra planificat"
 
 #. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_project_task__material_planned_cost
-msgid "Planned Material Cost"
-msgstr "Cost planificat pe materiale"
+#: model:ir.model.fields,field_description:construction_site.field_project_task__planned_extra_cost_company
+msgid "Planned Extra Cost (Company)"
+msgstr "Cost suplimentar planificat (companie)"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__planned_margin
+msgid "Planned Margin"
+msgstr "Marjă planificată"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__material_planned_cost
+msgid "Planned Material Cost"
+msgstr "Cost materiale planificat"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__planned_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__planned_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__planned_qty
@@ -1263,20 +1975,25 @@ msgid "Planned Product Quantity"
 msgstr "Cantitate de produse planificate"
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+#: code:addons/construction_site/wizard/change_project_currency.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_profit
 msgid "Planned Profit"
 msgstr "Profit planificat"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_profit_company
+msgid "Planned Profit (Company)"
+msgstr "Profit planificat (companie)"
+
+#. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_project__invoice_method__planned
 msgid "Planned QTY"
 msgstr "Cantitate planificată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__planned_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__planned_qty
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Planned Qty"
@@ -1285,17 +2002,14 @@ msgstr "Cantitate planificată"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Planned Quantity"
-msgstr ""
+msgstr "Cantitate planificată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__planned_date
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__planned_date
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Planned Receive Date"
-msgstr "Data receptie planificată"
+msgstr "Dată planificată recepție"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_revenue
@@ -1303,7 +2017,33 @@ msgid "Planned Revenue"
 msgstr "Venit planificat"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__planned_revenue_company
+msgid "Planned Revenue (Company)"
+msgstr "Venit planificat (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__planned_revenue_company
+msgid "Planned Revenue Company"
+msgstr "Venit planificat companie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__planned_cost_unit
+msgid "Planned Unit Cost"
+msgstr "Cost unitar planificat"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__unit_cost_override
+msgid "Planned Unit Cost Given"
+msgstr "Cost unitar planificat indicat"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
+msgid "Planning"
+msgstr "Planificare"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__access_url
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__access_url
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__access_url
 msgid "Portal Access URL"
 msgstr "URL Portal"
@@ -1314,11 +2054,29 @@ msgid "Posible Wh"
 msgstr "Prosibile depozite"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__route_id
 msgid "Prefered Route"
 msgstr "Ruta preferată"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_change_currency_wizard__state__preview
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Preview"
+msgstr "Previzualizare"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/wizard/change_project_currency.py:0
+msgid ""
+"Preview Currency Changes (1 %(from_currency)s = %(rate).4f %(to_currency)s)"
+msgstr ""
+"Previzualizare schimbare monedă (1 %(from_currency)s = %(rate).4f "
+"%(to_currency)s)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__preview_lines
+msgid "Preview Lines"
+msgstr "Linii de previzualizare"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__price_total_consummed
@@ -1334,7 +2092,7 @@ msgstr "Preț total facturat"
 #: model:ir.model.fields,field_description:construction_site.field_project_project__pricelist_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__pricelist_id
 msgid "Pricelist"
-msgstr "Lista de preturi"
+msgstr "Listă de prețuri"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__state__to-purchase
@@ -1342,8 +2100,6 @@ msgid "Procure"
 msgstr "Aprovizionare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__to_procure_qty
 msgid "Procure Qty"
 msgstr "Cantitate Aprovizionată"
@@ -1362,15 +2118,12 @@ msgid "Procurement Count"
 msgstr "Num. Aprovizionari"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
+#: model:ir.actions.report,name:construction_site.project_procurement_report_action
 #: model:ir.model,name:construction_site.model_project_site_procurement
 msgid "Procurement Document"
 msgstr "Document de aprovizionare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__procurement_type
 msgid "Procurement Type"
 msgstr "Tip de aprovizionare"
@@ -1393,24 +2146,35 @@ msgstr "Lini produse aprovizionate"
 
 #. module: construction_site
 #. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/models/project_task_product.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: code:addons/construction_site/models/project_task.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__product_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard__product_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__product_id
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_search
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
 msgid "Product"
 msgstr "Produs"
 
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_product_category
+#: model:ir.model.fields,field_description:construction_site.field_account_move_line__product_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_mixin__product_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_product_category_snapshot__product_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__product_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__product_categ_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__category_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__product_categ_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__product_categ_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_search
 msgid "Product Category"
 msgstr "Categorie produs"
 
@@ -1425,18 +2189,26 @@ msgid "Product Line"
 msgstr "Linie Produs"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__price_subtotal
-msgid "Product Subtotal Price"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__converted_price_subtotal_company
+msgid "Product Subtotal Price (Company) (No Taxes)"
+msgstr "Subtotal produs (companie) (fără taxe)"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__converted_price_subtotal
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__price_subtotal
+msgid "Product Subtotal Price (No Taxes)"
+msgstr "Subtotal produs (fără taxe)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__converted_unit_price
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__unit_price
 msgid "Product Unit Price"
-msgstr ""
+msgstr "Preț unitar produs"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__converted_unit_price_company
+msgid "Product Unit Price (Company)"
+msgstr "Preț unitar produs (companie)"
 
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_product_product
@@ -1458,7 +2230,17 @@ msgstr "Produse"
 #: model:ir.model.fields,field_description:construction_site.field_project_task__profit
 #: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
 msgid "Profit"
-msgstr ""
+msgstr "Profit"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__real_profit_company
+msgid "Profit (Company)"
+msgstr "Profit (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__profit_company
+msgid "Profit Company"
+msgstr "Profit companie"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__profitability_ok
@@ -1467,35 +2249,51 @@ msgid "Profitability"
 msgstr "Profitabilitate"
 
 #. module: construction_site
+#: model:ir.ui.menu,name:construction_site.project_task_revenu_report_menu
+msgid "Profitability per Task"
+msgstr "Profitabilitate pe obiectiv"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
+msgid "Progress"
+msgstr "Progres"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__product_qty_in_progress
 msgid "Progress Qty"
 msgstr "Cantitate în lucru"
 
 #. module: construction_site
 #. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
-#: code:addons/construction_site/wizard/create_invoice.py:0
+#: code:addons/construction_site/models/project_project.py:0
 #: model:ir.model,name:construction_site.model_project_project
 #: model:ir.model.fields,field_description:construction_site.field_account_bank_statement_line__project_id
 #: model:ir.model.fields,field_description:construction_site.field_account_move__project_id
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__project_id
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__project_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__project_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__project_id
-#: model:ir.model.fields,field_description:construction_site.field_purchase_order__project_id
 #: model:ir.model.fields,field_description:construction_site.field_purchase_order_line__project_id
 #: model:ir.model.fields,field_description:construction_site.field_stock_picking__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_search
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_search
 msgid "Project"
 msgstr "Proiect"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__project_actual_rate_date
+msgid "Project Actual Rate Date"
+msgstr "Data cursului efectiv al proiectului"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_graph
@@ -1504,36 +2302,45 @@ msgid "Project Balance Report"
 msgstr "Balata proiectului"
 
 #. module: construction_site
+#: model:ir.model,name:construction_site.model_project_cash_flow_report
+msgid "Project Cash Flow Report (Daily)"
+msgstr "Raport cash flow proiect (zilnic)"
+
+#. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.action_project_category
 #: model:ir.ui.menu,name:construction_site.project_category
 msgid "Project Categories"
-msgstr ""
+msgstr "Categorii de proiect"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "Project Category Sequence is required!"
-msgstr ""
+msgstr "Secvența categoriei de proiect este obligatorie!"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "Project Category Supply Warehouse is required!"
-msgstr ""
+msgstr "Depozitul de aprovizionare al categoriei de proiect este obligatoriu!"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/project_warehouse.py:0
 msgid "Project Category is required!"
-msgstr ""
+msgstr "Categoria de proiect este obligatorie!"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__project_exchange_rate
+msgid "Project Exchange Rate"
+msgstr "Curs de schimb proiect"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__user_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__manager_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__manager_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__project_manager_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_search
 msgid "Project Manager"
 msgstr "Manager proiect"
 
@@ -1547,7 +2354,7 @@ msgstr "Raport Miscări produse/proiect"
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_graph
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_graph
 msgid "Project Product Procurement Graph"
-msgstr "Grafic Aprovizionare pe proiect"
+msgstr "Grafic aprovizionare pe proiect"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_pivot
@@ -1566,9 +2373,20 @@ msgid "Project Product Report"
 msgstr "Raport produse cumpărate/proiect"
 
 #. module: construction_site
-#: model:ir.ui.menu,name:construction_site.project_task_revenu_report_menu
+#: model:ir.actions.act_window,name:construction_site.project_task_cost_product_report_action
+#: model:ir.ui.menu,name:construction_site.project_task_cost_product_report_menu
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_graph
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_list
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_pivot
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_search
 msgid "Project Profitability"
 msgstr "Profitabilitatea proiectului"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__project_rate_date
+msgid "Project Rate Date"
+msgstr "Data cursului proiectului"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.project_task_revenu_report_action
@@ -1576,24 +2394,36 @@ msgid "Project Report"
 msgstr "Raport pe proiect"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__project_status_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__project_status_id
 msgid "Project State"
-msgstr "Stadiu proiect"
+msgstr "Stare proiect"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
 msgid "Project Task Product"
-msgstr "Produse/Obiectiv"
+msgstr "Produse pe obiectiv"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Project Total Expense"
+msgstr "Total cheltuieli proiect"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Project Total Revenue"
+msgstr "Total venituri proiect"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Project rate: 1"
+msgstr "Curs proiect: 1"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Project tasks:"
-msgstr ""
+msgstr "Obiective proiect:"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.purchase_order_form
@@ -1604,7 +2434,7 @@ msgstr "Proiecte"
 #. odoo-python
 #: code:addons/construction_site/models/procurement.py:0
 msgid "Puchase inform users is required"
-msgstr ""
+msgstr "Utilizatorii de informat pentru achiziții sunt obligatorii"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
@@ -1613,8 +2443,6 @@ msgid "Purchase"
 msgstr "Achiziție"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__material_purchase_cost
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
@@ -1628,8 +2456,6 @@ msgid "Purchase Count"
 msgstr "Num. Achiziții"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__purchase_date
 msgid "Purchase Date"
 msgstr "Data de achiziție"
@@ -1648,8 +2474,6 @@ msgid "Purchase Line"
 msgstr "Linie achiziție"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model,name:construction_site.model_purchase_order
 #: model:ir.model.fields,field_description:construction_site.field_project_project__purchase_order_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__purchase_id
@@ -1667,16 +2491,11 @@ msgid "Purchase Order Lines"
 msgstr "Linia de comandă a comenzii de achiziție"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__purchase_line_ids
 msgid "Purchase Order line"
 msgstr "Linia de comandă a comenzii de achiziție"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__purchase_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__purchase_qty
 msgid "Purchase Product Quantity"
@@ -1688,8 +2507,6 @@ msgid "Purchase Qty"
 msgstr "Cantitatea achizitionată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__purchase_user_id
 msgid "Purchase User"
 msgstr "Achizitor"
@@ -1700,6 +2517,7 @@ msgid "Purchase Users"
 msgstr "Achizitori"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Purchased Qty"
 msgstr "Cantitatea achizitionată"
@@ -1707,7 +2525,15 @@ msgstr "Cantitatea achizitionată"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Purchased Quantity"
-msgstr ""
+msgstr "Cantitate achiziționată"
+
+#. module: construction_site
+#. odoo-javascript
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+msgid "Qty"
+msgstr "Cant."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__quantity
@@ -1718,7 +2544,7 @@ msgstr "Cantitate"
 #. odoo-python
 #: code:addons/construction_site/wizard/task_consume_products.py:0
 msgid "Quantity not allowed"
-msgstr ""
+msgstr "Cantitate nepermisă"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
@@ -1732,6 +2558,11 @@ msgid "Quantitys"
 msgstr "Cantități"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__rate_date
+msgid "Rate Date"
+msgstr "Data cursului"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__rating_avg_text
 msgid "Rating Avg Text"
 msgstr "Textul mediu al evaluărilor"
@@ -1739,7 +2570,7 @@ msgstr "Textul mediu al evaluărilor"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__rating_last_feedback
 msgid "Rating Last Feedback"
-msgstr "Evaluatre, Ultimul feedback "
+msgstr "Evaluare, ultimul feedback"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__rating_last_image
@@ -1768,9 +2599,10 @@ msgstr "Num. Rating-uri"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__rating_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__rating_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__rating_ids
 msgid "Ratings"
-msgstr "Calificativ"
+msgstr "Evaluări"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__real_cost
@@ -1788,10 +2620,15 @@ msgid "Real Revenue"
 msgstr "Venit real"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model.fields,help:construction_site.field_stock_warehouse__internal_use_type_id
+msgid ""
+"Receipt of the internal use goods: its own operation type, so their purchase"
+" orders are never merged with the ones for the work."
+msgstr ""
+"Recepția bunurilor de uz intern: are propriul tip de operație, astfel încât "
+"comenzile lor de achiziție nu sunt niciodată unite cu cele pentru lucrare."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__received_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__received_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__received_qty
@@ -1799,20 +2636,17 @@ msgid "Received Product Quantity"
 msgstr "Cantitatea de produse recepționată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
 #: model:ir.model.fields.selection,name:construction_site.selection__project_project__invoice_method__received
 msgid "Received QTY"
 msgstr "Cantitatea recepționată"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_dialog_form
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
 msgid "Received Qty"
-msgstr "Cantitatea recepționată"
+msgstr "Cantitate recepționată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__received_qty
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Received Quantity"
@@ -1830,15 +2664,18 @@ msgid ""
 "Related pickings (only when the invoice has been generated from a "
 "construction project)."
 msgstr ""
-"Următoarele transferuri (doar cand facturile au fost generate dintr-un "
-"proiect de Șantier)."
+"Transferurile legate (doar când factura a fost generată dintr-un proiect de "
+"șantier)."
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task_product__remarks
+msgid "Remarks"
+msgstr "Observații"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__task_product_ids
 msgid "Replenishment tasks"
-msgstr "Sarcini de reaprovizionare"
+msgstr "Obiective de reaprovizionare"
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.project_task_move_report_menu
@@ -1856,8 +2693,6 @@ msgid "Reports"
 msgstr "Rapoarte"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__requested_qty
 msgid "Requested Qty"
 msgstr "Cantitatea cerută"
@@ -1865,38 +2700,25 @@ msgstr "Cantitatea cerută"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_cost_structure
 msgid "Requested Quantity"
-msgstr ""
+msgstr "Cantitate cerută"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__requested_state
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__requested_state
 msgid "Requested State"
 msgstr "Status cerere"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__required_qty
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__required_qty
 msgid "Required Product Quantity"
 msgstr "Cantitatea de produse cerută"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
-msgid "Responsible"
-msgstr ""
-
-#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__activity_user_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__activity_user_id
 msgid "Responsible User"
-msgstr "Utilizator Responsabil"
+msgstr "Utilizator responsabil"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__restrict_product
@@ -1906,7 +2728,7 @@ msgstr "Produse restricționate"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 msgid "Return of materials"
-msgstr ""
+msgstr "Retur materiale"
 
 #. module: construction_site
 #: model:ir.model,name:construction_site.model_project_task_revenu_report
@@ -1919,21 +2741,63 @@ msgid "Revenue"
 msgstr "Venit"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "Revenue (After)"
+msgstr "Venit (după)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__real_revenue_company
+msgid "Revenue (Company)"
+msgstr "Venit (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__revenue_company
+msgid "Revenue Company"
+msgstr "Venit companie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__rounding_diff
+msgid "Rounding Diff"
+msgstr "Diferență de rotunjire"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__route_type
 msgid "Route Type"
 msgstr "Tip de Rută"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__message_has_sms_error
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__message_has_sms_error
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr "Eroare trimitere sms"
+msgstr "Eroare livrare SMS"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__sale_order_id
+msgid ""
+"Sale order of the contract line of the main task: the part of the site sold "
+"by it."
+msgstr ""
+"Comanda de vânzare a liniei de contract a obiectivului principal: partea de "
+"șantier vândută prin ea."
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/wizard/change_project_currency.py:0
+msgid "Same currency."
+msgstr "Aceeași monedă."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__access_token
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__access_token
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__access_token
 msgid "Security Token"
 msgstr "Token securitate"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_change_currency_wizard__state__select
+msgid "Select"
+msgstr "Selectează"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__sequence
@@ -1941,6 +2805,7 @@ msgid "Sequence"
 msgstr "Secvență"
 
 #. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.action_construction_settings
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_settings
 msgid "Settings"
 msgstr "Setări"
@@ -1950,14 +2815,12 @@ msgstr "Setări"
 #: code:addons/construction_site/models/project_project.py:0
 #: code:addons/construction_site/models/project_task.py:0
 msgid "Settlement"
-msgstr ""
+msgstr "Decont"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
 #: model:ir.model,name:construction_site.model_project_site_invoice
 msgid "Settlement/invoicing"
-msgstr "Wizard Facturare"
+msgstr "Decont/facturare"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_stock_warehouse__code
@@ -1973,12 +2836,23 @@ msgstr "Nume scurt pentru identificarea depozitului"
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
 msgid "Show all records which has next action date is before today"
 msgstr ""
-"Arată toate inregistrarile care au data urmatoarei acțiuni după data de azi"
+"Arată toate înregistrările a căror dată a următoarei acțiuni este înainte de"
+" azi"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.purchase_order_search_site_usage
+msgid "Site Internal Use"
+msgstr "Uz intern șantier"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__site_management
 msgid "Site Management"
 msgstr "Management Șantier"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_purchase_order__site_usage
+msgid "Site Usage"
+msgstr "Destinație pe șantier"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_form
@@ -1987,23 +2861,18 @@ msgid "Source Data"
 msgstr "Sursa de date"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
-#: code:addons/construction_site/wizard/create_invoice.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__state
 #: model:ir.model.fields,field_description:construction_site.field_project_site_invoice__state
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__state
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__state
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__state
 msgid "State"
-msgstr "Stadiu"
+msgstr "Stare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__state
 msgid "Status"
-msgstr ""
+msgstr "Stare"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__activity_state
@@ -2014,10 +2883,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
-"Status bazat pe activități\n"
-"Depăsit: Data limită este depașită\n"
-"Azi: Data activității este azi\n"
-"Planificată: Activității viitoare."
+"Stare bazată pe activități\n"
+"Întârziată: termenul limită a trecut deja\n"
+"Astăzi: activitatea este astăzi\n"
+"Planificată: activități viitoare."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__stock_consume_ids
@@ -2032,8 +2901,6 @@ msgid "Stock Inform User"
 msgstr "Informare utilizatori logistică"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model,name:construction_site.model_stock_move
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__stock_move_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__stock_move_ids
@@ -2077,11 +2944,9 @@ msgid "Stock Users"
 msgstr "Utilizatori logistică"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__warehouse_id
 msgid "Stock Warehouse"
-msgstr "Stoc depozit"
+msgstr "Depozit"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
@@ -2092,12 +2957,37 @@ msgstr "Informații despre Stoc și Cost"
 #. odoo-python
 #: code:addons/construction_site/models/procurement.py:0
 msgid "Stock inform users is required"
-msgstr ""
+msgstr "Utilizatorii de informat pentru stoc sunt obligatorii"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__subcontracting
+msgid "Subcontracting"
+msgstr "Subcontractare"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__subcontracting_cost
 msgid "Subcontracting Cost"
+msgstr "Cost subcontractare"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__subcontracting_cost_company
+msgid "Subcontracting Cost (Company)"
+msgstr "Cost subcontractare (companie)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__vendor_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Subcontractor / Supplier"
+msgstr "Subcontractant / furnizor"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__vendor_id
+msgid ""
+"Subcontractor of the subcontracting line (its purchase order), supplier of "
+"the vendor bill."
 msgstr ""
+"Subcontractantul liniei de subcontractare (din comanda ei de achiziție), "
+"furnizorul facturii de furnizor."
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__supplier_id
@@ -2113,18 +3003,14 @@ msgstr "Furnzior"
 #. odoo-python
 #: code:addons/construction_site/models/project_project.py:0
 msgid "Supply WH Pickings"
-msgstr ""
+msgstr "Transferuri din depozitul de aprovizionare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_warehouse.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_project__supply_warehouse_id
 msgid "Supply Warehouse"
 msgstr "Depozitul de livrare"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_invoice__invoicing_type__syntetic
 msgid "Syntetic"
 msgstr "Sintetic"
@@ -2137,7 +3023,7 @@ msgstr "Linie factură sintetică"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__synthetic_project_task_product_ids
 msgid "Synthetic Project Task Product"
-msgstr "Produs sintetic pe sarcină"
+msgstr "Produs sintetic pe obiectiv"
 
 #. module: construction_site
 #. odoo-python
@@ -2152,21 +3038,16 @@ msgstr "Etichetă"
 
 #. module: construction_site
 #. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/models/procurement_group.py:0
 #: code:addons/construction_site/models/project_project.py:0
-#: code:addons/construction_site/models/project_task_product.py:0
-#: code:addons/construction_site/models/stock_move.py:0
-#: code:addons/construction_site/models/stock_reference.py:0
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
 #: model:ir.model,name:construction_site.model_project_task
 #: model:ir.model.fields,field_description:construction_site.field_account_bank_statement_line__task_id
 #: model:ir.model.fields,field_description:construction_site.field_account_move__task_id
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__task_id
 #: model:ir.model.fields,field_description:construction_site.field_account_move_line__task_product_id
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__task_id
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__task_id
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__task_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard__task_id
@@ -2177,40 +3058,52 @@ msgstr "Etichetă"
 #: model:ir.model.fields,field_description:construction_site.field_purchase_order_line__task_id
 #: model:ir.model.fields,field_description:construction_site.field_stock_move__task_id
 #: model:ir.model.fields,field_description:construction_site.field_stock_reference__task_id
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_move_report_search
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_search
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
 #: model_terms:ir.ui.view,arch_db:construction_site.purchase_order_form
 msgid "Task"
-msgstr "Sarcină"
+msgstr "Obiectiv"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__task_cost
 msgid "Task Cost"
-msgstr "Cost sarcină"
+msgstr "Cost obiectiv"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task__task_cost_company
+msgid "Task Cost Company"
+msgstr "Cost obiectiv companie"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_project__task_edit_price
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__task_edit_price
 msgid "Task Edit Price"
-msgstr ""
+msgstr "Editare preț pe obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task__location_id
 msgid "Task Location"
-msgstr "Gestiune Obiectiv/Sarcină"
+msgstr "Gestiune pe obiectiv"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__task_name
+msgid "Task Name"
+msgstr "Nume obiectiv"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__task_planned_cost
 msgid "Task Planned Cost"
-msgstr "Cost planificat pe sarcină"
+msgstr "Cost planificat pe obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/purchase.py:0
-#: code:addons/construction_site/models/stock_move.py:0
-#: code:addons/construction_site/models/task_product_purchase.py:0
-#: code:addons/construction_site/reports/report_materials.py:0
+#: model:ir.model.fields,field_description:construction_site.field_project_task__task_planned_cost_company
+msgid "Task Planned Cost Company"
+msgstr "Cost planificat obiectiv companie"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_cashflow_budget_line__task_product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__task_product_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__purchase_order_line_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__task_product_id
@@ -2218,34 +3111,32 @@ msgstr "Cost planificat pe sarcină"
 #: model:ir.model.fields,field_description:construction_site.field_purchase_order_line__task_product_ids
 #: model:ir.model.fields,field_description:construction_site.field_stock_move__task_product_ids
 msgid "Task Product"
-msgstr "Produs sarcină"
+msgstr "Produse pe obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/task_product_purchase.py:0
 #: model:ir.model,name:construction_site.model_project_task_product_purchase
 msgid "Task Product Purchase Fragment"
-msgstr "Fragment de achiziție a produsului pentru sarcină"
+msgstr "Fragment de achiziție a produsului pe obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/reports/report_materials.py:0
-#: code:addons/construction_site/reports/report_move.py:0
+#: model:ir.model,name:construction_site.model_project_task_cashflow_mixin
+msgid "Task Resource with Cash Flow Line"
+msgstr "Resursă pe obiectiv cu linie de cash flow"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_move_report__stage_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__stage_id
 msgid "Task Stage"
-msgstr "Stadiul Sarcinii"
+msgstr "Etapă obiectiv"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task__planned_revenue
 msgid "Task Subtotal Value"
-msgstr "Subtotal sarcină"
+msgstr "Subtotal obiectiv"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__task_ids
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_invoice_form
-#: model_terms:ir.ui.view,arch_db:construction_site.project_view_form_inherit
 msgid "Tasks"
 msgstr "Obiective"
 
@@ -2255,13 +3146,26 @@ msgid "The company is automatically set from your user preferences."
 msgstr "Compania este setată automat cu preferițele tale de utilizator."
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid ""
+"The project currency can only be changed through the 'Change Currency' "
+"action, not by editing the field directly."
+msgstr ""
+"Moneda proiectului se poate schimba doar prin acțiunea 'Schimbă moneda', nu "
+"prin editarea directă a câmpului."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__tmp_consume
 msgid "Tmp Consume"
 msgstr "Tmp Consum"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "To"
+msgstr "În"
+
+#. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__procurement_type__in_site
 msgid "To Construction Site"
 msgstr "Către șantier"
@@ -2277,18 +3181,14 @@ msgid "To Invoice"
 msgstr "De facturat"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_task_product.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__to_invoice_qty
 msgid "To Invoice Quantity"
 msgstr "Către cantitatea facturată"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__procurement_type__in_supply_warehouse
 msgid "To supply warehouse"
-msgstr "Către depozitul de aprovizionare "
+msgstr "Către depozitul de aprovizionare"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
@@ -2296,9 +3196,67 @@ msgid "Today Activities"
 msgstr "Activitățile de azi"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_cost_product_report__root_task_id
+msgid ""
+"Top task of the tree: its revenue is split over the cost lines of the tree."
+msgstr ""
+"Obiectivul de vârf al arborelui: venitul lui este repartizat pe liniile de "
+"cost ale arborelui."
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_list
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_revenu_report_list
+msgid "Total"
+msgstr "Total"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
 #: model:ir.model.fields,field_description:construction_site.field_project_task__cost
 msgid "Total Cost"
 msgstr "Cost total"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Total Expense"
+msgstr "Total cheltuieli"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_expense_after
+msgid "Total Planned Expense After"
+msgstr "Total cheltuieli planificate după"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_expense_before
+msgid "Total Planned Expense Before"
+msgstr "Total cheltuieli planificate înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_expense_rounding_diff
+msgid "Total Planned Expense Rounding Diff"
+msgstr "Diferență de rotunjire la totalul cheltuielilor planificate"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_revenue_after
+msgid "Total Planned Revenue After"
+msgstr "Total venituri planificate după"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_revenue_before
+msgid "Total Planned Revenue Before"
+msgstr "Total venituri planificate înainte"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_wizard__total_planned_revenue_rounding_diff
+msgid "Total Planned Revenue Rounding Diff"
+msgstr "Diferență de rotunjire la totalul veniturilor planificate"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/project_project.py:0
+msgid "Total Revenue"
+msgstr "Total venituri"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task__total_sale_price_consummed
@@ -2306,29 +3264,58 @@ msgid "Total Sale Price Consummed"
 msgstr "Total vânzări consumate"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.view_task_form2_inherited
+msgid "Total costs for current task"
+msgstr "Costuri totale pentru obiectivul curent"
+
+#. module: construction_site
 #: model:ir.model,name:construction_site.model_stock_picking
 #: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement__route_type__transfer
 #: model_terms:ir.ui.view,arch_db:construction_site.project_site_procurement_form
 msgid "Transfer"
-msgstr ""
+msgstr "Transfer"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__transport
+msgid "Transport"
+msgstr "Transport"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__transport_cost
 msgid "Transport Cost"
-msgstr ""
+msgstr "Cost transport"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_revenu_report__transport_cost_company
+msgid "Transport Cost (Company)"
+msgstr "Cost transport (companie)"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__activity_exception_decoration
 #: model:ir.model.fields,help:construction_site.field_project_task_product__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "Tip de activitate excepțională pe înregistrare"
+msgstr "Tipul activității de excepție din înregistrare."
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__product_uom_id
 msgid "UOM"
+msgstr "UM"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+msgid "Unit Cost"
+msgstr "Cost unitar"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_task_product__unit_cost_override
+msgid ""
+"Unit cost named by the plan this line came from, instead of the product's "
+"own cost price. Zero means no price was named and the cost price is used."
 msgstr ""
+"Costul unitar indicat de planul din care provine linia, în locul prețului de"
+" cost al produsului. Zero înseamnă că nu s-a indicat un preț și se folosește"
+" prețul de cost."
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_search_view
@@ -2339,7 +3326,12 @@ msgstr "Mesaje necitite"
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__uom_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__uom_id
 msgid "Uom"
-msgstr "Unitate de masura"
+msgstr "Unitate de măsură"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__site_usage
+msgid "Usage"
+msgstr "Destinație"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_task__display_name
@@ -2355,16 +3347,21 @@ msgid ""
 "\n"
 "        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
 msgstr ""
-"Utilizați aceste cuvinte cheie în titlu pentru a seta sarcini noi:\n"
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
 "\n"
-"        30h Alocați 30 de ore sarcinii\n"
-"        #tags Setează etichete pe sarcină\n"
-"        @user Atribuie sarcina unui utilizator\n"
-"        ! Setează sarcina o prioritate medie\n"
-"        !! Setează sarcina o prioritate mare\n"
-"        !!! Setează sarcina o prioritate urgentă\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
 "\n"
-"Asigurați-vă că utilizați formatul și ordinea corectă, de exemplu Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_task_cost_product_report__variance
+msgid "Variance"
+msgstr "Abatere"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_form_view
@@ -2377,78 +3374,110 @@ msgid "Vendor Billed Qty"
 msgstr "Num. facturi furnizori"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-#: code:addons/construction_site/models/project_task.py:0
 #: model:ir.model,name:construction_site.model_stock_warehouse
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__location_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task__warehouse_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_purchase__warehouse_id
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_report__warehouse_id
+#: model_terms:ir.ui.view,arch_db:construction_site.view_project_project_filter_inherit
 msgid "Warehouse"
 msgstr "Depozit"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_site_procurement__website_message_ids
+#: model:ir.model.fields,field_description:construction_site.field_project_site_procurement_product__website_message_ids
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaj Website"
+msgstr "Mesaje website"
 
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_project_site_procurement__website_message_ids
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__website_message_ids
 #: model:ir.model.fields,help:construction_site.field_project_task_product__website_message_ids
 msgid "Website communication history"
-msgstr "Comunicare istoric pe website"
+msgstr "Istoric comunicare website"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "With Product"
+msgstr "Cu produs"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_task_cost_product_report__cost_type__none
+msgid "Without Cost Lines"
+msgstr "Fără linii de cost"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_cost_product_report_search
+msgid "Without Product"
+msgstr "Fără produs"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_project_task_product_consume_wizard_line__wiz_id
 msgid "Wiz"
-msgstr "Wizard"
+msgstr "Asistent"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_project_change_currency_preview_line__wizard_id
+msgid "Wizard"
+msgstr "Asistent"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__project_site_procurement_product__site_usage__work
+#: model:ir.model.fields.selection,name:construction_site.selection__purchase_order__site_usage__work
+msgid "Work"
+msgstr "Lucrare"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_project_site_procurement_product__site_usage
+msgid ""
+"Work: goods for the work, the usual flow.\n"
+"Internal Use: goods the company uses on the site (inventory objects, tools): bought on their own purchase order and received in the internal use stock of the site, never consumed in the work."
+msgstr ""
+"Lucrare: bunuri pentru lucrare, fluxul obișnuit.\n"
+"Uz intern: bunuri pe care compania le folosește pe șantier (obiecte de inventar, scule): cumpărate pe o comandă de achiziție proprie și recepționate în stocul de uz intern al șantierului, niciodată consumate în lucrare."
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/purchase.py:0
 msgid "You cannot have 2 different project locations on same purchase!"
-msgstr ""
+msgstr "Nu puteți avea 2 locații de proiect diferite pe aceeași achiziție!"
 
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/wizard/create_invoice.py:0
 msgid "You cannot unlink %s if you have posted invoice"
-msgstr ""
+msgstr "Nu se poate șterge %s dacă există o factură validată"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "billed_qty"
-msgstr ""
+msgstr "billed_qty"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/wizard/create_invoice.py:0
-msgid "detailed"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
+msgid "converted_price_subtotal"
+msgstr "converted_price_subtotal"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/procurement.py:0
-msgid "in_supply_warehouse"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
+msgid "converted_price_subtotal_company"
+msgstr "converted_price_subtotal_company"
 
 #. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
-msgid "planned"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
+msgid "converted_unit_price"
+msgstr "converted_unit_price"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
+msgid "converted_unit_price_company"
+msgstr "converted_unit_price_company"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "planned_qty"
-msgstr ""
-
-#. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
-msgid "price_subtotal"
-msgstr ""
+msgstr "planned_qty"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.project_site_procurement_action
@@ -2478,23 +3507,24 @@ msgstr "wizard linie bon consum"
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "purchase_qty"
-msgstr ""
-
-#. module: construction_site
-#. odoo-python
-#: code:addons/construction_site/models/project_project.py:0
-msgid "received"
-msgstr ""
+msgstr "purchase_qty"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "received_qty"
-msgstr ""
+msgstr "received_qty"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
 msgid "required_qty"
-msgstr ""
+msgstr "required_qty"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/components/task_accordion/task_accordion.xml:0
+#: model_terms:ir.ui.view,arch_db:construction_site.project_change_currency_wizard_form
+msgid "rounding)"
+msgstr "rotunjire)"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.stock_warehouse_action
@@ -2502,6 +3532,7 @@ msgid "stock.warehouse Action"
 msgstr "Acțiune Depozit Șantier"
 
 #. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.project_task_product_report_list
-msgid "unit_price"
-msgstr ""
+#. odoo-python
+#: code:addons/construction_site/models/internal_use.py:0
+msgid "this warehouse"
+msgstr "acest depozit"

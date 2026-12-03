@@ -13,23 +13,32 @@ class TaskTransport(models.Model):
     _cashflow_category = "transport"
     _cashflow_link_field = "transport_id"
 
+    # Currency-change preview metadata (see currency.mixin).
+    _preview_qty_field = "planned_kms"
+    _preview_unit_cost_field = "km_cost"
+    _preview_total_cost_field = "planned_cost"
+
+    def _preview_item_name(self):
+        self.ensure_one()
+        return self.transport_id.display_name
+
     @property
     def _effective_conversion_date(self):
         return self.planned_date or super()._effective_conversion_date
 
     ord = fields.Integer(compute="_genOrd")
     sequence = fields.Integer()
-    task_id = fields.Many2one("project.task", string=_("Task"), ondelete="cascade")
+    task_id = fields.Many2one("project.task", string="Task", ondelete="cascade")
     project_id = fields.Many2one("project.project", related="task_id.project_id")
     company_id = fields.Many2one("res.company", related="task_id.company_id", store=True, index=True)
     transport_id = fields.Many2one(
-        "fleet.vehicle", string=_("Transport"), copy=True, required=True
+        "fleet.vehicle", string="Transport", copy=True, required=True
     )
     km_cost = fields.Float(compute="_compute_km_cost", store=True)
     km_cost_company = fields.Float(compute="_compute_km_cost", store=True)
 
     unit_cost_override = fields.Float(
-        string=_("Planned KM Cost Given"),
+        string="Planned KM Cost Given",
         copy=True,
         help="Cost per kilometre named by the plan this line came from, "
              "instead of the vehicle's own price. Zero means none was named.",
@@ -37,17 +46,17 @@ class TaskTransport(models.Model):
         # recomputed away. A named cost lives here and the compute reads it.
     )
 
-    planned_date = fields.Date(string=_("Planned Date"), copy=True, )
-    planned_kms = fields.Float(string=_("Planned KM"), copy=True, )
+    planned_date = fields.Date(string="Planned Date", copy=True, )
+    planned_kms = fields.Float(string="Planned KM", copy=True, )
 
-    effective_kms = fields.Float(string=_("Effective KM"), copy=True, )
+    effective_kms = fields.Float(string="Effective KM", copy=True, )
     invoiced_hours = fields.Integer()
     planned_cost = fields.Float(
-        string=_("Planned Cost"), compute="_compute_planned_cost", store=True
+        string="Planned Cost", compute="_compute_planned_cost", store=True
     )
     planned_cost_company = fields.Float(compute="_compute_planned_cost", store=True)
     effective_cost = fields.Float(
-        string=_("Effective Cost"), compute="_compute_effective_cost", store=True
+        string="Effective Cost", compute="_compute_effective_cost", store=True
     )
     effective_cost_company = fields.Float(compute="_compute_effective_cost", store=True)
     currency_id = fields.Many2one(related="task_id.currency_id")
@@ -79,16 +88,6 @@ class TaskTransport(models.Model):
             else:
                 s.ord = 0
 
-    def convert_price(self, price, from_currency, date=None):
-        date = date or fields.Date.today()
-        if self.currency_id != from_currency:
-            return from_currency._convert(
-                price,
-                self.currency_id,
-                self.task_id.company_id or self.env.company,
-                date,
-            )
-        return price
 
     def convert_company(self, price, from_currency, date=None):
         date = date or fields.Date.today()

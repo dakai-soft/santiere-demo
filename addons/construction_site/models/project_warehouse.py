@@ -6,10 +6,10 @@ import logging
 class Project(models.Model):
     _inherit = "project.project"
 
-    warehouse_id = fields.Many2one("stock.warehouse", _("Stock Warehouse"))
-    supply_warehouse_id = fields.Many2one("stock.warehouse", _("Supply Warehouse"))
-    consume_loc_id = fields.Many2one("stock.location", string=_("Consume Location"))
-    consume_type_id = fields.Many2one("stock.picking.type", string=_("Consume Type"))
+    warehouse_id = fields.Many2one("stock.warehouse", "Stock Warehouse")
+    supply_warehouse_id = fields.Many2one("stock.warehouse", "Supply Warehouse")
+    consume_loc_id = fields.Many2one("stock.location", string="Consume Location")
+    consume_type_id = fields.Many2one("stock.picking.type", string="Consume Type")
 
     def _after_create_logistic_warehouse(self, wh):
         pass
@@ -64,8 +64,8 @@ class Project(models.Model):
 class StockWarehouse(models.Model):
     _inherit = "stock.warehouse"
 
-    is_construction_site = fields.Boolean(_("Is Construction Site"))
-    project_id = fields.Many2one("project.project", _("Construction Site"))
+    is_construction_site = fields.Boolean("Is Construction Site")
+    project_id = fields.Many2one("project.project", "Construction Site")
     code = fields.Char(size=None)
 
     def unlink(self):
@@ -119,7 +119,7 @@ class StockWarehouse(models.Model):
         consume_route_values = self._get_consume_route_values()
         self.env['stock.route'].create(consume_route_values)
         if self.project_id:
-            transit = self.env['stock.location'].search(
+            transit = self.company_id.internal_transit_location_id or self.env['stock.location'].search(
                 [('usage', '=', 'transit')], limit=1
             )
             spl_wh = self.project_id.supply_warehouse_id

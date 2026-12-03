@@ -141,7 +141,7 @@ class TestProcurementGroupStockRule(TransactionCase):
             self.product,
             2,
             self.product.uom_id,
-            self.company.id,
+            self.company,
             values,
             purchase_order_line
         )

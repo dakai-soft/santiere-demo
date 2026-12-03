@@ -44,13 +44,19 @@ construction_site_closing/
 ├── models/
 │   ├── construction_site_closing.py        # documentul, verificările, acțiunile, stările
 │   ├── construction_site_closing_check.py  # o verificare
-│   └── project_project.py                  # butonul, căutările pe șantier
+│   ├── project_project.py                  # butonul, căutările pe șantier, `site_sales_locked`
+│   ├── sale_order.py                       # vânzări blocate pe șantier
+│   ├── account_move_line.py                # fără refacturare pe șantier blocat
+│   └── account_analytic_line.py            # refacturarea retrasă cât șantierul e deschis
+├── migrations/19.0.1.3.1/post-migration.py # legătura cost → linia de refacturare, din liniile analitice
 ├── views/
 │   ├── construction_site_closing_views.xml # form (statusbar + listă verificări), list, search, meniu
 │   └── project_project_views.xml           # buton în proiect; „Return of materials” ascuns pe proiect arhivat
 ├── security/                               # ACL group_construction_manager; regulă multi-companie
 ├── i18n/ro.po
-└── tests/test_site_closing.py
+└── tests/
+    ├── test_site_closing.py
+    └── test_sale_lock.py
 ```
 
 ## Modele
@@ -67,6 +73,7 @@ construction_site_closing/
 | `reviewed_date`/`reviewed_by_id`, `closed_date`/`closed_by_id` | cine și când |
 | `warranty_months` | Integer, implicit `24`, tracking; în formular vizibil doar la `closing_type = 'warranty'`, `readonly` când `site_archived` |
 | `warranty_end_date` | Date calculat, stocat, tracking: `closed_date + warranty_months` (`fields.Date.add`) doar pentru `closing_type = 'warranty'` și `closed_date` setat, altfel gol; `@api.depends('closing_type', 'closed_date', 'warranty_months')`. În formular după închidere, în listă coloană opțională |
+| `name` | Calculat, stocat: „Închidere <proiect>”; `@api.depends('project_id.name')`, deci urmează un proiect redenumit (de ex. cu un cod nou). Migrarea 19.0.1.3.2 recalculează `name` și `warranty_end_date` pentru închiderile existente (dependențele erau încurcate: sfârșitul garanției nu se calcula la închidere) |
 
 ### `construction.site.closing.check`
 
@@ -86,6 +93,63 @@ inactivi să rămână vizibili), `records_count`, `action` (Json, dicționarul 
 | `_get_site_sale_orders()` | `_get_sale_orders()` ∪ `sale_order_id` ∪ comenzi cu linii pe contul analitic; doar `sale` |
 | `_get_site_purchase_lines()` | linii `purchase` cu `project_id`, din materialele sarcinilor sau pe contul analitic |
 | `_get_site_draft_moves(move_types, lines)` | documente ciornă pe contul analitic (domeniu ORM, acceptă chei multi-plan) sau create din `lines` |
+| `site_sales_locked` (stocat, indexat) | șantier arhivat, în etapa *Garanție* sau cu închiderea `closed`; dependențe `active`, `stage_id`, `site_closing_ids.state` |
+| `_get_sales_locked_sites_of_accounts(account_ids)` | șantierele blocate ale conturilor, fără conturile folosite și de un proiect activ deblocat |
+
+### `sale.order` / `sale.order.line` (extensie)
+
+- `project_id`: domeniul `sale_project` plus `('site_sales_locked', '=', False)`;
+- `_get_sales_locked_sites()`: `_get_sales_locked_sites_for()` pe liniile comenzii, fără
+  secțiuni, note, avansuri și linii de refacturare (`is_expense`);
+- `_get_sales_locked_sites_for(products, distributions)`: proiectul comenzii, proiectul
+  produselor (sarcini în proiect existent) și conturile analitice ale distribuțiilor date;
+- `_get_reinvoice_locked_sites(product, distribution)`: regula pentru o linie de refacturare,
+  folosită de filtrul refacturării, de constrângerea liniei și de `action_confirm()`. E
+  `_get_sales_locked_sites_for()` pe linie; când comanda nu are *Proiect* și costul nu e pe
+  contul unui proiect deschis al liniilor ei (un cont comun oarecare, de exemplu de
+  departament, nu contează), se adaugă șantierele blocate ale liniilor (comanda e atunci a
+  acelor șantiere);
+- `_check_site_sales_lock()` (`ValidationError`, prin `_raise_site_sales_lock(sites)`): la
+  `@api.constrains('project_id')`, la constrângerea liniei (`analytic_distribution`,
+  `product_id`) și înaintea `action_confirm()`;
+- constrângerea liniei de refacturare (`is_expense`) verifică doar linia, cu
+  `_get_reinvoice_locked_sites()`. E exact regula din `_sale_create_reinvoice_sale_line`, deci
+  postarea unei facturi de furnizor nu ajunge niciodată la eroare, iar o refacturare veche pe
+  alt șantier nu blochează comanda;
+- `action_confirm()` verifică în plus, cu aceeași regulă, liniile de refacturare fără linii
+  analitice (fără cost în spate, de exemplu copiate cu comanda): ele sunt vânzări noi.
+
+### `account.move.line` (extensie)
+
+- `_sale_create_reinvoice_sale_line()`: ia maparea standard (`_sale_determine_order()`:
+  `sale_project`, `sale_expense`) și scoate liniile pentru care
+  `order._get_reinvoice_locked_sites(produs, distribuția liniei)` găsește un șantier blocat;
+  restul trece prin `super()`. Filtrul nu stă în `_sale_determine_order()`, pentru că
+  `project_sale_expense` nu cheamă `super()` acolo și, instalat după acest modul, l-ar ocoli.
+- `site_reinvoice_line_id` / `site_reinvoice_qty` (`copy=False`): linia de vânzare pe care
+  `super()` a refacturat costul și cantitatea de atunci, în unitatea liniei de vânzare
+  (`_site_reinvoice_qty()`). Se scriu pentru fiecare linie refacturată; rămân la *Resetează în
+  ciornă* și la modificarea analiticului (Odoo șterge doar liniile analitice).
+- `_can_keep_site_reinvoice(order)`: linia scoasă se leagă la loc de **propria** linie de
+  refacturare dacă aceasta e pe aceeași comandă, cu același produs, și cantitatea (convertită în
+  unitatea liniei de vânzare) nu a crescut. Altfel cantitatea livrată a vânzării ar scădea la
+  zero (o vânzare deja facturată ar cere o notă de credit). Legătura e exactă: o factură nouă
+  nu poate lua linia altei facturi, iar două linii identice nu pot lua aceeași linie de vânzare.
+- `_keep_site_reinvoice()`: pentru o cheltuială de angajat (`sale_expense` instalat), dacă
+  linia de vânzare nu mai are cheltuiala (`sale_expense` o golește la resetarea în ciornă), o
+  leagă la loc și, pe o comandă neblocată (`locked`), repune cantitatea comandată. Pe o comandă
+  blocată cantitatea e un câmp protejat: rămâne cum a lăsat-o `sale_expense`.
+- altfel, refacturarea nu se face și pe factură se postează o notă pentru linie. Odoo creează
+  liniile analitice linie cu linie, deci nota e una pe linie.
+- migrarea 19.0.1.3.1 completează legătura din `account_analytic_line.so_line` pentru
+  costurile refacturate înainte de actualizare, când unitatea liniei de factură e cea a liniei
+  de vânzare (altfel lasă linia fără legătură: nota, ca înainte).
+
+### `account.analytic.line` (extensie)
+
+- `unlink()`: când se șterg liniile analitice ale unui cost refacturat (ciornă, anulare,
+  analitic schimbat) cât șantierul **nu** e blocat, legătura `site_reinvoice_line_id` se
+  șterge: refacturarea retrasă nu revine după închidere. Pe un șantier blocat legătura rămâne.
 
 ## Algoritmi
 
@@ -144,4 +208,4 @@ definitive).
 | `_check_suite_*()` | modificarea unei secțiuni (de exemplu, soldul contului de stoc al gestiunii în localizarea RO) |
 | `_check_vals()` | forma standard a unei verificări pe un set de înregistrări |
 | `project.project._get_site_*()` | alte legături între documente și șantier |
-| `_close_site()` / `_reopen_site()` (cu `selection_add` pe `closing_type`) | tipuri noi de închidere (de exemplu, cu O&M) și arhivarea documentelor altor module |
+| `_close_site()` / `_reopen_site()` (cu `selection_add` pe `closing_type`) | tipuri noi de închidere (de exemplu, cu O&M) și arhivarea documentelor altor module; `l10n_ro_construction_site_closing` recepționează aici lucrările în curs (332 / 331), la orice tip |

@@ -7,7 +7,7 @@
             <field name="sale_hour_price">250.0</field>
         </record>
         <record id="equipment_crane" model="maintenance.equipment">
-            <field name="name">Macara de șantier</field>
+            <field name="name">Site Crane</field>
             <field name="cost">250.0</field>
             <field name="sale_hour_price">400.0</field>
         </record>

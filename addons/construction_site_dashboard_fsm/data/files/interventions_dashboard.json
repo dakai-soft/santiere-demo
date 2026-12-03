@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "49a17680-7cd8-5aa7-a02e-a00a96db1378",
-   "name": "Intervenții",
+   "name": "Interventions",
    "colNumber": 7,
    "rowNumber": 200,
    "rows": {
@@ -117,18 +117,18 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Intervenții după recepție](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
-    "A2": "Task-urile Field Service ale șantierelor recepționate. „În garanție” = bifa Under Warranty a intervenției.",
-    "A7": "[Intervenții pe lună](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
-    "A11": "[Cost pe șantier](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
-    "A15": "[Ultimele intervenții](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
-    "A17": "=ODOO.LIST.HEADER(1,\"date\",\"Data\")",
-    "B17": "=ODOO.LIST.HEADER(1,\"task_id\",\"Intervenție\")",
-    "C17": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "D17": "=ODOO.LIST.HEADER(1,\"billing\",\"Facturare\")",
-    "E17": "=ODOO.LIST.HEADER(1,\"hours\",\"Ore\")",
-    "F17": "=ODOO.LIST.HEADER(1,\"cost\",\"Cost\")",
-    "G17": "=ODOO.LIST.HEADER(1,\"revenue\",\"Facturat\")",
+    "A1": "[Interventions after Acceptance](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A2": "=_t(\"Field Service tasks of the accepted construction sites. “Under Warranty” = the Under Warranty checkbox of the intervention.\")",
+    "A7": "[Interventions by Month](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A11": "[Cost by Construction Site](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A15": "[Latest Interventions](odoo://ir_menu_xml_id/construction_site_dashboard_fsm.construction_site_intervention_report_menu)",
+    "A17": "=ODOO.LIST.HEADER(1,\"date\",_t(\"Date\"))",
+    "B17": "=ODOO.LIST.HEADER(1,\"task_id\",_t(\"Intervention\"))",
+    "C17": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "D17": "=ODOO.LIST.HEADER(1,\"billing\",_t(\"Billing\"))",
+    "E17": "=ODOO.LIST.HEADER(1,\"hours\",_t(\"Hours\"))",
+    "F17": "=ODOO.LIST.HEADER(1,\"cost\",_t(\"Cost\"))",
+    "G17": "=ODOO.LIST.HEADER(1,\"revenue\",_t(\"Invoiced\"))",
     "A18": "=ODOO.LIST(1,1,\"date\")",
     "B18": "=ODOO.LIST(1,1,\"task_id\")",
     "C18": "=ODOO.LIST(1,1,\"project_id\")",
@@ -342,7 +342,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "garanție"
+       "=_t(\"Under Warranty\")"
       ],
       "style": {
        "fillColor": "#FEF3C7",
@@ -360,7 +360,7 @@
       "type": "CellIsRule",
       "operator": "containsText",
       "values": [
-       "Facturabilă"
+       "=_t(\"Billable\")"
       ],
       "style": {
        "fillColor": "#DCFCE7",
@@ -380,11 +380,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Intervenții",
+       "text": "Interventions",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -393,7 +393,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "761c44e3-c48c-5340-bfdd-87e1ed4d1ad5"
      },
      "offset": {
@@ -411,11 +411,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost în garanție",
+       "text": "Cost under Warranty",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B4",
+      "keyValue": "Data!B4",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -424,7 +424,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B8",
+      "baseline": "Data!B8",
       "chartId": "2b97b96b-af95-5539-a571-2723fe28b822"
      },
      "offset": {
@@ -442,11 +442,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Facturat",
+       "text": "Invoiced",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B5",
+      "keyValue": "Data!B5",
       "background": "#F0FDF4",
       "humanize": false,
       "baselineMode": "text",
@@ -455,7 +455,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B9",
+      "baseline": "Data!B11",
       "chartId": "d35a07ee-bbdf-50e6-be89-caddd813a41b"
      },
      "offset": {
@@ -473,7 +473,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Număr de intervenții",
+       "text": "Number of Interventions",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -552,7 +552,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Cost intervenții",
+       "text": "Intervention Cost",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -635,7 +635,7 @@
   },
   {
    "id": "cf29dbb0-d9b5-5e2a-90b8-6b476794fcdb",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -674,11 +674,15 @@
     "A6": "billable_cost",
     "B6": "=B3-B4",
     "A7": "hours_txt",
-    "B7": "=TEXT(B2,\"#,##0\")&\" ore lucrate\"",
+    "B7": "=TEXT(B2,\"#,##0\")&\" \"&_t(\"hours worked\")",
     "A8": "warranty_txt",
-    "B8": "=TEXT(IFERROR(B4/B3,0),\"0%\")&\" din costul intervențiilor\"",
-    "A9": "revenue_txt",
-    "B9": "=\"marjă \"&TEXT(B5-B6,\"#,##0\")"
+    "B8": "=TEXT(IFERROR(B4/B3,0),\"0%\")&\" \"&_t(\"of the intervention cost\")",
+    "A9": "billing_warranty",
+    "B9": "=_t(\"Under Warranty\")",
+    "A10": "billing_billable",
+    "B10": "=_t(\"Billable\")",
+    "A11": "revenue_txt",
+    "B11": "=_t(\"margin\")&\" \"&TEXT(B5-B6,\"#,##0\")"
    },
    "styles": {},
    "formats": {
@@ -772,7 +776,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.intervention.report",
    "domain": [],
    "context": {},
@@ -833,7 +837,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe facturare",
+   "name": "By Billing",
    "model": "construction.site.intervention.report",
    "domain": [],
    "context": {},
@@ -885,41 +889,41 @@
   {
    "id": "2e9ae13b-4549-5070-ba7d-2b0c261c1efe",
    "type": "date",
-   "label": "Perioadă",
+   "label": "Period",
    "defaultValue": "this_year"
   },
   {
    "id": "e6ce57e2-5eb4-59e5-ba86-1fb79677ace1",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "6acc8805-52b5-5afd-b34a-219771054d97",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "eb66cdb1-e759-5eb5-989d-e7c1c7277e4b",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "5e3977a9-3473-5001-8d53-4dedc0a7fae2",
    "type": "selection",
-   "label": "Facturare",
+   "label": "Billing",
    "resModel": "construction.site.intervention.report",
    "selectionField": "billing"
   },
   {
    "id": "89edff2a-f2e6-56f3-9b44-a64421a7e3c8",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state"
   }
@@ -927,7 +931,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "Intervenții",
+   "name": "Interventions",
    "model": "construction.site.intervention.report",
    "domain": [],
    "context": {},

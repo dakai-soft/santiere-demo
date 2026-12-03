@@ -31,6 +31,12 @@ proiect, cu **verificări** calculate din date, **revizuite** una câte una, o
   transferul lor în depozitul de aprovizionare, arhivarea depozitului cu
   locațiile, tipurile de operațiuni, rutele și regulile lui.
 
+* **Vânzări blocate**: pe un șantier în etapa *Garanție*, închis sau arhivat nu se
+  mai adaugă comenzi de vânzare (proiect, cont analitic pe linie sau produs cu
+  sarcini în șantier), nici la salvare, nici la confirmare. Comenzile existente se
+  facturează în continuare. Facturile de furnizor pe șantier se postează, dar
+  cheltuielile nu se mai refacturează clientului (notă pe factură).
+
 Nimic nu se șterge: documentele de stoc, comenzile, facturile și notele
 contabile rămân; închiderea se poate redeschide.
 

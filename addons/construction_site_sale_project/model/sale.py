@@ -1,10 +1,10 @@
-from odoo import fields, models, _
+from odoo import fields, models
 
 
 class SaleProjectConstruction(models.Model):
     _inherit = "sale.order"
 
-    obiectiv = fields.Char(_("Objective"), copy=False)
+    obiectiv = fields.Char("Objective", copy=False)
     
     def copy(self, default=None):
         default = dict(default or {})
@@ -91,7 +91,32 @@ class SaleLineProjectObjective(models.Model):
                     })]
                     task.planned_revenue = task_sum + (line.price_unit * (1-line.discount/100) * line.product_uom_qty)
 
+    def _timesheet_create_project_prepare_values(self):
+        values = super()._timesheet_create_project_prepare_values()
+        # PM-ul e cine creează proiectul, nu agentul de vânzări și nici PM-ul
+        # șablonului. Un utilizator de portal (confirmare online) nu poate fi
+        # PM: acolo rămâne valoarea standard.
+        if not self.env.user.share:
+            values['user_id'] = self.env.uid
+        return values
+
+    def _timesheet_create_project(self):
+        # PM-ul ales în wizard creează proiectul: apare ca utilizator de creare
+        # și, prin `_timesheet_create_project_prepare_values`, ca PM. `sudo()`
+        # pentru că PM-ul nu are neapărat drepturi de vânzări.
+        pm_id = self.env.context.get('construction_project_managers', {}).get(self.order_id.id)
+        if not pm_id:
+            return super()._timesheet_create_project()
+        line = self.with_user(pm_id).sudo()
+        return super(SaleLineProjectObjective, line)._timesheet_create_project().with_env(self.env)
+
     def _timesheet_create_task_prepare_values(self, project):
-        values = super(SaleLineProjectObjective, self)._timesheet_create_task_prepare_values(project)
+        # Descrierea liniei e calculată în limba clientului (`_compute_name`),
+        # iar `sale_project` îi scoate prima linie doar dacă e egală cu
+        # denumirea produsului în limba contextului. Comparația se face deci
+        # tot în limba clientului; altfel, un utilizator cu altă limbă obține
+        # sarcina numită după produs, nu după descriere.
+        line = self.with_context(lang=self.order_id._get_lang())
+        values = super(SaleLineProjectObjective, line)._timesheet_create_task_prepare_values(project)
         values['planned_revenue'] = self.price_subtotal
         return values

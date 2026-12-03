@@ -4,11 +4,11 @@ from odoo import models
 
 
 class ConstructionSiteStateMixin(models.AbstractModel):
-    """Starea șantierului din închiderea lui (`construction.site.closing`):
+    """Construction site status from its closing (`construction.site.closing`):
 
-    * **Închis**: proiect arhivat sau închidere definitivă (`site_archived`);
-    * **În garanție**: închidere cu garanție, sau proiectul e în etapa *Warranty*;
-    * **În execuție**: restul.
+    * **Closed**: archived project or final closing (`site_archived`);
+    * **Under Warranty**: closing with warranty, or the project is in the *Warranty* stage;
+    * **In Execution**: the rest.
     """
 
     _inherit = "construction.site.state.mixin"

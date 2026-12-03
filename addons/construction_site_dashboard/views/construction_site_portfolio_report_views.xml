@@ -49,7 +49,7 @@
         <field name="name">construction.site.portfolio.report.pivot</field>
         <field name="model">construction.site.portfolio.report</field>
         <field name="arch" type="xml">
-            <pivot string="Portofoliu șantiere" sample="1">
+            <pivot class="o_construction_report_pivot" string="Construction Site Portfolio" sample="1">
                 <field name="project_id" type="row"/>
                 <field name="invoiced" type="measure"/>
                 <field name="cost" type="measure"/>
@@ -63,7 +63,7 @@
         <field name="name">construction.site.portfolio.report.graph</field>
         <field name="model">construction.site.portfolio.report</field>
         <field name="arch" type="xml">
-            <graph string="Portofoliu șantiere" type="bar" sample="1">
+            <graph string="Construction Site Portfolio" type="bar" sample="1">
                 <field name="project_id"/>
                 <field name="margin" type="measure"/>
             </graph>
@@ -78,37 +78,31 @@
                 <field name="project_id"/>
                 <field name="partner_id"/>
                 <field name="user_id"/>
-                <filter name="execution" string="În execuție" domain="[('site_state', '=', 'execution')]"/>
-                <filter name="warranty" string="În garanție" domain="[('site_state', '=', 'warranty')]"/>
-                <filter name="closed" string="Închise" domain="[('site_state', '=', 'closed')]"/>
+                <filter name="execution" string="In Execution" domain="[('site_state', '=', 'execution')]"/>
+                <filter name="warranty" string="Under Warranty" domain="[('site_state', '=', 'warranty')]"/>
+                <filter name="closed" string="Closed Sites" domain="[('site_state', '=', 'closed')]"/>
                 <separator/>
-                <filter name="at_risk" string="Risc" domain="[('risk_level', '=', '2_risk')]"/>
-                <filter name="warning" string="Atenție" domain="[('risk_level', '=', '1_warning')]"/>
-                <filter name="overrun" string="Cost peste buget" domain="[('cost_overrun', '&gt;', 0)]"/>
-                <filter name="wip" string="Executat nefacturat" domain="[('executed_not_invoiced', '&gt;', 0)]"/>
+                <filter name="at_risk" string="Risk" domain="[('risk_level', '=', '2_risk')]"/>
+                <filter name="warning" string="Warning" domain="[('risk_level', '=', '1_warning')]"/>
+                <filter name="overrun" string="Cost over Budget" domain="[('cost_overrun', '&gt;', 0)]"/>
+                <filter name="wip" string="Executed Not Invoiced" domain="[('executed_not_invoiced', '&gt;', 0)]"/>
                 <group>
-                    <filter name="group_state" string="Stare șantier" context="{'group_by': 'site_state'}"/>
-                    <filter name="group_risk" string="Nivel risc" context="{'group_by': 'risk_level'}"/>
-                    <filter name="group_manager" string="Manager proiect" context="{'group_by': 'user_id'}"/>
-                    <filter name="group_partner" string="Client" context="{'group_by': 'partner_id'}"/>
-                    <filter name="group_stage" string="Etapă" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_state" string="Site Status" context="{'group_by': 'site_state'}"/>
+                    <filter name="group_risk" string="Risk Level" context="{'group_by': 'risk_level'}"/>
+                    <filter name="group_manager" string="Project Manager" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
                 </group>
             </search>
         </field>
     </record>
 
     <record id="construction_site_portfolio_report_action" model="ir.actions.act_window">
-        <field name="name">Portofoliu șantiere</field>
+        <field name="name">Construction Site Portfolio</field>
         <field name="res_model">construction.site.portfolio.report</field>
-        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_mode">pivot,list,graph</field>
         <field name="search_view_id" ref="construction_site_portfolio_report_search"/>
         <field name="context">{'search_default_execution': 1}</field>
     </record>
-
-    <menuitem id="construction_site_portfolio_report_menu"
-              name="Portofoliu șantiere"
-              parent="construction_site.construction_site_menu_reports"
-              action="construction_site_portfolio_report_action"
-              groups="construction_site.group_construction_team_leader"
-              sequence="5"/>
+    <!-- no menu: duplicate of an original report; the dashboards open the pivot directly -->
 </odoo>

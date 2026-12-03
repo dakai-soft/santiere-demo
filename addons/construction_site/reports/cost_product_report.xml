@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_cost_product_report_list" model="ir.ui.view">
+        <field name="name">project.task.cost.product.report.list</field>
+        <field name="model">project.task.cost.product.report</field>
+        <field name="arch" type="xml">
+            <list string="Project Profitability">
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="cost_type"/>
+                <field name="product_id"/>
+                <field name="product_categ_id" optional="show"/>
+                <field name="vendor_id" optional="show"/>
+                <field name="sale_order_id" optional="hide"/>
+                <field name="product_parent_categ_id" optional="hide"/>
+                <field name="date" optional="hide"/>
+                <field name="planned_qty" optional="hide"/>
+                <field name="effective_qty" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="planned_cost" sum="Total"/>
+                <field name="effective_cost" sum="Total"/>
+                <field name="variance" sum="Total" decoration-danger="variance &gt; 0" optional="show"/>
+                <field name="planned_revenue" sum="Total" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="planned_margin" sum="Total" optional="hide"/>
+                <field name="margin" sum="Total" decoration-danger="margin &lt; 0" optional="show"/>
+                <field name="root_task_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_task_cost_product_report_pivot" model="ir.ui.view">
+        <field name="name">project.task.cost.product.report.pivot</field>
+        <field name="model">project.task.cost.product.report</field>
+        <field name="arch" type="xml">
+            <pivot class="o_construction_report_pivot" string="Project Profitability" sample="1">
+                <field name="project_id" type="row"/>
+                <field name="product_categ_id" type="row"/>
+                <field name="planned_revenue" type="measure"/>
+                <field name="planned_cost" type="measure"/>
+                <field name="planned_margin" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="effective_cost" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="project_task_cost_product_report_graph" model="ir.ui.view">
+        <field name="name">project.task.cost.product.report.graph</field>
+        <field name="model">project.task.cost.product.report</field>
+        <field name="arch" type="xml">
+            <graph string="Project Profitability" type="bar" sample="1">
+                <field name="product_categ_id"/>
+                <field name="margin" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="project_task_cost_product_report_search" model="ir.ui.view">
+        <field name="name">project.task.cost.product.report.search</field>
+        <field name="model">project.task.cost.product.report</field>
+        <field name="arch" type="xml">
+            <search string="Project Profitability">
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="product_id"/>
+                <field name="product_categ_id" operator="child_of"/>
+                <field name="partner_id"/>
+                <field name="vendor_id"/>
+                <field name="sale_order_id"/>
+                <field name="user_id"/>
+                <filter name="with_product" string="With Product" domain="[('product_id', '!=', False)]"/>
+                <filter name="without_product" string="Without Product" domain="[('product_id', '=', False)]"/>
+                <filter name="overrun" string="Over Budget" domain="[('variance', '&gt;', 0)]"/>
+                <filter name="negative_margin" string="Negative Margin" domain="[('margin', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="date" string="Planned Date" date="date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_cost_type" string="Cost Type" context="{'group_by': 'cost_type'}"/>
+                    <filter name="group_contract" string="Contract" context="{'group_by': 'sale_order_id'}"/>
+                    <filter name="group_vendor" string="Subcontractor / Supplier" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_parent_categ" string="Parent Product Category" context="{'group_by': 'product_parent_categ_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_root_task" string="Main Task" context="{'group_by': 'root_task_id'}"/>
+                    <filter name="group_task" string="Task" context="{'group_by': 'task_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="project_task_cost_product_report_action" model="ir.actions.act_window">
+        <field name="name">Project Profitability</field>
+        <field name="res_model">project.task.cost.product.report</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="project_task_cost_product_report_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No cost planned on the construction sites yet</p>
+            <p>All the costs of the construction sites in one report (materials, labour,
+               equipment, transport, subcontracting, other costs), with the product and the
+               category of each cost line. The revenue of a main task is split over its cost
+               lines in proportion to their planned cost.</p>
+        </field>
+    </record>
+
+    <menuitem id="project_task_cost_product_report_menu"
+        name="Project Profitability"
+        sequence="1"
+        parent="construction_site_menu_reports"
+        action="project_task_cost_product_report_action"
+        groups="construction_site.group_construction_manager"/>
+
+    <!-- Rapoarte predefinite (favorite partajate) -->
+    <record id="filter_cost_product_project_categ" model="ir.filters">
+        <field name="name">Proiect → Categorie produse</field>
+        <field name="model_id">project.task.cost.product.report</field>
+        <field name="action_id" ref="project_task_cost_product_report_action"/>
+        <field name="is_default" eval="True"/>
+        <field name="context">{'group_by': ['project_id', 'product_categ_id'], 'pivot_row_groupby': ['project_id', 'product_categ_id'], 'pivot_measures': ['planned_revenue', 'planned_cost', 'planned_margin', 'revenue', 'effective_cost', 'margin']}</field>
+    </record>
+    <record id="filter_cost_product_project_task_categ" model="ir.filters">
+        <field name="name">Proiect → Task → Categorie produse</field>
+        <field name="model_id">project.task.cost.product.report</field>
+        <field name="action_id" ref="project_task_cost_product_report_action"/>
+        <field name="context">{'group_by': ['project_id', 'task_id', 'product_categ_id'], 'pivot_row_groupby': ['project_id', 'task_id', 'product_categ_id'], 'pivot_measures': ['planned_revenue', 'planned_cost', 'planned_margin', 'revenue', 'effective_cost', 'margin']}</field>
+    </record>
+    <record id="filter_cost_product_categ_product" model="ir.filters">
+        <field name="name">Categorie produse → Produs</field>
+        <field name="model_id">project.task.cost.product.report</field>
+        <field name="action_id" ref="project_task_cost_product_report_action"/>
+        <field name="domain">[('product_categ_id', '!=', False)]</field>
+        <field name="context">{'group_by': ['product_categ_id', 'product_id'], 'pivot_row_groupby': ['product_categ_id', 'product_id'], 'pivot_measures': ['planned_revenue', 'planned_cost', 'planned_margin', 'revenue', 'effective_cost', 'margin']}</field>
+    </record>
+    <record id="filter_cost_product_subcontractor_categ" model="ir.filters">
+        <field name="name">Subcontractare: Proiect → Subcontractor → Categorie produse</field>
+        <field name="model_id">project.task.cost.product.report</field>
+        <field name="action_id" ref="project_task_cost_product_report_action"/>
+        <field name="domain">[('cost_type', '=', 'subcontracting')]</field>
+        <field name="context">{'group_by': ['project_id', 'vendor_id', 'product_categ_id'], 'pivot_row_groupby': ['project_id', 'vendor_id', 'product_categ_id'], 'pivot_measures': ['planned_revenue', 'planned_cost', 'planned_margin', 'revenue', 'effective_cost', 'margin']}</field>
+    </record>
+    <record id="filter_cost_product_project_contract_categ" model="ir.filters">
+        <field name="name">Proiect → Contract → Categorie produse</field>
+        <field name="model_id">project.task.cost.product.report</field>
+        <field name="action_id" ref="project_task_cost_product_report_action"/>
+        <field name="context">{'group_by': ['project_id', 'sale_order_id', 'product_categ_id'], 'pivot_row_groupby': ['project_id', 'sale_order_id', 'product_categ_id'], 'pivot_measures': ['planned_revenue', 'planned_cost', 'planned_margin', 'revenue', 'effective_cost', 'margin']}</field>
+    </record>
+</odoo>

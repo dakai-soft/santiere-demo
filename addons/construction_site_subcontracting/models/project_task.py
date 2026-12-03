@@ -17,7 +17,7 @@ class Task(models.Model):
         "project.task.subcontracting", "task_id", string="Subcontracting", copy=True,
     )
 
-    contract_id = fields.Many2one("smart.contract", _("Contract"))
+    contract_id = fields.Many2one("smart.contract", "Contract")
     purchase_order_created = fields.Boolean("Purchase Order Created", default=False)
     subcontracting_planned_cost = fields.Monetary(
         compute="_compute_subcontracting_cost", string="Subcontracting Planned Cost", store=True
@@ -38,6 +38,15 @@ class Task(models.Model):
         super()._convert_related_currency_lines()
         for subcontracting in self.task_subcontracting_ids:
             subcontracting.convert_all_prices()
+
+    def _get_currency_preview_categories(self):
+        categories = super()._get_currency_preview_categories()
+        categories.append({
+            'category': 'subcontracting',
+            'label': _("Subcontracting"),
+            'line_field': 'task_subcontracting_ids',
+        })
+        return categories
 
     def _compute_planned_subcontracting_cost(self):
         subcontracting_planned_cost = subcontracting_cost = 0
@@ -136,6 +145,7 @@ class Task(models.Model):
                 "origin": task.name,
                 "contract_id": task.contract_id.id,
                 "task_id": task.id,
+                "picking_type_id": task.project_id.warehouse_id.in_type_id.id
             })
 
             for line in task.task_subcontracting_ids:

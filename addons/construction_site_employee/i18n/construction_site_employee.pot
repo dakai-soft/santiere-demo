@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-14 13:22+0000\n"
-"PO-Revision-Date: 2024-05-14 13:22+0000\n"
+"POT-Creation-Date: 2026-11-30 21:13+0000\n"
+"PO-Revision-Date: 2026-11-30 21:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,197 +17,474 @@ msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "<b>COST ANGAJATI:</b>"
-msgstr "COST ANGAJAȚI"
+msgid "<b>Actual Cost:</b>"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "<b>Cost efectiv:</b>"
-msgstr "Cost efectiv"
+msgid "<b>EMPLOYEE COST:</b>"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "<b>Cost planificat:</b>"
-msgstr "Cost planificat"
+msgid "<b>Planned Cost:</b>"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.view_task_form2_inherited
+msgid "<span>Employee Report</span>"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Angajat"
-msgstr "Angajat"
+msgid "Actual Cost"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Cost angajat/ora"
-msgstr "Cost angajat/oră"
+msgid "Actual Duration"
+msgstr ""
 
 #. module: construction_site_employee
-#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Cost efectiv"
-msgstr "Cost efectiv"
+#: model:ir.model,name:construction_site_employee.model_account_analytic_line
+msgid "Analytic Line"
+msgstr ""
 
 #. module: construction_site_employee
-#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Cost planificat"
-msgstr "Cost Planificat"
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__user_ids
+msgid "Assignees"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__budget_line_id
+msgid "Budget Line"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__company_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__company_currency_id
+msgid "Company Currency"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.task_employee_attendance_form
+msgid "Confirm"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_project_task_cost_product_report
+msgid "Construction Site Profitability"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__conversion_history
+msgid "Conversion History"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,website_form_label:construction_site_employee.model_project_task
+msgid "Create a Task"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__create_uid
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__create_uid
 msgid "Created by"
-msgstr "Creat de"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__create_date
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__create_date
 msgid "Created on"
-msgstr "Creat la"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__currency_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__task_company_currency_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__currency_id
 msgid "Currency"
-msgstr "Curs valutar"
+msgstr ""
 
 #. module: construction_site_employee
-#: model:ir.model,name:construction_site_employee.model_project_site_invoice
-msgid "Decont/invoicing"
-msgstr "Decontare/facturare"
-
-#. module: construction_site_employee
-#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Departament"
-msgstr "Departament"
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__date_attendance
+msgid "Date"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model,name:construction_site_employee.model_hr_department
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__hr_department_id
-msgid "Department"
-msgstr "Departament"
-
-#. module: construction_site_employee
-#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__display_name
-msgid "Display Name"
-msgstr "Nume afișat"
-
-#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__hr_department_id
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Durata efectiva"
-msgstr "Durata efectivă"
+msgid "Department"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__description
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__description
+msgid "Description"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_project_cashflow_budget_line
+msgid "Detailed Budget Lines"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_hr_department__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_cashflow_budget_line__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_site_invoice__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_cost_product_report__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__display_name
+#: model:ir.model.fields,field_description:construction_site_employee.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_view_form
+msgid "Effective"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__effective_cost
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__effective_cost
 msgid "Effective Cost"
-msgstr "Cost efectiv"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__effective_cost_company
+msgid "Effective Cost (Company)"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__effective_cost_company
+msgid "Effective Cost Company"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__effective_hours
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__effective_hours
 msgid "Effective Hours"
-msgstr "Ore efective"
+msgstr ""
 
 #. module: construction_site_employee
+#. odoo-python
+#: code:addons/construction_site_employee/model/project_task.py:0
 #: model:ir.model,name:construction_site_employee.model_hr_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_cashflow_budget_line__employee_id
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__employee_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__employee_id
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
 msgid "Employee"
-msgstr "Angajat"
+msgstr ""
+
+#. module: construction_site_employee
+#. odoo-python
+#: code:addons/construction_site_employee/model/create_invoice.py:0
+msgid "Employee %s"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.view_task_form2_inherited
+msgid "Employee Attendance"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task__employee_cost
 msgid "Employee Cost"
-msgstr "Cost angajat"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task__employee_cost_company
+msgid "Employee Cost Company"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
+msgid "Employee Cost/Hour"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.view_task_form2_inherited
 msgid "Employee Costs"
-msgstr "Costuri angajat"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task__employee_planned_cost
 msgid "Employee Planned Cost"
-msgstr "Cost planificat pe angajat"
+msgstr ""
 
 #. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task__employee_planned_cost_company
+msgid "Employee Planned Cost Company"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_account_analytic_line__task_employee_id
+msgid "Employee Planning"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task__employee_ok
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task__task_employee_ids
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__employee_ids
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.view_task_form2_inherited
 msgid "Employees"
-msgstr "Angajați"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model,name:construction_site_employee.model_project_task_employee
 msgid "Employees linked to Site Work"
-msgstr "Angajații legați de lucrările de teren"
-
-#. module: construction_site_employee
-#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__manual_effective_hours
-msgid "Global Hours"
-msgstr "Ore globale"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_hr_department__hourly_cost
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task__hourly_cost
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__hourly_cost
 msgid "Hourly Cost"
-msgstr "Cost pe oră"
+msgstr ""
 
 #. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__hourly_cost_company
+msgid "Hourly Cost Company"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,help:construction_site_employee.field_project_task_employee__unit_cost_override
+msgid ""
+"Hourly cost named by the plan this line came from, instead of the one the "
+"employee or the department carries. Zero means no cost was named."
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_hr_department__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_hr_employee__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_cashflow_budget_line__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_site_invoice__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_cost_product_report__id
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__id
+#: model:ir.model.fields,field_description:construction_site_employee.field_res_company__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: construction_site_employee
-#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee____last_update
-msgid "Last Modified on"
-msgstr "Ultima modificare"
+#. odoo-python
+#: code:addons/construction_site_employee/model/project_task_employee.py:0
+msgid "Labor"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__write_uid
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__write_uid
 msgid "Last Updated by"
-msgstr "Ultima actualizare făcut de"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__write_date
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__write_date
 msgid "Last Updated on"
-msgstr "Ultima actualizare facută la"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__linked_timesheet_ids
+msgid "Linked Timesheets"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__employee_id
+msgid "Manager"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__ord
 msgid "Ord"
-msgstr "Ord"
+msgstr ""
 
 #. module: construction_site_employee
-#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
-msgid "Ore planificate"
-msgstr "Ore planificate"
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__manual_effective_hours
+msgid "Over-time Hours"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__parent_id
+msgid "Parent Task"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__planned_cost
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__planned_cost
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
 msgid "Planned Cost"
-msgstr "Cost Planificat"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__planned_cost_company
+msgid "Planned Cost (Company)"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__planned_cost_company
+msgid "Planned Cost Company"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__planned_date
 msgid "Planned Date"
-msgstr "Data planificată"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__unit_cost_override
+msgid "Planned Hourly Cost Given"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__planned_hours
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__planned_hours
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.construction_cost_structure_employee
 msgid "Planned Hours"
-msgstr "Ore planificate"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_view_form
+msgid "Planning"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__project_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__project_id
+msgid "Project"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_project_task_employee_report
+msgid "Project Employee"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_report_graph
+msgid "Project Employee Graph"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_report_pivot
+msgid "Project Employee Pivot"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.actions.act_window,name:construction_site_employee.project_task_employee_report_action
+msgid "Project Employee Report"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__manager_id
+msgid "Project Manager"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__project_status_id
+msgid "Project State"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_project_task_employee_attendance
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.task_employee_attendance_form
+msgid "Project Task Employee Attendance Wizard"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.ui.menu,name:construction_site_employee.project_task_employee_report_menu
+msgid "Report Employee"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_hr_employee__sale_hour_price
 msgid "Sale Hour Price"
-msgstr "Prețul pe ora la vânzare"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__sequence
 msgid "Sequence"
-msgstr "Secvență"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model,name:construction_site_employee.model_project_site_invoice
+msgid "Settlement/invoicing"
+msgstr ""
 
 #. module: construction_site_employee
 #: model:ir.model,name:construction_site_employee.model_project_task
 #: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee__task_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__task_id
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__task_id
 msgid "Task"
-msgstr "Sarcină"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_report__stage_id
+msgid "Task Stage"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.task_employee_attendance_form
+msgid "Tasks"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,field_description:construction_site_employee.field_project_task_employee_attendance__consumed_hours
+msgid "Time Consumed"
+msgstr ""
+
+#. module: construction_site_employee
+#: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_report_list
+msgid "Total"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.model.fields,help:construction_site_employee.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
 
 #. module: construction_site_employee
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_view_form
 #: model_terms:ir.ui.view,arch_db:construction_site_employee.project_task_employee_view_list
 msgid "Work Employee"
-msgstr "Angajat"
+msgstr ""
+
+#. module: construction_site_employee
+#. odoo-python
+#: code:addons/construction_site_employee/model/create_invoice.py:0
+msgid "hours"
+msgstr ""
+
+#. module: construction_site_employee
+#: model:ir.actions.act_window,name:construction_site_employee.task_employee_attendance_action
+msgid "task_employee_attendance_action"
+msgstr ""

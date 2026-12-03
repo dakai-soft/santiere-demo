@@ -13,7 +13,7 @@ class AccountMove(models.Model):
     project_picking_ids = fields.One2many(
         "stock.picking",
         "construction_invoice_id",
-        string=_("Construction Site Related Pickings"),
+        string="Construction Site Related Pickings",
         help="Related pickings "
         "(only when the invoice has been generated from a construction project).",
     )
@@ -46,6 +46,12 @@ class AccountMoveLine(models.Model):
         column1="account_move_line_id",
         column2="project_task_product_id",
         )
+
+    def _construction_site_revenue(self):
+        """Venitul liniei (fără TVA, în moneda facturii): pozitiv pe factura client,
+        negativ pe nota de credit (`direction_sign` e -1 pe documentele de încasat)."""
+        self.ensure_one()
+        return -self.move_id.direction_sign * self.price_subtotal
 
     @api.depends("move_id.task_id")
     def _compute_task_id(self):

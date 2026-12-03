@@ -4,18 +4,18 @@ from odoo import fields, models
 
 
 class ConstructionSiteCashReport(models.Model):
-    """Fluxul de numerar al șantierelor, pe zile, în moneda companiei.
+    """Cash flow of the construction sites, per day, in company currency.
 
-    Fiecare rând are o singură măsură completată:
+    Each row has a single measure filled in:
 
-    * `planned_in` / `planned_out`: liniile de buget (venit / cost), la data planificată;
-    * `invoiced_in`: liniile de venit ale facturilor de client postate, legate de task-uri;
-    * `paid_in`: încasările acestor facturi, la data reconcilierii, fără TVA
-      (partea proiectului din fiecare încasare = venitul proiectului / totalul facturii);
-    * `actual_out`: costurile realizate din liniile analitice ale proiectului, cu
-      categoria stabilită ca în raportul Cash Flow (`_invoiced_category_sql`).
+    * `planned_in` / `planned_out`: the budget lines (revenue / cost), at the planned date;
+    * `invoiced_in`: the revenue lines of posted customer invoices linked to tasks;
+    * `paid_in`: the payments of these invoices, at the reconciliation date, without VAT
+      (project share of each payment = project revenue / invoice total);
+    * `actual_out`: the actual costs from the project analytic lines, with the
+      category set as in the Cash Flow report (`_invoiced_category_sql`).
 
-    Sumele din moneda proiectului se convertesc la cursul companiei de la data rândului.
+    Amounts in project currency are converted at the company rate of the row date.
     """
 
     _name = "construction.site.cash.report"
@@ -34,26 +34,26 @@ class ConstructionSiteCashReport(models.Model):
         "account.analytic.line": ["account_id", "amount", "date", "move_line_id"],
     }
 
-    date = fields.Date(string="Data", readonly=True)
-    project_id = fields.Many2one("project.project", string="Șantier", readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Client", readonly=True)
-    user_id = fields.Many2one("res.users", string="Manager proiect", readonly=True)
-    company_id = fields.Many2one("res.company", string="Companie", readonly=True)
-    currency_id = fields.Many2one("res.currency", string="Monedă", readonly=True)
-    category = fields.Selection(selection="_selection_category", string="Categorie", readonly=True)
+    date = fields.Date(string="Date", readonly=True)
+    project_id = fields.Many2one("project.project", string="Construction Site", readonly=True)
+    partner_id = fields.Many2one("res.partner", string="Customer", readonly=True)
+    user_id = fields.Many2one("res.users", string="Project Manager", readonly=True)
+    company_id = fields.Many2one("res.company", string="Company", readonly=True)
+    currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
+    category = fields.Selection(selection="_selection_category", string="Category", readonly=True)
 
-    planned_in = fields.Monetary(string="Încasări planificate", readonly=True)
-    invoiced_in = fields.Monetary(string="Facturat", readonly=True)
-    paid_in = fields.Monetary(string="Încasat", readonly=True)
-    planned_out = fields.Monetary(string="Cost planificat", readonly=True)
-    actual_out = fields.Monetary(string="Cost realizat", readonly=True)
+    planned_in = fields.Monetary(string="Planned Collections", readonly=True)
+    invoiced_in = fields.Monetary(string="Invoiced", readonly=True)
+    paid_in = fields.Monetary(string="Collected", readonly=True)
+    planned_out = fields.Monetary(string="Planned Cost", readonly=True)
+    actual_out = fields.Monetary(string="Actual Cost", readonly=True)
 
     def _selection_category(self):
         budget_line = self.env["project.cashflow.budget.line"]
         return budget_line._fields["category"]._description_selection(self.env)
 
     def _rate_sql(self, currency, date):
-        """Factorul monedă proiect -> monedă companie la `date` (1 dacă sunt egale)."""
+        """Project currency -> company currency factor at `date` (1 when they are equal)."""
         rate = ("(SELECT r.rate FROM res_currency_rate r"
                 " WHERE r.currency_id = {cur} AND r.name <= {date}"
                 " AND (r.company_id = c.id OR r.company_id IS NULL)"
@@ -69,8 +69,8 @@ class ConstructionSiteCashReport(models.Model):
                 {self._site_state_sql()} AS site_state"""
 
     def _project_join(self, document_company=None):
-        """Compania rândului: a documentului, apoi a proiectului, apoi compania curentă
-        (proiectele fără companie sunt partajate între companii)."""
+        """Company of the row: the document's, then the project's, then the current company
+        (projects without a company are shared between companies)."""
         companies = ", ".join(filter(None, (document_company, "p.company_id", str(self.env.company.id))))
         return f"""
             JOIN res_company c ON c.id = COALESCE({companies})"""

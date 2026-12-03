@@ -1,0 +1,1737 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_work_statement
+#: model:ir.actions.report,print_report_name:construction_site_work_statement.action_report_deviz
+msgid "'Estimate - %s' % (object.name)"
+msgstr "'Deviz - %s' % (object.name)"
+
+#. module: construction_site_work_statement
+#: model:ir.actions.report,print_report_name:construction_site_work_statement.action_report_work_statement
+msgid "'Work Statement - %s' % (object.name)"
+msgstr "'Situație de lucrări - %s' % (object.name)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_site_invoice__amount_decont_diff
+msgid ""
+"(Tolerated) difference between the settled amount and the work statement "
+"amount."
+msgstr ""
+"Diferența (tolerată) dintre valoarea decontată și valoarea situației de "
+"lucrări."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_work_statement_generate_wizard_form
+msgid "<span class=\"mx-2\">→</span>"
+msgstr "<span class=\"mx-2\">→</span>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<span> — No. </span>"
+msgstr "<span> — Nr. </span>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<span>Cumulated: </span>"
+msgstr "<span>Cumulat: </span>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<span>Period: </span>"
+msgstr "<span>Perioadă: </span>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Beneficiary:</strong>"
+msgstr "<strong>Beneficiar:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Beneficiary</strong>"
+msgstr "<strong>Beneficiar</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Builder (Contractor)</strong>"
+msgstr "<strong>Constructor (Executant)</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Contractor:</strong>"
+msgstr "<strong>Executant:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Data:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Estimate:</strong>"
+msgstr "<strong>Deviz:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Period:</strong>"
+msgstr "<strong>Perioada:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "<strong>Prepared by (Contractor)</strong>"
+msgstr "<strong>Întocmit (Executant)</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Project:</strong>"
+msgstr "<strong>Proiect:</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<strong>Site Supervisor</strong>"
+msgstr "<strong>Diriginte de șantier</strong>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<sup class=\"text-danger\">*</sup>"
+msgstr "<sup class=\"text-danger\">*</sup>"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "<sup>*</sup> Articles executed without a labor norm (labor = 0)."
+msgstr ""
+"<sup>*</sup> Articole executate fără normă de manoperă (manoperă = 0)."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid ""
+"<sup>*</sup> Articles without a defined labor norm (labor = 0).\n"
+"                                Complete the norms in the norm catalog to value the labor."
+msgstr ""
+"<sup>*</sup> Articole fără normă de manoperă definită (manoperă = 0).\n"
+"                                Completați normele în catalogul de norme pentru a valoriza manopera."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+msgid "A statement without lines cannot be confirmed."
+msgstr "Nu se poate confirma o situație fără linii."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_needaction
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_needaction
+msgid "Action Needed"
+msgstr "Intervenție necesară"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_ids
+msgid "Activities"
+msgstr "Activități"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_exception_decoration
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decorare excepție activitate"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_state
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_state
+msgid "Activity State"
+msgstr "Stare activitate"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_type_icon
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictograma tipului de activitate"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__amount
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Amount"
+msgstr "Valoare"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_invoiced
+msgid "Amount Invoiced"
+msgstr "Valoare facturată"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__amount_total
+msgid "Amount Total"
+msgstr "Valoare totală"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_decont_line__amount
+msgid ""
+"Amount actually settled/invoiced on the task. Defaults from the statement, "
+"but can be edited manually (rounding, partial settlement)."
+msgstr ""
+"Valoarea efectiv decontată/facturată pe obiectiv. Prestabilită din situație,"
+" dar editabilă manual (rotunjiri, decontare parțială)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_task__ws_invoiced_amount
+msgid "Amount already invoiced on the task (posted customer invoices)."
+msgstr "Valoarea deja facturată pe obiectiv (facturi client postate)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_task__deviz_contracted_amount
+msgid "Amount contracted on the task from the confirmed estimates."
+msgstr "Valoarea contractată pe obiectiv din devizele confirmate."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__amount_period
+msgid "Amount executed in the period = material + normed labor."
+msgstr "Valoarea executată în perioadă = material + manoperă normată."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_decont_line__statement_amount
+msgid ""
+"Amount executed in the period on this task, taken from the work statement "
+"(reference, read-only)."
+msgstr ""
+"Valoarea executată în perioadă pe acest obiectiv, preluată din situația de "
+"lucrări (referință, needitabilă)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__amount_invoiced
+msgid "Amount invoiced through the settlements linked to this statement."
+msgstr "Valoarea facturată prin deconturile legate de această situație."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+msgid "An estimate without lines cannot be confirmed."
+msgstr "Nu se poate confirma un deviz fără linii."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Approve (Beneficiary)"
+msgstr "Aprobă (Beneficiar)"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Approved"
+msgstr "Aprobat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement__state__approved
+msgid "Approved (Beneficiary)"
+msgstr "Aprobat (Beneficiar)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__product_id
+msgid "Article"
+msgstr "Articol"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__article_amount
+msgid "Article Total"
+msgstr "Total Articol"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__article_amount_cumulated
+msgid "Article Total (Cumulated)"
+msgstr "Total Articol (cumulat)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__article_amount_period
+msgid "Article Total (Period)"
+msgstr "Total Articol (perioadă)"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Article name"
+msgstr "Denumire articol"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Article total"
+msgstr "Total articol"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_decont_line__product_id
+msgid ""
+"Article/product that determines the VAT rate of the invoice line (e.g. works"
+" with 11% vs 21% VAT). Defaults from the work statement, editable."
+msgstr ""
+"Articolul/produsul care determină cota de TVA a liniei de factură (ex. "
+"execuții cu TVA 11% vs 21%). Prestabilit din situația de lucrări, editabil."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Articles (material + normed labor)"
+msgstr "Articole (material + manoperă normată)"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Articles subtotal"
+msgstr "Subtotal articole"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__spv_invoice_id
+msgid "Associate SPV Invoice"
+msgstr "Asociază factura SPV"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_attachment_count
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr atașamente"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__diriginte_id
+msgid "Authorized site supervisor who verifies the statement."
+msgstr "Dirigintele de șantier autorizat care verifică situația."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Before"
+msgstr "Anterior"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__partner_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__partner_id
+msgid "Beneficiary"
+msgstr "Beneficiar"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__beneficiary_date
+msgid "Beneficiary Date"
+msgstr "Dată beneficiar"
+
+#. module: construction_site_work_statement
+#: model:product.template,name:construction_site_work_statement.demo_product_beton_product_template
+msgid "Beton C25/30 (demo)"
+msgstr "Beton C25/30 (demo)"
+
+#. module: construction_site_work_statement
+#: model:project.project,name:construction_site_work_statement.demo_project_a
+msgid "Bloc rezidențial A (demo)"
+msgstr "Bloc rezidențial A (demo)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__budget_line_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__budget_line_id
+msgid "Budget Line"
+msgstr "Linie de buget"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_line__budget_line_id
+msgid "Budget line (project_cash_flow) the article comes from."
+msgstr "Linia de buget (project_cash_flow) din care provine articolul."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_deviz_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_work_statement_generate_wizard_form
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz__state__cancel
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement__state__cancel
+msgid "Cancelled"
+msgstr "Anulat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__category
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__category
+msgid "Category"
+msgstr "Categorie"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__company_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Confirm"
+msgstr "Confirmă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Confirm (Contractor)"
+msgstr "Confirmă (Constructor)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz__state__confirmed
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_search
+msgid "Confirmed"
+msgstr "Confirmat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement__state__constructor
+msgid "Confirmed (Contractor)"
+msgstr "Confirmat (Constructor)"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_resource_extractor
+msgid "Construction Resource Extractor"
+msgstr "Extractor resurse de construcții"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Contr. qty"
+msgstr "Cant. contr."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_task__deviz_contracted_amount
+msgid "Contracted (Estimate)"
+msgstr "Contractat (deviz)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__qty_contract
+msgid "Contracted Qty"
+msgstr "Cantitate contractată"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__constructor_user_id
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Contractor"
+msgstr "Constructor"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__constructor_date
+msgid "Contractor Date"
+msgstr "Dată constructor"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Create Settlement"
+msgstr "Creează Decont"
+
+#. module: construction_site_work_statement
+#: model:ir.model,website_form_label:construction_site_work_statement.model_project_task
+msgid "Create a Task"
+msgstr "Creați un obiectiv"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.actions.act_window,help:construction_site_work_statement.action_construction_deviz
+msgid "Create your first work estimate."
+msgstr "Creați primul deviz de lucrări."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__create_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Cumulated"
+msgstr "Cumulat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__amount_cumulated
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Cumulated Amount"
+msgstr "Valoare cumulată"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__qty_cumulated
+msgid "Cumulated Qty"
+msgstr "Cantitate cumulată"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_cumulated
+msgid "Cumulated Total"
+msgstr "Total Cumulat"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Cumulated material"
+msgstr "Material cumulat"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Cumulated total"
+msgstr "Total cumulat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__currency_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__currency_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__currency_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__currency_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__currency_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_site_invoice.py:0
+msgid "Customer (Income)"
+msgstr "Client (Venit)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__date
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_search
+msgid "Date"
+msgstr "Dată"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Date:"
+msgstr "Data:"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_project__invoice_product_id
+msgid ""
+"Default product used on the invoice lines generated from "
+"statements/settlements when the line has no article of its own. The invoice "
+"VAT rate is determined from this product's taxes (e.g. works with 11% vs 21%"
+" VAT)."
+msgstr ""
+"Produsul implicit folosit pe liniile de factură generate din "
+"situații/deconturi când linia nu are un articol propriu. Cota de TVA a "
+"facturii se determină din taxele acestui produs (ex. execuții cu TVA 11% vs "
+"21%)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__name
+msgid "Description"
+msgstr "Descriere"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__diff
+msgid "Difference"
+msgstr "Diferență"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__amount_reconcile_diff
+msgid ""
+"Difference between the statement amount (period) and the amount invoiced "
+"through the settlement. Should be 0 when the settlement reflects the "
+"statement."
+msgstr ""
+"Diferența dintre valoarea situației (perioadă) și cea facturată prin decont."
+" Ar trebui să fie 0 când decontul reflectă situația."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_resource_extractor__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__display_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_task__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz__state__draft
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement__state__draft
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_search
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Draft"
+msgstr "Ciornă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "ESTIMATE GRAND TOTAL:"
+msgstr "TOTAL GENERAL DEVIZ:"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/resource_extractor.py:0
+msgid "Equipment"
+msgstr "Utilaj"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__equipment
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__equipment
+msgid "Equipment (U)"
+msgstr "Utilaj (U)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__deviz_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__deviz_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__deviz_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__deviz_id
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Estimate"
+msgstr "Deviz"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__deviz_count
+msgid "Estimate Count"
+msgstr "Număr devize"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__deviz_line_id
+msgid "Estimate Line"
+msgstr "Linie deviz"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_deviz
+msgid "Estimate Total"
+msgstr "Total deviz"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_project.py:0
+#: model:ir.actions.act_window,name:construction_site_work_statement.action_construction_deviz
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__deviz_ids
+#: model:ir.ui.menu,name:construction_site_work_statement.menu_construction_deviz
+#: model:ir.ui.menu,name:construction_site_work_statement.menu_construction_documents
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_list
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_project_form_work_statement
+msgid "Estimates"
+msgstr "Devize"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Exec. period"
+msgstr "Exec. perioadă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__qty_prev
+msgid "Executed Before"
+msgstr "Executat anterior"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__qty_period
+msgid "Executed This Period"
+msgstr "Executat în perioadă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_follower_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_follower_ids
+msgid "Followers"
+msgstr "Urmăritori"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_partner_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (parteneri)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__activity_type_icon
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Pictogramă Font Awesome, de ex. fa-tasks"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_deviz_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_work_statement_generate_wizard_form
+msgid "Generate"
+msgstr "Generează"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_project.py:0
+#: model:ir.actions.act_window,name:construction_site_work_statement.action_deviz_generate_wizard
+#: model:ir.ui.menu,name:construction_site_work_statement.menu_construction_deviz_generate
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_deviz_generate_wizard_form
+msgid "Generate Estimate"
+msgstr "Generează Deviz"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Generate Lines"
+msgstr "Generează liniile"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_deviz_generate_wizard
+msgid "Generate Work Estimate"
+msgstr "Generează Deviz de Lucrări"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+#: model:ir.actions.act_window,name:construction_site_work_statement.action_work_statement_generate_wizard
+#: model:ir.model,name:construction_site_work_statement.model_construction_work_statement_generate_wizard
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_work_statement_generate_wizard_form
+msgid "Generate Work Statement"
+msgstr "Generează Situație de Lucrări"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.actions.act_window,help:construction_site_work_statement.action_construction_work_statement
+msgid "Generate periodic work statements from a confirmed estimate."
+msgstr "Generați situații de lucrări periodice dintr-un deviz confirmat."
+
+#. module: construction_site_work_statement
+#: model:project.project,name:construction_site_work_statement.demo_project_b
+msgid "Hală industrială B (demo)"
+msgstr "Hală industrială B (demo)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__has_message
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_line__manopera_rate
+msgid ""
+"Hourly rate (employee → department → task) applied to the normed labor."
+msgstr ""
+"Tarif orar (angajat → departament → obiectiv) aplicat manoperei normate."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_resource_extractor__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_exception_icon
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__activity_exception_icon
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictograma care indică o activitate de excepție."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__message_needaction
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__message_has_error
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__message_has_sms_error
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__message_has_error
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "In Approval"
+msgstr "În aprobare"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__invoice_count
+msgid "Invoice Count"
+msgstr "Număr deconturi"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__invoicing_type
+msgid "Invoice Method"
+msgstr "Metodă de facturare"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_task__ws_invoiced_amount
+msgid "Invoiced (Statements)"
+msgstr "Facturat (Situații)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__invoice_product_id
+msgid "Invoicing Product"
+msgstr "Produs de facturat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_is_follower
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/resource_extractor.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Labor"
+msgstr "Manoperă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_manopera_cumulated
+msgid "Labor (Cumulated)"
+msgstr "Manoperă (cumulat)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_manopera_period
+msgid "Labor (Period)"
+msgstr "Manoperă (perioadă)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__manopera_hours
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Labor (hours)"
+msgstr "Manoperă (ore)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__labor
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__labor
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Labor (m)"
+msgstr "Manoperă (m)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__manopera_amount
+msgid "Labor Amount"
+msgstr "Valoare Manoperă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__manopera_amount_cumulated
+msgid "Labor Amount (Cumulated)"
+msgstr "Valoare Manoperă (cumulat)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__manopera_amount_period
+msgid "Labor Amount (Period)"
+msgstr "Valoare Manoperă (perioadă)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__manopera_hours_cumulated
+msgid "Labor Hours (Cumulated)"
+msgstr "Manoperă ore (cumulat)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__manopera_hours_period
+msgid "Labor Hours (Period)"
+msgstr "Manoperă ore (perioadă)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__manopera_rate
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__manopera_rate
+msgid "Labor Rate"
+msgstr "Tarif Manoperă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Labor amt."
+msgstr "Val. manoperă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Labor hrs"
+msgstr "Ore man."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__write_date
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_deviz_generate_wizard_form
+msgid "Leave empty for the whole project"
+msgstr "Lăsați gol pentru întreg proiectul"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_generate_wizard__task_ids
+msgid "Leave empty to generate the estimate for the whole project."
+msgstr "Lăsați gol pentru a genera devizul pe întreg proiectul."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__line_count
+msgid "Line Count"
+msgstr "Număr linii"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__line_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__line_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_list
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Lines"
+msgstr "Linii"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+msgid "Lines can only be regenerated while the estimate is in Draft state."
+msgstr "Liniile pot fi regenerate doar cât timp devizul este în starea Draft."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_site_invoice.py:0
+msgid "Lines can only be reloaded before invoicing (Draft state)."
+msgstr "Liniile pot fi re-preluate doar înainte de facturare (stare Draft)."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.project_site_invoice_form_work_statement
+msgid ""
+"Manually adjusted values will be lost and reloaded from the work statement. "
+"Continue?"
+msgstr ""
+"Se pierd valorile ajustate manual și se re-preiau din situația de lucrări. "
+"Continuați?"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Mat. price"
+msgstr "Preț mat."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Material"
+msgstr "Material"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Material (M)"
+msgstr "Material (M)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement_line__article_amount_period
+msgid "Material + normed labor, for the period."
+msgstr "Material + manoperă normată, pe perioadă."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_line__article_amount
+msgid "Material amount + normed labor amount."
+msgstr "Valoare material + valoare manoperă normată."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__material
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__material
+msgid "Materials (M)"
+msgstr "Materiale (M)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_has_error
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare livrare mesaj"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__my_activity_date_deadline
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Termenul limită al activității mele"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "New Work Statement"
+msgstr "Situație de lucrări nouă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_calendar_event_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Următoarea activitate din calendar"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_date_deadline
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Termenul limită al următoarei activități"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_summary
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_summary
+msgid "Next Activity Summary"
+msgstr "Rezumatul următoarei activități"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_type_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipul următoarei activități"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.actions.act_window,help:construction_site_work_statement.action_construction_work_statement
+msgid "No work statements yet."
+msgstr "Nicio situație de lucrări încă."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_list
+msgid "No."
+msgstr "Nr."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Norm (min)"
+msgstr "Normă (min)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__norm_time_unit
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__norm_time_unit
+msgid "Norm (min/unit)"
+msgstr "Normă (min/UM)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement_line__manopera_hours_period
+msgid "Normed hours executed in the period = period quantity × norm / 60."
+msgstr "Ore normate executate în perioadă = cantitate perioadă × normă / 60."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_line__manopera_hours
+msgid "Normed labor hours = quantity × norm / 60."
+msgstr "Ore de manoperă normate = cantitate × normă / 60."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz_line__norm_time_unit
+msgid ""
+"Normed labor time per material unit (minutes), from the norm catalog. 0 = no"
+" norm → no coupled labor."
+msgstr ""
+"Timpul de manoperă normat pe unitatea de material (minute), din catalogul de"
+" norme. 0 = fără normă → fără manoperă cuplată."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement_line__norm_time_unit
+msgid "Normed labor time per material unit (minutes)."
+msgstr "Timpul de manoperă normat pe unitatea de material (minute)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__note
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__note
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Notes"
+msgstr "Note"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__name
+msgid "Number"
+msgstr "Număr"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_needaction_counter
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_has_error_counter
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr "Număr de erori"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__message_needaction_counter
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită acțiune"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__message_has_error_counter
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Număr de mesaje cu eroare de livrare"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Of which labor:"
+msgstr "Din care manoperă:"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__other
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__other
+msgid "Other"
+msgstr "Altele"
+
+#. module: construction_site_work_statement
+#: model:product.template,name:construction_site_work_statement.demo_product_otel_product_template
+msgid "Oțel beton (demo)"
+msgstr "Oțel beton (demo)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__partner_id
+msgid "Partner"
+msgstr "Partener"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_work_statement_generate_wizard_form
+msgid "Period"
+msgstr "Perioadă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__amount_period
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Period Amount"
+msgstr "Valoare perioadă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Period End"
+msgstr "Sfârșit perioadă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__date_from
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__date_from
+msgid "Period From"
+msgstr "Perioadă de la"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__date_to
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__date_to
+msgid "Period To"
+msgstr "Perioadă până la"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_period
+msgid "Period Total"
+msgstr "Total Perioadă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Period labor"
+msgstr "Manoperă perioadă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Period material"
+msgstr "Material perioadă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Period total"
+msgstr "Total perioadă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__previous_statement_id
+msgid "Previous Statement"
+msgstr "Situația anterioară"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__product_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__product_id
+msgid "Product"
+msgstr "Produs"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_project_project
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__project_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__project_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__project_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__project_id
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_search
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Qty"
+msgstr "Cant."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__qty
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Rate"
+msgstr "Tarif"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__rating_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__rating_ids
+msgid "Ratings"
+msgstr "Evaluări"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Remaining"
+msgstr "Rest"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__qty_remaining
+msgid "Remaining Qty"
+msgstr "Cantitate rămasă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_task__remaining_to_invoice
+msgid "Remaining to Invoice"
+msgstr "Rest de facturat"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_task__remaining_to_invoice
+msgid "Remaining to invoice = contracted − invoiced."
+msgstr "Rest de facturat = contractat − facturat."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.project_site_invoice_form_work_statement
+msgid "Reset from Statement"
+msgstr "Reset din Situație"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Reset to Draft"
+msgstr "Resetează la ciornă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Resource name"
+msgstr "Denumire resursă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__activity_user_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__activity_user_id
+msgid "Responsible User"
+msgstr "Utilizator responsabil"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__message_has_sms_error
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Eroare livrare SMS"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "STATEMENT TOTAL (material + labor):"
+msgstr "TOTAL SITUAȚIE (material + manoperă):"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+msgid "Select the site supervisor before verification."
+msgstr "Selectați dirigintele de șantier înainte de verificare."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__sequence
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__sequence
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__sequence_no
+msgid "Sequence number of the work statement within the estimate."
+msgstr "Numărul de ordine al situației de lucrări în cadrul devizului."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__amount
+msgid "Settled Amount"
+msgstr "Valoare Decontată"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_decont_line__diff
+msgid ""
+"Settled amount − statement amount. Non-zero = the settlement intentionally "
+"deviates from the statement."
+msgstr ""
+"Valoare decontată − valoare situație. Diferit de 0 = decontul deviază "
+"intenționat de la situație."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__decont_id
+msgid "Settlement"
+msgstr "Decont"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.project_site_invoice_form_work_statement
+msgid "Settlement (Values per Task)"
+msgstr "Decont (valori pe obiectiv)"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_decont_line
+msgid "Settlement Line (Value per Task)"
+msgstr "Linie Decont (valoare pe obiectiv)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__decont_line_ids
+msgid "Settlement Lines"
+msgstr "Linii Decont"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__settlement_type
+msgid "Settlement Type"
+msgstr "Tip decont"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__amount_decont_diff
+msgid "Settlement vs Statement Difference"
+msgstr "Diferență Decont vs Situație"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_project_site_invoice
+msgid "Settlement/invoicing"
+msgstr "Decont/facturare"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__invoice_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Settlements"
+msgstr "Deconturi"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Signatures"
+msgstr "Semnături"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__diriginte_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_generate_wizard__diriginte_id
+msgid "Site Supervisor"
+msgstr "Diriginte de șantier"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Site Supervisor / Beneficiary"
+msgstr "Diriginte de șantier / Beneficiar"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__source_res_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__source_res_id
+msgid "Source ID"
+msgstr "ID sursă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__source_model
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__source_model
+msgid "Source Model"
+msgstr "Model sursă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__state
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__state
+msgid "State"
+msgstr "Stare"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__statement_id
+msgid "Statement"
+msgstr "Situație"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_site_invoice.py:0
+msgid "Statement %s - %s"
+msgstr "Situație %s - %s"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__statement_amount
+msgid "Statement Amount"
+msgstr "Valoare Situație"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__statement_count
+msgid "Statement Count"
+msgstr "Număr situații"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__sequence_no
+msgid "Statement No."
+msgstr "Nr. situație"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__amount_statement
+msgid "Statement Total"
+msgstr "Total Situație"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__amount_reconcile_diff
+msgid "Statement vs Invoiced Difference"
+msgstr "Diferență situație vs facturat"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_project_form_work_statement
+msgid "Statements"
+msgstr "Situații"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_search
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_search
+msgid "Status"
+msgstr "Stare"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__activity_state
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: termenul limită a trecut deja\n"
+"Astăzi: activitatea este astăzi\n"
+"Planificată: activități viitoare."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__subcon
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__subcon
+msgid "Subcontracting"
+msgstr "Subcontractare"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__diriginte_date
+msgid "Supervisor Date"
+msgstr "Dată diriginte"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_project_task
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_decont_line__task_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__task_id
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__task_id
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__task_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_generate_wizard__task_ids
+#: model:project.project,label_tasks:construction_site_work_statement.demo_project_a
+#: model:project.project,label_tasks:construction_site_work_statement.demo_project_b
+msgid "Tasks"
+msgstr "Obiective"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__task_ids
+msgid "Tasks covered by the estimate. Leave empty for the whole project."
+msgstr "Obiectivele acoperite de deviz. Lăsat gol = întreg proiectul."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "The estimate has no lines."
+msgstr "Devizul nu conține linii."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.actions.act_window,help:construction_site_work_statement.action_construction_deviz
+msgid ""
+"The estimate is generated from the resource planning of the tasks\n"
+"                (materials, labor, equipment, transport, subcontracting)."
+msgstr ""
+"Devizul se generează din planificarea de resurse a obiectivelor\n"
+"                (materiale, manoperă, utilaj, transport, subcontractare)."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "The lines will be regenerated from the task planning. Continue?"
+msgstr "Se vor regenera liniile din planificarea obiectivelor. Continuați?"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/wizard/deviz_generate.py:0
+msgid "The selected project has no tasks."
+msgstr "Proiectul selectat nu are obiective."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+msgid "The settlement is generated from a verified/approved statement."
+msgstr "Decontul se generează dintr-o situație verificată/aprobată."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+msgid "The statement has no lines."
+msgstr "Situația nu conține linii."
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "This Period"
+msgstr "Perioada curentă"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Total"
+msgstr "Total"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__amount_manopera
+msgid "Total Labor"
+msgstr "Total Manoperă"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__amount_material
+msgid "Total Materials/Resources"
+msgstr "Total Materiale/Resurse"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__amount_decont
+msgid "Total Settled"
+msgstr "Total Decontat"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Total labor:"
+msgstr "Total manoperă:"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Total materials / resources:"
+msgstr "Total materiale / resurse:"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/resource_extractor.py:0
+msgid "Transport"
+msgstr "Transport"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_deviz_line__category__transport
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement_line__category__transport
+msgid "Transport (t)"
+msgstr "Transport (t)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__activity_exception_decoration
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipul activității de excepție din înregistrare."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__price_unit
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__price_unit
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+msgid "Unit Price"
+msgstr "Preț unitar"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz_line__uom_name
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement_line__uom_name
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "UoM"
+msgstr "UM"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
+"\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
+"\n"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__amount_manopera
+msgid ""
+"Value of the normed labor coupled to the materials (normed hours × hourly "
+"rate)."
+msgstr ""
+"Valoarea manoperei normate cuplate la materiale (ore normate × tarif orar)."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__amount_material
+msgid ""
+"Value of the resources (material/equipment/transport/subcontracting), "
+"without labor."
+msgstr ""
+"Valoarea resurselor (material/utilaj/transport/subcontractare), fără "
+"manoperă."
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__construction_work_statement__state__diriginte
+msgid "Verified (Site Supervisor)"
+msgstr "Verificat (Diriginte de șantier)"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Verify (Site Supervisor)"
+msgstr "Verifică (Diriginte de șantier)"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__website_message_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_work_statement__website_message_ids
+msgid "Website Messages"
+msgstr "Mesaje website"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_deviz__website_message_ids
+#: model:ir.model.fields,help:construction_site_work_statement.field_construction_work_statement__website_message_ids
+msgid "Website communication history"
+msgstr "Istoric comunicare website"
+
+#. module: construction_site_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Whole project if empty"
+msgstr "Întreg proiectul dacă e gol"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/wizard/deviz_generate.py:0
+#: model:ir.actions.report,name:construction_site_work_statement.action_report_deviz
+#: model:ir.model,name:construction_site_work_statement.model_construction_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_deviz
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_deviz_form
+msgid "Work Estimate"
+msgstr "Deviz de Lucrări"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_deviz_line
+msgid "Work Estimate Line"
+msgstr "Linie Deviz de Lucrări"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/wizard/work_statement_generate.py:0
+#: model:ir.actions.report,name:construction_site_work_statement.action_report_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_site_invoice__statement_id
+#: model:ir.model.fields.selection,name:construction_site_work_statement.selection__project_site_invoice__invoicing_type__statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.report_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_form
+msgid "Work Statement"
+msgstr "Situație de Lucrări"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__work_statement_count
+msgid "Work Statement Count"
+msgstr "Număr situații de lucrări"
+
+#. module: construction_site_work_statement
+#: model:ir.model,name:construction_site_work_statement.model_construction_work_statement_line
+msgid "Work Statement Line"
+msgstr "Linie Situație de Lucrări"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+#: code:addons/construction_site_work_statement/models/project_project.py:0
+#: model:ir.actions.act_window,name:construction_site_work_statement.action_construction_work_statement
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_construction_deviz__statement_ids
+#: model:ir.model.fields,field_description:construction_site_work_statement.field_project_project__work_statement_ids
+#: model:ir.ui.menu,name:construction_site_work_statement.menu_construction_work_statement
+#: model_terms:ir.ui.view,arch_db:construction_site_work_statement.view_construction_work_statement_list
+msgid "Work Statements"
+msgstr "Situații de lucrări"
+
+#. module: construction_site_work_statement
+#: model:ir.model.fields,help:construction_site_work_statement.field_project_site_invoice__statement_id
+msgid "Work statement the settlement is generated from."
+msgstr "Situația de lucrări din care se generează decontul."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+#: code:addons/construction_site_work_statement/wizard/work_statement_generate.py:0
+msgid "Work statements can only be generated from a confirmed estimate."
+msgstr "Situațiile de lucrări se pot genera doar dintr-un deviz confirmat."
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_deviz.py:0
+msgid "deviz_id"
+msgstr "deviz_id"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/resource_extractor.py:0
+msgid "hours"
+msgstr "ore"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/project_project.py:0
+msgid "project_id"
+msgstr "project_id"
+
+#. module: construction_site_work_statement
+#. odoo-python
+#: code:addons/construction_site_work_statement/models/construction_work_statement.py:0
+msgid "statement_id"
+msgstr "statement_id"

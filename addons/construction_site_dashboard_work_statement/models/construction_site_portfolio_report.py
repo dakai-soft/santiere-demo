@@ -7,8 +7,8 @@ class ConstructionSitePortfolioReport(models.Model):
     _inherit = "construction.site.portfolio.report"
 
     def _progress_join(self):
-        """Contractatul (devize confirmate) și executatul (situații de lucrări)
-        pe proiect, în moneda companiei, din raportul de facturare progresivă."""
+        """Contracted (confirmed estimates) and executed (work statements)
+        per project, in company currency, from the progressive billing report."""
         billing = self.env["construction.site.billing.report"]._table_query
         return f"""
             LEFT JOIN (
@@ -25,8 +25,8 @@ class ConstructionSiteProductProfitabilityReport(models.Model):
     _inherit = "construction.site.product.profitability.report"
 
     def _progress_join(self):
-        """Contractatul și executatul pe task principal (inclusiv sub-task-urile),
-        în moneda companiei, din raportul de facturare progresivă."""
+        """Contracted and executed per main task (sub-tasks included),
+        in company currency, from the progressive billing report."""
         billing = self.env["construction.site.billing.report"]._table_query
         return f"""
             LEFT JOIN (

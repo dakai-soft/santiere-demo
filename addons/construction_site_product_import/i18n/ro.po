@@ -1,29 +1,30 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site_product_import
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-28 11:36+0000\n"
-"PO-Revision-Date: 2026-05-28 11:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_product_import
 #: model_terms:ir.ui.view,arch_db:construction_site_product_import.project_task_product_import_form
 msgid "Cancel"
-msgstr "Anulare"
+msgstr "Anulează"
+
+#. module: construction_site_product_import
+#: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__company_id
+msgid "Company"
+msgstr "Companie"
 
 #. module: construction_site_product_import
 #: model:ir.model,website_form_label:construction_site_product_import.model_project_task
 msgid "Create a Task"
-msgstr "Creați o sarcină"
+msgstr "Creați un obiectiv"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__create_uid
@@ -35,10 +36,11 @@ msgstr "Creat de"
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__create_date
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__create_date
 msgid "Created on"
-msgstr "Creat pe"
+msgstr "Creat la"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__display_name
+#: model:ir.model.fields,field_description:construction_site_product_import.field_construction_site_import_mixin__display_name
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_project__display_name
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement__display_name
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement_product__display_name
@@ -50,17 +52,18 @@ msgstr "Nume afișat"
 #. module: construction_site_product_import
 #: model_terms:ir.ui.view,arch_db:construction_site_product_import.project_task_product_import_form
 msgid "Execute"
-msgstr "Executș"
+msgstr "Execută"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__id
+#: model:ir.model.fields,field_description:construction_site_product_import.field_construction_site_import_mixin__id
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_project__id
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement__id
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement_product__id
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task__id
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site_product_import
 #: model_terms:ir.ui.view,arch_db:construction_site_product_import.project_site_procurement_form_inherit
@@ -70,7 +73,6 @@ msgid "Import"
 msgstr "Importă"
 
 #. module: construction_site_product_import
-#. odoo-python
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_project__upload_materials_excel
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task__upload_materials_excel
 msgid "Import Plan from XLS File"
@@ -79,30 +81,23 @@ msgstr "Importă planul din fișier XLS"
 #. module: construction_site_product_import
 #: model_terms:ir.ui.view,arch_db:construction_site_product_import.project_task_product_import_form
 msgid "Import Task Products Wizard"
-msgstr "Importă produse pe sarcini"
+msgstr "Importă produse pe obiective"
 
 #. module: construction_site_product_import
-#. odoo-python
-#: code:addons/construction_site_product_import/models/procurement.py:0
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement__attachment_id
 msgid "Import XLS File"
 msgstr "Importă fișier XLS"
 
 #. module: construction_site_product_import
 #. odoo-python
-#: code:addons/construction_site_product_import/models/project_task.py:0
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Import done"
+msgstr "Import finalizat"
+
+#. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task__reference
 msgid "Internal Reference"
 msgstr "Referință internă"
-
-#. module: construction_site_product_import
-#. odoo-python
-#: code:addons/construction_site_product_import/models/procurement.py:0
-#: code:addons/construction_site_product_import/models/project_project.py:0
-#: code:addons/construction_site_product_import/models/project_task.py:0
-#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
-msgid "Invalid file style, only .xls or .xlsx file allowed"
-msgstr "Tip de fișier invalid, sunt permise doar fișiere .xls sau .xlsx"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement_product__is_product_match
@@ -113,13 +108,13 @@ msgstr "Este produs potrivit"
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__write_uid
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__write_uid
 msgid "Last Updated by"
-msgstr "Ultima modificare de"
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__write_date
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__write_date
 msgid "Last Updated on"
-msgstr "Ultima modificare pe"
+msgstr "Ultima actualizare la"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement__merge_to_planned
@@ -129,7 +124,7 @@ msgstr "Mutare la planificate"
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__model
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_construction_product_mapper__name
@@ -138,18 +133,55 @@ msgstr "Nume"
 
 #. module: construction_site_product_import
 #. odoo-python
-#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
+#: code:addons/construction_site_product_import/models/outline_reader.py:0
+msgid ""
+"Nothing to import: the file holds no task and no resource block.\n"
+"\n"
+"A task goes in column A, and the block it plans (Produse, Angajati, Utilaje, Subcontractari, Transport) one column further right."
+msgstr ""
+"Nimic de importat: fișierul nu conține niciun obiectiv și niciun bloc de resurse.\n"
+"\n"
+"Obiectivul se scrie în coloana A, iar blocul planificat (Produse, Angajati, Utilaje, Subcontractari, Transport) cu o coloană mai la dreapta."
+
+#. module: construction_site_product_import
+#: model:ir.model,name:construction_site_product_import.model_construction_site_import_mixin
+msgid "Outline XLS import of tasks and their planned resources"
+msgstr "Import XLS structurat al obiectivelor și al resurselor planificate"
+
+#. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__task_id
 msgid "Parent Task"
-msgstr "Sarcina părinte"
+msgstr "Obiectiv principal"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Planned dates ignored: %s. Subcontracting is dated by the task it is planned"
+" on, so it has no date of its own."
+msgstr ""
+"Date planificate ignorate: %s. Subcontractarea este datată de obiectivul pe "
+"care este planificată, deci nu are o dată proprie."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Planned lines: %(created)s created, %(updated)s updated."
+msgstr "Linii planificate: %(created)s create, %(updated)s actualizate."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/project_project.py:0
+#: code:addons/construction_site_product_import/models/project_task.py:0
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid "Please choose a file to import!"
+msgstr "Te rugăm să alegi un fișier pentru import!"
 
 #. module: construction_site_product_import
 #. odoo-python
 #: code:addons/construction_site_product_import/models/procurement.py:0
-#: code:addons/construction_site_product_import/models/project_project.py:0
-#: code:addons/construction_site_product_import/models/project_task.py:0
 msgid "Please choose a xml file to import!"
-msgstr "Te rugăm să alegi un fișier pentru import!"
+msgstr "Alegeți un fișier pentru import!"
 
 #. module: construction_site_product_import
 #: model:ir.model,name:construction_site_product_import.model_project_site_procurement
@@ -165,16 +197,17 @@ msgstr "Produs"
 
 #. module: construction_site_product_import
 #. odoo-python
-#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
-msgid "Product '%s' not found in Odoo!"
-msgstr "Produsul '%s' nu a fost găsit în Odoo!"
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Products"
+msgstr "Produse"
 
 #. module: construction_site_product_import
 #. odoo-python
 #: code:addons/construction_site_product_import/models/procurement.py:0
 #: code:addons/construction_site_product_import/models/project_task.py:0
+#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
 msgid "Products Task"
-msgstr "Sarcină produse"
+msgstr "Obiectiv produse"
 
 #. module: construction_site_product_import
 #: model:ir.model,name:construction_site_product_import.model_project_project
@@ -182,33 +215,220 @@ msgid "Project"
 msgstr "Proiect"
 
 #. module: construction_site_product_import
-#. odoo-python
-#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
 #: model:ir.model,name:construction_site_product_import.model_project_task_product_import
 msgid "Project Task Product Import Wizard"
-msgstr "Import produse pe sarcini de șantier"
+msgstr "Import produse pe obiective de șantier"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"Row %(row)s, column %(column)s: %(value)s is not a date.\n"
+"\n"
+"Write it as 2026-03-01 or 01.03.2026, or leave the cell empty."
+msgstr ""
+"Rândul %(row)s, coloana %(column)s: %(value)s nu este o dată.\n"
+"\n"
+"Scrie-o ca 2026-03-01 sau 01.03.2026, ori lasă celula goală."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"Row %(row)s, column %(column)s: %(value)s is not a number.\n"
+"\n"
+"Check that the columns of the file are in the order the template expects."
+msgstr ""
+"Rândul %(row)s, coloana %(column)s: %(value)s nu este un număr.\n"
+"\n"
+"Verificați ca ordinea coloanelor din fișier să fie cea așteptată de șablon."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/outline_reader.py:0
+msgid "Row %(row)s, column %(column)s: a task needs a name."
+msgstr ""
+"Rândul %(row)s, coloana %(column)s: obiectivul trebuie să aibă un nume."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/outline_reader.py:0
+msgid ""
+"Row %(row)s, column %(column)s: this database cannot import a '%(section)s' "
+"block -- the module that plans it is not installed."
+msgstr ""
+"Rândul %(row)s, coloana %(column)s: această bază de date nu poate importa un"
+" bloc '%(section)s' -- modulul care îl planifică nu este instalat."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: '%(name)s' fits more than one record: %(found)s.\n"
+"\n"
+"Write the internal reference, or the name exactly as it is spelled -- guessing between them would plan against the wrong one."
+msgstr ""
+"Rândul %(row)s: '%(name)s' se potrivește cu mai multe înregistrări: %(found)s.\n"
+"\n"
+"Scrie referința internă, sau numele exact așa cum este scris — a ghici între ele ar planifica pe cea greșită."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: '%(name)s' is in the catalogue but archived.\n"
+"\n"
+"Restore it, or write the name of an active product."
+msgstr ""
+"Rândul %(row)s: '%(name)s' există în catalog, dar este arhivat.\n"
+"\n"
+"Dezarhivează-l, sau scrie numele unui produs activ."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Row %(row)s: a '%(section)s' block has no task above it."
+msgstr ""
+"Rândul %(row)s: blocul '%(section)s' nu are niciun obiectiv deasupra lui."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Row %(row)s: a '%(section)s' line needs a name."
+msgstr "Rândul %(row)s: o linie '%(section)s' trebuie să aibă un nume."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: product '%(product)s' is not in the catalogue.\n"
+"\n"
+"Add it to the catalogue first, or write its internal reference. The import never creates products."
+msgstr ""
+"Rândul %(row)s: produsul '%(product)s' nu există în catalog.\n"
+"\n"
+"Adaugă-l mai întâi în catalog, sau scrie referința lui internă. Importul nu creează niciodată produse."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: the file opens with a '%(section)s' block before naming any task.\n"
+"\n"
+"Importing on a project needs the task in column A; only an import on a single task can plan resources straight away."
+msgstr ""
+"Rândul %(row)s: fișierul începe cu un bloc '%(section)s' înainte de a numi un obiectiv.\n"
+"\n"
+"La importul pe proiect obiectivul se scrie în coloana A; doar importul pe un singur obiectiv poate planifica resurse direct."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid ""
+"Row %(row)s: this database cannot import a '%(section)s' block -- the module"
+" that plans it is not installed."
+msgstr ""
+"Rândul %(row)s: această bază de date nu poate importa un bloc '%(section)s' "
+"-- modulul care îl planifică nu este instalat."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/project_project.py:0
+#: code:addons/construction_site_product_import/models/project_task.py:0
+msgid "Row %s: the product column is empty."
+msgstr "Rândul %s: coloana de produs este goală."
 
 #. module: construction_site_product_import
 #: model:ir.model,name:construction_site_product_import.model_project_task
 msgid "Task"
-msgstr "Sarcină"
+msgstr "Obiectiv"
 
 #. module: construction_site_product_import
 #. odoo-python
 #: code:addons/construction_site_product_import/models/project_project.py:0
 msgid "Task '%s' was not found in this project!"
-msgstr "Sarcina '%s' nu a fost găsită în acest proiect!"
+msgstr "Obiectivul '%s' nu a fost găsit în acest proiect!"
 
 #. module: construction_site_product_import
 #. odoo-python
 #: code:addons/construction_site_product_import/models/project_project.py:0
 msgid "Task column is required!"
-msgstr "Coloana Sarcină este obligatorie!"
+msgstr "Coloana Obiectiv este obligatorie!"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "Tasks: %(created)s created, %(matched)s already there."
+msgstr "Obiective: %(created)s create, %(matched)s existau deja."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid "The imported file is empty."
+msgstr "Fișierul importat este gol."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid "The uploaded .xls file could not be read: %s"
+msgstr "Fișierul .xls încărcat nu a putut fi citit: %s"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"The uploaded file looks like a .xlsx workbook but could not be read: %s"
+msgstr ""
+"Fișierul încărcat pare a fi un registru .xlsx, dar nu a putut fi citit: %s"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid "The workbook has no sheet at position %s."
+msgstr "Registrul nu are nicio foaie la poziția %s."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"This is a .xlsx file and the 'openpyxl' Python library is not installed on "
+"the server. Ask your administrator to install it, or save the file as .xls "
+"before importing it."
+msgstr ""
+"Acesta este un fișier .xlsx, iar biblioteca Python 'openpyxl' nu este "
+"instalată pe server. Cereți administratorului să o instaleze sau salvați "
+"fișierul ca .xls înainte de import."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"This is a legacy .xls file and the 'xlrd' Python library is not installed on"
+" the server."
+msgstr ""
+"Acesta este un fișier .xls în format vechi, iar biblioteca Python 'xlrd' nu "
+"este instalată pe server."
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
+msgid "This record is not linked to a project."
+msgstr "Această înregistrare nu este legată de un proiect."
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_site_procurement_product__product_uom
 msgid "Unit of Measure"
 msgstr "Unitatea de măsură"
+
+#. module: construction_site_product_import
+#. odoo-python
+#: code:addons/construction_site_product_import/models/xls_reader.py:0
+msgid ""
+"Unsupported file format: only Excel workbooks (.xls, .xlsx) can be imported."
+" Open the file and save it as .xlsx, then import it again."
+msgstr ""
+"Format de fișier neacceptat: se pot importa doar registre Excel (.xls, "
+".xlsx). Deschideți fișierul, salvați-l ca .xlsx și importați-l din nou."
 
 #. module: construction_site_product_import
 #: model:ir.model.fields,help:construction_site_product_import.field_project_task__display_name
@@ -224,20 +444,18 @@ msgid ""
 "\n"
 "        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
 msgstr ""
-"Utilizați aceste cuvinte cheie în titlu pentru a seta sarcini noi:\n"
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
 "\n"
-"        30h Alocați 30 de ore sarcinii\n"
-"        #tags Setează etichete pe sarcină\n"
-"        @user Atribuie sarcina unui utilizator\n"
-"        ! Setează sarcina o prioritate medie\n"
-"        !! Setează sarcina o prioritate mare\n"
-"        !!! Setează sarcina o prioritate urgentă\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
 "\n"
-"Asigurați-vă că utilizați formatul și ordinea corectă, de exemplu Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"
 
 #. module: construction_site_product_import
-#. odoo-python
-#: code:addons/construction_site_product_import/wizard/project_task_product_import.py:0
 #: model:ir.model.fields,field_description:construction_site_product_import.field_project_task_product_import__attachment_id
 msgid "XLS File"
 msgstr "Fișier XLS"
@@ -256,138 +474,3 @@ msgstr "Aprovizionare produse"
 #: model:ir.actions.act_window,name:construction_site_product_import.project_task_product_import_action
 msgid "project.task.product.import Action"
 msgstr "Acțiune import produse"
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "Products"
-msgstr "Produse"
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "This record is not linked to a project."
-msgstr "Această înregistrare nu este legată de un proiect."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Row %(row)s: the file opens with a '%(section)s' block before naming any task.\n"
-"\n"
-"Importing on a project needs the task in column A; only an import on a single task can plan resources straight away."
-msgstr ""
-"Rândul %(row)s: fișierul începe cu un bloc '%(section)s' înainte de a numi o sarcină.\n"
-"\n"
-"La importul pe proiect sarcina se scrie în coloana A; doar importul pe o singură sarcină poate planifica resurse direct."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Row %(row)s: this database cannot import a '%(section)s' block -- the module"
-" that plans it is not installed."
-msgstr ""
-"Rândul %(row)s: această bază de date nu poate importa un bloc '%(section)s' "
-"-- modulul care îl planifică nu este instalat."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "Row %(row)s: a '%(section)s' block has no task above it."
-msgstr ""
-"Rândul %(row)s: blocul '%(section)s' nu are nicio sarcină deasupra lui."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Row %(row)s: product '%(product)s' is not in the catalogue.\n"
-"\n"
-"Add it to the catalogue first, or write its internal reference. The import never creates products."
-msgstr ""
-"Rândul %(row)s: produsul '%(product)s' nu există în catalog.\n"
-"\n"
-"Adaugă-l mai întâi în catalog, sau scrie referința lui internă. Importul nu creează niciodată produse."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "Tasks: %(created)s created, %(matched)s already there."
-msgstr "Sarcini: %(created)s create, %(matched)s existau deja."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "Planned lines: %(created)s created, %(updated)s updated."
-msgstr "Linii planificate: %(created)s create, %(updated)s actualizate."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Planned dates ignored: %s. Subcontracting is dated by the task it is planned "
-"on, so it has no date of its own."
-msgstr ""
-"Date planificate ignorate: %s. Subcontractarea este datată de sarcina pe care "
-"este planificată, deci nu are o dată proprie."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid "Import done"
-msgstr "Import finalizat"
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/project_project.py:0
-#: code:addons/construction_site_product_import/models/project_task.py:0
-msgid "Please choose a file to import!"
-msgstr "Te rugăm să alegi un fișier pentru import!"
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/outline_reader.py:0
-msgid ""
-"Nothing to import: the file holds no task and no resource block.\n"
-"\n"
-"A task goes in column A, and the block it plans (Produse, Angajati, Utilaje, Subcontractari, Transport) one column further right."
-msgstr ""
-"Nimic de importat: fișierul nu conține nicio sarcină și niciun bloc de resurse.\n"
-"\n"
-"Sarcina se scrie în coloana A, iar blocul planificat (Produse, Angajati, Utilaje, Subcontractari, Transport) cu o coloană mai la dreapta."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/outline_reader.py:0
-msgid ""
-"Row %(row)s, column %(column)s: this database cannot import a '%(section)s' "
-"block -- the module that plans it is not installed."
-msgstr ""
-"Rândul %(row)s, coloana %(column)s: această bază de date nu poate importa un"
-" bloc '%(section)s' -- modulul care îl planifică nu este instalat."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/outline_reader.py:0
-msgid "Row %(row)s, column %(column)s: a task needs a name."
-msgstr "Rândul %(row)s, coloana %(column)s: sarcina trebuie să aibă un nume."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Row %(row)s: '%(name)s' is in the catalogue but archived.\n"
-"\n"
-"Restore it, or write the name of an active product."
-msgstr ""
-"Rândul %(row)s: '%(name)s' există în catalog, dar este arhivat.\n"
-"\n"
-"Dezarhivează-l, sau scrie numele unui produs activ."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/xls_reader.py:0
-msgid ""
-"Row %(row)s, column %(column)s: %(value)s is not a date.\n"
-"\n"
-"Write it as 2026-03-01 or 01.03.2026, or leave the cell empty."
-msgstr ""
-"Rândul %(row)s, coloana %(column)s: %(value)s nu este o dată.\n"
-"\n"
-"Scrie-o ca 2026-03-01 sau 01.03.2026, ori lasă celula goală."
-
-#. module: construction_site_product_import
-#: code:addons/construction_site_product_import/models/construction_import_mixin.py:0
-msgid ""
-"Row %(row)s: '%(name)s' fits more than one record: %(found)s.\n"
-"\n"
-"Write the internal reference, or the name exactly as it is spelled -- guessing between them would plan against the wrong one."
-msgstr ""
-"Rândul %(row)s: '%(name)s' se potrivește cu mai multe înregistrări: %(found)s.\n"
-"\n"
-"Scrie referința internă, sau numele exact așa cum este scris — a ghici între ele ar planifica pe cea greșită."

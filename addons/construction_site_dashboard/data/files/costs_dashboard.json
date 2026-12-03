@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "a7d30e2f-6f46-526d-8cc9-e08028a399b4",
-   "name": "Costuri",
+   "name": "Costs",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {
@@ -81,12 +81,12 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Costuri pe categorii](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A2": "Manoperă, utilaje, transport, subcontractare și materiale: planificat față de realizat. Sume în moneda companiei.",
-    "A7": "Planificat față de realizat",
-    "A11": "[Cost realizat pe lună](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_cash_report_menu)",
-    "A12": "Din înregistrările contabile ale proiectelor (pontaje, utilaje, facturi furnizori).",
-    "A16": "[Cost realizat pe șantier și categorie](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
+    "A1": "[Costs by Category](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Labour, equipment, transport, subcontracting and materials: planned vs. actual. Amounts in company currency.\")",
+    "A7": "=_t(\"Planned vs. Actual\")",
+    "A11": "[Actual Cost by Month](odoo://view/{\"name\": \"Construction Site Cash Flow\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.cash.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A12": "=_t(\"From the accounting entries of the projects (timesheets, equipment, vendor bills).\")",
+    "A16": "[Actual Cost by Construction Site and Category](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
     "A18": "=PIVOT(2,20)"
    },
    "styles": {
@@ -114,11 +114,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost planificat",
+       "text": "Planned Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#F8FAFC",
       "humanize": false,
       "baselineMode": "text",
@@ -144,11 +144,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost realizat",
+       "text": "Actual Cost",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -157,7 +157,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "47069466-724b-5a91-9077-9e032b96d88f"
      },
      "offset": {
@@ -175,20 +175,20 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost estimat la final",
+       "text": "Estimated Cost at Completion",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "difference",
       "baselineDescr": {
-       "text": "față de planificat"
+       "text": "vs. planned"
       },
       "baselineColorUp": "#DC6965",
       "baselineColorDown": "#00A04A",
-      "baseline": "Date!B1",
+      "baseline": "Data!B1",
       "chartId": "debd1968-495b-5651-8bf0-af57ddc7580b"
      },
      "offset": {
@@ -206,7 +206,7 @@
      "data": {
       "type": "bar",
       "title": {
-       "text": "Pe categorii",
+       "text": "By Category",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -216,16 +216,16 @@
       "horizontal": false,
       "dataSets": [
        {
-        "dataRange": "Date!B7:B12",
+        "dataRange": "Data!B7:B12",
         "backgroundColor": "#94A3B8"
        },
        {
-        "dataRange": "Date!C7:C12",
+        "dataRange": "Data!C7:C12",
         "backgroundColor": "#DC2626"
        }
       ],
       "dataSetsHaveTitle": true,
-      "labelRange": "Date!A8:A12",
+      "labelRange": "Data!A8:A12",
       "axesDesign": {},
       "chartId": "1c614c68-1d90-5fb9-ab0d-cb3f4358d5b9"
      },
@@ -244,7 +244,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Cost realizat pe lună și categorie",
+       "text": "Actual Cost by Month and Category",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -333,7 +333,7 @@
   },
   {
    "id": "e226e949-61c4-5e70-99b3-0d928268989f",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -368,23 +368,23 @@
     "A4": "budget_at_progress",
     "B4": "=PIVOT.VALUE(1,\"budget_at_progress\")",
     "A5": "used_txt",
-    "B5": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" din bugetul total\"",
-    "A7": "Categorie",
-    "B7": "Planificat",
-    "C7": "Realizat",
-    "A8": "Manoperă",
+    "B5": "=TEXT(IFERROR(B2/B1,0),\"0%\")&\" \"&_t(\"of the total budget\")",
+    "A7": "=_t(\"Category\")",
+    "B7": "=_t(\"Planned\")",
+    "C7": "=_t(\"Actual\")",
+    "A8": "=_t(\"Labour\")",
     "B8": "=PIVOT.VALUE(1,\"employee_planned_cost\")",
     "C8": "=PIVOT.VALUE(1,\"employee_cost\")",
-    "A9": "Utilaje",
+    "A9": "=_t(\"Equipment\")",
     "B9": "=PIVOT.VALUE(1,\"equipment_planned_cost\")",
     "C9": "=PIVOT.VALUE(1,\"equipment_cost\")",
-    "A10": "Transport",
+    "A10": "=_t(\"Transport\")",
     "B10": "=PIVOT.VALUE(1,\"transport_planned_cost\")",
     "C10": "=PIVOT.VALUE(1,\"transport_cost\")",
-    "A11": "Subcontractare",
+    "A11": "=_t(\"Subcontracting\")",
     "B11": "=PIVOT.VALUE(1,\"subcontracting_planned_cost\")",
     "C11": "=PIVOT.VALUE(1,\"subcontracting_cost\")",
-    "A12": "Materiale",
+    "A12": "=_t(\"Materials\")",
     "B12": "=PIVOT.VALUE(1,\"material_planned_cost\")",
     "C12": "=PIVOT.VALUE(1,\"material_cost\")"
    },
@@ -488,7 +488,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.portfolio.report",
    "domain": [],
    "context": {},
@@ -580,7 +580,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Pe șantier",
+   "name": "By Construction Site",
    "model": "construction.site.portfolio.report",
    "domain": [],
    "context": {},
@@ -647,40 +647,40 @@
   {
    "id": "fdc48fd7-c3ff-5981-9c97-f8d688286dce",
    "type": "date",
-   "label": "Perioadă"
+   "label": "Period"
   },
   {
    "id": "05e6d5be-d990-51c1-ae9c-9aa3995c5bdd",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "bd44df19-b159-59a6-8b7c-6d40499a425f",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "6effe0c2-0634-5603-afce-70b817f162d2",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   },
   {
    "id": "64d96198-f689-5ddb-a0b8-41298e903844",
    "type": "relation",
-   "label": "Etapă proiect",
+   "label": "Project Stage",
    "modelName": "project.project.stage",
    "defaultValueDisplayNames": []
   },
   {
    "id": "81bc1c0a-0ac9-5f0d-aa60-f60db6af2cba",
    "type": "selection",
-   "label": "Stare șantier",
+   "label": "Site Status",
    "resModel": "construction.site.portfolio.report",
    "selectionField": "site_state",
    "defaultValue": {
@@ -694,11 +694,5 @@
  ],
  "lists": {},
  "listNextId": 1,
- "chartOdooMenusReferences": {
-  "cb2caa65-8496-5b91-9a2c-ec7603e519a8": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "47069466-724b-5a91-9077-9e032b96d88f": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "debd1968-495b-5651-8bf0-af57ddc7580b": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "1c614c68-1d90-5fb9-ab0d-cb3f4358d5b9": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "a95aa01c-ef1c-5de1-92f2-41e79bba1622": "construction_site_dashboard.construction_site_cash_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

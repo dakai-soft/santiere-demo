@@ -4,14 +4,14 @@ from odoo import fields, models
 
 
 class ConstructionSiteInterventionReport(models.Model):
-    """Intervențiile de după recepție, în moneda companiei.
+    """Interventions after acceptance, in company currency.
 
-    Intervenție = task al unui șantier devenit proiect Field Service, creat după
-    data recepției (închiderea șantierului). „În garanție” e bifa nativă
-    *Under Warranty* a task-ului.
+    Intervention = task of a construction site turned Field Service project, created
+    after the acceptance date (site closing). "Under Warranty" is the native
+    *Under Warranty* checkbox of the task.
 
-    * cost = pontajele task-ului (liniile analitice);
-    * facturat = liniile de venit ale facturilor de client postate, legate de task.
+    * cost = the task timesheets (analytic lines);
+    * invoiced = the revenue lines of posted customer invoices linked to the task.
     """
 
     _name = "construction.site.intervention.report"
@@ -21,24 +21,24 @@ class ConstructionSiteInterventionReport(models.Model):
     _rec_name = "task_id"
     _order = "date desc"
 
-    task_id = fields.Many2one("project.task", string="Intervenție", readonly=True)
-    project_id = fields.Many2one("project.project", string="Șantier", readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Client", readonly=True)
-    user_id = fields.Many2one("res.users", string="Manager șantier", readonly=True)
-    company_id = fields.Many2one("res.company", string="Companie", readonly=True)
-    currency_id = fields.Many2one("res.currency", string="Monedă", readonly=True)
-    date = fields.Date(string="Data", readonly=True)
-    under_warranty = fields.Boolean(string="În garanție", readonly=True)
+    task_id = fields.Many2one("project.task", string="Intervention", readonly=True)
+    project_id = fields.Many2one("project.project", string="Construction Site", readonly=True)
+    partner_id = fields.Many2one("res.partner", string="Customer", readonly=True)
+    user_id = fields.Many2one("res.users", string="Site Manager", readonly=True)
+    company_id = fields.Many2one("res.company", string="Company", readonly=True)
+    currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
+    date = fields.Date(string="Date", readonly=True)
+    under_warranty = fields.Boolean(string="Under Warranty", readonly=True)
     billing = fields.Selection(
-        [("warranty", "În garanție"), ("billable", "Facturabilă")],
-        string="Facturare", readonly=True, help="Din bifa Under Warranty a intervenției.")
+        [("warranty", "Under Warranty"), ("billable", "Billable")],
+        string="Billing", readonly=True, help="From the Under Warranty checkbox of the intervention.")
     task_state = fields.Selection(
-        [("open", "În lucru"), ("done", "Finalizată"), ("canceled", "Anulată")],
-        string="Stare intervenție", readonly=True)
-    hours = fields.Float(string="Ore", readonly=True)
+        [("open", "In Progress"), ("done", "Done"), ("canceled", "Cancelled")],
+        string="Intervention Status", readonly=True)
+    hours = fields.Float(string="Hours", readonly=True)
     cost = fields.Monetary(string="Cost", readonly=True)
-    revenue = fields.Monetary(string="Facturat", readonly=True)
-    margin = fields.Monetary(string="Marjă", readonly=True)
+    revenue = fields.Monetary(string="Invoiced", readonly=True)
+    margin = fields.Monetary(string="Margin", readonly=True)
 
     @property
     def _table_query(self):

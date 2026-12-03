@@ -5,12 +5,12 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
-from .resource_extractor import CATEGORY_SELECTION, CATEGORY_LABELS, CATEGORY_ORDER
+from .resource_extractor import CATEGORY_SELECTION, CATEGORY_ORDER
 
 
 class ConstructionWorkStatement(models.Model):
     _name = "construction.work.statement"
-    _description = "Situație de Lucrări"
+    _description = "Work Statement"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "date_to desc, id desc"
 
@@ -22,13 +22,13 @@ class ConstructionWorkStatement(models.Model):
         tracking=True,
     )
     deviz_id = fields.Many2one(
-        "construction.deviz", string="Deviz", required=True, ondelete="restrict",
+        "construction.deviz", string="Estimate", required=True, ondelete="restrict",
         domain="[('project_id', '=', project_id), ('state', '=', 'confirmed')]",
         tracking=True,
     )
     sequence_no = fields.Integer(
         string="Statement No.", default=1,
-        help="Numărul de ordine al situației de lucrări în cadrul devizului.",
+        help="Sequence number of the work statement within the estimate.",
     )
     previous_statement_id = fields.Many2one(
         "construction.work.statement", string="Previous Statement",
@@ -68,7 +68,7 @@ class ConstructionWorkStatement(models.Model):
     constructor_date = fields.Date(string="Contractor Date", readonly=True, copy=False)
     diriginte_id = fields.Many2one(
         "res.partner", string="Site Supervisor",
-        help="Dirigintele de șantier autorizat care verifică situația.",
+        help="Authorized site supervisor who verifies the statement.",
     )
     diriginte_date = fields.Date(string="Supervisor Date", readonly=True, copy=False)
     beneficiary_date = fields.Date(string="Beneficiary Date", readonly=True, copy=False)
@@ -78,42 +78,44 @@ class ConstructionWorkStatement(models.Model):
         copy=True,
     )
     amount_manopera_period = fields.Monetary(
-        string="Manoperă (perioadă)", compute="_compute_amounts", store=True,
+        string="Labor (Period)", compute="_compute_amounts", store=True,
         currency_field="currency_id",
     )
     amount_manopera_cumulated = fields.Monetary(
-        string="Manoperă (cumulat)", compute="_compute_amounts", store=True,
+        string="Labor (Cumulated)", compute="_compute_amounts", store=True,
         currency_field="currency_id",
     )
     amount_period = fields.Monetary(
-        string="Total Perioadă", compute="_compute_amounts", store=True,
+        string="Period Total", compute="_compute_amounts", store=True,
         currency_field="currency_id",
-        help="Valoarea executată în perioadă = material + manoperă normată.",
+        help="Amount executed in the period = material + normed labor.",
     )
     amount_cumulated = fields.Monetary(
-        string="Total Cumulat", compute="_compute_amounts", store=True,
+        string="Cumulated Total", compute="_compute_amounts", store=True,
         currency_field="currency_id",
     )
     amount_deviz = fields.Monetary(
-        related="deviz_id.amount_total", string="Deviz Total", readonly=True
+        related="deviz_id.amount_total", string="Estimate Total", readonly=True
     )
 
     # Link to the decont(s) / invoicing document(s) generated from this
     # statement (project.site.invoice is the construction_site "decont").
     invoice_ids = fields.One2many(
-        "project.site.invoice", "statement_id", string="Deconturi"
+        "project.site.invoice", "statement_id", string="Settlements"
     )
     invoice_count = fields.Integer(compute="_compute_invoice_amounts")
     amount_invoiced = fields.Monetary(
         compute="_compute_invoice_amounts", store=False,
         currency_field="currency_id",
-        help="Valoarea facturată prin deconturile legate de această situație.",
+        help="Amount invoiced through the settlements linked to this statement.",
     )
     amount_reconcile_diff = fields.Monetary(
+        string="Statement vs Invoiced Difference",
         compute="_compute_invoice_amounts", store=False,
         currency_field="currency_id",
-        help="Diferența dintre valoarea situației (perioadă) și cea facturată "
-             "prin decont. Ar trebui să fie 0 când decontul reflectă situația.",
+        help="Difference between the statement amount (period) and the "
+             "amount invoiced through the settlement. Should be 0 when the "
+             "settlement reflects the statement.",
     )
 
     @api.depends(
@@ -266,7 +268,7 @@ class ConstructionWorkStatement(models.Model):
     def action_confirm_constructor(self):
         for stmt in self:
             if not stmt.line_ids:
-                raise UserError(_("Nu se poate confirma o situație fără linii."))
+                raise UserError(_("A statement without lines cannot be confirmed."))
             stmt.write({
                 "state": "constructor",
                 "constructor_user_id": self.env.user.id,
@@ -277,7 +279,7 @@ class ConstructionWorkStatement(models.Model):
         for stmt in self:
             if not stmt.diriginte_id:
                 raise UserError(_(
-                    "Selectați dirigintele de șantier înainte de verificare."
+                    "Select the site supervisor before verification."
                 ))
             stmt.write({
                 "state": "diriginte",
@@ -314,7 +316,7 @@ class ConstructionWorkStatement(models.Model):
         self.ensure_one()
         if self.state not in ("diriginte", "approved"):
             raise UserError(_(
-                "Decontul se generează dintr-o situație verificată/aprobată."
+                "The settlement is generated from a verified/approved statement."
             ))
         tasks = self.line_ids.mapped("task_id")
         decont = self.env["project.site.invoice"].create({
@@ -327,7 +329,7 @@ class ConstructionWorkStatement(models.Model):
         decont._populate_decont_lines_from_statement()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Decont"),
+            "name": _("Settlement"),
             "res_model": "project.site.invoice",
             "res_id": decont.id,
             "view_mode": "form",
@@ -338,7 +340,7 @@ class ConstructionWorkStatement(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Deconturi"),
+            "name": _("Settlements"),
             "res_model": "project.site.invoice",
             "view_mode": "list,form",
             "domain": [("statement_id", "=", self.id)],
@@ -348,14 +350,21 @@ class ConstructionWorkStatement(models.Model):
     # ------------------------------------------------------------------
     # Reporting helpers
     # ------------------------------------------------------------------
+    def _category_labels(self):
+        """Category labels translated in the language of the environment."""
+        return dict(
+            self.line_ids._fields["category"]._description_selection(self.env)
+        )
+
     def lines_by_category(self):
         self.ensure_one()
         groups = []
+        labels = self._category_labels()
         for category in CATEGORY_ORDER:
             lines = self.line_ids.filtered(lambda l, c=category: l.category == c)
             if lines:
                 groups.append((
-                    CATEGORY_LABELS[category],
+                    labels[category],
                     lines,
                     sum(lines.mapped("amount_period")),
                     sum(lines.mapped("amount_cumulated")),
@@ -372,13 +381,14 @@ class ConstructionWorkStatement(models.Model):
         """Non-material, non-labor categories (plain value presentation)."""
         self.ensure_one()
         groups = []
+        labels = self._category_labels()
         for category in CATEGORY_ORDER:
             if category in ("material", "labor"):
                 continue
             lines = self.line_ids.filtered(lambda l, c=category: l.category == c)
             if lines:
                 groups.append((
-                    CATEGORY_LABELS[category],
+                    labels[category],
                     lines,
                     sum(lines.mapped("amount_period")),
                     sum(lines.mapped("amount_cumulated")),
@@ -396,7 +406,7 @@ class ConstructionWorkStatement(models.Model):
 
 class ConstructionWorkStatementLine(models.Model):
     _name = "construction.work.statement.line"
-    _description = "Linie Situație de Lucrări"
+    _description = "Work Statement Line"
     _order = "sequence, id"
 
     statement_id = fields.Many2one(
@@ -412,7 +422,7 @@ class ConstructionWorkStatementLine(models.Model):
     source_model = fields.Char(string="Source Model")
     source_res_id = fields.Integer(string="Source ID")
     deviz_line_id = fields.Many2one(
-        "construction.deviz.line", string="Deviz Line", ondelete="set null"
+        "construction.deviz.line", string="Estimate Line", ondelete="set null"
     )
     name = fields.Text(string="Description", required=True)
     product_id = fields.Many2one("product.product", string="Product")
@@ -440,34 +450,34 @@ class ConstructionWorkStatementLine(models.Model):
     # -- Coupled (normed) labor, executed per period / cumulated -------------
     norm_time_unit = fields.Float(
         string="Norm (min/unit)",
-        help="Timpul de manoperă normat pe unitatea de material (minute).",
+        help="Normed labor time per material unit (minutes).",
     )
     manopera_rate = fields.Monetary(
-        string="Tarif Manoperă", currency_field="currency_id",
+        string="Labor Rate", currency_field="currency_id",
     )
     manopera_hours_period = fields.Float(
-        string="Manoperă ore (perioadă)", compute="_compute_manopera",
-        store=True, help="Ore normate executate în perioadă = "
-                         "cantitate perioadă × normă / 60.",
+        string="Labor Hours (Period)", compute="_compute_manopera",
+        store=True, help="Normed hours executed in the period = "
+                         "period quantity × norm / 60.",
     )
     manopera_hours_cumulated = fields.Float(
-        string="Manoperă ore (cumulat)", compute="_compute_manopera", store=True,
+        string="Labor Hours (Cumulated)", compute="_compute_manopera", store=True,
     )
     manopera_amount_period = fields.Monetary(
-        string="Valoare Manoperă (perioadă)", compute="_compute_manopera",
+        string="Labor Amount (Period)", compute="_compute_manopera",
         store=True, currency_field="currency_id",
     )
     manopera_amount_cumulated = fields.Monetary(
-        string="Valoare Manoperă (cumulat)", compute="_compute_manopera",
+        string="Labor Amount (Cumulated)", compute="_compute_manopera",
         store=True, currency_field="currency_id",
     )
     article_amount_period = fields.Monetary(
-        string="Total Articol (perioadă)", compute="_compute_manopera",
+        string="Article Total (Period)", compute="_compute_manopera",
         store=True, currency_field="currency_id",
-        help="Material + manoperă normată, pe perioadă.",
+        help="Material + normed labor, for the period.",
     )
     article_amount_cumulated = fields.Monetary(
-        string="Total Articol (cumulat)", compute="_compute_manopera",
+        string="Article Total (Cumulated)", compute="_compute_manopera",
         store=True, currency_field="currency_id",
     )
     currency_id = fields.Many2one(

@@ -1,4 +1,4 @@
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class ReportSubcontracting(models.Model):
@@ -8,19 +8,20 @@ class ReportSubcontracting(models.Model):
     _rec_name = "product_id"
 
 
-    product_id = fields.Many2one("product.product", _("Product"))
-    planned_qty = fields.Float(_("Planned Qty"))
-    planned_cost = fields.Float(_("Planned Cost"))
-    effective_qty = fields.Float(_("Effective Qty"))
-    effective_cost = fields.Float(_("Effective Cost"))
+    product_id = fields.Many2one("product.product", "Product")
+    vendor_id = fields.Many2one("res.partner", string="Subcontractor", readonly=True)
+    planned_qty = fields.Float("Planned Qty")
+    planned_cost = fields.Float("Planned Cost")
+    effective_qty = fields.Float("Effective Qty")
+    effective_cost = fields.Float("Effective Cost")
 
-    task_id = fields.Many2one("project.task", _("Task"))
-    parent_id = fields.Many2one("project.task", _("Parent Task"))
-    user_ids = fields.Many2many("res.users", string=_("Responsible"), related="task_id.user_ids")
-    stage_id = fields.Many2one("project.task.type", _("Task Stage"))
-    project_id = fields.Many2one("project.project", _("Project"))
-    project_status_id = fields.Many2one("project.project.stage", _("Project State"))
-    manager_id = fields.Many2one("res.users", _("Project Manager"))
+    task_id = fields.Many2one("project.task", "Task")
+    parent_id = fields.Many2one("project.task", "Parent Task")
+    user_ids = fields.Many2many("res.users", string="Responsible", related="task_id.user_ids")
+    stage_id = fields.Many2one("project.task.type", "Task Stage")
+    project_id = fields.Many2one("project.project", "Project")
+    project_status_id = fields.Many2one("project.project.stage", "Project State")
+    manager_id = fields.Many2one("res.users", "Project Manager")
     company_id = fields.Many2one("res.company")
     currency_id = fields.Many2one("res.currency",related="project_id.currency_id")    
     # company_currency_id = fields.Many2one("res.currency", string="Company Currency")
@@ -49,12 +50,16 @@ class ReportSubcontracting(models.Model):
         pp.company_id as company_id, 
         
         tp.planned_cost_company as planned_cost_company,
-        tp.effective_cost_company as effective_cost_company
+        tp.effective_cost_company as effective_cost_company,
+        tp.product_categ_id as product_categ_id,
+        tp.product_parent_categ_id as product_parent_categ_id,
+        pol.partner_id as vendor_id
     """
 
     def _from(self):
         return """
             FROM project_task_subcontracting tp
+            LEFT JOIN purchase_order_line pol on (pol.id=tp.purchase_order_line_id)
             LEFT JOIN project_task pt on (tp.task_id=pt.id)
             LEFT JOIN project_project pp on (pt.project_id=pp.id)
         """
@@ -70,3 +75,8 @@ class ReportSubcontracting(models.Model):
         return '%s %s %s' % (self._select(), self._from(), self._where())
 
 
+
+
+class ProjectTaskSubcontractingReportCategory(models.Model):
+    _name = "project.task.subcontracting.report"
+    _inherit = ["project.task.subcontracting.report", "construction.site.product.category.mixin"]

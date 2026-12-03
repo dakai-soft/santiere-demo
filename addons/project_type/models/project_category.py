@@ -16,7 +16,7 @@ class ProjectCategory(models.Model):
     )
     sequence_code = fields.Char()
     description = fields.Text(translate=True)
-    project_sequence_id = fields.Many2one("ir.sequence", _("Code Project"))
+    project_sequence_id = fields.Many2one("ir.sequence", "Code Project")
     project_task_type_ids = fields.Many2many("project.task.type", domain="[('user_id', '=', False)]")
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company.id, index=True)
 

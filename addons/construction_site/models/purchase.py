@@ -20,6 +20,7 @@ class PurchaseOrder(models.Model):
     def onclick_project_id(self):
         if self.project_id:
             self.order_line.project_id = self.project_id.id
+            self.picking_type_id = self.project_id.warehouse_id.in_type_id
 
     def _project_construction(self):
         for s in self:
@@ -70,7 +71,7 @@ class PurchaseOrderLine(models.Model):
 
     project_id = fields.Many2one("project.project", string="Project", index=True)
     task_id = fields.Many2one("project.task", string="Task", index=True)
-    task_product_ids = fields.One2many("project.task.product.purchase", "purchase_order_line_id", string=_("Task Product"))
+    task_product_ids = fields.One2many("project.task.product.purchase", "purchase_order_line_id", string="Task Product")
     
     procurement_ids = fields.Many2many("project.site.procurement", 
                                        relation="procurement_purchase_objs", 

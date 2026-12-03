@@ -1,4 +1,4 @@
-from odoo import models, fields, _
+from odoo import models, fields
 import random
 import logging
 
@@ -8,11 +8,18 @@ _logger = logging.getLogger(__name__)
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    purchase_force_qty = fields.Boolean(string=_("Construction - Purchase Force Qty"), help=_("Generate purchase from procurment regardless supply warehouse stock."))
+    purchase_force_qty = fields.Boolean(string="Construction - Purchase Force Qty", help="Generate purchase from procurment regardless supply warehouse stock.")
     procure_services = fields.Boolean(
-        string=_("Construction - RFQ for Services"),
-        help=_("Generate RFQ from procurement for service products."),
+        string="Construction - RFQ for Services",
+        help="Generate RFQ from procurement for service products.",
     )
+    main_task_create = fields.Boolean(
+        string="Create the Main Task",
+        default=True,
+        help="Create a main task on each new construction site, for the site organization costs. "
+             "Off when the offers do not include the site organization.",
+    )
+    main_task_name = fields.Char(default=lambda self: self.env._("Construction Management"))
 
     def _generate_construction_demo_data(self):
         """

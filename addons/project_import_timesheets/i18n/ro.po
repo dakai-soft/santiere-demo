@@ -1,0 +1,80 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: project_import_timesheets
+#: model:ir.model,website_form_label:project_import_timesheets.model_project_task
+msgid "Create a Task"
+msgstr "Creați un obiectiv"
+
+#. module: project_import_timesheets
+#: model:ir.model.fields,field_description:project_import_timesheets.field_project_task__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: project_import_timesheets
+#. odoo-python
+#: code:addons/project_import_timesheets/models/project_task.py:0
+msgid "Employee '%s' not found!"
+msgstr "Angajatul '%s' nu a fost găsit!"
+
+#. module: project_import_timesheets
+#: model:ir.model.fields,field_description:project_import_timesheets.field_project_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: project_import_timesheets
+#: model:ir.model.fields,field_description:project_import_timesheets.field_project_task__timesheets_attachment_id
+msgid "Import Timesheets"
+msgstr "Import pontaje"
+
+#. module: project_import_timesheets
+#. odoo-python
+#: code:addons/project_import_timesheets/models/project_task.py:0
+msgid "Invalid file style, only .xls or .xlsx file allowed"
+msgstr "Tip de fișier invalid; sunt permise doar fișiere .xls sau .xlsx"
+
+#. module: project_import_timesheets
+#. odoo-python
+#: code:addons/project_import_timesheets/models/project_task.py:0
+msgid "Please choose a xml file to import!"
+msgstr "Alegeți un fișier pentru import!"
+
+#. module: project_import_timesheets
+#: model:ir.model,name:project_import_timesheets.model_project_task
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: project_import_timesheets
+#: model:ir.model.fields,help:project_import_timesheets.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilizați aceste cuvinte-cheie în titlu pentru a crea obiective noi:\n"
+"\n"
+"        30h Alocă 30 de ore obiectivului\n"
+"        #etichete Setează etichete pe obiectiv\n"
+"        @utilizator Atribuie obiectivul unui utilizator\n"
+"        ! Setează obiectivului prioritate medie\n"
+"        !! Setează obiectivului prioritate mare\n"
+"        !!! Setează obiectivului prioritate urgentă\n"
+"\n"
+"        Respectați formatul și ordinea, de ex. Îmbunătățire ecran de configurare 5h #feature #v16 @Mitchell !"

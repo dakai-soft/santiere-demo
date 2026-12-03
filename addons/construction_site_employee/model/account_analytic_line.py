@@ -1,7 +1,14 @@
-from odoo import models, api
+from odoo import api, fields, models
 
 class AccountAnalyticLine(models.Model):
     _inherit = 'account.analytic.line'
+
+    # Linia din planificarea angajaților aleasă la crearea pontajului; nu se
+    # recalculează, ca o planificare adăugată ulterior să nu mute pontajele.
+    task_employee_id = fields.Many2one(
+        'project.task.employee', string="Employee Planning",
+        ondelete='set null', index='btree_not_null', copy=False,
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -49,16 +56,13 @@ class AccountAnalyticLine(models.Model):
         return super().unlink()
 
 
-    def _create_task_employee(self,record):
-        existing = self.env['project.task.employee'].search([
-            ('task_id', '=', record.task_id.id),
-            ('employee_id', '=', record.employee_id.id),
-            ('planned_date', '=', record.date)
-        ], limit=1)
-        if not existing:
-            self.env['project.task.employee'].create({
+    def _create_task_employee(self, record):
+        TaskEmployee = self.env['project.task.employee']
+        line = TaskEmployee._find_for_timesheet(record)
+        if not line:
+            line = TaskEmployee.create({
                 'task_id': record.task_id.id,
                 'employee_id': record.employee_id.id,
-                'effective_hours': record.unit_amount,
-                'planned_date': record.date
+                'planned_date': record.date,
             })
+        record.task_employee_id = line

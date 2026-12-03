@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="action_report_deviz" model="ir.actions.report">
-        <field name="name">Deviz de Lucrări</field>
+        <field name="name">Work Estimate</field>
         <field name="model">construction.deviz</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">construction_site_work_statement.report_deviz</field>
         <field name="report_file">construction_site_work_statement.report_deviz</field>
-        <field name="print_report_name">'Deviz - %s' % (object.name)</field>
+        <field name="print_report_name">'Estimate - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_construction_deviz"/>
         <field name="binding_type">report</field>
     </record>
 
     <record id="action_report_work_statement" model="ir.actions.report">
-        <field name="name">Situație de Lucrări</field>
+        <field name="name">Work Statement</field>
         <field name="model">construction.work.statement</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">construction_site_work_statement.report_work_statement</field>
         <field name="report_file">construction_site_work_statement.report_work_statement</field>
-        <field name="print_report_name">'Situatie de lucrari - %s' % (object.name)</field>
+        <field name="print_report_name">'Work Statement - %s' % (object.name)</field>
         <field name="paperformat_id" ref="paperformat_situatie_landscape"/>
         <field name="binding_model_id" ref="model_construction_work_statement"/>
         <field name="binding_type">report</field>

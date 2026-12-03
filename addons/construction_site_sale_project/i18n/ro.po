@@ -1,29 +1,30 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* construction_site_sale_project
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-28 11:35+0000\n"
-"PO-Revision-Date: 2026-05-28 11:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_sale_project
 #: model_terms:ir.ui.view,arch_db:construction_site_sale_project.sale_order_construction_name_form
 msgid "Cancel"
-msgstr "Anulare"
+msgstr "Anulează"
 
 #. module: construction_site_sale_project
 #: model:ir.model,name:construction_site_sale_project.model_res_company
 msgid "Companies"
 msgstr "Companii"
+
+#. module: construction_site_sale_project
+#: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__company_id
+msgid "Company"
+msgstr "Companie"
 
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__construction_order_id
@@ -55,7 +56,7 @@ msgstr "Creat de"
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__create_date
 msgid "Created on"
-msgstr "Creat pe"
+msgstr "Creat la"
 
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_product_template__display_name
@@ -70,7 +71,7 @@ msgstr "Nume afișat"
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__email
 msgid "Email"
-msgstr ""
+msgstr "Email"
 
 #. module: construction_site_sale_project
 #: model_terms:ir.ui.view,arch_db:construction_site_sale_project.sale_order_construction_name_form
@@ -85,21 +86,24 @@ msgstr "Execută"
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__id
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_line__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__write_uid
 msgid "Last Updated by"
-msgstr "Ultima modificare de"
+msgstr "Ultima actualizare de"
 
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__write_date
 msgid "Last Updated on"
-msgstr "Ultima modificare pe"
+msgstr "Ultima actualizare la"
 
 #. module: construction_site_sale_project
-#. odoo-python
-#: code:addons/construction_site_sale_project/model/sale.py:0
+#: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__main_task_name
+msgid "Main Task Name"
+msgstr "Nume obiectiv principal"
+
+#. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order__obiectiv
 msgid "Objective"
 msgstr "Obiectiv"
@@ -120,10 +124,9 @@ msgid "Project"
 msgstr "Proiect"
 
 #. module: construction_site_sale_project
-#. odoo-python
-#: code:addons/construction_site_sale_project/model/project_task_product.py:0
-msgid "Sale Line"
-msgstr ""
+#: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__user_id
+msgid "Project Manager"
+msgstr "Manager proiect"
 
 #. module: construction_site_sale_project
 #: model:ir.model,name:construction_site_sale_project.model_sale_order
@@ -133,12 +136,12 @@ msgstr "Comandă de vânzare"
 #. module: construction_site_sale_project
 #: model:ir.model,name:construction_site_sale_project.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Linie comandă vânzare"
+msgstr "Linie comandă de vânzare"
 
 #. module: construction_site_sale_project
 #: model:ir.model.fields,field_description:construction_site_sale_project.field_sale_order_construction_name__wiz_id
 msgid "Wiz"
-msgstr ""
+msgstr "Asistent"
 
 #. module: construction_site_sale_project
 #: model:ir.model,name:construction_site_sale_project.model_sale_order_construction_name

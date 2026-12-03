@@ -13,7 +13,7 @@ carries names only, so re-importing a revised plan updates what is already
 there instead of needing external ids.  The previous flat, products-only
 template keeps working on the same field.
 """,
-'version': "19.0.3.1.2",
+'version': "19.0.3.1.3",
 'category': "Construction",
 'website': "https://dakai.ro",
 'author': "Dakai SOFT SRL",

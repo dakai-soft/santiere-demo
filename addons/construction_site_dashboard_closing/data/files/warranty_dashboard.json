@@ -3,7 +3,7 @@
  "sheets": [
   {
    "id": "e15fd130-4953-5fd6-a1ac-eae1f79fc413",
-   "name": "Garanție",
+   "name": "Warranty",
    "colNumber": 7,
    "rowNumber": 200,
    "rows": {
@@ -114,17 +114,17 @@
    },
    "merges": [],
    "cells": {
-    "A1": "[Șantiere în garanție](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A2": "Șantierele recepționate, aflate în perioada de garanție: cât costă garanția și când expiră.",
-    "A7": "[Garanții în ordinea expirării](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)",
-    "A8": "Roșu: sub 30 de zile; chihlimbar: sub 90 de zile.",
-    "A10": "=ODOO.LIST.HEADER(1,\"project_id\",\"Șantier\")",
-    "B10": "=ODOO.LIST.HEADER(1,\"partner_id\",\"Client\")",
-    "C10": "=ODOO.LIST.HEADER(1,\"closing_date\",\"Recepție\")",
-    "D10": "=ODOO.LIST.HEADER(1,\"warranty_end_date\",\"Sfârșit garanție\")",
-    "E10": "=ODOO.LIST.HEADER(1,\"warranty_days_left\",\"Zile rămase\")",
-    "F10": "=ODOO.LIST.HEADER(1,\"warranty_cost\",\"Cost după recepție\")",
-    "G10": "=ODOO.LIST.HEADER(1,\"guarantee_balance\",\"Rețineri de recuperat\")",
+    "A1": "[Construction Sites under Warranty](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A2": "=_t(\"Accepted construction sites in their warranty period: what the warranty costs and when it expires.\")",
+    "A7": "[Warranties by Expiry Date](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})",
+    "A8": "=_t(\"Red: under 30 days, amber: under 90 days.\")",
+    "A10": "=ODOO.LIST.HEADER(1,\"project_id\",_t(\"Construction Site\"))",
+    "B10": "=ODOO.LIST.HEADER(1,\"partner_id\",_t(\"Customer\"))",
+    "C10": "=ODOO.LIST.HEADER(1,\"closing_date\",_t(\"Acceptance\"))",
+    "D10": "=ODOO.LIST.HEADER(1,\"warranty_end_date\",_t(\"Warranty End\"))",
+    "E10": "=ODOO.LIST.HEADER(1,\"warranty_days_left\",_t(\"Days Left\"))",
+    "F10": "=ODOO.LIST.HEADER(1,\"warranty_cost\",_t(\"Cost after Acceptance\"))",
+    "G10": "=ODOO.LIST.HEADER(1,\"guarantee_balance\",_t(\"Retentions to Recover\"))",
     "A11": "=ODOO.LIST(1,1,\"project_id\")",
     "B11": "=ODOO.LIST(1,1,\"partner_id\")",
     "C11": "=ODOO.LIST(1,1,\"closing_date\")",
@@ -209,7 +209,7 @@
     "E22": "=ODOO.LIST(1,12,\"warranty_days_left\")",
     "F22": "=ODOO.LIST(1,12,\"warranty_cost\")",
     "G22": "=ODOO.LIST(1,12,\"guarantee_balance\")",
-    "A24": "[Cost și expirări](odoo://ir_menu_xml_id/construction_site_dashboard.construction_site_portfolio_report_menu)"
+    "A24": "[Cost and Expiries](odoo://view/{\"name\": \"Construction Site Portfolio\", \"viewType\": \"pivot\", \"action\": {\"modelName\": \"construction.site.portfolio.report\", \"views\": [[false, \"pivot\"]], \"domain\": [], \"context\": {}}})"
    },
    "styles": {
     "A1": "1",
@@ -414,11 +414,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Șantiere în garanție",
+       "text": "Construction Sites under Warranty",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B1",
+      "keyValue": "Data!B1",
       "background": "#FFFBEB",
       "humanize": false,
       "baselineMode": "text",
@@ -427,7 +427,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B5",
+      "baseline": "Data!B5",
       "chartId": "60d5cc90-1c94-5b13-aa8d-5722890bef30"
      },
      "offset": {
@@ -445,11 +445,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Cost după recepție",
+       "text": "Cost after Acceptance",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B2",
+      "keyValue": "Data!B2",
       "background": "#FEF2F2",
       "humanize": false,
       "baselineMode": "text",
@@ -458,7 +458,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B6",
+      "baseline": "Data!B6",
       "chartId": "03f03e75-3eb6-519a-853d-fb7b11656295"
      },
      "offset": {
@@ -476,11 +476,11 @@
      "data": {
       "type": "scorecard",
       "title": {
-       "text": "Rețineri de recuperat",
+       "text": "Retentions to Recover",
        "bold": true,
        "color": "#434343"
       },
-      "keyValue": "Date!B3",
+      "keyValue": "Data!B3",
       "background": "#EFF6FF",
       "humanize": false,
       "baselineMode": "text",
@@ -489,7 +489,7 @@
       },
       "baselineColorUp": "#00A04A",
       "baselineColorDown": "#DC6965",
-      "baseline": "Date!B7",
+      "baseline": "Data!B7",
       "chartId": "ee0b5386-6bb4-5660-984e-0223e229b61d"
      },
      "offset": {
@@ -507,7 +507,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Cost după recepție pe șantier",
+       "text": "Cost after Acceptance by Construction Site",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -577,7 +577,7 @@
      "data": {
       "type": "odoo_bar",
       "title": {
-       "text": "Garanții care expiră, pe luni",
+       "text": "Expiring Warranties by Month",
        "color": "#434343"
       },
       "background": "#FFFFFF",
@@ -651,7 +651,7 @@
   },
   {
    "id": "a3bac111-69f8-544c-8084-86f880974627",
-   "name": "Date",
+   "name": "Data",
    "colNumber": 6,
    "rowNumber": 200,
    "rows": {},
@@ -686,11 +686,11 @@
     "A4": "expiring",
     "B4": "=IFERROR(PIVOT.VALUE(2,\"__count\",\"warranty_expiring\",\"true\"),0)",
     "A5": "expiring_txt",
-    "B5": "=B4&\" expiră în 90 de zile\"",
+    "B5": "=SUBSTITUTE(_t(\"%s expire within 90 days\"),\"%s\",B4)",
     "A6": "cost_txt",
-    "B6": "=\"pe \"&B1&\" șantiere\"",
+    "B6": "=SUBSTITUTE(_t(\"on %s construction sites\"),\"%s\",B1)",
     "A7": "guarantee_txt",
-    "B7": "=\"rețineri de garanție active\""
+    "B7": "=_t(\"active retention guarantees\")"
    },
    "styles": {},
    "formats": {
@@ -782,7 +782,7 @@
    "type": "ODOO",
    "id": "1",
    "formulaId": "1",
-   "name": "Totaluri",
+   "name": "Totals",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -828,7 +828,7 @@
    "type": "ODOO",
    "id": "2",
    "formulaId": "2",
-   "name": "Expiră",
+   "name": "Expiring",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -873,21 +873,21 @@
   {
    "id": "82fc86ba-f8f1-5a6f-bd56-bfd5c1382ac2",
    "type": "relation",
-   "label": "Șantier",
+   "label": "Construction Site",
    "modelName": "project.project",
    "defaultValueDisplayNames": []
   },
   {
    "id": "a8ccfffa-3048-5d28-81ea-929defd5d797",
    "type": "relation",
-   "label": "Manager proiect",
+   "label": "Project Manager",
    "modelName": "res.users",
    "defaultValueDisplayNames": []
   },
   {
    "id": "070f5ede-f858-5928-a857-d8ed77155f1d",
    "type": "relation",
-   "label": "Client",
+   "label": "Customer",
    "modelName": "res.partner",
    "defaultValueDisplayNames": []
   }
@@ -895,7 +895,7 @@
  "lists": {
   "1": {
    "id": "1",
-   "name": "În garanție",
+   "name": "Under Warranty",
    "model": "construction.site.portfolio.report",
    "domain": [
     [
@@ -937,11 +937,5 @@
   }
  },
  "listNextId": 2,
- "chartOdooMenusReferences": {
-  "60d5cc90-1c94-5b13-aa8d-5722890bef30": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "03f03e75-3eb6-519a-853d-fb7b11656295": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "ee0b5386-6bb4-5660-984e-0223e229b61d": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "476ad4f9-1c77-52e6-8638-d56611e9b39f": "construction_site_dashboard.construction_site_portfolio_report_menu",
-  "e70b6046-e35a-5537-b1d0-deb0f0ed7848": "construction_site_dashboard.construction_site_portfolio_report_menu"
- }
+ "chartOdooMenusReferences": {}
 }

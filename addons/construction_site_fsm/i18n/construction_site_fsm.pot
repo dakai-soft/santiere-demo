@@ -1,0 +1,51 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site_fsm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:21+0000\n"
+"PO-Revision-Date: 2026-11-28 16:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site_fsm
+#: model:ir.model,name:construction_site_fsm.model_construction_site_closing
+msgid "Construction Site Closing"
+msgstr ""
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__fsm_enabled
+msgid "Field Service enabled"
+msgstr ""
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__id
+msgid "ID"
+msgstr ""
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,help:construction_site_fsm.field_construction_site_closing__fsm_enabled
+msgid ""
+"The closing turned the site into a Field Service project; reopening undoes "
+"it."
+msgstr ""
+
+#. module: construction_site_fsm
+#. odoo-python
+#: code:addons/construction_site_fsm/models/construction_site_closing.py:0
+msgid ""
+"The site is now a Field Service project: interventions are planned as tasks "
+"of this project."
+msgstr ""

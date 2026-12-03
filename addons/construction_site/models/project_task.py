@@ -34,6 +34,49 @@ class Task(models.Model):
         for product in self.task_product_ids:
             product.convert_all_prices()
 
+    def _currency_change_task_totals(self, old_currency, new_currency):
+        """Revenue/cost/profit for a currency change from `old_currency` to
+        `new_currency`, each as (before, after); profit's also comes with a
+        rounding_diff -- converting revenue and cost separately then
+        summing them can round differently than converting their
+        already-summed total directly. Shared by the change-currency
+        wizard's preview and the currency-change log on project.project
+        (_log_currency_change).
+
+        `old_currency` must be passed explicitly, not read from
+        self.currency_id: that field is related to project_id.currency_id,
+        so by the time _log_currency_change calls this (after the project's
+        own currency_id write has already gone through), it already holds
+        the *new* currency, not the one being converted from."""
+        self.ensure_one()
+        company = self.project_id.company_id
+        date = self._conversion_date
+        revenue_after = old_currency._convert(self.planned_revenue, new_currency, company, date)
+        cost_after = old_currency._convert(self.planned_cost, new_currency, company, date)
+        profit_before = self.planned_revenue + self.planned_cost
+        direct_profit = old_currency._convert(profit_before, new_currency, company, date)
+        rounding_diff = self.env['res.currency']._rounding_diff([revenue_after, cost_after], direct_profit)
+        return {
+            'date': date,
+            'revenue': (self.planned_revenue, revenue_after),
+            'cost': (self.planned_cost, cost_after),
+            'profit': (profit_before, revenue_after + cost_after, rounding_diff),
+        }
+
+    def _get_currency_preview_categories(self):
+        # Extension point: optional modules should override this to also
+        # summarize their own cost lines in the currency-change preview
+        # (project.change.currency.wizard.action_preview). line_field is
+        # this task's one2many to the comodel; the comodel itself carries
+        # the qty/unit-cost/total-cost field names and display label via
+        # currency.mixin's _preview_* attributes/method.
+        self.ensure_one()
+        return [{
+            'category': 'product',
+            'label': _("Product"),
+            'line_field': 'task_product_ids',
+        }]
+
     is_construction_site = fields.Boolean(
         related="project_id.is_construction_site", store=True
     )
@@ -56,7 +99,7 @@ class Task(models.Model):
     )
 
     currency_id = fields.Many2one("res.currency", related="project_id.currency_id", store=True)
-    company_currency_id = fields.Many2one("res.currency", related="company_id.currency_id", store=True)
+    company_currency_id = fields.Many2one("res.currency", compute="_compute_company_currency_id", store=True)
 
     cost_increment = fields.Float(default=0.0)
     material_planned_cost = fields.Monetary(
@@ -85,7 +128,7 @@ class Task(models.Model):
     )
     total_sale_price_consummed = fields.Monetary(compute="_computeTotalSale")
 
-    planned_revenue = fields.Monetary(compute="_compute_distribute_revenu", string=_("Task Subtotal Value"), store=True)
+    planned_revenue = fields.Monetary(compute="_compute_distribute_revenu", string="Task Subtotal Value", store=True)
     revenue = fields.Monetary(compute="_compute_distribute_revenu", string="Revenue", store=True)
     profit = fields.Monetary(compute="_compute_profit", string="Profit", store=True)
 
@@ -109,26 +152,19 @@ class Task(models.Model):
     purchase_count = fields.Integer(compute="_purchase_count", compute_sudo=True)
     invoice_count = fields.Integer(compute="_invoice_count", compute_sudo=True)
 
-    warehouse_id = fields.Many2one("stock.warehouse", _("Warehouse"), related="project_id.warehouse_id")
-    location_id = fields.Many2one('stock.location', string=_("Task Location"))
+    warehouse_id = fields.Many2one("stock.warehouse", "Warehouse", related="project_id.warehouse_id")
+    location_id = fields.Many2one('stock.location', string="Task Location")
     current_location_id = fields.Many2one('stock.location', compute="_compute_current_location")
     
     site_management = fields.Boolean()
     planned_extra_cost = fields.Monetary()
+    planned_extra_cost_company = fields.Monetary(
+        compute="_compute_planned_extra_cost_company", store=True, currency_field="company_currency_id",
+        string="Planned Extra Cost (Company)")
 
     product_ok = fields.Boolean("Products")
     profitability_ok = fields.Boolean("Profitability")
 
-    def convert_price(self, price, from_currency, date=None):
-        date = date or fields.Date.today()
-        if self.currency_id != from_currency:
-            return from_currency._convert(
-                price,
-                self.currency_id,
-                self.company_id or self.env.company,
-                date,
-            )
-        return price
 
     def convert_company(self, price, from_currency, date=None):
         """Convert ``price`` (in ``from_currency`` at ``date``) to the company
@@ -176,7 +212,7 @@ class Task(models.Model):
             return self.parent_id.revenue
         revenue = 0
         for aml in self.account_move_line_ids.filtered(lambda x: x.account_id.account_type == 'income' and x.move_id.state == 'posted'):
-            revenue += self.convert_price(aml.price_subtotal, aml.currency_id, aml.date)
+            revenue += self.convert_price(aml._construction_site_revenue(), aml.currency_id, aml.date)
         return revenue
         
     
@@ -194,7 +230,7 @@ class Task(models.Model):
             return self.parent_id.revenue_company
         revenue = 0
         for aml in self.account_move_line_ids.filtered(lambda x: x.account_id.account_type == 'income' and x.move_id.state == 'posted'):
-            revenue += self.convert_company(aml.price_subtotal, aml.currency_id, aml.date)
+            revenue += self.convert_company(aml._construction_site_revenue(), aml.currency_id, aml.date)
         return revenue
 
     def __getPlannedRevenuCompany(self):
@@ -206,6 +242,12 @@ class Task(models.Model):
             price_revenu = self.convert_company(sol.price_subtotal, sol.currency_id, sol.create_date)
         return price_revenu
             
+    @api.depends("company_id.currency_id")
+    def _compute_company_currency_id(self):
+        """A site without a company reports in the current company's currency."""
+        for task in self:
+            task.company_currency_id = (task.company_id or self.env.company).currency_id
+
     @api.depends('parent_id.child_ids', 'parent_id.revenue', 'planned_revenue', 'parent_id.planned_revenue', 'cost', 'planned_cost', 'account_move_line_ids','account_move_line_ids.move_id.state')
     def _compute_distribute_revenu(self):
         for s in self:
@@ -264,6 +306,12 @@ class Task(models.Model):
             task.material_cost = material_cost
             task.material_planned_cost_company = material_planned_cost_company
             task.material_cost_company = material_cost_company
+
+    @api.depends("planned_extra_cost", "currency_id")
+    def _compute_planned_extra_cost_company(self):
+        for task in self:
+            task.planned_extra_cost_company = task.convert_company(
+                task.planned_extra_cost, task.currency_id, task.create_date)
 
     @api.depends("account_move_line_ids", "account_move_line_ids.debit",
                  "account_move_line_ids.move_id.state", "child_ids.extra_cost",

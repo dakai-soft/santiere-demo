@@ -1,4 +1,4 @@
-from odoo import models, fields, api
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from docx import Document
 from io import BytesIO
@@ -215,16 +215,16 @@ class DocumentRenderWizard(models.TransientModel):
         self._update_opis_parameters(selected_files)
         self._clear_existing_attachments()
         table_of_contents_doc = Document()
-        table_of_contents_doc.add_heading("Cuprins", level=1)
+        table_of_contents_doc.add_heading(_("Table of Contents"), level=1)
         toc_table = table_of_contents_doc.add_table(rows=1, cols=6)
         toc_table.style = 'Table Grid'
         hdr_cells = toc_table.rows[0].cells
-        hdr_cells[0].text = "Nr."
-        hdr_cells[1].text = "Nume fișier"
-        hdr_cells[2].text = "Prefix document"
-        hdr_cells[3].text = "Cod document"
-        hdr_cells[4].text = "Data document"
-        hdr_cells[5].text = "Pagini"
+        hdr_cells[0].text = _("No.")
+        hdr_cells[1].text = _("File Name")
+        hdr_cells[2].text = _("Document Prefix")
+        hdr_cells[3].text = _("Document Code")
+        hdr_cells[4].text = _("Document Date")
+        hdr_cells[5].text = _("Pages")
 
         merged_doc = None
         composer = None

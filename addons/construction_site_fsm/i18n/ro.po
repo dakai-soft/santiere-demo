@@ -1,0 +1,51 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_fsm
+#: model:ir.model,name:construction_site_fsm.model_construction_site_closing
+msgid "Construction Site Closing"
+msgstr "Închidere șantier"
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__fsm_enabled
+msgid "Field Service enabled"
+msgstr "Field Service activat"
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,field_description:construction_site_fsm.field_construction_site_closing__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_fsm
+#: model:ir.model.fields,help:construction_site_fsm.field_construction_site_closing__fsm_enabled
+msgid ""
+"The closing turned the site into a Field Service project; reopening undoes "
+"it."
+msgstr ""
+"Închiderea a transformat șantierul într-un proiect Field Service; "
+"redeschiderea anulează transformarea."
+
+#. module: construction_site_fsm
+#. odoo-python
+#: code:addons/construction_site_fsm/models/construction_site_closing.py:0
+msgid ""
+"The site is now a Field Service project: interventions are planned as tasks "
+"of this project."
+msgstr ""
+"Șantierul este acum un proiect Field Service: intervențiile se planifică "
+"drept obiective ale acestui proiect."

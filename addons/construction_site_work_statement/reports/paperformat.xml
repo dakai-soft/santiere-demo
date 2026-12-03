@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="paperformat_situatie_landscape" model="report.paperformat">
-        <field name="name">Situație de Lucrări (Landscape A4)</field>
+        <field name="name">Work Statement (Landscape A4)</field>
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>

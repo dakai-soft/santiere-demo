@@ -5,12 +5,14 @@
 | # | Scenariu | Pași | Rezultat așteptat |
 |---|----------|------|-------------------|
 | 1 | Dashboard-urile apar | Utilizator *Administrator* → Dashboards. | O singură secțiune, *Construction Site*, cu câte un meniu pe dashboard, în ordinea: Portofoliu, Fișă șantier, Profitabilitate pe produse și categorii, … Șantiere închise. |
-| 2 | Acces șef de echipă | Utilizator *Executor* → Dashboards. | Vede Portofoliul; nu vede Profitabilitate pe produs și P&L. |
+| 2 | Acces șef de echipă | Utilizator *Executor* → Dashboards. | Vede Portofoliul; nu vede Profitabilitate pe produse și P&L. |
 | 3 | Fără dublări | Task principal cu sub-task, costuri pe ambele. | Costul șantierului = costul task-ului principal (care include sub-task-ul). |
 | 4 | Risc: cost peste progres | Venit planificat 2.000, cost planificat 1.000, factură 1.000, cost realizat 600. | Progres 50%, buget pentru progres 500, depășire 100, nivel *Risc*, motiv „cost peste buget”. |
 | 5 | Atenție: încasări | Factură 1.000, plată 400. | Încasat 400, neîncasat 600, nivel *Atenție*, motiv „încasări întârziate”. |
 | 6 | Progres din devize | Cu modulul de devize: deviz confirmat 10.000, situație 6.000. | Progres 60%, valoare realizată 6.000. |
-| 7 | Produs și categorie | Comandă cu produs în categoria *Structură / Beton*. | Rând cu produsul, categoria *Beton*, categoria părinte *Structură* și categoria principală. Dashboard-ul arată categoria în tabel și produsul la drill-down. |
+| 7 | Costuri pe produse | Task cu material *Beton C25* (categoria *Structură / Beton*), 10 buc. planificate, cost realizat 1.200, 12 buc. recepționate. | În *Profitability by Product*: rând *Materials* cu produsul, categoria *Beton*, categoria părinte *Structură*, cantități 10 / 12, realizat 1.200, diferență = 1.200 − planificat. Test: `construction_site/tests/test_profitability_report.py::TestCostProductReport`. |
+| 7c | Venitul împărțit pe produse | Task principal cu contract 1.000 și facturat 600; beton planificat 300 (realizat 400) pe task, oțel planificat 100 (realizat 50) pe sub-task; alt task principal cu contract 200 și fără costuri. | Beton: contract 750, facturat 450, marjă realizată 50; oțel: contract 250, marjă planificată 150; rând *Without Cost Lines* cu 200; total contract 1.200, facturat 600. Test: `test_revenue_split_by_planned_cost`. |
+| 7b | Tipuri de cost | Șantier cu manoperă, utilaje, transport, subcontractare. | Câte un rând pe linie, pe tipul ei; utilajele și transportul *Fără produs*. Test: `test_every_cost_type_is_in_the_report`. |
 | 7b | Raport Project Report pe categorii | *Construction Site → Reports → Project Report*, Group By *Product Category* > *Product*. | Task-ul și sub-task-urile lui apar sub categoria și produsul liniei de contract. |
 | 8 | Filtre | Filtrați Portofoliul după Manager. | Cardurile, graficele și tabelul arată doar șantierele managerului. |
 | 9 | P&L an anterior | Filtrul *Perioadă* pe anul trecut. | Trimestrele și graficul lunar arată anul ales; *An anterior* arată anul dinainte. |

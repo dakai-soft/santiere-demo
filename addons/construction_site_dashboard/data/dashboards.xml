@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- O singură secțiune în bara laterală: fiecare dashboard e un meniu -->
+    <!-- A single sidebar section: each dashboard is a menu entry -->
     <record id="spreadsheet_dashboard_group_construction" model="spreadsheet.dashboard.group">
         <field name="name">Construction Site</field>
         <field name="sequence">10</field>
     </record>
 
-    <!-- Conducere -->
+    <!-- Management -->
     <record id="dashboard_construction_portfolio" model="spreadsheet.dashboard">
-        <field name="name">Portofoliu șantiere</field>
+        <field name="name">Construction Site Portfolio</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/portfolio_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_portfolio_report'))]"/>
@@ -19,17 +19,17 @@
         <field name="is_published">True</field>
     </record>
     <record id="dashboard_construction_product_profitability" model="spreadsheet.dashboard">
-        <field name="name">Profitabilitate pe produse și categorii</field>
+        <field name="name">Profitability by Product and Category</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/product_profitability_dashboard.json"/>
-        <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_product_profitability_report'))]"/>
+        <field name="main_data_model_ids" eval="[(4, ref('construction_site.model_project_task_cost_product_report'))]"/>
         <field name="dashboard_group_id" ref="spreadsheet_dashboard_group_construction"/>
         <field name="group_ids" eval="[Command.link(ref('construction_site.group_construction_manager'))]"/>
         <field name="sequence">30</field>
         <field name="is_published">True</field>
     </record>
     <record id="dashboard_company_pl" model="spreadsheet.dashboard">
-        <field name="name">P&amp;L companie</field>
+        <field name="name">Company P&amp;L</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/company_pl_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('account.model_account_move_line'))]"/>
@@ -40,7 +40,7 @@
     </record>
 
     <record id="dashboard_construction_closed_sites" model="spreadsheet.dashboard">
-        <field name="name">Șantiere închise</field>
+        <field name="name">Closed Construction Sites</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/closed_sites_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_portfolio_report'))]"/>
@@ -50,9 +50,9 @@
         <field name="is_published">True</field>
     </record>
 
-    <!-- Execuție -->
+    <!-- Execution -->
     <record id="dashboard_construction_site_sheet" model="spreadsheet.dashboard">
-        <field name="name">Fișă șantier</field>
+        <field name="name">Construction Site Sheet</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/site_sheet_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_portfolio_report'))]"/>
@@ -62,7 +62,7 @@
         <field name="is_published">True</field>
     </record>
     <record id="dashboard_construction_costs" model="spreadsheet.dashboard">
-        <field name="name">Costuri pe categorii</field>
+        <field name="name">Costs by Category</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/costs_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_portfolio_report'))]"/>
@@ -72,9 +72,9 @@
         <field name="is_published">True</field>
     </record>
 
-    <!-- Financiar -->
+    <!-- Finance -->
     <record id="dashboard_construction_cash" model="spreadsheet.dashboard">
-        <field name="name">Cash flow șantiere</field>
+        <field name="name">Construction Site Cash Flow</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/cash_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_cash_report'))]"/>
@@ -84,9 +84,9 @@
         <field name="is_published">True</field>
     </record>
 
-    <!-- Resurse și aprovizionare -->
+    <!-- Resources and supply -->
     <record id="dashboard_construction_materials" model="spreadsheet.dashboard">
-        <field name="name">Aprovizionare materiale</field>
+        <field name="name">Material Supply</field>
         <field name="spreadsheet_binary_data" type="base64"
                file="construction_site_dashboard/data/files/materials_dashboard.json"/>
         <field name="main_data_model_ids" eval="[(4, ref('model_construction_site_material_report'))]"/>

@@ -16,10 +16,10 @@ from odoo.addons.construction_site_product_import.models.xls_reader import (
 class ProjectTaskProductImport(models.TransientModel):
     _name = "project.task.product.import"
     _inherit = ["construction.site.import.mixin"]
-    _description = _("Project Task Product Import Wizard")
+    _description = "Project Task Product Import Wizard"
 
-    attachment_id = fields.Binary(string=_("XLS File"), required=True)
-    task_id = fields.Many2one("project.task", _("Parent Task"))
+    attachment_id = fields.Binary(string="XLS File", required=True)
+    task_id = fields.Many2one("project.task", "Parent Task")
 
     def _rowDict(self, cols=None):
         """Column positions of the import template.

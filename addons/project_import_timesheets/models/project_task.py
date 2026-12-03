@@ -7,7 +7,7 @@ import dateutil.parser
 class ProjectProject(models.Model):
     _inherit = "project.task"
 
-    timesheets_attachment_id = fields.Binary(string=_("Import Timesheets"))
+    timesheets_attachment_id = fields.Binary(string="Import Timesheets")
 
     def parse_xls_data(self):
         try:

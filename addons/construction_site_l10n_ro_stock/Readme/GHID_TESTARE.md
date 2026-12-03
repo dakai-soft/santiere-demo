@@ -46,3 +46,12 @@ Ultima linie arată că testele rămân valabile și după ștergerea punții. T
 recepție în custodie de către Inventar/Utilizator este în
 `naiad_stock_custody/tests/test_custody.py` (`test_stock_user_validates_the_reception`)
 și depinde de această punte.
+
+## Uz intern (obiecte de inventar, scule)
+
+| Scenariu | Rezultat așteptat | Test |
+|---|---|---|
+| Aprovizionare cu o linie *Work* (ciment) și una *Internal Use* (bormașină), același furnizor | 2 comenzi de achiziție; cea *Internal Use* are operația *Internal Use Receipts*; recepția în `<Depozit>/Internal Use`, 2 buc. | `construction_site/tests/test_internal_use.py::test_internal_use_on_its_own_purchase_order` |
+| Linie *Internal Use* spre alt depozit | eroare | `test_internal_use_needs_the_site_warehouse` |
+| Locația *Internal Use* a unui depozit RO | conturi 303 / 603; *Utilizare* pornește din ea | `tests/test_internal_use_ro.py::test_internal_use_accounts` |
+| Comandă *Internal Use* 2 × 100, recepție, factură, dare în folosință | factura pe 303; darea în folosință 603 = 303 (200) și 8035 (200) | `test_receipt_on_303_and_usage_giving_on_603` |

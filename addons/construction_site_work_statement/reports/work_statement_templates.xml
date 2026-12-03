@@ -6,34 +6,34 @@
                 <t t-call="web.external_layout">
                     <div class="page">
                         <div class="text-center mb-2">
-                            <h2 class="mb-0">Situație de Lucrări</h2>
+                            <h2 class="mb-0">Work Statement</h2>
                             <h4 class="text-muted mt-0">
                                 <span t-field="doc.name"/>
-                                <span> — Nr. </span><span t-field="doc.sequence_no"/>
+                                <span> — No. </span><span t-field="doc.sequence_no"/>
                             </h4>
                         </div>
 
                         <div class="row mb-2">
                             <div class="col-4">
-                                <strong>Executant:</strong>
+                                <strong>Contractor:</strong>
                                 <span t-field="doc.company_id.partner_id.name"/>
                             </div>
                             <div class="col-4">
-                                <strong>Beneficiar:</strong>
+                                <strong>Beneficiary:</strong>
                                 <span t-field="doc.partner_id.name"/>
                             </div>
                             <div class="col-4 text-end">
-                                <strong>Deviz:</strong>
+                                <strong>Estimate:</strong>
                                 <span t-field="doc.deviz_id.name"/>
                             </div>
                         </div>
                         <div class="row mb-2">
                             <div class="col-4">
-                                <strong>Proiect:</strong>
+                                <strong>Project:</strong>
                                 <span t-field="doc.project_id.name"/>
                             </div>
                             <div class="col-8 text-end">
-                                <strong>Perioada:</strong>
+                                <strong>Period:</strong>
                                 <span t-if="doc.date_from" t-field="doc.date_from"/>
                                 <span t-if="doc.date_from"> — </span>
                                 <span t-field="doc.date_to"/>
@@ -43,21 +43,21 @@
                         <!-- Articole: material + manoperă normată cuplată -->
                         <t t-set="materials" t-value="doc.material_lines()"/>
                         <t t-if="materials">
-                            <h6 class="mt-2 mb-1">Articole (material + manoperă normată)</h6>
+                            <h6 class="mt-2 mb-1">Articles (material + normed labor)</h6>
                             <table class="table table-sm table-bordered" style="font-size:0.72rem;">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width:3%;">Nr.</th>
-                                        <th style="width:20%;">Denumire articol</th>
-                                        <th class="text-center" style="width:5%;">U.M.</th>
-                                        <th class="text-end" style="width:8%;">Cant. contr.</th>
-                                        <th class="text-end" style="width:8%;">Exec. perioadă</th>
-                                        <th class="text-end" style="width:7%;">Cumulat</th>
-                                        <th class="text-end" style="width:6%;">Rest</th>
-                                        <th class="text-end" style="width:10%;">Material perioadă</th>
-                                        <th class="text-end" style="width:10%;">Manoperă perioadă</th>
-                                        <th class="text-end" style="width:11%;">Total perioadă</th>
-                                        <th class="text-end" style="width:12%;">Total cumulat</th>
+                                        <th class="text-center" style="width:3%;">No.</th>
+                                        <th style="width:20%;">Article name</th>
+                                        <th class="text-center" style="width:5%;">UoM</th>
+                                        <th class="text-end" style="width:8%;">Contr. qty</th>
+                                        <th class="text-end" style="width:8%;">Exec. period</th>
+                                        <th class="text-end" style="width:7%;">Cumulated</th>
+                                        <th class="text-end" style="width:6%;">Remaining</th>
+                                        <th class="text-end" style="width:10%;">Period material</th>
+                                        <th class="text-end" style="width:10%;">Period labor</th>
+                                        <th class="text-end" style="width:11%;">Period total</th>
+                                        <th class="text-end" style="width:12%;">Cumulated total</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -88,7 +88,7 @@
                             </table>
                             <t t-set="no_norm" t-value="doc.lines_without_norm()"/>
                             <p t-if="no_norm" class="text-danger fst-italic" style="font-size:0.72rem;">
-                                <sup>*</sup> Articole executate fără normă de manoperă (manoperă = 0).
+                                <sup>*</sup> Articles executed without a labor norm (labor = 0).
                             </p>
                         </t>
 
@@ -99,15 +99,15 @@
                             <table class="table table-sm table-bordered" style="font-size:0.72rem;">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="text-center" style="width:3%;">Nr.</th>
-                                        <th style="width:31%;">Denumire resursă</th>
-                                        <th class="text-center" style="width:6%;">U.M.</th>
-                                        <th class="text-end" style="width:10%;">Cant. contr.</th>
-                                        <th class="text-end" style="width:10%;">Exec. perioadă</th>
-                                        <th class="text-end" style="width:9%;">Cumulat</th>
-                                        <th class="text-end" style="width:8%;">Rest</th>
-                                        <th class="text-end" style="width:11%;">Valoare perioadă</th>
-                                        <th class="text-end" style="width:12%;">Valoare cumulată</th>
+                                        <th class="text-center" style="width:3%;">No.</th>
+                                        <th style="width:31%;">Resource name</th>
+                                        <th class="text-center" style="width:6%;">UoM</th>
+                                        <th class="text-end" style="width:10%;">Contr. qty</th>
+                                        <th class="text-end" style="width:10%;">Exec. period</th>
+                                        <th class="text-end" style="width:9%;">Cumulated</th>
+                                        <th class="text-end" style="width:8%;">Remaining</th>
+                                        <th class="text-end" style="width:11%;">Period Amount</th>
+                                        <th class="text-end" style="width:12%;">Cumulated Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -138,29 +138,29 @@
                         </t>
 
                         <t t-if="not materials and not others">
-                            <p class="text-muted fst-italic">Situația nu conține linii.</p>
+                            <p class="text-muted fst-italic">The statement has no lines.</p>
                         </t>
 
                         <table class="table table-sm mt-2" style="font-size:0.85rem;">
                             <tr>
-                                <td class="text-end">Din care manoperă:</td>
+                                <td class="text-end">Of which labor:</td>
                                 <td class="text-end" style="width:18%;">
-                                    <span>Perioadă: </span>
+                                    <span>Period: </span>
                                     <span t-field="doc.amount_manopera_period"/>
                                 </td>
                                 <td class="text-end" style="width:18%;">
-                                    <span>Cumulat: </span>
+                                    <span>Cumulated: </span>
                                     <span t-field="doc.amount_manopera_cumulated"/>
                                 </td>
                             </tr>
                             <tr class="border-top fw-bold">
-                                <td class="text-end">TOTAL SITUAȚIE (material + manoperă):</td>
+                                <td class="text-end">STATEMENT TOTAL (material + labor):</td>
                                 <td class="text-end">
-                                    <span>Perioadă: </span>
+                                    <span>Period: </span>
                                     <span t-field="doc.amount_period"/>
                                 </td>
                                 <td class="text-end">
-                                    <span>Cumulat: </span>
+                                    <span>Cumulated: </span>
                                     <span t-field="doc.amount_cumulated"/>
                                 </td>
                             </tr>
@@ -168,27 +168,27 @@
 
                         <div class="row mt-4">
                             <div class="col-4 text-center">
-                                <p class="mb-4"><strong>Constructor (Executant)</strong></p>
+                                <p class="mb-4"><strong>Builder (Contractor)</strong></p>
                                 <p t-if="doc.constructor_user_id"
                                    t-field="doc.constructor_user_id.name"/>
                                 <p t-if="doc.constructor_date">
-                                    Data: <span t-field="doc.constructor_date"/>
+                                    Date: <span t-field="doc.constructor_date"/>
                                 </p>
                                 <p>_______________________</p>
                             </div>
                             <div class="col-4 text-center">
-                                <p class="mb-4"><strong>Diriginte de șantier</strong></p>
+                                <p class="mb-4"><strong>Site Supervisor</strong></p>
                                 <p t-if="doc.diriginte_id" t-field="doc.diriginte_id.name"/>
                                 <p t-if="doc.diriginte_date">
-                                    Data: <span t-field="doc.diriginte_date"/>
+                                    Date: <span t-field="doc.diriginte_date"/>
                                 </p>
                                 <p>_______________________</p>
                             </div>
                             <div class="col-4 text-center">
-                                <p class="mb-4"><strong>Beneficiar</strong></p>
+                                <p class="mb-4"><strong>Beneficiary</strong></p>
                                 <p t-if="doc.partner_id" t-field="doc.partner_id.name"/>
                                 <p t-if="doc.beneficiary_date">
-                                    Data: <span t-field="doc.beneficiary_date"/>
+                                    Date: <span t-field="doc.beneficiary_date"/>
                                 </p>
                                 <p>_______________________</p>
                             </div>

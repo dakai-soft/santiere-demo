@@ -5,8 +5,8 @@
     "name": "Construction Site - Resource Planning Dashboard",
     "version": "19.0.1.1.2",
     "category": "Productivity/Dashboard",
-    "summary": "Ocupare/planificare resurse în timp (Gantt) pe șantiere: ore "
-               "planificate pe tip resursă, în timp și pe șantier.",
+    "summary": "Resource occupancy/planning over time (Gantt) per construction site: "
+               "planned hours by resource type, over time and per site.",
     "author": "Dakai SOFT SRL",
     "license": "OPL-1",
     "depends": ["construction_site_dashboard", "construction_site_planning"],
