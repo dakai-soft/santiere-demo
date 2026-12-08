@@ -42,3 +42,12 @@
  target: origin 19.0
  merges:
    - origin 19.0
+
+./l10n-ro-enterprise:
+ defaults:
+   depth: 20
+ remotes:
+   origin: git@github.com:dakai-soft/l10n-romania-enterprise.git
+ target: origin 19.0
+ merges:
+   - origin 19.0

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_account_guarantee" model="ir.actions.act_window">
+        <field name="name">Management Garanții</field>
+        <field name="res_model">account.guarantee</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <record id="action_account_guarantee_type" model="ir.actions.act_window">
+        <field name="name">Tipuri Garanții</field>
+        <field name="res_model">account.guarantee.type</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <menuitem id="menu_account_guarantee_root"
+              name="Garanții"
+              parent="account.menu_finance_entries"
+              sequence="20"/>
+
+    <menuitem id="menu_account_guarantee_main"
+              name="Management Garanții"
+              parent="menu_account_guarantee_root"
+              action="action_account_guarantee"
+              sequence="10"/>
+
+    <menuitem id="menu_account_guarantee_config"
+              name="Tipuri Garanții"
+              parent="account.menu_finance_configuration"
+              action="action_account_guarantee_type"
+              sequence="100"/>
+</odoo>

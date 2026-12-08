@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_guarantee_reconciliation_form" model="ir.ui.view">
+        <field name="name">guarantee.reconciliation.form</field>
+        <field name="model">guarantee.reconciliation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Compensare Garanție">
+                <group>
+                    <field name="guarantee_id" readonly="1"/>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="invoice_id" options="{'no_create': True}"/>
+                    <field name="amount_to_reconcile"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply_reconciliation" string="Execută Compensarea" type="object" class="btn-primary"/>
+                    <button string="Anulează" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

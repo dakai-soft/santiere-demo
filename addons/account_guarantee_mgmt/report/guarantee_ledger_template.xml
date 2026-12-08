@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_guarantee_ledger_template">
+        <t t-call="web.html_container">
+            <t t-foreach="report_data" t-as="data">
+                <t t-set="o" t-value="data['guarantee']"/>
+                <t t-set="lines" t-value="data['lines']"/>
+
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row">
+                            <div class="col-7">
+                                <h2 class="mt-0">Fișă Istoric Garanție</h2>
+                                <h4 t-field="o.name" class="text-primary"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <div class="badge rounded-pill bg-info text-white p-2" t-field="o.state"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4 mb-4" id="informations">
+                            <div class="col-auto col-3 mw-100 mb-2">
+                                <strong>Partener:</strong>
+                                <p class="m-0" t-field="o.partner_id.name"/>
+                                <p class="m-0" t-field="o.partner_id.vat"/>
+                            </div>
+                            <div class="col-auto col-3 mw-100 mb-2">
+                                <strong>Tip Garanție:</strong>
+                                <p class="m-0" t-field="o.type_id.name"/>
+                            </div>
+                            <div class="col-auto col-3 mw-100 mb-2">
+                                <strong>Proiect/Contract:</strong>
+                                <p class="m-0" t-field="o.analytic_account_id.name" t-if="o.analytic_account_id"/>
+                                <p class="m-0 text-muted" t-else="">Fără contract asociat</p>
+                            </div>
+                            <div class="col-auto col-3 mw-100 mb-2 text-end">
+                                <strong>Dată Raport:</strong>
+                                <p class="m-0" t-esc="time.strftime('%d-%m-%Y')"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_main_table mt-4" name="guarantee_table">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th name="th_date">Data</th>
+                                    <th name="th_ref">Document / Referință</th>
+                                    <th name="th_label">Explicație</th>
+                                    <th name="th_amount_curr" class="text-end">Sumă (Valută)</th>
+                                    <th name="th_balance_ron" class="text-end">Echivalent RON</th>
+                                </tr>
+                            </thead>
+                            <tbody class="invoice_tbody">
+                                <t t-foreach="lines" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.date"/></td>
+                                        <td>
+                                            <span t-field="line.move_id.name"/>
+                                            <div t-if="line.move_id.ref" class="text-muted small">
+                                                Ref: <span t-field="line.move_id.ref"/>
+                                            </div>
+                                        </td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td class="text-end">
+                                            <span t-field="line.amount_currency"
+                                                  t-options='{"widget": "monetary", "display_currency": line.currency_id}'/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.balance"
+                                                  t-options='{"widget": "monetary", "display_currency": line.company_currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="row justify-content-end" name="total">
+                            <div class="col-5">
+                                <table class="table table-sm">
+                                    <tr class="border-black o_total">
+                                        <td><strong>Total Reținut:</strong></td>
+                                        <td class="text-end">
+                                            <span t-field="o.total_retained" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total Utilizat/Restituit:</td>
+                                        <td class="text-end">
+                                            <span t-field="o.total_released" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-black o_total" style="font-size: 1.2em;">
+                                        <td><strong>SOLD DISPONIBIL:</strong></td>
+                                        <td class="text-end">
+                                            <strong>
+                                                <span t-field="o.balance" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.currency_id != o.company_currency_id" class="text-muted">
+                                        <td>Sold estimat în RON:</td>
+                                        <td class="text-end">
+                                            <span t-field="o.balance_company_curr" t-options='{"widget": "monetary", "display_currency": o.company_currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <p t-if="o.expiration_date">
+                                <strong>Notă:</strong> Această garanție are data de expirare la <span t-field="o.expiration_date"/>.
+                            </p>
+                            <div class="row mt-5">
+                                <div class="col-6 text-center">
+                                    <div style="border-top: 1px solid black; width: 200px; margin: 0 auto;"/>
+                                    <p>Reprezentant Beneficiar</p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <div style="border-top: 1px solid black; width: 200px; margin: 0 auto;"/>
+                                    <p>Reprezentant Partener</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

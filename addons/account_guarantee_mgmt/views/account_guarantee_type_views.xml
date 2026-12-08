@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_guarantee_type_tree" model="ir.ui.view">
+        <field name="name">account.guarantee.type.tree</field>
+        <field name="model">account.guarantee.type</field>
+        <field name="arch" type="xml">
+            <list string="Tipuri Garanții" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="guarantee_direction"/>
+                <field name="default_account_id"/>
+                <field name="compensation_account_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_account_guarantee_type" model="ir.actions.act_window">
+        <field name="name">Configurare Tipuri Garanții</field>
+        <field name="res_model">account.guarantee.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

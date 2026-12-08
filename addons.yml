@@ -45,7 +45,7 @@ construction_site:
 
 project-management:
   - project_cash_flow
-  - account_guarantee_mgmt
+
 
 product-pack:
   - product_pack
@@ -58,3 +58,6 @@ l10n_romania:
 contracts:
   - smart_contract
   - dakai_sequence_code
+
+l10n-ro-enterprise:
+  - account_guarantee_mgmt

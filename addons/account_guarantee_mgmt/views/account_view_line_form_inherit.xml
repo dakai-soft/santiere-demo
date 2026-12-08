@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_view_move_line_form_inherit" model="ir.ui.view">
+        <field name="name">account.view.move.line.form.inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account_accountant.view_bank_rec_edit_line"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='right_group']" position="inside">
+                    <field name="guarantee_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
