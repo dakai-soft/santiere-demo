@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_construction_book" model="ir.ui.view">
+        <field name="name">res.config.settings.form.construction.book</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='construction_site']" position="inside">
+                <block title="Construction Book" name="construction_book">
+                    <setting string="Conversion Server" help="Converts the documents and merges them into the book, in the background.">
+                        <div class="content-group">
+                            <div class="row mt8"><label for="construction_book_server_url" class="col-lg-4"/>
+                                <field name="construction_book_server_url" placeholder="https://convert.example.com"/></div>
+                            <div class="row mt8">
+                                <div class="col-lg-4">
+                                    <button name="action_construction_book_connect" type="object" class="btn-primary"
+                                            string="Connect to the server" icon="fa-plug"
+                                            invisible="not construction_book_server_url"/>
+                                </div>
+                                <field name="construction_book_connection_state" widget="badge"
+                                       decoration-success="construction_book_connection_state == 'connected'"
+                                       decoration-warning="construction_book_connection_state == 'pending'"
+                                       decoration-danger="construction_book_connection_state == 'rejected'"/>
+                            </div>
+                            <div class="row" invisible="not construction_book_connected_as">
+                                <label for="construction_book_connected_as" class="col-lg-4"/>
+                                <field name="construction_book_connected_as"/></div>
+                            <div class="row"><label for="construction_book_server_token" class="col-lg-4"/>
+                                <field name="construction_book_server_token" password="True"/></div>
+                            <div class="row"><label for="construction_book_server_timeout" class="col-lg-4"/>
+                                <field name="construction_book_server_timeout"/></div>
+                            <div class="row"><label for="construction_book_endpoint_state" class="col-lg-4"/>
+                                <field name="construction_book_endpoint_state" widget="badge"
+                                       decoration-success="construction_book_endpoint_state == 'registered'"
+                                       decoration-danger="construction_book_endpoint_state == 'error'"/></div>
+                            <div class="row" invisible="not construction_book_license_valid_until">
+                                <label for="construction_book_license_valid_until" class="col-lg-4"/>
+                                <field name="construction_book_license_valid_until"/></div>
+                        </div>
+                    </setting>
+                    <setting string="Book Storage" help="Where the generated book is kept, and its format.">
+                        <field name="construction_book_storage" widget="radio"/>
+                        <field name="construction_book_pdfa"/>
+                    </setting>
+                    <setting string="Table of Contents Template" help="Optional DOCX of the OPIS; empty: the default template of the server.">
+                        <field name="construction_book_opis_template" filename="construction_book_opis_template_name"/>
+                        <field name="construction_book_opis_template_name" invisible="1"/>
+                    </setting>
+                    <setting string="Allowed File Types" help="Only these files can go into the book (e.g. no drawings).">
+                        <field name="construction_book_extensions"/>
+                    </setting>
+                    <setting string="Book Type" help="Chapters, rules and required documents of the books of the company (a localization brings its own).">
+                        <field name="construction_book_type_id"/>
+                        <button name="%(construction_site_book.construction_book_type_action)d" type="action"
+                                string="Types" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                    <setting string="Rules and Chapters" help="Which documents are proposed to the book, and in which chapter.">
+                        <button name="%(construction_site_book.construction_book_rule_action)d" type="action"
+                                string="Rules" class="btn-link" icon="oi-arrow-right"/>
+                        <button name="%(construction_site_book.construction_book_chapter_action)d" type="action"
+                                string="Chapters" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -12,6 +12,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
 
 #. module: construction_site_dynamic_template_renderer
+#. odoo-python
+#: code:addons/construction_site_dynamic_template_renderer/wizard/document_render_wizard.py:0
+msgid "%(site)s - Construction Book.docx"
+msgstr "%(site)s - Cartea construcției.docx"
+
+#. module: construction_site_dynamic_template_renderer
 #: model:ir.model,name:construction_site_dynamic_template_renderer.model_ir_attachment
 #: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard_file_selection__attachment_id
 msgid "Attachment"
@@ -208,7 +214,7 @@ msgstr "Selecția fișierelor pentru asistentul de generare"
 #. module: construction_site_dynamic_template_renderer
 #: model_terms:ir.ui.view,arch_db:construction_site_dynamic_template_renderer.view_project_form_inherit
 msgid "Generate constructor book"
-msgstr "Generează cartea constructorului"
+msgstr "Generează cartea construcției"
 
 #. module: construction_site_dynamic_template_renderer
 #: model:ir.model.fields,field_description:construction_site_dynamic_template_renderer.field_document_render_wizard__id

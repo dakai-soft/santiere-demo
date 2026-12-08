@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_book_view_form" model="ir.ui.view">
+        <field name="name">construction.book.form</field>
+        <field name="model">construction.book</field>
+        <field name="arch" type="xml">
+            <form string="Construction Book">
+                <header>
+                    <button name="action_generate" type="object" string="Generate the Book" class="oe_highlight"
+                            invisible="state == 'running'"
+                            confirm="The documents are sent to the conversion server in the background; you are notified when the book is ready."/>
+                    <button name="action_collect" type="object" string="Find New Documents"/>
+                    <button name="action_open_result" type="object" string="Download the Book"
+                            invisible="state not in ('done', 'outdated')"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'done'" decoration-warning="state in ('outdated', 'running')"
+                           decoration-danger="state == 'failed'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="id"/>
+                            <field name="manager_id"/>
+                            <field name="type_id"/>
+                        </group>
+                        <group>
+                            <field name="included_count"/>
+                            <field name="missing_count" invisible="not type_id" decoration-danger="missing_count"/>
+                            <field name="last_generation_id" invisible="not last_generation_id"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'outdated'">
+                        The documents changed after the last generation: generate the book again.
+                    </div>
+                    <notebook>
+                        <page name="documents" string="Documents">
+                            <field name="line_ids" widget="section_and_note_one2many">
+                                <list editable="bottom" create="0"
+                                      decoration-muted="not included and not display_type"
+                                      decoration-danger="conversion_state == 'failed'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="book_type_id" column_invisible="1"/>
+                                    <field name="chapter_id" column_invisible="1"/>
+                                    <field name="name" readonly="display_type"/>
+                                    <field name="requirement_id" optional="show"/>
+                                    <field name="code" optional="show"/>
+                                    <field name="date" optional="show"/>
+                                    <field name="task_id" optional="show" readonly="1"/>
+                                    <field name="attachment_id" readonly="1" optional="hide"/>
+                                    <field name="extension" optional="show"/>
+                                    <field name="allowed" column_invisible="1"/>
+                                    <field name="included" widget="boolean_toggle" readonly="not allowed"
+                                           invisible="display_type"/>
+                                    <field name="page_from" optional="show"/>
+                                    <field name="page_to" optional="show"/>
+                                    <field name="conversion_state" widget="badge" optional="show"
+                                           decoration-success="conversion_state == 'ok'"
+                                           decoration-danger="conversion_state == 'failed'"/>
+                                    <field name="conversion_error" optional="hide"/>
+                                    <field name="fill_missing" optional="show"/>
+                                    <field name="rule_id" optional="hide"/>
+                                    <field name="preview_attachment_id" column_invisible="1"/>
+                                    <button name="action_preview" type="object" icon="fa-eye" title="Preview (filled by the server)"
+                                            invisible="not allowed"/>
+                                    <button name="action_open_preview" type="object" icon="fa-file-pdf-o" title="Open the preview"
+                                            invisible="not preview_attachment_id"/>
+                                    <button name="action_open_attachment" type="object" icon="fa-download" title="Open the file"
+                                            invisible="display_type"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="checklist" string="Required Documents" invisible="not type_id">
+                            <field name="checklist_ids" readonly="1">
+                                <list decoration-danger="mandatory and state == 'missing'" decoration-muted="not mandatory">
+                                    <field name="chapter_id"/>
+                                    <field name="code"/>
+                                    <field name="requirement_id"/>
+                                    <field name="responsible"/>
+                                    <field name="stage"/>
+                                    <field name="mandatory"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'provided'"
+                                           decoration-danger="state == 'missing'"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">A document provides a required one when it is in the book and its
+                               <i>Fulfils</i> column names it (set by the rules or by hand in Documents).</p>
+                        </page>
+                        <page name="generations" string="Generations">
+                            <field name="generation_ids" readonly="1">
+                                <list>
+                                    <field name="date_requested"/>
+                                    <field name="requested_by_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'done'"
+                                           decoration-danger="state == 'failed'"
+                                           decoration-info="state in ('queued', 'uploading', 'converting', 'assembling')"/>
+                                    <field name="pages"/>
+                                    <field name="storage" optional="hide"/>
+                                    <field name="result_expires" optional="hide"/>
+                                    <field name="error" optional="show"/>
+                                    <button name="action_open_result" type="object" icon="fa-download" title="Download"
+                                            invisible="state != 'done'"/>
+                                    <button name="action_renew_link" type="object" icon="fa-refresh" title="New download link"
+                                            invisible="state != 'done' or storage != 'server'"/>
+                                    <button name="action_cancel" type="object" icon="fa-times" title="Cancel"
+                                            invisible="state not in ('queued', 'uploading', 'converting', 'assembling')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_book_view_list" model="ir.ui.view">
+        <field name="name">construction.book.list</field>
+        <field name="model">construction.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="manager_id"/>
+                <field name="included_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-warning="state in ('outdated', 'running')" decoration-danger="state == 'failed'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_book_view_search" model="ir.ui.view">
+        <field name="name">construction.book.search</field>
+        <field name="model">construction.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="manager_id"/>
+                <filter name="my_books" string="My Sites" domain="[('project_id.user_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="construction_book_action" model="ir.actions.act_window">
+        <field name="name">Construction Books</field>
+        <field name="res_model">construction.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No construction book yet</p>
+            <p>Open a site and press <i>Construction Book</i>: its documents are proposed by the
+               rules set by the implementer; the site manager chooses, orders and generates.</p>
+        </field>
+    </record>
+</odoo>

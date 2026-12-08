@@ -38,6 +38,10 @@ construction_site:
   - construction_site_transport_plan_import
   - construction_site_subcontracting_plan_import
   - construction_site_planned_revenue_addon
+  - construction_site_book
+  - construction_site_book_closing
+  - construction_site_book_template
+  - l10n_ro_construction_site_book
 
 project-management:
   - project_cash_flow

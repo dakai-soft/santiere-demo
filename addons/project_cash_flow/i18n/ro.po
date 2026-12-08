@@ -339,6 +339,8 @@ msgstr "Subcontractori"
 #: model:ir.model,name:project_cash_flow.model_project_task
 #: model:ir.model.fields,field_description:project_cash_flow.field_project_cashflow_budget_line__task_id
 #: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cashflow_budget_line_search
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__task_id
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_search
 msgid "Task"
 msgstr "Sarcina"
 
@@ -418,3 +420,103 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:project_cash_flow.edit_project_form_inherit_cashflow
 msgid "View the Cash Flow analysis for this project"
 msgstr "Vizualizare analiză Cash Flow pentru acest proiect"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_account_account__cashflow_category
+#: model:ir.model.fields,field_description:project_cash_flow.field_account_move_line__cashflow_category
+#: model:ir.model.fields,field_description:project_cash_flow.field_product_category__cashflow_category
+msgid "Cash Flow Category"
+msgstr "Categorie Cash Flow"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,help:project_cash_flow.field_account_account__cashflow_category
+msgid "The cash flow category of the amounts booked on this account, unless the product of the invoice line gives another one. E.g. rentals → Equipment, third-party services → Subcontractors."
+msgstr "Categoria de cash flow a sumelor înregistrate pe acest cont, dacă produsul liniei de factură nu dă alta. Ex.: chirii → Echipamente, servicii prestate de terți → Subcontractori."
+
+#. module: project_cash_flow
+#: model:ir.model.fields,help:project_cash_flow.field_product_category__cashflow_category
+msgid "The cash flow category of the products in this category. It takes precedence over the account of the invoice line; when empty, the parent category is used."
+msgstr "Categoria de cash flow a produselor din această categorie. Are prioritate față de contul liniei de factură; dacă e goală, se folosește categoria părinte."
+
+#. module: project_cash_flow
+#: model:ir.model.fields,help:project_cash_flow.field_account_move_line__cashflow_category
+msgid "The category of this line in the project cash flow report. Filled in from the document behind the line, the product category or the account; it can be corrected by hand."
+msgstr "Categoria liniei în raportul de cash flow al proiectului. Se completează din documentul din spatele liniei, din categoria produsului sau din cont; se poate corecta de mână."
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__document_type
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_search
+msgid "Document Type"
+msgstr "Tip document"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__document
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_search
+msgid "Document"
+msgstr "Document"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__partner_id
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_search
+msgid "Partner"
+msgstr "Partener"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__employee_id
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_search
+msgid "Employee"
+msgstr "Angajat"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__budget_line_id
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__budget_line
+msgid "Budget Line"
+msgstr "Linie de buget"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__milestone_id
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__milestone
+msgid "Milestone"
+msgstr "Etapă"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__move_id
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__journal_entry
+msgid "Journal Entry"
+msgstr "Notă contabilă"
+
+#. module: project_cash_flow
+#: model:ir.model.fields,field_description:project_cash_flow.field_project_cash_flow_report__analytic_line_id
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__analytic
+msgid "Analytic Line"
+msgstr "Linie analitică"
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__customer_invoice
+msgid "Customer Invoice"
+msgstr "Factură client"
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__customer_refund
+msgid "Customer Credit Note"
+msgstr "Storno client"
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__vendor_bill
+msgid "Vendor Bill"
+msgstr "Factură furnizor"
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__vendor_refund
+msgid "Vendor Refund"
+msgstr "Storno furnizor"
+
+#. module: project_cash_flow
+#: model:ir.model.fields.selection,name:project_cash_flow.selection__project_cash_flow_report__document_type__timesheet
+msgid "Timesheet"
+msgstr "Pontaj"
+
+#. module: project_cash_flow
+#: model_terms:ir.ui.view,arch_db:project_cash_flow.view_project_cash_flow_report_list
+msgid "Open Document"
+msgstr "Deschide documentul"

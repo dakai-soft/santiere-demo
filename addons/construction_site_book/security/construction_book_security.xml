@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_construction_book_company" model="ir.rule">
+        <field name="name">Construction book: multi-company</field>
+        <field name="model_id" ref="model_construction_book"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_construction_book_line_company" model="ir.rule">
+        <field name="name">Construction book document: multi-company</field>
+        <field name="model_id" ref="model_construction_book_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_construction_book_generation_company" model="ir.rule">
+        <field name="name">Construction book generation: multi-company</field>
+        <field name="model_id" ref="model_construction_book_generation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

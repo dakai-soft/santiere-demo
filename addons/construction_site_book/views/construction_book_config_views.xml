@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_book_rule_view_list" model="ir.ui.view">
+        <field name="name">construction.book.rule.list</field>
+        <field name="model">construction.book.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="chapter_id"/>
+                <field name="include_default"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_book_rule_view_form" model="ir.ui.view">
+        <field name="name">construction.book.rule.form</field>
+        <field name="model">construction.book.rule</field>
+        <field name="arch" type="xml">
+            <form string="Construction Book Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="domain" widget="domain" options="{'model': 'model_name'}"/>
+                            <field name="name_filter"/>
+                        </group>
+                        <group>
+                            <field name="project_path"/>
+                            <field name="task_path"/>
+                            <field name="chapter_id"/>
+                            <field name="type_ids" widget="many2many_tags"/>
+                            <field name="requirement_id"/>
+                            <field name="include_default"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_book_rule_action" model="ir.actions.act_window">
+        <field name="name">Construction Book Rules</field>
+        <field name="res_model">construction.book.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="construction_book_chapter_view_list" model="ir.ui.view">
+        <field name="name">construction.book.chapter.list</field>
+        <field name="model">construction.book.chapter</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="type_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_book_chapter_action" model="ir.actions.act_window">
+        <field name="name">Construction Book Chapters</field>
+        <field name="res_model">construction.book.chapter</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="construction_book_type_view_list" model="ir.ui.view">
+        <field name="name">construction.book.type.list</field>
+        <field name="model">construction.book.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="country_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_book_type_view_form" model="ir.ui.view">
+        <field name="name">construction.book.type.form</field>
+        <field name="model">construction.book.type</field>
+        <field name="arch" type="xml">
+            <form string="Construction Book Type">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="code"/><field name="country_id"/></group>
+                        <group><field name="active" invisible="1"/></group>
+                    </group>
+                    <field name="legal_basis" placeholder="Legal basis..."/>
+                    <notebook>
+                        <page string="Chapters">
+                            <field name="chapter_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Required Documents">
+                            <field name="requirement_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="chapter_id" domain="[('type_id', '=', parent.id)]"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="responsible"/>
+                                    <field name="stage"/>
+                                    <field name="mandatory"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_book_key_template_view_list" model="ir.ui.view">
+        <field name="name">construction.book.key.template.list</field>
+        <field name="model">construction.book.key.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="requirement_ids" widget="many2many_tags"/>
+                <field name="attachment_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_book_key_template_view_form" model="ir.ui.view">
+        <field name="name">construction.book.key.template.form</field>
+        <field name="model">construction.book.key.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="type_id"/>
+                            <field name="requirement_ids" widget="many2many_tags"/>
+                            <field name="include_ids" widget="many2many_tags"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What the documents of this template are for..."/>
+                    <field name="key_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="label"/>
+                            <field name="level"/>
+                            <field name="source" placeholder="project.partner_id.name"/>
+                            <field name="required"/>
+                            <field name="columns" optional="show" placeholder="name,authority"/>
+                            <field name="help" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_book_key_template_action" model="ir.actions.act_window">
+        <field name="name">Key Templates</field>
+        <field name="res_model">construction.book.key.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="construction_book_type_action" model="ir.actions.act_window">
+        <field name="name">Construction Book Types</field>
+        <field name="res_model">construction.book.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

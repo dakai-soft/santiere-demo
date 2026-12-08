@@ -34,6 +34,10 @@
                             <field name="total_planned_revenue" widget="monetary"/>
                             <field name="total_planned_expense" widget="monetary"/>
                         </group>
+                        <group string="Collected / Paid">
+                            <field name="total_paid_revenue" widget="monetary"/>
+                            <field name="total_paid_expense" widget="monetary"/>
+                        </group>
                     </group>
                 </page>
             </xpath>
@@ -49,7 +53,7 @@
                             <field name="type" />
                             <field name="category"/>
                             <field name="date"/>
-                            <field name="amount" sum="Total Planned"/>
+                            <field name="amount"/>
                             <field name="currency_id" column_invisible="True"/>
                         </list>
                     </field>

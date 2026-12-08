@@ -1,0 +1,2200 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "%(book)s is ready: %(pages)s pages, %(count)s documents."
+msgstr "%(book)s este gata: %(pages)s pagini, %(count)s documente."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "%(client)s, licence valid until %(date)s"
+msgstr "%(client)s, licență valabilă până la %(date)s"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_line.py:0
+msgid "%(doc)s (%(where)s): %(keys)s"
+msgstr "%(doc)s (%(where)s): %(keys)s"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_line.py:0
+msgid ""
+"%(file)s cannot go into the construction book: the type %(ext)s is not "
+"allowed (Construction Site settings)."
+msgstr ""
+"%(file)s nu poate intra în cartea construcției: tipul %(ext)s nu este permis"
+" (setările Șantier)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "%(site)s - %(book)s %(date)s.pdf"
+msgstr "%(site)s - %(book)s %(date)s.pdf"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_line.py:0
+msgid "%s cannot go into the construction book (file type)."
+msgstr "%s nu poate intra în cartea construcției (tipul fișierului)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "%s, licence without end date"
+msgstr "%s, licență fără dată de expirare"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_view_form_construction_book
+msgid "<span class=\"o_stat_text\">Construction Book</span>"
+msgstr "<span class=\"o_stat_text\">Cartea construcției</span>"
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_line_chapter_section_uniq
+msgid "A chapter appears once in a construction book."
+msgstr "Un capitol apare o singură dată în cartea construcției."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__display_type
+msgid ""
+"A chapter heading of the list: the documents under it are in its chapter."
+msgstr ""
+"Titlul unui capitol în listă: documentele de sub el sunt în capitolul lui."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_line_document_has_file
+msgid "A document of the book needs a file."
+msgstr "Un document al cărții are nevoie de un fișier."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid ""
+"A document provides a required one when it is in the book and its\n"
+"                               <i>Fulfils</i> column names it (set by the rules or by hand in Documents)."
+msgstr ""
+"Un document acoperă un document obligatoriu când este în carte și coloana\n"
+"                               <i>Îndeplinește</i> îl indică (completată de reguli sau manual în Documente)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key__required
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_value__required
+msgid "A document without its value is reported before the generation."
+msgstr "Un document fără valoarea ei este semnalat înainte de generare."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_line_document_uniq
+msgid "A file appears once per task in a construction book."
+msgstr "Un fișier apare o singură dată pe obiectiv în cartea construcției."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_ir_attachment__construction_book_output
+#: model:ir.model.fields,help:construction_site_book.field_product_document__construction_book_output
+#: model:ir.model.fields,help:construction_site_book.field_quotation_document__construction_book_output
+msgid "A generated book or table of contents: never a document of a book."
+msgstr ""
+"O carte sau un OPIS generat: nu poate fi niciodată document al unei cărți."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "A generation of this book is already running."
+msgstr "O generare a acestei cărți este deja în curs."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_key_value_project_key_uniq
+msgid "A key appears once per project."
+msgstr "O cheie apare o singură dată pe proiect."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_key_value_task_key_uniq
+msgid "A key appears once per task."
+msgstr "O cheie apare o singură dată pe obiectiv."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_key_name_template_uniq
+msgid "A key appears once per template."
+msgstr "O cheie apare o singură dată în șablon."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key__columns
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_value__columns
+msgid ""
+"A list (a table in the document): the names of its columns, separated by "
+"commas, e.g. name,authority. The value has one row per line, the columns "
+"separated by |; the document repeats the table row that holds "
+"{{key.column}}."
+msgstr ""
+"O listă (un tabel în document): numele coloanelor, separate prin virgulă, de"
+" ex. nume,autoritate. Valoarea are câte un rând pe linie, cu coloanele "
+"separate prin |; documentul repetă rândul de tabel care conține "
+"{{cheie.coloană}}."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_task_view_form_construction_book_keys
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_view_form_construction_book_keys
+msgid "A list: one row per line, columns separated by |"
+msgstr "Listă: un rând pe linie, coloanele separate prin |"
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_checklist_requirement_uniq
+msgid "A required document appears once per book."
+msgstr "Un document obligatoriu apare o singură dată pe carte."
+
+#. module: construction_site_book
+#: model:ir.model.constraint,message:construction_site_book.constraint_construction_book_project_uniq
+msgid "A site has one construction book."
+msgstr "Un șantier are o singură carte a construcției."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation_item__is_template
+msgid "A template: the server fills it with the values of its keys."
+msgstr "Șablon: serverul îl completează cu valorile cheilor sale."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_needaction
+msgid "Action Needed"
+msgstr "Intervenție necesară"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__active
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__active
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__active
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__active
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_ids
+msgid "Activities"
+msgstr "Activități"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decorare excepție activitate"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_state
+msgid "Activity State"
+msgstr "Stare activitate"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictograma tipului de activitate"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__allowed
+msgid "Allowed"
+msgstr "Permis"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Allowed File Types"
+msgstr "Tipuri de fișiere permise"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_key_template_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_rule_view_form
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key__name
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_value__name
+msgid "As it is written in the documents: {{key}}."
+msgstr "Așa cum e scrisă în documente: {{key}}."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__assembling
+msgid "Assembling"
+msgstr "Asamblare"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_requirement__stage__completion
+msgid "At Completion of the Works"
+msgstr "La terminarea lucrărilor"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_requirement__stage__final
+msgid "At Final Reception"
+msgstr "La recepția finală"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_ir_attachment
+msgid "Attachment"
+msgstr "Atașament"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr atașamente"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__attempts
+msgid "Attempts"
+msgstr "Încercări"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__book_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__book_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__result_attachment_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__book_id
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__kind__book
+msgid "Book"
+msgstr "Carte"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_pdfa
+msgid "Book Format"
+msgstr "Formatul cărții"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Book Storage"
+msgstr "Stocarea cărții"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__type_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__type_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__type_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__book_type_id
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Book Type"
+msgstr "Tipul cărții"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__type_ids
+msgid "Book Types"
+msgstr "Tipuri de carte"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__callback_secret
+msgid "Callback Secret"
+msgstr "Secret callback"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__cancelled
+msgid "Cancelled"
+msgstr "Anulat"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book__state__outdated
+msgid "Changed Since"
+msgstr "Modificată ulterior"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__chapter_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__chapter_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__chapter_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__chapter_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__chapter_id
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_line__display_type__line_section
+msgid "Chapter"
+msgstr "Capitol"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__chapter_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_type_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Chapters"
+msgstr "Capitole"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__type_id
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__book_type_id
+msgid "Chapters, rules and required documents of the book."
+msgstr "Capitolele, regulile și documentele obligatorii ale cărții."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid ""
+"Chapters, rules and required documents of the books of the company (a "
+"localization brings its own)."
+msgstr ""
+"Capitolele, regulile și documentele obligatorii ale cărților companiei (o "
+"localizare le aduce pe ale ei)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__code
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__code
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__code
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__code
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__code
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__code
+msgid "Code"
+msgstr "Cod"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__columns
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__columns
+msgid "Columns"
+msgstr "Coloane"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__company_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__company_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__company_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Connect to the server"
+msgstr "Conectare la server"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_connection_state__connected
+msgid "Connected"
+msgstr "Conectat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_connected_as
+msgid "Connected As"
+msgstr "Conectat ca"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/res_config_settings.py:0
+msgid "Connected to the conversion server."
+msgstr "Conectat la serverul de conversie."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_connection_state
+msgid "Connection"
+msgstr "Conexiune"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+#: model:ir.model,name:construction_site_book.model_construction_book
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__construction_book_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Construction Book"
+msgstr "Cartea construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_chapter
+msgid "Construction Book Chapter"
+msgstr "Capitol al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.actions.act_window,name:construction_site_book.construction_book_chapter_action
+#: model:ir.ui.menu,name:construction_site_book.construction_book_chapter_menu
+msgid "Construction Book Chapters"
+msgstr "Capitolele cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_server
+msgid "Construction Book Conversion Server"
+msgstr "Serverul de conversie al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_line
+msgid "Construction Book Document"
+msgstr "Document al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__construction_book_extensions
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_extensions
+msgid "Construction Book File Types"
+msgstr "Tipuri de fișiere ale cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_generation
+msgid "Construction Book Generation"
+msgstr "Generarea cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_generation_item
+msgid "Construction Book Generation Document"
+msgstr "Document al generării cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_key
+msgid "Construction Book Key"
+msgstr "Cheie a cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_key_template
+msgid "Construction Book Key Template"
+msgstr "Șablon de chei al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.ui.menu,name:construction_site_book.construction_book_key_template_menu
+msgid "Construction Book Key Templates"
+msgstr "Șabloane de chei ale cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_key_value
+msgid "Construction Book Key Value"
+msgstr "Valoare de cheie a cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_ir_attachment__construction_book_output
+#: model:ir.model.fields,field_description:construction_site_book.field_product_document__construction_book_output
+#: model:ir.model.fields,field_description:construction_site_book.field_quotation_document__construction_book_output
+msgid "Construction Book Output"
+msgstr "Rezultat al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_requirement
+msgid "Construction Book Required Document"
+msgstr "Document obligatoriu al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_checklist
+msgid "Construction Book Required Document Status"
+msgstr "Starea documentului obligatoriu al cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_rule
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_rule_view_form
+msgid "Construction Book Rule"
+msgstr "Regulă a cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.actions.act_window,name:construction_site_book.construction_book_rule_action
+#: model:ir.ui.menu,name:construction_site_book.construction_book_rule_menu
+msgid "Construction Book Rules"
+msgstr "Regulile cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__construction_book_storage
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_storage
+msgid "Construction Book Storage"
+msgstr "Stocarea cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_construction_book_type
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__construction_book_type_id
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_type_id
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_type_view_form
+msgid "Construction Book Type"
+msgstr "Tipul cărții construcției"
+
+#. module: construction_site_book
+#: model:ir.actions.act_window,name:construction_site_book.construction_book_type_action
+#: model:ir.ui.menu,name:construction_site_book.construction_book_type_menu
+msgid "Construction Book Types"
+msgstr "Tipuri de carte a construcției"
+
+#. module: construction_site_book
+#: model:ir.actions.server,name:construction_site_book.ir_cron_construction_book_generation_ir_actions_server
+msgid "Construction Book: generation with the conversion server"
+msgstr "Cartea construcției: generare cu serverul de conversie"
+
+#. module: construction_site_book
+#: model:ir.actions.act_window,name:construction_site_book.construction_book_action
+#: model:ir.ui.menu,name:construction_site_book.construction_book_menu
+msgid "Construction Books"
+msgstr "Cărțile construcției"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__conversion_error
+msgid "Conversion Error"
+msgstr "Eroare de conversie"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Conversion Server"
+msgstr "Server de conversie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_server_timeout
+msgid "Conversion Server Timeout (s)"
+msgstr "Timp de așteptare server de conversie (s)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_server_token
+msgid "Conversion Server Token"
+msgstr "Token server de conversie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_server_url
+msgid "Conversion Server URL"
+msgstr "URL server de conversie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__conversion_state
+msgid "Conversion State"
+msgstr "Starea conversiei"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "Conversion server"
+msgstr "Server de conversie"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__converting
+msgid "Converting"
+msgstr "Conversie"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid ""
+"Converts the documents and merges them into the book, in the background."
+msgstr "Convertește documentele și le îmbină în carte, în fundal."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__country_id
+msgid "Country"
+msgstr "Țară"
+
+#. module: construction_site_book
+#: model:ir.model,website_form_label:construction_site_book.model_project_task
+msgid "Create a Task"
+msgstr "Creați un obiectiv"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__create_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__create_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__date
+msgid "Date"
+msgstr "Dată"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__date_done
+msgid "Date Done"
+msgstr "Data finalizării"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__date_requested
+msgid "Date Requested"
+msgstr "Data cererii"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key__source
+msgid ""
+"Default value read from the records, e.g. project.partner_id.name, "
+"task.date_deadline, company.vat. A value typed on the task or the project "
+"overrides it."
+msgstr ""
+"Valoarea implicită citită din înregistrări, de ex. project.partner_id.name, "
+"task.date_deadline, company.vat. O valoare scrisă pe obiectiv sau pe proiect"
+" o înlocuiește."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__description
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__description
+msgid "Description"
+msgstr "Descriere"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_server__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_project_task__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__display_name
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__display_type
+msgid "Display Type"
+msgstr "Tip afișare"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key__level__task
+msgid "Document"
+msgstr "Document"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__book_key_value_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_project_task__book_key_value_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_task_view_form_construction_book_keys
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_view_form_construction_book_keys
+msgid "Document Keys"
+msgstr "Chei documente"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_ir_attachment__construction_book_key_template_id
+#: model:ir.model.fields,help:construction_site_book.field_product_document__construction_book_key_template_id
+#: model:ir.model.fields,help:construction_site_book.field_quotation_document__construction_book_key_template_id
+msgid ""
+"Document of a key template, attached to a task: filled with the keys of the "
+"task."
+msgstr ""
+"Document al unui șablon de chei, atașat unui obiectiv: completat cu cheile "
+"obiectivului."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__line_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__line_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__attachment_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Documents"
+msgstr "Documente"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__documents_version
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__documents_version
+msgid "Documents Version"
+msgstr "Versiunea documentelor"
+
+#. module: construction_site_book
+#: model:construction.book.rule,name:construction_site_book.rule_site
+msgid "Documents of the site"
+msgstr "Documentele șantierului"
+
+#. module: construction_site_book
+#: model:construction.book.rule,name:construction_site_book.rule_task
+msgid "Documents of the tasks"
+msgstr "Documentele obiectivelor"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__domain
+msgid "Domain"
+msgstr "Domeniu"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__done
+msgid "Done"
+msgstr "Finalizat"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Download"
+msgstr "Descarcă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__result_url
+msgid "Download Link"
+msgstr "Link de descărcare"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Download the Book"
+msgstr "Descarcă cartea"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Download the book"
+msgstr "Descarcă cartea"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_requirement__stage__operation
+msgid "During Operation"
+msgstr "În exploatare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_chapter__type_id
+msgid "Empty: a chapter of every type."
+msgstr "Gol: capitol pentru toate tipurile."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__company_id
+msgid "Empty: every company."
+msgstr "Gol: toate companiile."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__type_ids
+msgid "Empty: every type."
+msgstr "Gol: toate tipurile."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_template__type_id
+msgid "Empty: for every type of book."
+msgstr "Gol: pentru orice tip de carte."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__error
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__error
+msgid "Error"
+msgstr "Eroare"
+
+#. module: construction_site_book
+#: model:construction.book.chapter,name:construction_site_book.chapter_execution
+msgid "Execution"
+msgstr "Execuție"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__extension
+msgid "Extension"
+msgstr "Extensie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_res_company__construction_book_extensions
+#: model:ir.model.fields,help:construction_site_book.field_res_config_settings__construction_book_extensions
+msgid ""
+"Extensions of the files that can go into the construction book, separated by"
+" commas. Any other file (drawings, archives...) stays out of it."
+msgstr ""
+"Extensiile fișierelor care pot intra în cartea construcției, separate prin "
+"virgulă. Orice alt fișier (planșe, arhive...) rămâne în afara ei."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book__state__failed
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__failed
+msgid "Failed"
+msgstr "Eșuat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__project_path
+msgid ""
+"Field path from the record to its site (project), e.g. project_id or "
+"move_ids.task_id.project_id. On the site itself: id."
+msgstr ""
+"Calea câmpurilor de la înregistrare la șantierul ei (proiect), de ex. "
+"project_id sau move_ids.task_id.project_id. Pe șantierul însuși: id."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__task_path
+msgid ""
+"Field paths from the record to its task, separated by commas; the first "
+"found is taken (e.g. move_ids.task_id, move_ids.task_product_ids.task_id). "
+"On a task: id."
+msgstr ""
+"Căile câmpurilor de la înregistrare la obiectivul ei, separate prin virgulă;"
+" se ia prima găsită (de ex. move_ids.task_id, "
+"move_ids.task_product_ids.task_id). Pe un obiectiv: id."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__attachment_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__file_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__attachment_id
+msgid "File"
+msgstr "Fișier"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__name_filter
+msgid "File Name Contains"
+msgstr "Numele fișierului conține"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Files over %(max)s MB, refused by the conversion server: %(files)s"
+msgstr ""
+"Fișiere de peste %(max)s MB, refuzate de serverul de conversie: %(files)s"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__fill_fields
+msgid "Fill Fields"
+msgstr "Completează câmpurile"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__fill_missing
+msgid "Fill Missing"
+msgstr "Completează lipsurile"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__fill_rows
+msgid "Fill Rows"
+msgstr "Rânduri completate"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Find New Documents"
+msgstr "Caută documente noi"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_follower_ids
+msgid "Followers"
+msgstr "Urmăritori"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (parteneri)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Pictogramă Font Awesome, de ex. fa-tasks"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__rule_id
+msgid "Found By"
+msgstr "Găsit de"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__origin
+msgid "From"
+msgstr "Sursa"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__page_from
+msgid "From Page"
+msgstr "De la pagina"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__requirement_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__requirement_id
+msgid "Fulfils"
+msgstr "Îndeplinește"
+
+#. module: construction_site_book
+#: model:construction.book.chapter,name:construction_site_book.chapter_general
+msgid "General Documents"
+msgstr "Documente generale"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Generate the Book"
+msgstr "Generează cartea"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book__state__done
+msgid "Generated"
+msgstr "Generată"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book__state__running
+msgid "Generating"
+msgstr "În generare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__generation_id
+msgid "Generation"
+msgstr "Generare"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "Generation of the construction book started (%s documents)."
+msgstr "A început generarea cărții construcției (%s documente)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__generation_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Generations"
+msgstr "Generări"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__help
+msgid "Help"
+msgstr "Ajutor"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key_value__origin__own
+msgid "Here"
+msgstr "Aici"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_server__id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__id
+#: model:ir.model.fields,field_description:construction_site_book.field_ir_attachment__id
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__id
+#: model:ir.model.fields,field_description:construction_site_book.field_project_task__id
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__id
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictograma care indică o activitate de excepție."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__message_has_error
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__storage__odoo
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_company__construction_book_storage__odoo
+msgid "In Odoo"
+msgstr "În Odoo"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__included
+msgid "In the Book"
+msgstr "În carte"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation_item__status__ok
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_line__conversion_state__ok
+msgid "Included"
+msgstr "Inclus"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__included_count
+msgid "Included Documents"
+msgstr "Documente incluse"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__include_default
+msgid "Included by Default"
+msgstr "Inclus implicit"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__include_ids
+msgid "Includes"
+msgstr "Include"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__is_template
+msgid "Is Template"
+msgstr "Este șablon"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__item_ids
+msgid "Item"
+msgstr "Elemente"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__job_id
+msgid "Job"
+msgstr "Job"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__key_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__name
+msgid "Key"
+msgstr "Cheie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_ir_attachment__construction_book_key_template_id
+#: model:ir.model.fields,field_description:construction_site_book.field_product_document__construction_book_key_template_id
+#: model:ir.model.fields,field_description:construction_site_book.field_quotation_document__construction_book_key_template_id
+msgid "Key Template"
+msgstr "Șablon de chei"
+
+#. module: construction_site_book
+#: model:ir.actions.act_window,name:construction_site_book.construction_book_key_template_action
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__book_key_template_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_project_task__book_key_template_ids
+msgid "Key Templates"
+msgstr "Șabloane de chei"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__key_ids
+msgid "Keys"
+msgstr "Chei"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_project_project__book_key_missing_count
+#: model:ir.model.fields,field_description:construction_site_book.field_project_task__book_key_missing_count
+msgid "Keys Missing"
+msgstr "Chei lipsă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation_item__fill_missing
+msgid "Keys of the template left without a value (server report)."
+msgstr "Cheile șablonului rămase fără valoare (raportul serverului)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__fill_missing
+msgid "Keys of the template without a value at the last generation."
+msgstr "Cheile șablonului fără valoare la ultima generare."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__kind
+msgid "Kind"
+msgstr "Fel"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__label
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__label
+msgid "Label"
+msgstr "Etichetă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__last_generation_id
+msgid "Last Generation"
+msgstr "Ultima generare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__write_uid
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__write_date
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Left empty: %s."
+msgstr "Rămase necompletate: %s."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__legal_basis
+msgid "Legal Basis"
+msgstr "Bază legală"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_type_view_form
+msgid "Legal basis..."
+msgstr "Bază legală..."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__level
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_license_valid_until
+msgid "Licence Valid Until"
+msgstr "Licență valabilă până la"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__line_id
+msgid "Line"
+msgstr "Linie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__result_expires
+msgid "Link Expires"
+msgstr "Linkul expiră"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__mandatory
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__mandatory
+msgid "Mandatory"
+msgstr "Obligatoriu"
+
+#. module: construction_site_book
+#: model:construction.book.chapter,name:construction_site_book.chapter_material_reception
+msgid "Material Receptions"
+msgstr "Recepții de materiale"
+
+#. module: construction_site_book
+#: model:construction.book.rule,name:construction_site_book.rule_reception
+msgid "Material receptions (quality certificates, reception reports)"
+msgstr ""
+"Recepții de materiale (certificate de calitate, procese-verbale de recepție)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare livrare mesaj"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_checklist__state__missing
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key_value__origin__missing
+msgid "Missing"
+msgstr "Lipsă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__missing_count
+msgid "Missing Documents"
+msgstr "Documente lipsă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__fill_missing
+msgid "Missing Keys"
+msgstr "Chei lipsă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__model_name
+msgid "Model"
+msgstr "Model"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Termenul limită al activității mele"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_search
+msgid "My Sites"
+msgstr "Șantierele mele"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__name
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "New download link"
+msgstr "Link nou de descărcare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Următoarea activitate din calendar"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Termenul limită al următoarei activități"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_summary
+msgid "Next Activity Summary"
+msgstr "Rezumatul următoarei activități"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipul următoarei activități"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_key.py:0
+msgid "No"
+msgstr "Nu"
+
+#. module: construction_site_book
+#: model_terms:ir.actions.act_window,help:construction_site_book.construction_book_action
+msgid "No construction book yet"
+msgstr "Încă nu există cartea construcției"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "No document could be converted."
+msgstr "Niciun document nu a putut fi convertit."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "No document is included in the book."
+msgstr "Niciun document nu este inclus în carte."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation_item__status__failed
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_line__conversion_state__failed
+msgid "Not Included"
+msgstr "Neinclus"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Not converted."
+msgstr "Neconvertit."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Not included (see the table of contents): %s."
+msgstr "Neincluse (vezi OPIS-ul): %s."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_endpoint_state__error
+msgid "Not registered"
+msgstr "Neînregistrat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_endpoint_state
+msgid "Notifications"
+msgstr "Notificări"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_has_error_counter
+msgid "Number of errors"
+msgstr "Număr de erori"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită acțiune"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Număr de mesaje cu eroare de livrare"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__storage__server
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_company__construction_book_storage__server
+msgid "On the conversion server"
+msgstr "Pe serverul de conversie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__name_filter
+msgid "Only the attachments whose name contains this text (case insensitive)."
+msgstr ""
+"Doar atașamentele al căror nume conține acest text (fără a ține cont de "
+"majuscule)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__domain
+msgid ""
+"Only the records matching this domain (e.g. the receptions: incoming "
+"pickings)."
+msgstr ""
+"Doar înregistrările care corespund acestui domeniu (de ex. recepțiile: "
+"transferurile de intrare)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid ""
+"Only the site manager (%s) starts the generation of the construction book."
+msgstr ""
+"Doar managerul de șantier (%s) pornește generarea cărții construcției."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Only these files can go into the book (e.g. no drawings)."
+msgstr "Doar aceste fișiere pot intra în carte (de ex. fără planșe)."
+
+#. module: construction_site_book
+#: model_terms:ir.actions.act_window,help:construction_site_book.construction_book_action
+msgid ""
+"Open a site and press <i>Construction Book</i>: its documents are proposed by the\n"
+"               rules set by the implementer; the site manager chooses, orders and generates."
+msgstr ""
+"Deschideți un șantier și apăsați <i>Cartea construcției</i>: documentele sunt propuse de\n"
+"               regulile stabilite de implementator; managerul de șantier alege, ordonează și generează."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Open the file"
+msgstr "Deschide fișierul"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Open the preview"
+msgstr "Deschide previzualizarea"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Optional DOCX of the OPIS; empty: the default template of the server."
+msgstr "DOCX opțional pentru OPIS; gol: șablonul implicit al serverului."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_res_company__construction_book_opis_template
+#: model:ir.model.fields,help:construction_site_book.field_res_config_settings__construction_book_opis_template
+msgid ""
+"Optional DOCX of the table of contents (OPIS): {{santier}}, {{beneficiar}}, "
+"{{data}} and a table row with {{rand.nr}}, {{rand.denumire}}, {{rand.cod}}, "
+"{{rand.data}}, {{rand.pagini}}. Empty: the default template of the "
+"conversion server."
+msgstr ""
+"DOCX opțional pentru OPIS: {{santier}}, {{beneficiar}}, {{data}} și un rând "
+"de tabel cu {{rand.nr}}, {{rand.denumire}}, {{rand.cod}}, {{rand.data}}, "
+"{{rand.pagini}}. Gol: șablonul implicit al serverului de conversie."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_task_view_form_construction_book_keys
+#: model_terms:ir.ui.view,arch_db:construction_site_book.project_view_form_construction_book_keys
+msgid "Override"
+msgstr "Valoare proprie"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_pdfa__pdf/a-2b
+msgid "PDF/A-2b (archiving)"
+msgstr "PDF/A-2b (arhivare)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__page_from
+msgid "Page From"
+msgstr "De la pagina"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__page_to
+msgid "Page To"
+msgstr "Până la pagina"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__pages
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__pages
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__pages
+msgid "Pages"
+msgstr "Pagini"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key_value__origin__parent
+msgid "Parent Task"
+msgstr "Obiectiv principal"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__project_path
+msgid "Path to the Site"
+msgstr "Calea către șantier"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__task_path
+msgid "Path to the Task"
+msgstr "Calea către obiectiv"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_pdfa__none
+msgid "Plain PDF"
+msgstr "PDF simplu"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__preview_attachment_id
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__kind__preview
+msgid "Preview"
+msgstr "Previzualizare"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Preview (filled by the server)"
+msgstr "Previzualizare (completată de server)"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "Preview - %s.pdf"
+msgstr "Previzualizare - %s.pdf"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__preview_line_id
+msgid "Preview Line"
+msgstr "Linie de previzualizare"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_line.py:0
+msgid "Preview of %s requested: you are notified when it is ready."
+msgstr ""
+"S-a cerut previzualizarea pentru %s: veți fi notificat când este gata."
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_project_project
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__project_id
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key_value__origin__project
+msgid "Project"
+msgstr "Proiect"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key__level__project
+msgid "Project (shared)"
+msgstr "Proiect (comună)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key__level
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_value__level
+msgid ""
+"Project (shared): filled once on the project, used by every document of the "
+"site. Document: filled for the document of the template (on the project or "
+"the task it is applied to)."
+msgstr ""
+"Proiect (comună): se completează o dată pe proiect și o folosesc toate "
+"documentele șantierului. Document: se completează pentru documentul "
+"șablonului (pe proiectul sau obiectivul pe care e aplicat)."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_checklist__state__provided
+msgid "Provided"
+msgstr "Furnizat"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__queued
+msgid "Queued"
+msgstr "În coadă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__documents_version
+msgid ""
+"Raised by every change of the documents of the book (choice, order, titles)."
+msgstr ""
+"Crește la fiecare modificare a documentelor cărții (alegere, ordine, "
+"titluri)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__rating_ids
+msgid "Ratings"
+msgstr "Evaluări"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_key_value__origin__source
+msgid "Records"
+msgstr "Înregistrări"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_connection_state__rejected
+msgid "Refused"
+msgstr "Refuzat"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_endpoint_state__registered
+msgid "Registered"
+msgstr "Înregistrat"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/res_config_settings.py:0
+msgid ""
+"Request sent: the connection becomes active when Dakai approves it in the "
+"licensing portal; the administrators are notified."
+msgstr ""
+"Cerere trimisă: conexiunea devine activă când Dakai o aprobă în portalul de "
+"licențiere; administratorii sunt notificați."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__requested_by_id
+msgid "Requested By"
+msgstr "Solicitat de"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__required
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__required
+msgid "Required"
+msgstr "Obligatorie"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__checklist_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__requirement_ids
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__requirement_ids
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_type_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid "Required Documents"
+msgstr "Documente obligatorii"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "Required document missing: %(doc)s (%(who)s)"
+msgstr "Document obligatoriu lipsă: %(doc)s (%(who)s)"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__requirement_id
+msgid "Requirement"
+msgstr "Document obligatoriu"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__responsible
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__responsible
+msgid "Responsible"
+msgstr "Responsabil"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__activity_user_id
+msgid "Responsible User"
+msgstr "Utilizator responsabil"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation_item__fill_rows
+msgid "Rows of the tables sent with the template."
+msgstr "Rândurile tabelelor trimise cu șablonul."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_rule.py:0
+msgid "Rule %(rule)s: %(path)s is not a field of %(model)s."
+msgstr "Regula %(rule)s: %(path)s nu este un câmp al modelului %(model)s."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_rule.py:0
+msgid "Rule %(rule)s: invalid domain or path to the site (%(error)s)."
+msgstr "Regula %(rule)s: domeniu sau cale către șantier invalidă (%(error)s)."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Rules"
+msgstr "Reguli"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Rules and Chapters"
+msgstr "Reguli și capitole"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Eroare livrare SMS"
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book_generation__state__uploading
+msgid "Sending Documents"
+msgstr "Trimitere documente"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_chapter__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__chapter_sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_template__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__chapter_sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__chapter_sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__sequence
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_type__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_chapter__code
+msgid "Short code shown in the table of contents (e.g. A, B, C, D)."
+msgstr "Cod scurt afișat în OPIS (de ex. A, B, C, D)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__project_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__project_id
+msgid "Site"
+msgstr "Șantier"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__manager_id
+msgid "Site Manager"
+msgstr "Manager șantier"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__source
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_rule__model_id
+msgid "Source"
+msgstr "Sursă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__stage
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__stage
+msgid "Stage"
+msgstr "Etapă"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_checklist__state
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__state
+msgid "State"
+msgstr "Stare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__state
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__status
+msgid "Status"
+msgstr "Stare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: termenul limită a trecut deja\n"
+"Astăzi: activitatea este astăzi\n"
+"Planificată: activități viitoare."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__storage
+msgid "Storage"
+msgstr "Stocare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation__opis_pages
+msgid "Table of Contents Pages"
+msgstr "Pagini OPIS"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__construction_book_opis_template
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_opis_template
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Table of Contents Template"
+msgstr "Șablon OPIS"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_res_company__construction_book_opis_template_name
+#: model:ir.model.fields,field_description:construction_site_book.field_res_config_settings__construction_book_opis_template_name
+msgid "Table of Contents Template Name"
+msgstr "Nume șablon OPIS"
+
+#. module: construction_site_book
+#: model:ir.model,name:construction_site_book.model_project_task
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__task_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__task_id
+msgid "Task"
+msgstr "Obiectiv"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key__template_id
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__template_id
+msgid "Template"
+msgstr "Șablon"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_ir_attachment__construction_book_origin_id
+#: model:ir.model.fields,field_description:construction_site_book.field_product_document__construction_book_origin_id
+#: model:ir.model.fields,field_description:construction_site_book.field_quotation_document__construction_book_origin_id
+msgid "Template Document"
+msgstr "Document șablon"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_template__include_ids
+msgid ""
+"Templates whose keys these documents also use (e.g. the common data of the "
+"site)."
+msgstr ""
+"Șabloanele ale căror chei le folosesc și aceste documente (de ex. datele "
+"comune ale șantierului)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "The address of the conversion server is not set."
+msgstr "Adresa serverului de conversie nu este setată."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The assembly failed."
+msgstr "Asamblarea a eșuat."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid ""
+"The book has %(count)s documents; the conversion server accepts %(max)s per "
+"book."
+msgstr ""
+"Cartea are %(count)s documente; serverul de conversie acceptă %(max)s pe "
+"carte."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "The connection to the conversion server is active: %s."
+msgstr "Conexiunea la serverul de conversie este activă: %s."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The conversion failed."
+msgstr "Conversia a eșuat."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid ""
+"The conversion server of the construction book is not set (Construction Site"
+" settings)."
+msgstr ""
+"Serverul de conversie al cărții construcției nu este setat (setările "
+"Șantier)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The document could not be converted."
+msgstr "Documentul nu a putut fi convertit."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_ir_attachment__construction_book_origin_id
+#: model:ir.model.fields,help:construction_site_book.field_product_document__construction_book_origin_id
+#: model:ir.model.fields,help:construction_site_book.field_quotation_document__construction_book_origin_id
+msgid "The document of the key template this one was copied from."
+msgstr "Documentul șablonului de chei din care a fost copiat acesta."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation__preview_line_id
+msgid "The document previewed."
+msgstr "Documentul previzualizat."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_template__attachment_ids
+msgid ""
+"The documents (DOCX with {{keys}}) attached to the task with these keys."
+msgstr ""
+"Documentele (DOCX cu {{chei}}) atașate obiectivului împreună cu aceste chei."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid ""
+"The documents are sent to the conversion server in the background; you are "
+"notified when the book is ready."
+msgstr ""
+"Documentele se trimit în fundal la serverul de conversie; veți fi notificat "
+"când cartea este gata."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_view_form
+msgid ""
+"The documents changed after the last generation: generate the book again."
+msgstr ""
+"Documentele s-au modificat după ultima generare: generați din nou cartea."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__include_default
+msgid ""
+"The documents found are included in the book until the site manager excludes"
+" them."
+msgstr ""
+"Documentele găsite sunt incluse în carte până când managerul de șantier le "
+"exclude."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__requirement_id
+msgid ""
+"The documents found fulfil this required document of the book (e.g. the "
+"reception reports)."
+msgstr ""
+"Documentele găsite îndeplinesc acest document obligatoriu al cărții (de ex. "
+"procesele-verbale de recepție)."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_project_project__book_key_template_ids
+msgid ""
+"The documents of the site (e.g. the reception reports) and their keys: the "
+"values go to the conversion server."
+msgstr ""
+"Documentele șantierului (de ex. procesele-verbale de recepție) și cheile "
+"lor: valorile pleacă la serverul de conversie."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_project_task__book_key_template_ids
+msgid ""
+"The documents of the task and their keys: the values go to the conversion "
+"server."
+msgstr ""
+"Documentele obiectivului și cheile lor: valorile pleacă la serverul de "
+"conversie."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__allowed
+msgid "The file type can go into the book."
+msgstr "Tipul fișierului poate intra în carte."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The generation of the construction book failed: %s"
+msgstr "Generarea cărții construcției a eșuat: %s"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_project_project__book_key_value_ids
+msgid ""
+"The keys of the documents of the site; the shared ones are inherited by its "
+"tasks."
+msgstr ""
+"Cheile documentelor șantierului; cele comune sunt moștenite de obiectivele "
+"lui."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_res_company__construction_book_type_id
+#: model:ir.model.fields,help:construction_site_book.field_res_config_settings__construction_book_type_id
+msgid ""
+"The kind of book of the sites of the company; a localization sets its own."
+msgstr ""
+"Tipul de carte al șantierelor companiei; o localizare îl setează pe al ei."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_type__country_id
+msgid "The legislation the type follows; empty: any."
+msgstr "Legislația pe care o urmează tipul; gol: oricare."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid ""
+"The licence of the conversion server expires on %(date)s (%(days)s days "
+"left): renew it so the construction books can still be generated."
+msgstr ""
+"Licența serverului de conversie expiră la %(date)s (mai sunt %(days)s zile):"
+" reînnoiți-o pentru a putea genera în continuare cărțile construcției."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_type__legal_basis
+msgid "The normative acts the book follows."
+msgstr "Actele normative pe care le urmează cartea."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The preview of %(doc)s failed: %(error)s"
+msgstr "Previzualizarea pentru %(doc)s a eșuat: %(error)s"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "The preview of %s is ready."
+msgstr "Previzualizarea pentru %s este gata."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_rule__model_id
+msgid "The records whose attachments go into the book."
+msgstr "Înregistrările ale căror atașamente intră în carte."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_server.py:0
+msgid "The request of access to the conversion server was refused: %s"
+msgstr "Cererea de acces la serverul de conversie a fost refuzată: %s"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/res_config_settings.py:0
+msgid "The request of access was refused."
+msgstr "Cererea de acces a fost refuzată."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__requirement_id
+msgid "The required document of the book this document provides."
+msgstr "Documentul obligatoriu al cărții pe care îl acoperă acest document."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_template__requirement_ids
+msgid "The required documents of the book these keys and documents provide."
+msgstr ""
+"Documentele obligatorii ale cărții pe care le furnizează aceste chei și "
+"documente."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_key.py:0
+msgid ""
+"The source of %(key)s must start with %(roots)s, e.g. "
+"project.partner_id.name."
+msgstr ""
+"Sursa cheii %(key)s trebuie să înceapă cu %(roots)s, de ex. "
+"project.partner_id.name."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "These documents cannot go into the book (file type): %s"
+msgstr "Aceste documente nu pot intra în carte (tipul fișierului): %s"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_res_config_settings__construction_book_endpoint_state
+msgid ""
+"This database is registered at the conversion server, with the token the "
+"server sends back on every notification."
+msgstr ""
+"Această bază de date este înregistrată la serverul de conversie, cu tokenul "
+"pe care serverul îl trimite înapoi la fiecare notificare."
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__name
+msgid "Title"
+msgstr "Titlu"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_line__name
+msgid "Title of the document in the table of contents."
+msgstr "Titlul documentului în OPIS."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__construction_book__state__draft
+msgid "To Generate"
+msgstr "De generat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_line__page_to
+msgid "To Page"
+msgstr "Până la pagina"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_requirement__type_id
+msgid "Type"
+msgstr "Tip"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipul activității de excepție din înregistrare."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_key_value__value
+msgid "Typed here: overrides the value inherited or read from the records."
+msgstr ""
+"Scrisă aici: înlocuiește valoarea moștenită sau citită din înregistrări."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Types"
+msgstr "Tipuri"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_generation_item__uploaded
+msgid "Uploaded"
+msgstr "Încărcat"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilizați aceste cuvinte cheie în titlu pentru a seta sarcini noi:\n"
+"\n"
+"        30h Alocați 30 de ore sarcinii\n"
+"        #tags Setează etichete pe sarcină\n"
+"        @user Atribuie sarcina unui utilizator\n"
+"        ! Setează o prioritate medie sarcinii\n"
+"        !! Setează o prioritate ridicată sarcinii\n"
+"        !!! Setează o prioritate urgentă sarcinii\n"
+"\n"
+"        Asigurați-vă că utilizați formatul și ordinea corectă, de ex. Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__value
+msgid "Value"
+msgstr "Valoare"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book_key_value__effective_value
+msgid "Value Used"
+msgstr "Valoare folosită"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation_item__fill_fields
+msgid "Values of the keys sent with the template."
+msgstr "Valorile cheilor trimise cu șablonul."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_generation__documents_version
+msgid "Version of the documents of the book generated."
+msgstr "Versiunea documentelor cărții generate."
+
+#. module: construction_site_book
+#: model:ir.model.fields.selection,name:construction_site_book.selection__res_config_settings__construction_book_connection_state__pending
+msgid "Waiting for approval"
+msgstr "În așteptarea aprobării"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "Warning, left empty in the documents:"
+msgstr "Atenție, rămase necompletate în documente:"
+
+#. module: construction_site_book
+#: model:ir.model.fields,field_description:construction_site_book.field_construction_book__website_message_ids
+msgid "Website Messages"
+msgstr "Mesaje website"
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book__website_message_ids
+msgid "Website communication history"
+msgstr "Istoric comunicare website"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_key_template_view_form
+msgid "What the documents of this template are for..."
+msgstr "La ce servesc documentele acestui șablon..."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_checklist__stage
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_requirement__stage
+msgid ""
+"When the document must be in the book: the closing of the site asks for it "
+"at that stage."
+msgstr ""
+"Când trebuie să fie documentul în carte: închiderea șantierului îl cere în "
+"acea etapă."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Where the generated book is kept, and its format."
+msgstr "Unde se păstrează cartea generată și formatul ei."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_res_company__construction_book_storage
+#: model:ir.model.fields,help:construction_site_book.field_res_config_settings__construction_book_storage
+msgid ""
+"Where the generated book is kept: as an attachment in Odoo, or only on the "
+"conversion server, downloaded from its link (depends on the space bought)."
+msgstr ""
+"Unde se păstrează cartea generată: ca atașament în Odoo sau doar pe serverul"
+" de conversie, descărcată prin link (depinde de spațiul cumpărat)."
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "Which documents are proposed to the book, and in which chapter."
+msgstr "Ce documente sunt propuse pentru carte și în ce capitol."
+
+#. module: construction_site_book
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_checklist__responsible
+#: model:ir.model.fields,help:construction_site_book.field_construction_book_requirement__responsible
+msgid ""
+"Who provides it (e.g. the designer, the contractor, the site supervisor)."
+msgstr ""
+"Cine îl furnizează (de ex. proiectantul, executantul, dirigintele de "
+"șantier)."
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "Without chapter"
+msgstr "Fără capitol"
+
+#. module: construction_site_book
+#: model:construction.book.chapter,name:construction_site_book.chapter_work_reception
+msgid "Work Reception"
+msgstr "Recepția lucrărilor"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_key.py:0
+msgid "Yes"
+msgstr "Da"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.res_config_settings_view_form_construction_book
+msgid "https://convert.example.com"
+msgstr "https://convert.example.com"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_key_template_view_form
+msgid "name,authority"
+msgstr "nume,autoritate"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book_generation.py:0
+msgid "not included: %s"
+msgstr "neincluse: %s"
+
+#. module: construction_site_book
+#. odoo-python
+#: code:addons/construction_site_book/models/construction_book.py:0
+msgid "not set"
+msgstr "nesetat"
+
+#. module: construction_site_book
+#: model_terms:ir.ui.view,arch_db:construction_site_book.construction_book_key_template_view_form
+msgid "project.partner_id.name"
+msgstr "project.partner_id.name"

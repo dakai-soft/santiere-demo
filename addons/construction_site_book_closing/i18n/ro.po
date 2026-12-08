@@ -1,0 +1,126 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "%s documents of the book have every required key filled in."
+msgstr "%s documente ale cărții au completate toate cheile obligatorii."
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Construction Book"
+msgstr "Cartea construcției"
+
+#. module: construction_site_book_closing
+#: model:ir.model,name:construction_site_book_closing.model_construction_site_closing
+msgid "Construction Site Closing"
+msgstr "Închidere șantier"
+
+#. module: construction_site_book_closing
+#: model:ir.model,name:construction_site_book_closing.model_construction_site_closing_check
+msgid "Construction Site Closing Check"
+msgstr "Verificare la închiderea șantierului"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Construction book"
+msgstr "Cartea construcției"
+
+#. module: construction_site_book_closing
+#: model:ir.model.fields,field_description:construction_site_book_closing.field_construction_site_closing__display_name
+#: model:ir.model.fields,field_description:construction_site_book_closing.field_construction_site_closing_check__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: construction_site_book_closing
+#: model:ir.model.fields.selection,name:construction_site_book_closing.selection__construction_site_closing_check__section__documentation
+msgid "Documentation"
+msgstr "Documentație"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Documents of the book filled in"
+msgstr "Documentele cărții completate"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Every required document of the %s is in the book."
+msgstr "Toate documentele obligatorii pentru %s sunt în carte."
+
+#. module: construction_site_book_closing
+#: model:ir.model.fields,field_description:construction_site_book_closing.field_construction_site_closing__id
+#: model:ir.model.fields,field_description:construction_site_book_closing.field_construction_site_closing_check__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Missing: %s"
+msgstr "Lipsesc: %s"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "Required documents of the book"
+msgstr "Documentele obligatorii ale cărții"
+
+#. module: construction_site_book_closing
+#: model:ir.model.fields,field_description:construction_site_book_closing.field_construction_site_closing_check__section
+msgid "Section"
+msgstr "Secțiune"
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "The construction book is being generated: wait for the notification."
+msgstr "Cartea construcției se generează: așteptați notificarea."
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid ""
+"The construction book is generated: %(pages)s pages, %(count)s documents."
+msgstr ""
+"Cartea construcției este generată: %(pages)s pagini, %(count)s documente."
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid ""
+"The construction book was never generated: the site manager chooses and "
+"orders its documents, then generates it."
+msgstr ""
+"Cartea construcției nu a fost generată niciodată: managerul de șantier îi "
+"alege și îi ordonează documentele, apoi o generează."
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid ""
+"The documents of the construction book changed after its last generation: "
+"generate it again."
+msgstr ""
+"Documentele cărții construcției s-au modificat după ultima generare: "
+"generați-o din nou."
+
+#. module: construction_site_book_closing
+#. odoo-python
+#: code:addons/construction_site_book_closing/models/construction_site_closing.py:0
+msgid "The last generation of the construction book failed: %s"
+msgstr "Ultima generare a cărții construcției a eșuat: %s"

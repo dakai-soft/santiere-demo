@@ -1,7 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_account_guarantee_type_user,account.guarantee.type.user,model_account_guarantee_type,group_guarantee_user,1,0,0,0
-access_account_guarantee_type_manager,account.guarantee.type.manager,model_account_guarantee_type,group_guarantee_manager,1,1,1,1
-access_account_guarantee_user,account.guarantee.user,model_account_guarantee,group_guarantee_user,1,1,1,0
-access_account_guarantee_manager,account.guarantee.manager,model_account_guarantee,group_guarantee_manager,1,1,1,1
-access_guarantee_reconciliation_wizard_user,guarantee.reconciliation.wizard.user,model_guarantee_reconciliation_wizard,group_guarantee_user,1,1,1,1
-access_guarantee_reconciliation_wizard_manager,guarantee.reconciliation.wizard.manager,model_guarantee_reconciliation_wizard,group_guarantee_manager,1,1,1,1

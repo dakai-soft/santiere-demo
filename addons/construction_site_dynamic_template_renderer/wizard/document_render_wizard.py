@@ -306,7 +306,7 @@ class DocumentRenderWizard(models.TransientModel):
             merged_doc.save(merged_stream)
             merged_stream.seek(0)
             self.env['ir.attachment'].create({
-                'name': f"{self.project_id.name} - Cartea Constructorului.docx",
+                'name': _("%(site)s - Construction Book.docx", site=self.project_id.name),
                 'type': 'binary',
                 'datas': base64.b64encode(merged_stream.read()),
                 'res_model': res_model,

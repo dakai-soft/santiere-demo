@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="construction_book_menu" name="Construction Books" parent="construction_site.construction_site_menu_root"
+              action="construction_book_action" sequence="15" groups="construction_site.group_construction_employee"/>
+    <menuitem id="construction_book_rule_menu" name="Construction Book Rules" parent="construction_site.construction_site_menu_config"
+              action="construction_book_rule_action" sequence="60" groups="base.group_system"/>
+    <menuitem id="construction_book_chapter_menu" name="Construction Book Chapters" parent="construction_site.construction_site_menu_config"
+              action="construction_book_chapter_action" sequence="61" groups="construction_site.group_construction_manager"/>
+    <menuitem id="construction_book_type_menu" name="Construction Book Types" parent="construction_site.construction_site_menu_config"
+              action="construction_book_type_action" sequence="59" groups="base.group_system"/>
+    <menuitem id="construction_book_key_template_menu" name="Construction Book Key Templates" parent="construction_site.construction_site_menu_config"
+              action="construction_book_key_template_action" sequence="62" groups="construction_site.group_construction_manager"/>
+</odoo>

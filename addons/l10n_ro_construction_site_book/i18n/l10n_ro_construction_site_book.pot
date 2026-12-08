@@ -1,0 +1,491 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ro_construction_site_book
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 16:21+0000\n"
+"PO-Revision-Date: 2026-11-28 16:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_c_b
+msgid "Acte privind verificările suplimentare cerute de comisiile de recepție"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctcr_d_e
+msgid "Alte evenimente deosebite în viața construcției"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_b
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctcr_a_b
+msgid "Autorizația de construire"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_d
+msgid "Breviarele de calcul pe specialități"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.rule,name:l10n_ro_construction_site_book.rule_ctc_task
+msgid "CTC: documentele sarcinilor (execuție)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.rule,name:l10n_ro_construction_site_book.rule_ctc_site
+msgid "CTC: documentele șantierului (proiectare)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.rule,name:l10n_ro_construction_site_book.rule_ctc_reception
+msgid ""
+"CTC: recepțiile de materiale (certificate de conformitate, PV de recepție)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_f
+msgid ""
+"Caietele de atașament, jurnalul evenimentelor de execuție, PV de constatare "
+"a stadiului"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_f
+msgid "Caietele de sarcini privind execuția lucrărilor"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctc_chapter_a
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctcr_chapter_a
+msgid "Capitolul A: Documentația privind proiectarea"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctc_chapter_b
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctcr_chapter_b
+msgid "Capitolul B: Documentația privind execuția"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctc_chapter_c
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctcr_chapter_c
+msgid "Capitolul C: Documentația privind recepția"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctc_chapter_d
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctcr_chapter_d
+msgid ""
+"Capitolul D: Documentația privind exploatarea, întreținerea, repararea, "
+"urmărirea comportării în timp și postutilizarea construcției"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.type,name:l10n_ro_construction_site_book.book_type_ctc
+msgid "Cartea tehnică a construcției"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.type,name:l10n_ro_construction_site_book.book_type_ctc_reduced
+msgid ""
+"Cartea tehnică a construcției - formă redusă (clădiri de locuit până la două"
+" niveluri, anexe, construcții de mică importanță)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.chapter,name:l10n_ro_construction_site_book.ctc_chapter_centralizator
+msgid "Centralizator"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_f
+msgid ""
+"Centralizatorul cărții tehnice: fișa de date sintetice pe obiect (anexa nr. "
+"6, pct. 1 și pct. 13 din norme)."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_c_a
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_c_b
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctcr_c_f
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctcr_c_t
+msgid "Comisia de recepție"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_g
+msgid "Copii"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_c
+msgid "Deficiențe după recepție și măsurile de intervenție (PV de remediere)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_e
+msgid "Diferențele față de detaliile de execuție inițiale"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_c
+msgid "Documentația tehnică a construcției (proiectul real executat)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_e
+msgid "Expertize, verificări sau cercetări suplimentare"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_f
+msgid "Fișa de date sintetice"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_f
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctcr_a_b
+msgid "Investitor"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_a
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_b
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_c
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_d
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_e
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_b_f
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_e
+msgid "Investitor (cu executantul și dirigintele de șantier)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_h
+msgid "Jurnalul evenimentelor"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.type,legal_basis:l10n_ro_construction_site_book.book_type_ctc
+msgid ""
+"Legea nr. 10/1995 privind calitatea în construcții, republicată; HG nr. "
+"273/1994 privind aprobarea Regulamentului privind recepția construcțiilor, "
+"art. 37 și anexa nr. 6 (Cartea tehnică a construcției, normele de "
+"întocmire), cu modificările aduse prin HG nr. 343/2017."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.type,legal_basis:l10n_ro_construction_site_book.book_type_ctc_reduced
+msgid ""
+"Legea nr. 10/1995 privind calitatea în construcții, republicată; HG nr. "
+"273/1994 privind aprobarea Regulamentului privind recepția construcțiilor, "
+"art. 37 și anexa nr. 6 (Cartea tehnică a construcției, normele de "
+"întocmire), cu modificările aduse prin HG nr. 343/2017. Forma redusă: anexa "
+"nr. 6, norme, pct. 11."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_d
+msgid "PV de montare a instalațiilor de măsurare (urmărire specială)"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_a
+msgid "PV de predare a amplasamentului și a reperului de nivelment general"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_e
+msgid "PV de predare-primire a instalațiilor de măsurare"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_g
+msgid "PV de predare-primire la schimbarea proprietarului"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_c
+msgid ""
+"PV de recepție a terenului de fundare, a fundațiilor și a structurii; PV de "
+"faze determinante"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctcr_c_f
+msgid "PV de recepție finală la expirarea perioadei de garanție"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctcr_c_t
+msgid "PV de recepție la terminarea lucrărilor"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_c_a
+msgid "PV de recepție la terminarea lucrărilor și PV de recepție finală"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_a
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_b
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_c
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_d
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_e
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_f
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_a_g
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_a
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_d
+msgid "Proiectant"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_b
+msgid "Proiectele modificărilor după recepția finală"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_d
+msgid "Proiectul de urmărire specială a construcției"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_b
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_c
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_f
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_g
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctc_d_h
+#: model:construction.book.requirement,responsible:l10n_ro_construction_site_book.ctcr_d_e
+msgid "Proprietar / utilizator"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_f
+msgid "Referatul anual și final al urmăririi speciale"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_a_a
+msgid "Tema de proiectare, amplasamentul și avizele de specialitate"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_d_a
+msgid "Urmărirea comportării, instrucțiunile de exploatare și întreținere"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_a
+msgid ""
+"a) acte referitoare la tema de proiectare, amplasarea construcției și avize "
+"de specialitate care au stat la baza întocmirii proiectului;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_a
+msgid ""
+"a) prevederile scrise ale proiectantului privind urmărirea comportării "
+"construcției, instrucțiunile de exploatare și întreținere și lista "
+"prescripțiilor de bază care trebuie respectate pe timpul exploatării "
+"construcției, documentația de interpretare a urmăririi comportării "
+"construcției în timpul execuției și al exploatării;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_c_a
+msgid ""
+"a) procesele-verbale de recepție (la terminarea lucrărilor și finală), "
+"precum și alte acte anexate acestora - pe care comisia de recepție finală le"
+" consideră necesare a fi păstrate în cartea tehnică a construcției;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_a
+msgid ""
+"a) procesul-verbal de predare a amplasamentului și reperului de nivelment "
+"general;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_c_b
+msgid ""
+"b) alte acte încheiate ca urmare a cererii comisiilor de recepție, prin care"
+" se prevăd verificări sau cercetări suplimentare, cu indicarea rezultatelor "
+"obținute și a modului de rezolvare."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_b
+msgid "b) autorizația de construire;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_b
+msgid ""
+"b) proiectele în baza cărora s-au efectuat, după recepția finală a "
+"lucrărilor, modificări ale construcției față de proiectul inițial efectiv "
+"realizat;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_b
+msgid ""
+"b) înregistrările de calitate cu caracter permanent efectuate pe parcursul "
+"execuției lucrărilor, precum și celelalte documentații întocmite conform "
+"reglementărilor tehnice, prin care se atestă calitatea lucrărilor "
+"(rezultatul încercărilor efectuate, agrementele tehnice, certificatele de "
+"conformitate și de performanță ale produselor puse în operă, condica de "
+"betoane, registrul proceselor-verbale de lucrări ascunse, actele de control "
+"încheiate de către organele de control, registrul unic de comunicări și "
+"dispoziții de șantier, procesele-verbale de probe specifice și speciale "
+"etc.);"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_c
+msgid ""
+"c) actele de constatare a unor deficiențe apărute după recepția executării "
+"lucrărilor și măsurile de intervenție luate (procese-verbale de remediere a "
+"defectelor);"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_c
+msgid ""
+"c) documentația tehnică ce se referă la construcția respectivă "
+"(caracteristici, detalii de execuție pentru elementele structurii de "
+"rezistență, precum și pentru celelalte părți de construcție care asigură "
+"funcționalitatea și siguranța în exploatare, precum și schemele de "
+"instalații efectiv realizate, cu toate modificările aduse de proiectant, "
+"executant sau proprietar pe parcursul execuției construcției, însușite de "
+"verificatori de proiecte și/sau experți tehnici, după caz);"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_c
+msgid ""
+"c) procesele-verbale de recepție a terenului de fundare, a fundațiilor și "
+"structurii de rezistență, procesele-verbale, de admitere a fazelor "
+"determinante;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_d
+msgid ""
+"d) breviarele de calcul pe specialități (acțiuni, ipoteze de calcul, "
+"rezultatele calculelor de dimensionare și verificare etc.);"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_d
+msgid ""
+"d) procesele-verbale privind montarea instalațiilor de măsurare prevăzute "
+"prin proiectul de urmărire specială a construcțiilor, dacă este cazul, "
+"precum și consemnarea citirilor inițiale de la care încep măsurătorile;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_d
+msgid ""
+"d) proiectul de urmărire specială a construcției (încercare prin încărcare, "
+"urmărire în timp), dacă este cazul;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_e
+msgid ""
+"e) expertize tehnice, verificări în teren sau cercetări suplimentare "
+"efectuate în afara celor prevăzute de reglementările tehnice sau caietele de"
+" sarcini, rezultate ca necesare, ca urmare a unor accidente tehnice produse "
+"în cursul execuției sau ca urmare a unor greșeli de execuție;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_e
+msgid ""
+"e) indicarea distinctă a diferențelor față de detaliile de execuție "
+"inițiale, cu precizarea cauzelor care au condus la aceste diferențe;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_e
+msgid ""
+"e) procesul-verbal de predare-primire a instalațiilor de măsurare prevăzute "
+"prin proiectul de urmărire specială a construcției încheiat între executant "
+"și beneficiar, dacă este cazul;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_b_f
+msgid ""
+"f) caietele de atașament, jurnalul principalelor evenimente (inundații, "
+"cutremure, temperaturi excesive etc.), procese- verbale de constatare "
+"privind stadiul realizării construcției."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_f
+msgid "f) caietele de sarcini privind execuția lucrărilor;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_f
+msgid ""
+"f) referatul cu concluziile anuale și finale asupra rezultatelor urmăririi "
+"speciale, dacă este cazul;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_a_g
+msgid "g) copii."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_g
+msgid ""
+"g) procesele-verbale de predare-primire a construcției în cazul schimbării "
+"proprietarului;"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctc_d_h
+msgid ""
+"h) jurnalul evenimentelor, întocmit conform modelului de formular cuprins în"
+" anexa care face parte integrantă din prezentele norme."
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctcr_a_b
+msgid "pct. 11: autorizația de construire"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctcr_d_e
+msgid "pct. 11: precum și alte evenimente deosebite în viața construcției"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctcr_c_t
+msgid "pct. 11: procesele-verbale de recepție la terminarea lucrărilor"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,description:l10n_ro_construction_site_book.ctcr_c_f
+msgid ""
+"pct. 11: procesul-verbal de recepție finală la expirarea perioadei de "
+"garanție"
+msgstr ""
+
+#. module: l10n_ro_construction_site_book
+#: model:construction.book.requirement,name:l10n_ro_construction_site_book.ctc_b_b
+msgid "Înregistrările de calitate ale execuției"
+msgstr ""

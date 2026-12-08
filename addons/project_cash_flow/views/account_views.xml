@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Maparea categoriei de cash flow: pe cont, pe categoria de produs, și
+         rezultatul ei pe fiecare linie de factură, unde se poate corecta.
+         O mapare schimbată se aplică liniilor existente doar cu butonul
+         „Recompute on journal items”. -->
+    <record id="view_account_form_cashflow" model="ir.ui.view">
+        <field name="name">account.account.form.cashflow</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <field name="tax_ids" position="after">
+                <label for="cashflow_category"/>
+                <div class="o_row">
+                    <field name="cashflow_category"/>
+                    <button name="action_recompute_cashflow_category" type="object"
+                            class="btn-link" icon="fa-refresh" invisible="not id"
+                            groups="account.group_account_invoice"
+                            string="Recompute on journal items"
+                            help="Applies the current mapping to the existing journal items. Items corrected by hand keep their category."
+                            confirm="Recompute the cash flow category of the existing journal items? Items corrected by hand are not changed."/>
+                </div>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_list_cashflow" model="ir.ui.view">
+        <field name="name">account.account.list.cashflow</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+            <field name="account_type" position="after">
+                <field name="cashflow_category" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_category_form_view_cashflow" model="ir.ui.view">
+        <field name="name">product.category.form.cashflow</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <label for="cashflow_category"/>
+                <div class="o_row">
+                    <field name="cashflow_category"/>
+                    <button name="action_recompute_cashflow_category" type="object"
+                            class="btn-link" icon="fa-refresh" invisible="not id"
+                            groups="account.group_account_invoice"
+                            string="Recompute on journal items"
+                            help="Applies the current mapping to the existing journal items. Items corrected by hand keep their category."
+                            confirm="Recompute the cash flow category of the existing journal items? Items corrected by hand are not changed."/>
+                </div>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_move_form_cashflow" model="ir.ui.view">
+        <field name="name">account.move.form.cashflow</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='analytic_distribution']" position="after">
+                <field name="cashflow_category" optional="show"
+                       column_invisible="parent.move_type in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_line_tree_cashflow" model="ir.ui.view">
+        <field name="name">account.move.line.list.cashflow</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="account_id" position="after">
+                <field name="cashflow_category" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

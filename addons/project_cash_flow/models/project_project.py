@@ -17,7 +17,8 @@ class Project(models.Model):
 
     # Varianta upstream declara compute="_compute_currency_id", metoda care nu
     # exista nicaieri in repo, si pune currency_field pe un Float (parametru de
-    # Monetary, inert pe Float). Se pastreaza varianta noastra.
+    # Monetary, inert pe Float). Se pastreaza varianta noastra. Compute-ul
+    # `_compute_currency_id` (din `project`) ramane mostenit, suprascris mai jos.
     currency_id = fields.Many2one('res.currency', string="Currency", store=True, readonly=False,
                                   default=lambda self: self.env.company.currency_id,
                                   export_string_translation=False)
@@ -30,6 +31,12 @@ class Project(models.Model):
     total_planned_expense = fields.Monetary(compute='_compute_cashflow_totals')
 
     cash_flow_display = fields.Boolean()
+
+    def _compute_currency_id(self):
+        # Upstream rescrie moneda cu cea a companiei la orice schimbare de
+        # companie: o monedă aleasă (EUR pe o firmă în RON) se pierdea pe
+        # tăcute. Se calculează doar unde lipsește.
+        super(Project, self.filtered(lambda p: not p.currency_id))._compute_currency_id()
 
     def _compute_cashflow_totals(self):
         for project in self:
@@ -75,34 +82,51 @@ class Project(models.Model):
         ])
 
     def compute_invoiced_revenue(self, projects):
-        for project in projects:
-            if not project.account_id:
-                project.invoiced_revenue = 0.0
-                continue
-
-            analytic_id = str(project.account_id.id)
-            project_currency = project.currency_id
-            lines = self._get_analytic_lines(project).filtered(lambda l: l.amount > 0)
-
-            project.invoiced_revenue = sum(
-                project._get_distributed_amount(l, analytic_id, project_currency)
-                for l in lines
-            )
+        self._compute_invoiced_by_flow(projects, 'in', 'invoiced_revenue')
 
     def compute_invoiced_expense(self, projects):
+        self._compute_invoiced_by_flow(projects, 'out', 'invoiced_expense')
+
+    def _compute_invoiced_by_flow(self, projects, flow_type, fname):
+        """Venitul sau cheltuiala facturate, după document
+        (`_analytic_flow_type`), nu după semnul sumei."""
         for project in projects:
             if not project.account_id:
-                project.invoiced_expense = 0.0
+                project[fname] = 0.0
                 continue
-
             analytic_id = str(project.account_id.id)
-            project_currency = project.currency_id
-            lines = self._get_analytic_lines(project).filtered(lambda l: l.amount < 0)
-
-            project.invoiced_expense = sum(
-                project._get_distributed_amount(l, analytic_id, project_currency)
-                for l in lines
+            lines = self._get_analytic_lines(project).filtered(
+                lambda line: self._analytic_flow_type(line) == flow_type)
+            project[fname] = sum(
+                project._get_distributed_amount(line, analytic_id, project.currency_id)
+                for line in lines
             )
+
+    @api.model
+    def _analytic_flow_type(self, line):
+        """Sensul liniei analitice: 'in' (venit) sau 'out' (cheltuială).
+
+        Aceeași regulă ca în raport (`project.cash.flow.report._flow_type_sql`),
+        ține-le sincronizate:
+
+        1. documentul: de vânzare (factură, notă de credit, chitanță client) →
+           'in'; de achiziție (factură, rambursare, chitanță furnizor) → 'out';
+        2. altfel (notă contabilă), grupul contului liniei de jurnal: venituri →
+           'in', cheltuieli → 'out';
+        3. altfel (pontaj, linie manuală), semnul.
+
+        Semnul sumei rămâne: nota de credit client și deducerea avansului scad
+        venitul, rambursarea furnizorului scade cheltuiala.
+        """
+        move_line = line.move_line_id
+        if move_line.move_id.is_sale_document(include_receipts=True):
+            return 'in'
+        if move_line.move_id.is_purchase_document(include_receipts=True):
+            return 'out'
+        group = move_line.account_id.internal_group
+        if group in ('income', 'expense'):
+            return 'in' if group == 'income' else 'out'
+        return 'in' if line.amount > 0 else 'out'
 
     def _get_distributed_amount(self, line, analytic_id, project_currency):
         amount = self._analytic_amount_in_currency(line, project_currency)

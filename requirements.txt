@@ -8,3 +8,4 @@ PyPDF2>=3.0
 # construction_site_product_import
 openpyxl>=3.1
 xlrd>=2.0
+requests

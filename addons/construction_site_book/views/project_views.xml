@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_view_form_construction_book" model="ir.ui.view">
+        <field name="name">project.project.form.construction.book</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_construction_book" type="object" class="oe_stat_button" icon="fa-book"
+                        invisible="not is_construction_site" groups="construction_site.group_construction_employee">
+                    <span class="o_stat_text">Construction Book</span>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_view_form_construction_book_keys" model="ir.ui.view">
+        <field name="name">project.project.form.construction.book.keys</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="construction_book_keys" string="Document Keys" invisible="not is_construction_site"
+                      groups="construction_site.group_construction_employee">
+                    <group>
+                        <field name="book_key_template_ids" widget="many2many_tags"/>
+                        <field name="book_key_missing_count" invisible="not book_key_missing_count"
+                               decoration-danger="book_key_missing_count"/>
+                    </group>
+                    <field name="book_key_value_ids">
+                        <list editable="bottom" create="0" delete="0"
+                              decoration-danger="required and origin == 'missing'" decoration-muted="origin == 'source'">
+                            <field name="template_id" optional="show"/>
+                            <field name="name"/>
+                            <field name="label"/>
+                            <field name="level" optional="show"/>
+                            <field name="required" column_invisible="1"/>
+                            <field name="effective_value"/>
+                            <field name="origin" widget="badge"
+                                   decoration-success="origin in ('own', 'parent', 'project')"
+                                   decoration-info="origin == 'source'" decoration-danger="origin == 'missing'"/>
+                            <field name="columns" column_invisible="1"/>
+                            <field name="value" string="Override"
+                                   placeholder="A list: one row per line, columns separated by |"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_task_view_form_construction_book_keys" model="ir.ui.view">
+        <field name="name">project.task.form.construction.book.keys</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="construction_book_keys" string="Document Keys" invisible="not project_id"
+                      groups="construction_site.group_construction_employee">
+                    <group>
+                        <field name="book_key_template_ids" widget="many2many_tags"/>
+                        <field name="book_key_missing_count" invisible="not book_key_missing_count"
+                               decoration-danger="book_key_missing_count"/>
+                    </group>
+                    <field name="book_key_value_ids">
+                        <list editable="bottom" create="0" delete="0"
+                                  decoration-danger="required and origin == 'missing'" decoration-muted="origin == 'source'">
+                                <field name="name"/>
+                                <field name="label"/>
+                                <field name="level" optional="show"/>
+                                <field name="required" column_invisible="1"/>
+                                <field name="effective_value"/>
+                                <field name="origin" widget="badge"
+                                       decoration-success="origin in ('own', 'parent', 'project')"
+                                       decoration-info="origin == 'source'" decoration-danger="origin == 'missing'"/>
+                                <field name="columns" column_invisible="1"/>
+                                <field name="value" string="Override"
+                                       placeholder="A list: one row per line, columns separated by |"/>
+                            </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

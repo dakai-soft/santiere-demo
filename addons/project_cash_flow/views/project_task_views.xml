@@ -20,7 +20,7 @@
                             <field name="category"/>
                             <field name="type" />
                             <field name="name" placeholder="Expense description (e.g. Cement Purchase)"/>
-                            <field name="amount" sum="Total Planned"/>
+                            <field name="amount"/>
                             <field name="currency_id" column_invisible="True"/>
                         </list>
                     </field>

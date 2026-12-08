@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo no longer renders the templates: the conversion server fills them in the book -->
+    <record id="project_form_no_local_render" model="ir.ui.view">
+        <field name="name">project.project.form.no.local.render</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="construction_site_dynamic_template_renderer.view_project_form_inherit"/>
+        <field name="arch" type="xml">
+            <button name="render" position="attributes"><attribute name="invisible">1</attribute></button>
+            <button name="render_wizard" position="attributes"><attribute name="invisible">1</attribute></button>
+        </field>
+    </record>
+    <record id="task_form_no_local_render" model="ir.ui.view">
+        <field name="name">project.task.form.no.local.render</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="construction_site_dynamic_template_renderer.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+            <button name="render" position="attributes"><attribute name="invisible">1</attribute></button>
+        </field>
+    </record>
+    <record id="construction_book_form_template_keys" model="ir.ui.view">
+        <field name="name">construction.book.form.template.keys</field>
+        <field name="model">construction.book</field>
+        <field name="inherit_id" ref="construction_site_book.construction_book_view_form"/>
+        <field name="arch" type="xml">
+            <field name="fill_missing" position="before">
+                <field name="is_template" optional="show" string="Template"/>
+                <field name="missing_keys" optional="show" decoration-danger="missing_keys"/>
+            </field>
+        </field>
+    </record>
+</odoo>

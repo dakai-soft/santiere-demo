@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_construction_book_generation" model="ir.cron">
+        <field name="name">Construction Book: generation with the conversion server</field>
+        <field name="model_id" ref="model_construction_book_generation"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="channel_conversion_server" model="discuss.channel">
+            <field name="name">Conversion server</field>
+            <field name="channel_type">channel</field>
+            <field name="description">Licence and notices of the conversion server (construction books).</field>
+        </record>
+        <record id="chapter_general" model="construction.book.chapter">
+            <field name="name">General Documents</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="chapter_execution" model="construction.book.chapter">
+            <field name="name">Execution</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="chapter_material_reception" model="construction.book.chapter">
+            <field name="name">Material Receptions</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="chapter_work_reception" model="construction.book.chapter">
+            <field name="name">Work Reception</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="rule_site" model="construction.book.rule">
+            <field name="name">Documents of the site</field>
+            <field name="sequence">10</field>
+            <field name="model_id" ref="project.model_project_project"/>
+            <field name="project_path">id</field>
+            <field name="chapter_id" ref="chapter_general"/>
+        </record>
+        <record id="rule_task" model="construction.book.rule">
+            <field name="name">Documents of the tasks</field>
+            <field name="sequence">20</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="project_path">project_id</field>
+            <field name="task_path">id</field>
+            <field name="chapter_id" ref="chapter_execution"/>
+        </record>
+        <record id="rule_reception" model="construction.book.rule">
+            <field name="name">Material receptions (quality certificates, reception reports)</field>
+            <field name="sequence">30</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain">[('picking_type_code', '=', 'incoming'), ('state', '=', 'done')]</field>
+            <field name="project_path">project_id</field>
+            <field name="task_path">move_ids.task_id, move_ids.task_product_ids.task_id</field>
+            <field name="chapter_id" ref="chapter_material_reception"/>
+        </record>
+    </data>
+</odoo>

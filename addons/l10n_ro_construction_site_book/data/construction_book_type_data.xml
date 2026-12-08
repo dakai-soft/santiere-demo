@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HG 273/1994, anexa nr. 6 (forma consolidată cu HG 343/2017): normele de întocmire a cărții tehnice -->
+    <data noupdate="1">
+        <record id="book_type_ctc" model="construction.book.type">
+            <field name="name">Cartea tehnică a construcției</field>
+            <field name="code">CTC</field>
+            <field name="sequence">10</field>
+            <field name="country_id" ref="base.ro"/>
+            <field name="legal_basis">Legea nr. 10/1995 privind calitatea în construcții, republicată; HG nr. 273/1994 privind aprobarea Regulamentului privind recepția construcțiilor, art. 37 și anexa nr. 6 (Cartea tehnică a construcției, normele de întocmire), cu modificările aduse prin HG nr. 343/2017.</field>
+        </record>
+        <record id="book_type_ctc_reduced" model="construction.book.type">
+            <field name="name">Cartea tehnică a construcției - formă redusă (clădiri de locuit până la două niveluri, anexe, construcții de mică importanță)</field>
+            <field name="code">CTC-R</field>
+            <field name="sequence">20</field>
+            <field name="country_id" ref="base.ro"/>
+            <field name="legal_basis">Legea nr. 10/1995 privind calitatea în construcții, republicată; HG nr. 273/1994 privind aprobarea Regulamentului privind recepția construcțiilor, art. 37 și anexa nr. 6 (Cartea tehnică a construcției, normele de întocmire), cu modificările aduse prin HG nr. 343/2017. Forma redusă: anexa nr. 6, norme, pct. 11.</field>
+        </record>
+
+        <record id="ctc_chapter_centralizator" model="construction.book.chapter">
+            <field name="name">Centralizator</field>
+            <field name="code"></field>
+            <field name="sequence">5</field>
+            <field name="type_id" ref="book_type_ctc"/>
+        </record>
+        <record id="ctc_chapter_a" model="construction.book.chapter">
+            <field name="name">Capitolul A: Documentația privind proiectarea</field>
+            <field name="code">A</field>
+            <field name="sequence">10</field>
+            <field name="type_id" ref="book_type_ctc"/>
+        </record>
+        <record id="ctc_chapter_b" model="construction.book.chapter">
+            <field name="name">Capitolul B: Documentația privind execuția</field>
+            <field name="code">B</field>
+            <field name="sequence">20</field>
+            <field name="type_id" ref="book_type_ctc"/>
+        </record>
+        <record id="ctc_chapter_c" model="construction.book.chapter">
+            <field name="name">Capitolul C: Documentația privind recepția</field>
+            <field name="code">C</field>
+            <field name="sequence">30</field>
+            <field name="type_id" ref="book_type_ctc"/>
+        </record>
+        <record id="ctc_chapter_d" model="construction.book.chapter">
+            <field name="name">Capitolul D: Documentația privind exploatarea, întreținerea, repararea, urmărirea comportării în timp și postutilizarea construcției</field>
+            <field name="code">D</field>
+            <field name="sequence">40</field>
+            <field name="type_id" ref="book_type_ctc"/>
+        </record>
+
+        <record id="ctcr_chapter_a" model="construction.book.chapter">
+            <field name="name">Capitolul A: Documentația privind proiectarea</field>
+            <field name="code">A</field>
+            <field name="sequence">10</field>
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+        </record>
+        <record id="ctcr_chapter_b" model="construction.book.chapter">
+            <field name="name">Capitolul B: Documentația privind execuția</field>
+            <field name="code">B</field>
+            <field name="sequence">20</field>
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+        </record>
+        <record id="ctcr_chapter_c" model="construction.book.chapter">
+            <field name="name">Capitolul C: Documentația privind recepția</field>
+            <field name="code">C</field>
+            <field name="sequence">30</field>
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+        </record>
+        <record id="ctcr_chapter_d" model="construction.book.chapter">
+            <field name="name">Capitolul D: Documentația privind exploatarea, întreținerea, repararea, urmărirea comportării în timp și postutilizarea construcției</field>
+            <field name="code">D</field>
+            <field name="sequence">40</field>
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+        </record>
+
+        <record id="ctc_f" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_centralizator"/>
+            <field name="sequence">10</field>
+            <field name="code">F</field>
+            <field name="name">Fișa de date sintetice</field>
+            <field name="description">Centralizatorul cărții tehnice: fișa de date sintetice pe obiect (anexa nr. 6, pct. 1 și pct. 13 din norme).</field>
+            <field name="responsible">Investitor</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_a" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">20</field>
+            <field name="code">A.a</field>
+            <field name="name">Tema de proiectare, amplasamentul și avizele de specialitate</field>
+            <field name="description">a) acte referitoare la tema de proiectare, amplasarea construcției și avize de specialitate care au stat la baza întocmirii proiectului;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_b" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">30</field>
+            <field name="code">A.b</field>
+            <field name="name">Autorizația de construire</field>
+            <field name="description">b) autorizația de construire;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_c" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">40</field>
+            <field name="code">A.c</field>
+            <field name="name">Documentația tehnică a construcției (proiectul real executat)</field>
+            <field name="description">c) documentația tehnică ce se referă la construcția respectivă (caracteristici, detalii de execuție pentru elementele structurii de rezistență, precum și pentru celelalte părți de construcție care asigură funcționalitatea și siguranța în exploatare, precum și schemele de instalații efectiv realizate, cu toate modificările aduse de proiectant, executant sau proprietar pe parcursul execuției construcției, însușite de verificatori de proiecte și/sau experți tehnici, după caz);</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_d" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">50</field>
+            <field name="code">A.d</field>
+            <field name="name">Breviarele de calcul pe specialități</field>
+            <field name="description">d) breviarele de calcul pe specialități (acțiuni, ipoteze de calcul, rezultatele calculelor de dimensionare și verificare etc.);</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_e" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">60</field>
+            <field name="code">A.e</field>
+            <field name="name">Diferențele față de detaliile de execuție inițiale</field>
+            <field name="description">e) indicarea distinctă a diferențelor față de detaliile de execuție inițiale, cu precizarea cauzelor care au condus la aceste diferențe;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_a_f" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">70</field>
+            <field name="code">A.f</field>
+            <field name="name">Caietele de sarcini privind execuția lucrărilor</field>
+            <field name="description">f) caietele de sarcini privind execuția lucrărilor;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_a_g" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="sequence">80</field>
+            <field name="code">A.g</field>
+            <field name="name">Copii</field>
+            <field name="description">g) copii.</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_b_a" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">90</field>
+            <field name="code">B.a</field>
+            <field name="name">PV de predare a amplasamentului și a reperului de nivelment general</field>
+            <field name="description">a) procesul-verbal de predare a amplasamentului și reperului de nivelment general;</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_b_b" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">100</field>
+            <field name="code">B.b</field>
+            <field name="name">Înregistrările de calitate ale execuției</field>
+            <field name="description">b) înregistrările de calitate cu caracter permanent efectuate pe parcursul execuției lucrărilor, precum și celelalte documentații întocmite conform reglementărilor tehnice, prin care se atestă calitatea lucrărilor (rezultatul încercărilor efectuate, agrementele tehnice, certificatele de conformitate și de performanță ale produselor puse în operă, condica de betoane, registrul proceselor-verbale de lucrări ascunse, actele de control încheiate de către organele de control, registrul unic de comunicări și dispoziții de șantier, procesele-verbale de probe specifice și speciale etc.);</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_b_c" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">110</field>
+            <field name="code">B.c</field>
+            <field name="name">PV de recepție a terenului de fundare, a fundațiilor și a structurii; PV de faze determinante</field>
+            <field name="description">c) procesele-verbale de recepție a terenului de fundare, a fundațiilor și structurii de rezistență, procesele-verbale, de admitere a fazelor determinante;</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_b_d" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">120</field>
+            <field name="code">B.d</field>
+            <field name="name">PV de montare a instalațiilor de măsurare (urmărire specială)</field>
+            <field name="description">d) procesele-verbale privind montarea instalațiilor de măsurare prevăzute prin proiectul de urmărire specială a construcțiilor, dacă este cazul, precum și consemnarea citirilor inițiale de la care încep măsurătorile;</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_b_e" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">130</field>
+            <field name="code">B.e</field>
+            <field name="name">Expertize, verificări sau cercetări suplimentare</field>
+            <field name="description">e) expertize tehnice, verificări în teren sau cercetări suplimentare efectuate în afara celor prevăzute de reglementările tehnice sau caietele de sarcini, rezultate ca necesare, ca urmare a unor accidente tehnice produse în cursul execuției sau ca urmare a unor greșeli de execuție;</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_b_f" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="sequence">140</field>
+            <field name="code">B.f</field>
+            <field name="name">Caietele de atașament, jurnalul evenimentelor de execuție, PV de constatare a stadiului</field>
+            <field name="description">f) caietele de atașament, jurnalul principalelor evenimente (inundații, cutremure, temperaturi excesive etc.), procese- verbale de constatare privind stadiul realizării construcției.</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_c_a" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_c"/>
+            <field name="sequence">150</field>
+            <field name="code">C.a</field>
+            <field name="name">PV de recepție la terminarea lucrărilor și PV de recepție finală</field>
+            <field name="description">a) procesele-verbale de recepție (la terminarea lucrărilor și finală), precum și alte acte anexate acestora - pe care comisia de recepție finală le consideră necesare a fi păstrate în cartea tehnică a construcției;</field>
+            <field name="responsible">Comisia de recepție</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_c_b" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_c"/>
+            <field name="sequence">160</field>
+            <field name="code">C.b</field>
+            <field name="name">Acte privind verificările suplimentare cerute de comisiile de recepție</field>
+            <field name="description">b) alte acte încheiate ca urmare a cererii comisiilor de recepție, prin care se prevăd verificări sau cercetări suplimentare, cu indicarea rezultatelor obținute și a modului de rezolvare.</field>
+            <field name="responsible">Comisia de recepție</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_a" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">170</field>
+            <field name="code">D.a</field>
+            <field name="name">Urmărirea comportării, instrucțiunile de exploatare și întreținere</field>
+            <field name="description">a) prevederile scrise ale proiectantului privind urmărirea comportării construcției, instrucțiunile de exploatare și întreținere și lista prescripțiilor de bază care trebuie respectate pe timpul exploatării construcției, documentația de interpretare a urmăririi comportării construcției în timpul execuției și al exploatării;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctc_d_b" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">180</field>
+            <field name="code">D.b</field>
+            <field name="name">Proiectele modificărilor după recepția finală</field>
+            <field name="description">b) proiectele în baza cărora s-au efectuat, după recepția finală a lucrărilor, modificări ale construcției față de proiectul inițial efectiv realizat;</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">operation</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_c" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">190</field>
+            <field name="code">D.c</field>
+            <field name="name">Deficiențe după recepție și măsurile de intervenție (PV de remediere)</field>
+            <field name="description">c) actele de constatare a unor deficiențe apărute după recepția executării lucrărilor și măsurile de intervenție luate (procese-verbale de remediere a defectelor);</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">operation</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_d" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">200</field>
+            <field name="code">D.d</field>
+            <field name="name">Proiectul de urmărire specială a construcției</field>
+            <field name="description">d) proiectul de urmărire specială a construcției (încercare prin încărcare, urmărire în timp), dacă este cazul;</field>
+            <field name="responsible">Proiectant</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_e" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">210</field>
+            <field name="code">D.e</field>
+            <field name="name">PV de predare-primire a instalațiilor de măsurare</field>
+            <field name="description">e) procesul-verbal de predare-primire a instalațiilor de măsurare prevăzute prin proiectul de urmărire specială a construcției încheiat între executant și beneficiar, dacă este cazul;</field>
+            <field name="responsible">Investitor (cu executantul și dirigintele de șantier)</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_f" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">220</field>
+            <field name="code">D.f</field>
+            <field name="name">Referatul anual și final al urmăririi speciale</field>
+            <field name="description">f) referatul cu concluziile anuale și finale asupra rezultatelor urmăririi speciale, dacă este cazul;</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">operation</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_g" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">230</field>
+            <field name="code">D.g</field>
+            <field name="name">PV de predare-primire la schimbarea proprietarului</field>
+            <field name="description">g) procesele-verbale de predare-primire a construcției în cazul schimbării proprietarului;</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">operation</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+        <record id="ctc_d_h" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc"/>
+            <field name="chapter_id" ref="ctc_chapter_d"/>
+            <field name="sequence">240</field>
+            <field name="code">D.h</field>
+            <field name="name">Jurnalul evenimentelor</field>
+            <field name="description">h) jurnalul evenimentelor, întocmit conform modelului de formular cuprins în anexa care face parte integrantă din prezentele norme.</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+
+        <record id="ctcr_a_b" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+            <field name="chapter_id" ref="ctcr_chapter_a"/>
+            <field name="sequence">10</field>
+            <field name="code">A.b</field>
+            <field name="name">Autorizația de construire</field>
+            <field name="description">pct. 11: autorizația de construire</field>
+            <field name="responsible">Investitor</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctcr_c_t" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+            <field name="chapter_id" ref="ctcr_chapter_c"/>
+            <field name="sequence">20</field>
+            <field name="code">C.t</field>
+            <field name="name">PV de recepție la terminarea lucrărilor</field>
+            <field name="description">pct. 11: procesele-verbale de recepție la terminarea lucrărilor</field>
+            <field name="responsible">Comisia de recepție</field>
+            <field name="stage">completion</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctcr_c_f" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+            <field name="chapter_id" ref="ctcr_chapter_c"/>
+            <field name="sequence">30</field>
+            <field name="code">C.f</field>
+            <field name="name">PV de recepție finală la expirarea perioadei de garanție</field>
+            <field name="description">pct. 11: procesul-verbal de recepție finală la expirarea perioadei de garanție</field>
+            <field name="responsible">Comisia de recepție</field>
+            <field name="stage">final</field>
+            <field name="mandatory" eval="True"/>
+        </record>
+        <record id="ctcr_d_e" model="construction.book.requirement">
+            <field name="type_id" ref="book_type_ctc_reduced"/>
+            <field name="chapter_id" ref="ctcr_chapter_d"/>
+            <field name="sequence">40</field>
+            <field name="code">D.e</field>
+            <field name="name">Alte evenimente deosebite în viața construcției</field>
+            <field name="description">pct. 11: precum și alte evenimente deosebite în viața construcției</field>
+            <field name="responsible">Proprietar / utilizator</field>
+            <field name="stage">operation</field>
+            <field name="mandatory" eval="False"/>
+        </record>
+
+        <!-- documentele propuse cărții: șantierul în A, sarcinile în B, recepțiile de materiale în B.b -->
+        <record id="rule_ctc_site" model="construction.book.rule">
+            <field name="name">CTC: documentele șantierului (proiectare)</field>
+            <field name="sequence">1</field>
+            <field name="model_id" ref="project.model_project_project"/>
+            <field name="project_path">id</field>
+            <field name="chapter_id" ref="ctc_chapter_a"/>
+            <field name="type_ids" eval="[(6, 0, [ref('book_type_ctc')])]"/>
+        </record>
+        <record id="rule_ctc_task" model="construction.book.rule">
+            <field name="name">CTC: documentele sarcinilor (execuție)</field>
+            <field name="sequence">2</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="project_path">project_id</field>
+            <field name="task_path">id</field>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="type_ids" eval="[(6, 0, [ref('book_type_ctc')])]"/>
+        </record>
+        <record id="rule_ctc_reception" model="construction.book.rule">
+            <field name="name">CTC: recepțiile de materiale (certificate de conformitate, PV de recepție)</field>
+            <field name="sequence">3</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain">[('picking_type_code', '=', 'incoming'), ('state', '=', 'done')]</field>
+            <field name="project_path">project_id</field>
+            <field name="task_path">move_ids.task_id, move_ids.task_product_ids.task_id</field>
+            <field name="chapter_id" ref="ctc_chapter_b"/>
+            <field name="requirement_id" ref="ctc_b_b"/>
+            <field name="type_ids" eval="[(6, 0, [ref('book_type_ctc')])]"/>
+        </record>
+    </data>
+</odoo>
